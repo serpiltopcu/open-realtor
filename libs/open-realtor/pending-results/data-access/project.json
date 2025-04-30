@@ -1,0 +1,18 @@
+{
+  "name": "open-realtor-pending-results-data-access",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/open-realtor/pending-results/data-access/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "tsConfig": "libs/open-realtor/pending-results/data-access/tsconfig.lib.json",
+        "project": "libs/open-realtor/pending-results/data-access/ng-package.json"
+      }
+    }
+  }
+}

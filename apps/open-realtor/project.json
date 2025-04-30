@@ -1,0 +1,93 @@
+{
+  "name": "open-realtor",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/open-realtor/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:browser",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/apps/open-realtor",
+        "index": "apps/open-realtor/src/index.html",
+        "main": "apps/open-realtor/src/main.ts",
+        "polyfills": [
+          "zone.js"
+        ],
+        "tsConfig": "apps/open-realtor/tsconfig.app.json",
+        "assets": [
+          "apps/open-realtor/src/favicon.ico",
+          "apps/open-realtor/src/assets"
+        ],
+        "styles": [
+          "apps/open-realtor/src/styles.scss"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "4kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "options": {
+        "port": 4200
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "open-realtor:build:production"
+        },
+        "development": {
+          "buildTarget": "open-realtor:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "test": {
+      "executor": "@angular-devkit/build-angular:karma",
+      "options": {
+        "main": "apps/open-realtor/src/test.ts",
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "tsConfig": "apps/open-realtor/tsconfig.spec.json",
+        "karmaConfig": "apps/open-realtor/karma.conf.js",
+        "assets": [
+          "apps/open-realtor/src/favicon.ico",
+          "apps/open-realtor/src/assets"
+        ],
+        "styles": [
+          "apps/open-realtor/src/styles.scss"
+        ],
+        "scripts": []
+      }
+    }
+  },
+  "tags": []
+}

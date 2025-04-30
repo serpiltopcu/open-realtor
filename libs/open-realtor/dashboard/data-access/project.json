@@ -1,0 +1,18 @@
+{
+  "name": "open-realtor-dashboard-data-access",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/open-realtor/dashboard/data-access/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "tsConfig": "libs/open-realtor/dashboard/data-access/tsconfig.lib.json",
+        "project": "libs/open-realtor/dashboard/data-access/ng-package.json"
+      }
+    }
+  }
+}

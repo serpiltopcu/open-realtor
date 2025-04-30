@@ -1,0 +1,43 @@
+{
+  "name": "open-realtors",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "start:open-realtor": "nx serve open-realtor",
+    "start:admin": "nx serve admin",
+    "build:open-realtor": "nx build open-realtor",
+    "build:admin": "nx build admin"
+  },
+  "dependencies": {
+    "@angular/animations": "^17.3.0",
+    "@angular/common": "^17.3.0",
+    "@angular/compiler": "^17.3.0",
+    "@angular/core": "^17.3.0",
+    "@angular/forms": "^17.3.0",
+    "@angular/platform-browser": "^17.3.0",
+    "@angular/platform-browser-dynamic": "^17.3.0",
+    "@angular/router": "^17.3.0",
+    "rxjs": "^7.8.1",
+    "tslib": "^2.6.2",
+    "zone.js": "~0.14.3"
+  },
+  "devDependencies": {
+    "@angular-devkit/architect": "^0.1902.9",
+    "@angular-devkit/build-angular": "^17.3.16",
+    "@angular-devkit/core": "^17.3.16",
+    "@angular-devkit/schematics": "^17.3.16",
+    "@angular/cli": "^19.2.9",
+    "@angular/compiler-cli": "^17.3.0",
+    "@nx/angular": "^17.3.2",
+    "@nx/devkit": "^17.3.2",
+    "@types/jasmine": "^5.1.7",
+    "@types/node": "^20.11.1",
+    "jasmine-core": "^5.7.0",
+    "karma": "^6.4.4",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-coverage": "^2.2.1",
+    "karma-jasmine": "^5.1.0",
+    "karma-jasmine-html-reporter": "^2.1.0",
+    "typescript": "~5.2.2"
+  }
+}

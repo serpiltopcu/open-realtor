@@ -1,0 +1,18 @@
+{
+  "name": "shared-error-handling",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/error-handling/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "tsConfig": "libs/shared/error-handling/tsconfig.lib.json",
+        "project": "libs/shared/error-handling/ng-package.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "open-realtor-pending-results-ui",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/open-realtor/pending-results/ui/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "tsConfig": "libs/open-realtor/pending-results/ui/tsconfig.lib.json",
+        "project": "libs/open-realtor/pending-results/ui/ng-package.json"
+      }
+    }
+  }
+}
