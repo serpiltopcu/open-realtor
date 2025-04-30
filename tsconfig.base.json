@@ -10,27 +10,30 @@
     "importHelpers": true,
     "target": "ES2022",
     "module": "ESNext",
-    "lib": [
-      "ES2022",
-      "DOM"
-    ],
+    "lib": ["ES2022", "DOM"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@open-realtors/*": [
-        "libs/*"
-      ]
+      "@open-realtors/*": ["libs/*"],
+      "dashboard-header": [
+        "libs/shared/ui/dashboard/dashboard-header/src/index.ts"
+      ],
+      "dashboard-layout": [
+        "libs/shared/ui/dashboard/dashboard-layout/src/index.ts"
+      ],
+      "dashboard-navbar": [
+        "libs/shared/ui/dashboard/dashboard-navbar/src/index.ts"
+      ],
+      "footer": ["libs/shared/ui/footer/src/index.ts"],
+      "header": ["libs/shared/ui/header/src/index.ts"],
+      "layout": ["libs/shared/ui/layout/src/index.ts"],
+      "sidenav": ["libs/shared/ui/sidenav/src/index.ts"]
     },
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "resolveJsonModule": true
   },
-  "exclude": [
-    "node_modules",
-    "tmp"
-  ]
+  "exclude": ["node_modules", "tmp"]
 }

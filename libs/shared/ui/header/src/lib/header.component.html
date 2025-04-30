@@ -1,0 +1,81 @@
+<header [ngClass]="headerClass">
+    <div class="inner-content gap-one">
+        <div class="top-header position-relative">
+            <div class="d-flex align-items-center">
+                <div class="logo order-lg-0">
+                    <a routerLink="/" class="d-flex align-items-center">
+                        <img src="assets/images/logo/logo_04.svg" alt="">
+                    </a>
+                </div>
+                <div class="right-widget ms-auto me-3 me-lg-0 order-lg-3">
+                    <ul class="d-flex align-items-center style-none">
+                        <li class="d-flex align-items-center login-btn-one" *ngIf="!userService.isLoggedIn()">
+                            <i class="fa-regular fa-lock"></i>
+                            <a href="javascript:void(0);" (click)="openLogin()" class="fw-500 tran3s">Login <span
+                                    class="d-none d-sm-inline-block">/ Sign up</span></a>
+                        </li>
+                        <li class="d-none d-md-inline-block user-data position-relative"
+                            *ngIf="userService.isLoggedIn()">
+                            <button class="position-relative label-text dropdown-toggle"
+                                type="button" id="profile-dropdown" data-bs-toggle="dropdown"
+                                data-bs-auto-close="outside" aria-expanded="false">
+                                Hello {{ this.userService.getUserName() }}
+                            </button>
+                            <div class="user-name-data">
+                                <ul class="dropdown-menu" aria-labelledby="profile-dropdown">
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center" routerLink="/dashboard/profile"><span
+                                                class="ms-2 ps-1">Profile</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center"
+                                            routerLink="/account-settings"><span class="ms-2 ps-1">Dashboard</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center" href="javascript:void(0);"
+                                            (click)="logout()">
+                                            <span class="ms-2 ps-1">Log out</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <nav class="navbar navbar-expand-lg p0 ms-lg-5 order-lg-2">
+                    <button class="navbar-toggler d-block d-lg-none" type="button" (click)="toggleNavbar()"
+                        aria-controls="navbarNav" [attr.aria-expanded]="isNavbarCollapsed"
+                        aria-label="Toggle navigation">
+                        <span></span>
+                    </button>
+                    <div [ngClass]="{'collapse show': isNavbarCollapsed, 'navbar-collapse ': true}" id="navbarNav">
+
+                        <ul class="navbar-nav align-items-lg-center">
+                            <li class="d-block d-lg-none">
+                                <div class="logo"><a routerLink="/" class="d-block"><img
+                                            src="assets/images/logo/logo_01.svg" alt=""></a></div>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link" routerLink="/index">Home
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="javascript:void(0);" role="button"
+                                    data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Blog
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a routerLink="/blog_01" class="dropdown-item" routerLinkActive="active"
+                                            [routerLinkActiveOptions]="{ exact: true }"><span>Blog Grid</span></a></li>
+                                </ul>
+                            </li>
+                            <li class="d-md-none ps-2 pe-2 mt-20">
+                                <a routerLink="/add-property" class="btn-two w-100" target="_blank"><span>Add
+                                        Listing</span> <i class="fa-thin fa-arrow-up-right"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>

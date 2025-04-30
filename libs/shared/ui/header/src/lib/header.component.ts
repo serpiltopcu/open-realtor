@@ -1,0 +1,57 @@
+import { Component, HostListener } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ModalService } from 'src/app/service/modal.service';
+import { UserService } from 'src/app/service/user.service';
+
+@Component({
+  selector: 'app-header',
+  templateUrl: './header.component.html',
+  styles: [
+    `
+      .dropdown-menu {
+        width: 220px;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+        padding: 12px 0;
+      }
+      .label-text {
+        font-weight: 500;
+        color: #000;
+        text-align: center;
+      }
+    `,
+  ],
+})
+export class HeaderComponent {
+  isNavbarCollapsed = false;
+  headerClass = 'theme-main-menu menu-overlay menu-style-three sticky-menu';
+
+  @HostListener('window:scroll', ['$event'])
+  onWindowScroll() {
+    if (window.pageYOffset > 100) {
+      this.headerClass =
+        'theme-main-menu menu-overlay menu-style-three sticky-menu fixed';
+    } else {
+      this.headerClass =
+        'theme-main-menu menu-overlay menu-style-three sticky-menu';
+    }
+  }
+
+  constructor(
+    private modalService: ModalService,
+    public userService: UserService
+  ) {}
+
+  openLogin() {
+    this.modalService.openModal();
+  }
+
+  logout() {
+    this.userService.logout();
+  }
+
+  toggleNavbar() {
+    this.isNavbarCollapsed = !this.isNavbarCollapsed;
+  }
+}
