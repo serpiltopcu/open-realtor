@@ -16,20 +16,32 @@
     "baseUrl": ".",
     "paths": {
       "@open-realtor/*": ["libs/*"],
+      "@open-realtor/about-us/ui": [
+        "libs/open-realtor/about-us/ui/src/index.ts"
+      ],
+      "@open-realtor/dashboard-layout/ui": [
+        "libs/open-realtor/dashboard-layout/ui/src/index.ts"
+      ],
+      "@open-realtor/form/data-access": [
+        "libs/open-realtor/form/data-access/src/index.ts"
+      ],
+      "@open-realtor/form/ui": ["libs/open-realtor/form/ui/src/index.ts"],
       "@open-realtor/home/ui": ["libs/open-realtor/home/ui/src/index.ts"],
+      "@open-realtor/layout/ui": ["libs/open-realtor/layout/ui/src/index.ts"],
       "@open-realtor/login/data-access": [
         "libs/open-realtor/login/data-access/src/index.ts"
       ],
       "@open-realtor/login/ui": ["libs/open-realtor/login/ui/src/index.ts"],
+      "@open-realtor/profile/data-access": [
+        "libs/open-realtor/profile/data-access/src/index.ts"
+      ],
+      "@open-realtor/profile/ui": ["libs/open-realtor/profile/ui/src/index.ts"],
       "@open-realtor/shared/guards": ["libs/shared/guards/src/index.ts"],
       "@open-realtor/shared/http-client": [
         "libs/shared/http-client/src/index.ts"
       ],
       "@open-realtor/shared/interceptor": [
         "libs/shared/interceptor/src/index.ts"
-      ],
-      "@open-realtor/shared/layout/ui": [
-        "libs/open-realtor/layout/ui/src/index.ts"
       ],
       "@open-realtor/shared/services/alert": [
         "libs/shared/services/alert/src/index.ts"
@@ -49,9 +61,6 @@
       "@open-realtor/shared/ui/dashboard-header": [
         "libs/shared/ui/dashboard/dashboard-header/src/index.ts"
       ],
-      "@open-realtor/shared/ui/dashboard-layout": [
-        "libs/shared/ui/dashboard/dashboard-layout/src/index.ts"
-      ],
       "@open-realtor/shared/ui/dashboard-navbar": [
         "libs/shared/ui/dashboard/dashboard-navbar/src/index.ts"
       ],
@@ -64,10 +73,12 @@
         "libs/shared/utils/check/src/index.ts"
       ],
       "@open-realtor/shell": ["libs/open-realtor/shell/src/index.ts"],
-      "@open-realtor/form/data-access": [
-        "libs/open-realtor/form/data-access/src/index.ts"
+      "@open-realtor/find-house-form/data-access": [
+        "libs/open-realtor/find-house-form/data-access/src/index.ts"
       ],
-      "@open-realtor/form/ui": ["libs/open-realtor/form/ui/src/index.ts"]
+      "@open-realtor/find-house-form/ui": [
+        "libs/open-realtor/find-house-form/ui/src/index.ts"
+      ]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,

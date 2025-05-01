@@ -1,0 +1,39 @@
+<app-dashboard-navbar [Title]="'Profile'"></app-dashboard-navbar>
+
+<h2 class="main-title d-block d-lg-none">Profile</h2>
+
+<div class="bg-white card-box border-20">
+    <form [formGroup]="form">
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="dash-input-wrapper mb-30">
+                <label for="">First Name*</label>
+                <input type="text" formControlName="firstName" placeholder="Mr Johny" name="firstName" />
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="dash-input-wrapper mb-30">
+                <label for="">Last Name*</label>
+                <input type="text" formControlName="lastName" placeholder="Riolek" name="lastName" />
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="dash-input-wrapper mb-30">
+                <label for="">Email*</label>
+                <input type="email" formControlName="email" placeholder="companyinc@mail.com" name="email" />
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="dash-input-wrapper mb-30">
+                <label for="">Phone Number*</label>
+                <input type="tel" formControlName="phoneNumber" placeholder="+880 01723801729" name="phoneNumber" />
+            </div>
+        </div>
+    </div>
+
+
+    <div class="button-group d-inline-flex align-items-center mt-30">
+        <a href="javascript:void(0);" (click)="update()" class="dash-btn-two tran3s me-3">Save</a>
+    </div>
+</form>
+</div>

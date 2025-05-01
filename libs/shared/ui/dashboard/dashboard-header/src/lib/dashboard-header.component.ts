@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { UserService } from 'src/app/service/user.service';
+import { AuthService } from '@open-realtor/login/data-access';
+
 import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-header',
   templateUrl: './dashboard-header.component.html',
-  styleUrls: ['./dashboard-header.component.scss'],
 })
 export class DashboardHeaderComponent {
   activeLink: string;
@@ -16,7 +16,7 @@ export class DashboardHeaderComponent {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    public userService: UserService
+    public authService: AuthService
   ) {
     this.activeLink = '';
     this.routerSubscription = this.router.events.subscribe((event) => {
@@ -35,7 +35,7 @@ export class DashboardHeaderComponent {
   }
 
   logout() {
-    this.userService.logout();
+    this.authService.logout();
     this.router.navigate(['/']);
   }
 }

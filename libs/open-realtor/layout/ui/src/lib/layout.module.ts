@@ -17,12 +17,6 @@ const routes: Routes = [
         redirectTo: 'home',
         pathMatch: 'full',
       },
-      //   { path: '', component: HomeComponent, data: { header: 'home' } },
-      //   { path: 'form', component: FormComponent , data: { header: 'home' }},
-      //   { path: 'find-house', component: FindHouseFormComponent, data: { header: 'home' } },
-      //   { path: 'search', component: SearchComponent, data: { header: 'home' } },
-      //   { path: 'detail', component: DetailComponent, data: { header: 'home' } },
-      //   { path: 'about-us', component: AboutUsComponent , data: { header: 'home' }},
       {
         path: 'home',
         loadChildren: () =>
@@ -35,6 +29,13 @@ const routes: Routes = [
         loadChildren: () =>
           import('@open-realtor/form/ui').then(
             (m) => m.FormModule
+          ),
+      },
+      {
+        path: 'about-us',
+        loadChildren: () =>
+          import('@open-realtor/about-us/ui').then(
+            (m) => m.AboutUsModule
           ),
       }
     ],
@@ -52,7 +53,6 @@ const routes: Routes = [
     FormsModule,
     HeaderModule,
     FooterModule,
-    FormsModule,
     SidenavModule,
     RouterModule.forChild(routes)
   ],
