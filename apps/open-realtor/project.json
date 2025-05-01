@@ -32,9 +32,8 @@
           "node_modules/swiper/swiper.scss",
           "node_modules/swiper/swiper-bundle.min.css",
           "node_modules/ngx-lightbox/lightbox.css",
-          // "src/app/shared/alert/src/lib/alert/alert.component.css",
-          // "src/app/form/form/form.component.css",
           "apps/open-realtor/src/assets/css/style.min.css",
+          "apps/open-realtor/src/assets/css/alert.css",
           "apps/open-realtor/src/assets/css/responsive.css",
           "apps/open-realtor/src/assets/fonts/bootstrap-icons-1.11.1/font/bootstrap-icons.css"
         ],

@@ -1,0 +1,649 @@
+<div class="dashboard-body margin-0">
+  <div class="title-one mb-30 md-mb-20">
+    <h3>
+      Make An
+      <span>Offer
+        <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" /></span>
+    </h3>
+  </div>
+  <div class="progress-bar-container mt-40 mb-100">
+    <div class="progress-bar" [style.width.%]="progress"></div>
+    <div>
+      <label class="step-label left">
+        <small>{{ progress | number : '1.0-0' }}% Completed</small>
+      </label>
+      <label class="step-label right">
+        <small> {{ currentStep }} / {{ totalSteps }}</small>
+      </label>
+    </div>
+  </div>
+
+  <form [formGroup]="offerForm" class="dashboard-form">
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 1 || currentStep === 10"
+      formGroupName="step1">
+      <h4 class="dash-title-three">
+        What is the property address you would like to make on offer ?
+      </h4>
+      <div class="dash-input-wrapper mb-30" addRequiredStar>
+        <label for="">Address</label>
+        <input type="text" class="address-autocomplete" formControlName="PropertyAddress"
+          placeholder="16 River Road, Newton, MA 01778" />
+      </div>
+
+      <div class="dash-input-wrapper mb-30">
+        <label for="">How will you be using this property</label>
+        <ul class="style-none d-flex flex-wrap filter-input">
+          <li>
+            <input type="radio" formControlName="PropertyUsingType" id="PropertyUsingTypePrimary" [value]="'Primary'" />
+            <label class="radio-label" for="PropertyUsingTypePrimary">Primary</label>
+          </li>
+          <li>
+            <input type="radio" formControlName="PropertyUsingType" id="PropertyUsingTypeSecondary" [value]="'Secondary'" />
+            <label class="radio-label" for="PropertyUsingTypeSecondary">Secondary</label>
+          </li>
+          <li>
+            <input type="radio" formControlName="PropertyUsingType" id="PropertyUsingTypeInvestment" [value]="'Investment'" />
+            <label class="radio-label" for="PropertyUsingTypeInvestment">Investment</label>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 2 || currentStep === 10"
+      formGroupName="step2">
+      <h4 class="dash-title-three">What Price would you like to offer ?</h4>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="dash-input-wrapper mb-30">
+            <label for="">Purchase Price </label>
+            <input type="text" formControlName="PurchasePrice" appCurrencyFormat placeholder="$1,500,000" />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="dash-input-wrapper mb-30">
+            <label for="">Offer Validity Date </label>
+            <input type="datetime-local" formControlName="OfferExpirationDate" (ngModelChange)="updatePSSignDate()" />
+          </div>
+    
+          <mat-form-field appearance="fill">
+            <mat-label>Offer Expiration Date</mat-label>
+            <input matInput 
+                   [ngxMatDatetimePicker]="pickerOfferExpirationDate"
+                   placeholder="Select date and time"
+                   formControlName="OfferExpirationDate"
+                   [min]="minDate" [max]="maxDate"
+                   [disabled]="disabled">
+            <ngx-mat-datepicker-toggle matSuffix [for]="picker"></ngx-mat-datepicker-toggle>
+            <ngx-mat-datetime-picker #picker
+                                     [showSpinners]="showSpinners"
+                                     [showSeconds]="showSeconds"
+                                     [stepHour]="stepHour"
+                                     [stepMinute]="stepMinute"
+                                     [stepSecond]="stepSecond"
+                                     [touchUi]="touchUi"
+                                     [color]="color">
+            </ngx-mat-datetime-picker>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>Offer Expiration Date</mat-label>
+            <input matInput [ngxMatDatetimePicker]="pickerOfferExpirationDate2" placeholder="gg.aa.yyyy" >
+            <ngx-mat-datetime-picker #picker></ngx-mat-datetime-picker>
+          </mat-form-field>
+          
+        </div>
+      </div>
+
+      <div class="dash-input-wrapper mb-30">
+        <label for="">Pay Option </label>
+        <ul class="style-none d-flex flex-wrap filter-input">
+          <li>
+            <input type="radio" formControlName="PayOptionType" id="PayOptionTypeC" [value]="'c'" />
+            <label class="radio-label" for="PayOptionTypeC">100% Cash</label>
+          </li>
+          <li>
+            <input type="radio" formControlName="PayOptionType" id="PayOptionTypeL" [value]="'l'" />
+            <label class="radio-label" for="PayOptionTypeL">Loan</label>
+          </li>
+        </ul>
+      </div>
+
+      <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'l'">
+        <label for="">Down Payment %</label>
+        <input type="number" formControlName="DownPayment" min="0" max="99" oninput="this.value = this.value.slice(0, 2)" placeholder="e.g. 30" />
+      </div>
+
+      <div class="row" *ngIf="
+          offerForm.get('step2.DownPayment')?.value !== '' &&
+          offerForm.get('step2.PurchasePrice')?.value !== ''
+        ">
+        <p>
+          Based on your entry: Down payment: {{
+          offerForm.get('step2.PurchasePrice')?.value.slice(1) | currency:'USD':'symbol':'1.0-0'
+          }}
+          Loan Amount:        {{
+        (  offerForm.get('step2.PurchasePrice')?.value.slice(1) -
+          (offerForm.get('step2.PurchasePrice')?.value.slice(1) *
+          offerForm.get('step2.DownPayment')?.value) /
+          100) | currency:'USD':'symbol':'1.0-0'
+          }}
+        </p>
+      </div>
+    </div>
+
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 3 || currentStep === 10"
+      formGroupName="step3">
+      <h4 class="dash-title-three">Deposits</h4>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="dash-input-wrapper mb-30">
+            <label for="">Initial Deposit</label>
+            <input type="text" formControlName="InitialDeposit"  appCurrencyFormat  placeholder="$5,000" />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="dash-input-wrapper mb-30">
+            <label for="">Additional deposit upon signed purchase agreement</label>
+            <input type="number" formControlName="AdditionalDeposit" appCurrencyFormat placeholder="$2,500" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 4 || currentStep === 10"
+      formGroupName="step4">
+      <h4 class="dash-title-three">Purchase & Sales Agreement Dates</h4>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="dash-input-wrapper mb-30">
+            <label for="">P&S Sign Date
+              <i matTooltip="The Purchase & Sales Agreement Date is the date when the contract outlining the
+            terms and conditions of the property sale is signed by both the buyer and the seller."
+                class="fa fa-info-circle"></i></label>
+            <input type="date" formControlName="PSSignDate" />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="dash-input-wrapper mb-30">
+            <label for="">Closing Date
+              <i matTooltip="The closing date is the date when the final transfer of ownership of the property
+              occurs, completing the real estate transaction."></i>
+            </label>
+            <input type="datetime-local" formControlName="ClosingDate" />
+          </div>
+        </div>
+        <small class="text-muted d-block mt-1">
+          * We pre-populted Sales Agreement Date is based on 30 days after offer
+          acceptance date but if you have specific losing date in your mind
+          please revise the date.
+        </small>
+      </div>
+    </div>
+
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 5 || currentStep === 10"
+      formGroupName="step5">
+      <h4 class="dash-title-three">Attach pre-approval and initial deposit</h4>
+      <div class="dash-input-wrapper mb-20">
+        <div class="row mb-3">
+          <div class="col-md-6 left">
+            <label>Pre-approval
+              <i matTooltip="Pre-approval is a statement from your lender confirming that you qualify for a loan based on your financial information, showing you're ready to proceed with the purchase."
+                class="fa fa-info-circle"></i>
+            </label>
+          </div>
+          <div class="col-md-6 left">
+            <div class="upload-btn d-inline-block position-relative me-4 right">
+              Upload File
+              <input type="file" id="uploadPreApproval" name="uploadPreApproval" multiple placeholder=""
+                (change)="onFilesSelected($event, 'PreApprovalDocuments')" />
+            </div>
+          </div>
+        </div>
+        <div *ngFor="let fileName of selectedPreApprovalFileNames; let i = index">
+          <div class="attached-file d-flex align-items-center justify-content-between mb-15">
+            <span> {{ fileName }}</span>
+            <button class="remove-btn" (click)="removeFile(i, 'PreApprovalDocuments')">
+              <i class="bi bi-x"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+      <div class="dash-input-wrapper mb-20">
+        <div class="row mb-3">
+          <div class="col-md-6 left">
+            <label>Attached Picture of Check
+              <i matTooltip="A picture of the initial deposit is proof of the earnest money provided to show your
+          commitment to purchasing the property." class="fa fa-info-circle"></i>
+            </label>
+          </div>
+          <div class="col-md-6 left">
+            <div class="upload-btn d-inline-block position-relative me-4 right">
+              Upload File
+              <input type="file" id="uploadPictureOfCheck" name="uploadPictureOfCheck" multiple placeholder=""
+                (change)="onFilesSelected($event, 'CheckDocuments')" />
+            </div>
+          </div>
+        </div>
+        <div *ngFor="let fileName of selectedFileNames; let i = index">
+          <div class="attached-file d-flex align-items-center justify-content-between mb-15">
+            <span> {{ fileName }}</span>
+            <button class="remove-btn" (click)="removeFile(i, 'CheckDocuments')">
+              <i class="bi bi-x"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 6 || currentStep === 10"
+      formGroupName="step6">
+      <div formGroupName="Contingency">
+        <h4 class="dash-title-three">Contingency</h4>
+        <div class="dash-input-wrapper mb-30" formGroupName="Mortgage">
+          <label for="">
+            Would you like to add Mortgage Contingency?
+            <i matTooltip="A mortgage contingency protects the buyer by allowing them to back out of the purchase
+          if they are unable to secure mortgage financing." class="fa fa-info-circle"></i>
+          </label>
+          <ul class="style-none d-flex flex-wrap filter-input">
+            <li>
+              <input type="radio" formControlName="IsSelect" id="MortgageIsSelectT" [value]="true" />
+              <label class="radio-label" for="MortgageIsSelectT">Yes</label>
+            </li>
+            <li>
+              <input type="radio" formControlName="IsSelect" id="MortgageIsSelectF" [value]="false" />
+              <label class="radio-label" for="MortgageIsSelectF">No</label>
+            </li>
+          </ul>
+          <div class="row" *ngIf="
+              offerForm.get('step6.Contingency.Mortgage.IsSelect')?.value ===
+              true
+            ">
+            <div class="col-md-6">
+              <div class="dash-input-wrapper mb-30">
+                <label for="">Loan Application Date
+                  <i matTooltip="The loan application date is the date on which a borrower submits their
+                application for a mortgage loan to a lender or mortgage broker." class="fa fa-info-circle"></i>
+                </label>
+                <input type="date" formControlName="FromDate" />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="dash-input-wrapper mb-30">
+                <label for="">Loan Commitment Date
+                  <i matTooltip="The loan application date is the date on which a borrower submits their
+                application for a mortgage loan to a lender or mortgage broker." class="fa fa-info-circle"></i>
+                </label>
+                <input type="date" formControlName="ToDate" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-input-wrapper mb-30" formGroupName="Inspection">
+          <label for="">Would you like to add Inspection Contingency ?
+            <i matTooltip="An Inspection contingency is a clause in a real estate contract that protects the buyer
+          by allowing them to back out of the purchase if they are unable to secure mortgage financing."
+              class="fa fa-info-circle"></i>
+          </label>
+          <ul class="style-none d-flex flex-wrap filter-input">
+            <li>
+              <input type="radio" formControlName="IsSelect" id="InspectionIsSelectT" [value]="true" />
+              <label class="radio-label" for="InspectionIsSelectT">Yes</label>
+            </li>
+            <li>
+              <input type="radio" formControlName="IsSelect" id="InspectionIsSelectF" [value]="false" />
+              <label class="radio-label" for="InspectionIsSelectF">No</label>
+            </li>
+          </ul>
+          <div class="row" *ngIf="
+              offerForm.get('step6.Contingency.Inspection.IsSelect')?.value ===
+              true
+            ">
+            <div class="col-md-6">
+              <div class="dash-input-wrapper mb-30">
+                <label for="">Inspection Date
+                  <i matTooltip="The inspection revoke date is the deadline by which the buyer must complete their
+                inspection of the property and decide whether to revoke their offer based on the inspection findings."
+                    class="fa fa-info-circle"></i>
+                </label>
+                <input type="date" formControlName="FromDate" />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="dash-input-wrapper mb-30">
+                <label for="">Inspection Revoke Date
+                  <i matTooltip="The inspection revoke date is the deadline by which the buyer must complete their
+                inspection of the property and decide whether to revoke their offer based on the inspection findings."
+                    class="fa fa-info-circle"></i>
+                </label>
+                <input type="date" formControlName="ToDate" />
+              </div>
+            </div>
+            <div class="dash-input-wrapper mb-30">
+              <label>
+                Do want to add a defect allowance? (it is not very common to put
+                allowance but it can useful for competitive markets)
+                <i matTooltip="The defect allowance is a specified amount of money set aside in the contract
+              to cover any repairs or corrections needed for defects discovered during the inspection period."
+                  class="fa fa-info-circle"></i>
+              </label>
+              <ul class="style-none d-flex flex-wrap filter-input">
+                <li>
+                  <input type="radio" formControlName="IsDefectAllowance" id="IsDefectAllowanceT" [value]="true" />
+                  <label class="radio-label" for="IsDefectAllowanceT">Yes</label>
+                </li>
+                <li>
+                  <input type="radio" formControlName="IsDefectAllowance" id="IsDefectAllowanceF" [value]="false" />
+                  <label class="radio-label" for="IsDefectAllowanceF">No</label>
+                </li>
+              </ul>
+              <div class="row" *ngIf="
+                  offerForm.get(
+                    'step6.Contingency.Inspection.IsDefectAllowance'
+                  )?.value === true
+                ">
+                <div class="dash-input-wrapper mb-30">
+                  <label for="">Defect Allowance</label>
+                  <input type="text" formControlName="DefectAllowance" appCurrencyFormat placeholder="$2,500" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-input-wrapper mb-30" formGroupName="Pest">
+          <label for="">Would you like to add PEST Inspection Contingency ?
+            <i matTooltip=" This contingency allows the buyer to conduct a professional inspection for pests, such
+          as termites, and to request remedies or withdraw from the contract if significant issues are found."
+              class="fa fa-info-circle"></i>
+          </label>
+          <ul class="style-none d-flex flex-wrap filter-input">
+            <li>
+              <input type="radio" formControlName="IsSelect" id="PestIsSelectT" [value]="true" />
+              <label class="radio-label" for="PestIsSelectT">Yes</label>
+            </li>
+            <li>
+              <input type="radio" formControlName="IsSelect" id="PestIsSelectF" [value]="false" />
+              <label class="radio-label" for="PestIsSelectF">No</label>
+            </li>
+          </ul>
+
+          <div class="row" *ngIf="
+              offerForm.get('step6.Contingency.Pest.IsSelect')?.value === true
+            ">
+            <div class="col-md-6">
+              <div class="dash-input-wrapper mb-30">
+                <label for="">Pest Inspection Date
+                  <i matTooltip="This contingency allows the buyer to conduct a professional inspection for pests,
+                such as termites, and to request remedies or withdraw from the contract if significant issues are found."
+                    class="fa fa-info-circle"></i>
+                </label>
+                <input type="date" formControlName="FromDate" />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="dash-input-wrapper mb-30">
+                <label for="">Pest Inspection Revoke Date
+                  <i matTooltip="The pest inspection revoke date is the deadline by which the buyer must complete
+                the pest inspection and decide whether to revoke their offer based on any findings related to pest
+                infestation or damage." class="fa fa-info-circle"></i>
+                </label>
+                <input type="date" formControlName="ToDate" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-input-wrapper mb-30" formGroupName="Radon">
+          <label for="">Would you like to add Radon Contingency ?
+            <i matTooltip="A Radon Contingency is a clause in a real estate contract that allows the buyer to
+          conduct a radon test on the property and, if high levels of radon are detected, to request mitigation measures
+          or negotiate with the seller to address the issue before finalizing the purchase."
+              class="fa fa-info-circle"></i>
+          </label>
+          <ul class="style-none d-flex flex-wrap filter-input">
+            <li>
+              <input type="radio" formControlName="IsSelect" id="RadonIsSelectT" [value]="true" />
+              <label class="radio-label" for="RadonIsSelectT">Yes</label>
+            </li>
+            <li>
+              <input type="radio" formControlName="IsSelect" id="RadonIsSelectF" [value]="false" />
+              <label class="radio-label" for="RadonIsSelectF">No</label>
+            </li>
+          </ul>
+
+          <div class="row" *ngIf="
+              offerForm.get('step6.Contingency.Radon.IsSelect')?.value === true
+            ">
+            <div class="col-md-6">
+              <div class="dash-input-wrapper mb-30">
+                <label for="">Radon Test Date
+                  <i matTooltip="The radon test date is the date when the radon inspection was conducted to check
+                for radon gas levels in the property." class="fa fa-info-circle"></i>
+                </label>
+                <input type="date" formControlName="FromDate" />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="dash-input-wrapper mb-30">
+                <label for="">Radon Test Revoke Date
+                  <i matTooltip="The radon test revoke date is the deadline by which the buyer must complete the
+                radon test and decide whether to revoke their offer based on the results of the radon test."
+                    class="fa fa-info-circle"></i>
+                </label>
+                <input type="date" formControlName="ToDate" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-input-wrapper mb-30" formGroupName="LeadPaint">
+          <label for="">Would you like to add Lead Paint Contingency ?
+            <i matTooltip="If lead-based paint is found, the buyer may have the option to request remediation or
+          negotiate with the seller for a resolution before finalizing the purchase." class="fa fa-info-circle"></i>
+          </label>
+          <ul class="style-none d-flex flex-wrap filter-input">
+            <li>
+              <input type="radio" formControlName="IsSelect" id="LeadPaintIsSelectT" [value]="true" />
+              <label class="radio-label" for="LeadPaintIsSelectT">Yes</label>
+            </li>
+            <li>
+              <input type="radio" formControlName="IsSelect" id="LeadPaintIsSelectF" [value]="false" />
+              <label class="radio-label" for="LeadPaintIsSelectF">No</label>
+            </li>
+          </ul>
+        </div>
+        <div class="dash-input-wrapper mb-30" formGroupName="OtherContingency">
+          <label for="">Would you like to add Other Contingency ?
+            <i matTooltip="A Radon Contingency is a clause in a real estate contract that allows the buyer to
+          conduct a radon test on the property and, if high levels of radon are detected, to request mitigation measures
+          or negotiate with the seller to address the issue before finalizing the purchase."
+              class="fa fa-info-circle"></i>
+          </label>
+          <ul class="style-none d-flex flex-wrap filter-input">
+            <li>
+              <input type="radio" formControlName="IsSelect" id="OtherContingencyIsSelectT" [value]="true" />
+              <label class="radio-label" for="OtherContingencyIsSelectT">Yes</label>
+            </li>
+            <li>
+              <input type="radio" formControlName="IsSelect" id="OtherContingencyIsSelectF" [value]="false" />
+              <label class="radio-label" for="OtherContingencyIsSelectF">No</label>
+            </li>
+          </ul>
+          <div class="row" *ngIf="
+              offerForm.get('step6.Contingency.OtherContingency.IsSelect')
+                ?.value === true
+            ">
+            <div class="dash-input-wrapper mb-30">
+              <label for="">Address</label>
+              <input type="text" class="address-autocomplete" formControlName="Address"
+                placeholder="16 River Road, Newton, MA 01778" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 7 || currentStep === 10"
+      formGroupName="step7">
+      <h4 class="dash-title-three">
+        Escalation Clause
+        <i matTooltip=" An escalation clause automatically increases your offer if there are competing bids,
+        up to a maximum limit you set." class="fa fa-info-circle"></i>
+      </h4>
+      <div class="dash-input-wrapper mb-20">
+        <div class="dash-input-wrapper mb-30" formGroupName="EscalationClause">
+          <label for="">Would you like to add Escalation Clause ?</label>
+          <ul class="style-none d-flex flex-wrap filter-input">
+            <li>
+              <input type="radio" formControlName="IsSelect" id="IsSelectT" [value]="true" />
+              <label class="radio-label" for="IsSelectT">Yes</label>
+            </li>
+            <li>
+              <input type="radio" formControlName="IsSelect" id="IsSelectF" [value]="false" />
+              <label class="radio-label" for="IsSelectF">No</label>
+            </li>
+          </ul>
+
+          <div class="row" *ngIf="
+              offerForm.get('step7.EscalationClause.IsSelect')?.value === true
+            ">
+            <div class="col-md-6">
+              <div class="dash-input-wrapper mb-30">
+                <label for="">Maximum Offer Price
+                  <i matTooltip="The maximum offer price is the highest amount your offer can escalate to if
+                  competing bids trigger your escalation clause." class="fa fa-info-circle"></i>
+                </label>
+                <input type="text" formControlName="MaximumOfferPrice" appCurrencyFormat/>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="dash-input-wrapper mb-30">
+                <label for="">Increment Amount
+                  <i matTooltip="Specify the amount you want to increase your offer by each time a competing bid
+                  triggers the escalation clause." class="fa fa-info-circle"></i>
+                </label>
+                <input type="text" formControlName="IncrementAmount" appCurrencyFormat />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 8 || currentStep === 10"
+      formGroupName="step8">
+      <h4 class="dash-title-three">Who is making the offer ?</h4>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="dash-input-wrapper mb-30" addRequiredStar>
+            <label for="">First Name</label>
+            <input type="text" formControlName="FirstName" placeholder="Your First Name" />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="dash-input-wrapper mb-30">
+            <label for="">Last Name</label>
+            <input type="text" formControlName="LastName" placeholder="Your Last Name" />
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="dash-input-wrapper mb-30">
+            <label for="">Email</label>
+            <input type="email" formControlName="Email" placeholder="mail@mail.com" />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="dash-input-wrapper mb-30">
+            <label for="">Phone Number</label>
+            <input type="tel" formControlName="PhoneNumber" placeholder="+880 01723801729" />
+          </div>
+        </div>
+      </div>
+      <div class="dash-input-wrapper mb-30">
+        <label for="">Address</label>
+        <input type="text" formControlName="Address" placeholder="16 River Road, Newton, MA 01778" />
+      </div>
+
+      <div class="dash-input-wrapper mb-30">
+        <label for="">Are you buying this property with someone else(Co-buyer)?
+        </label>
+        <ul class="style-none d-flex flex-wrap filter-input">
+          <li>
+            <input type="radio" formControlName="WillBuyWithSomeoneElse" id="WillBuyWithSomeoneElseT" [value]="true" />
+            <label class="radio-label" for="WillBuyWithSomeoneElseT">Yes</label>
+          </li>
+          <li>
+            <input type="radio" formControlName="WillBuyWithSomeoneElse" id="WillBuyWithSomeoneElseF" [value]="false" />
+            <label class="radio-label" for="WillBuyWithSomeoneElseF">No</label>
+          </li>
+        </ul>
+      </div>
+      <div class="row" *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true" formGroupName="CoBuyer">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="dash-input-wrapper mb-30" addRequiredStar>
+              <label for="">First Name (Co-buyer)</label>
+              <input type="text" formControlName="FirstName" placeholder="Your First Name" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="dash-input-wrapper mb-30">
+              <label for="">Last Name (Co-buyer)</label>
+              <input type="text" formControlName="LastName" placeholder="Your Last Name" />
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="dash-input-wrapper mb-30">
+              <label for="">Email (Co-buyer)</label>
+              <input type="email" formControlName="Email" placeholder="mail@mail.com" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="dash-input-wrapper mb-30">
+              <label for="">Phone Number (Co-buyer)</label>
+              <input type="tel" formControlName="PhoneNumber" placeholder="+880 01723801729" />
+            </div>
+          </div>
+        </div>
+        <div class="dash-input-wrapper mb-30">
+          <label for="">Co-buyer's address is same as with primary buyer ? (If it is No,
+            please fill-out below)
+            <i matTooltip=" Co-buyer: The person is buying with you and his/her name will be on the title of the property."
+              class="fa fa-info-circle"></i>
+          </label>
+          <ul class="style-none d-flex flex-wrap filter-input">
+            <li>
+              <input type="radio" formControlName="IsSameAddressWithBuyer" id="IsSameAddressWithBuyerT" [value]="true" />
+              <label class="radio-label" for="IsSameAddressWithBuyerT">Yes</label>
+            </li>
+            <li>
+              <input type="radio" formControlName="IsSameAddressWithBuyer" id="IsSameAddressWithBuyerF" [value]="false" />
+              <label class="radio-label" for="IsSameAddressWithBuyerF">No</label>
+            </li>
+          </ul>
+        </div>
+        <div class="dash-input-wrapper mb-30" *ngIf="
+            offerForm.get('step8.CoBuyer.IsSameAddressWithBuyer')?.value ===
+            false
+          ">
+          <label for="">Address</label>
+          <input type="text" formControlName="Address" placeholder="16 River Road, Newton, MA 01778" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-navigation button-group align-items-center mt-30">
+      <button type="button" (click)="prevStep()" [disabled]="currentStep === 1" class="dash-btn-one tran3s left btn"                 [hidden]="currentStep === 1">
+        Back
+      </button>
+      <button type="button" (click)="nextStep()"
+        class="dash-btn-two tran3s me-3 right">
+        Next
+      </button>
+    </div>
+  </form>
+</div>

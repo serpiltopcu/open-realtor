@@ -29,6 +29,13 @@ const routes: Routes = [
           import('@open-realtor/home/ui').then(
             (m) => m.HomeModule
           ),
+      },
+      {
+        path: 'form',
+        loadChildren: () =>
+          import('@open-realtor/form/ui').then(
+            (m) => m.FormModule
+          ),
       }
     ],
   },

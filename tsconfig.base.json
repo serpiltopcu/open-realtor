@@ -40,6 +40,9 @@
       "@open-realtor/shared/services/modal": [
         "libs/shared/services/modal/src/index.ts"
       ],
+      "@open-realtor/shared/services/swiper": [
+        "libs/shared/services/swiper/src/index.ts"
+      ],
       "@open-realtor/shared/services/tooltip": [
         "libs/shared/services/tooltip/src/index.ts"
       ],
@@ -61,7 +64,10 @@
         "libs/shared/utils/check/src/index.ts"
       ],
       "@open-realtor/shell": ["libs/open-realtor/shell/src/index.ts"],
-      "@open-realtor/shared/services/swiper": ["libs/shared/services/swiper/src/index.ts"]
+      "@open-realtor/form/data-access": [
+        "libs/open-realtor/form/data-access/src/index.ts"
+      ],
+      "@open-realtor/form/ui": ["libs/open-realtor/form/ui/src/index.ts"]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,
