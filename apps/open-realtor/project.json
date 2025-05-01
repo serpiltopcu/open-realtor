@@ -22,9 +22,37 @@
           "apps/open-realtor/src/assets"
         ],
         "styles": [
-          "apps/open-realtor/src/styles.scss"
+          "apps/open-realtor/src/styles.scss",
+          "node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+          "node_modules/@angular/material/datepicker/_datepicker-theme.scss",
+          "node_modules/bootstrap/dist/css/bootstrap.min.css",
+          "node_modules/aos/dist/aos.css",
+          "node_modules/@ng-select/ng-select/themes/default.theme.css",
+          "node_modules/@fancyapps/ui/dist/fancybox/fancybox.css",
+          "node_modules/swiper/swiper.scss",
+          "node_modules/swiper/swiper-bundle.min.css",
+          "node_modules/ngx-lightbox/lightbox.css",
+          // "src/app/shared/alert/src/lib/alert/alert.component.css",
+          // "src/app/form/form/form.component.css",
+          "apps/open-realtor/src/assets/css/style.min.css",
+          "apps/open-realtor/src/assets/css/responsive.css",
+          "apps/open-realtor/src/assets/fonts/bootstrap-icons-1.11.1/font/bootstrap-icons.css"
         ],
-        "scripts": []
+        "scripts": [
+          "apps/open-realtor/src/assets/js/jquery.min.js",
+          "apps/open-realtor/src/assets/js/jquery.counterup.min.js",
+          "apps/open-realtor/src/assets/js/jquery.waypoints.min.js",
+          "apps/open-realtor/src/assets/js/jquery.lazy.min.js",
+          "apps/open-realtor/src/assets/js/jquery.nice-select.min.js",
+          "apps/open-realtor/src/assets/js/theme.js",
+          "apps/open-realtor/src/assets/js/wow.min.js",
+          "apps/open-realtor/src/assets/js/validator.js",
+          "apps/open-realtor/src/assets/js/slick.min.js",
+          "node_modules/@fancyapps/ui/dist/fancybox/fancybox.umd.js",
+          "node_modules/@popperjs/core/dist/umd/popper.min.js",
+          "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js",
+          "node_modules/aos/dist/aos.js"
+        ]
       },
       "configurations": {
         "production": {
@@ -60,10 +88,10 @@
       },
       "configurations": {
         "production": {
-          "buildTarget": "open-realtor:build:production"
+          "browserTarget": "open-realtor:build:production"
         },
         "development": {
-          "buildTarget": "open-realtor:build:development"
+          "browserTarget": "open-realtor:build:development"
         }
       },
       "defaultConfiguration": "development"

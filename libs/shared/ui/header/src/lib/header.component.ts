@@ -1,7 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ModalService } from 'src/app/service/modal.service';
-import { UserService } from 'src/app/service/user.service';
+import { ModalService } from '@open-realtor/shared/services/modal';
+import { AuthService } from '@open-realtor/login/data-access';
 
 @Component({
   selector: 'app-header',
@@ -40,7 +40,7 @@ export class HeaderComponent {
 
   constructor(
     private modalService: ModalService,
-    public userService: UserService
+    public authService: AuthService
   ) {}
 
   openLogin() {
@@ -48,7 +48,7 @@ export class HeaderComponent {
   }
 
   logout() {
-    this.userService.logout();
+    this.authService.logout();
   }
 
   toggleNavbar() {

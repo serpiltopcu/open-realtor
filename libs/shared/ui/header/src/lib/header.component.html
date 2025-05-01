@@ -9,17 +9,17 @@
                 </div>
                 <div class="right-widget ms-auto me-3 me-lg-0 order-lg-3">
                     <ul class="d-flex align-items-center style-none">
-                        <li class="d-flex align-items-center login-btn-one" *ngIf="!userService.isLoggedIn()">
+                        <li class="d-flex align-items-center login-btn-one" *ngIf="!authService.isAuthenticated()">
                             <i class="fa-regular fa-lock"></i>
                             <a href="javascript:void(0);" (click)="openLogin()" class="fw-500 tran3s">Login <span
                                     class="d-none d-sm-inline-block">/ Sign up</span></a>
                         </li>
                         <li class="d-none d-md-inline-block user-data position-relative"
-                            *ngIf="userService.isLoggedIn()">
+                            *ngIf="authService.isAuthenticated()">
                             <button class="position-relative label-text dropdown-toggle"
                                 type="button" id="profile-dropdown" data-bs-toggle="dropdown"
                                 data-bs-auto-close="outside" aria-expanded="false">
-                                Hello {{ this.userService.getUserName() }}
+                                Hello {{ this.authService.getUserName() }}
                             </button>
                             <div class="user-name-data">
                                 <ul class="dropdown-menu" aria-labelledby="profile-dropdown">
@@ -65,7 +65,7 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li><a routerLink="/blog_01" class="dropdown-item" routerLinkActive="active"
-                                            [routerLinkActiveOptions]="{ exact: true }"><span>Blog Grid</span></a></li>
+                                           ><span>Blog Grid</span></a></li>
                                 </ul>
                             </li>
                             <li class="d-md-none ps-2 pe-2 mt-20">

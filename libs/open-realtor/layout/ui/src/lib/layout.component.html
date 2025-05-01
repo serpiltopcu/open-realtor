@@ -1,0 +1,13 @@
+<div class="main-page-wrapper">
+
+  <app-sidenav></app-sidenav>
+  <app-header></app-header>
+  <router-outlet></router-outlet>
+  <div *ngIf="isBackdropVisible" class="modal-backdrop fade show"></div>
+
+  <button class="scroll-top" [ngStyle]="{display: scrollVisible ? 'block' : 'none'}" (click)="scrollToTop()">
+    <i class="bi bi-arrow-up-short"></i>
+  </button>
+  <app-login></app-login>
+</div>
+<app-footer></app-footer>
