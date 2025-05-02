@@ -14,7 +14,7 @@ const routes: Routes = [
       ),
   },
   {
-    path: '',
+    path: 'dashboard',
     loadChildren: () =>
       import('@open-realtor/dashboard-layout/ui').then(
         (m) => m.DashboardLayoutModule

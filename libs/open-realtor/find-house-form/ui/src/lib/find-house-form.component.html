@@ -1,0 +1,132 @@
+<div class="dashboard-body margin-0">
+    <div class="title-one mb-30 md-mb-20">
+      <h3>
+        Find
+        <span>Your Home
+          <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" />
+        </span>
+      </h3>
+    </div>
+  
+    <form [formGroup]="findHouseForm" class="dashboard-form">
+      <div class="bg-white card-box border-20 mt-40">
+  
+        <!-- Price Range -->
+        <div class="row dash-input-wrapper">
+          <label class="dash-title-three">What is the price range to purchase home?</label>
+          <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+            <label>Min</label>
+            <input type="text" formControlName="MinimumPurchasePrice" placeholder="$1,500,000" />
+          </div>
+          <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+            <label>Max</label>
+            <input type="text" formControlName="MaximumPurchasePrice" placeholder="$2,000,000" />
+          </div>
+        </div>
+  
+        <!-- Home Type -->
+        <div class="dash-input-wrapper mb-30">
+          <label>What type of home are you looking for?</label>
+          <ul class="style-none d-flex flex-wrap justify-content-between filter-input">
+            <li>
+              <input type="checkbox" formControlName="SingleHome" />
+              <label>Single</label>
+            </li>
+            <li>
+              <input type="checkbox" formControlName="MultiHome" />
+              <label>Multi</label>
+            </li>
+            <li>
+              <input type="checkbox" formControlName="ComboHome" />
+              <label>Combo</label>
+            </li>
+          </ul>
+        </div>
+  
+        <!-- Buying Timeline and City -->
+        <div class="dash-input-wrapper">
+          <div class="row">
+            <div class="col-sm-6">
+              <label>How soon are you looking to buy?</label>
+              <select class="nice-select w-100" formControlName="BuyingTimeline">
+                <option value="asap">ASAP</option>
+                <option value="1-3">1-3 months</option>
+                <option value="3-6">3-6 months</option>
+                <option value="6-12">6-12 months</option>
+              </select>
+            </div>
+            <div class="col-sm-6">
+              <div class="dash-input-wrapper mb-30" addRequiredStar>
+                <label>What Massachusetts city do you want to live in?</label>
+                <input type="text" formControlName="City" placeholder="For example: Boston, Somerville" />
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Bedrooms -->
+        <div class="dash-input-wrapper mb-30">
+          <div class="row">
+            <div class="col-sm-6">
+              <label>How many bedrooms do you need?</label>
+              <select class="nice-select w-100" formControlName="Bedrooms">
+                <option value="studio">Studio</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+                <option value="5">5+</option>
+              </select>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Must-haves & Nice-to-haves -->
+        <div class="dash-input-wrapper mb-30 row">
+          <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+            <label>Tell us about your must-haves for your home and ideal location</label>
+            <textarea rows="3" formControlName="MustHaves"
+              placeholder="For Example: Layout, outdoor space, natural lighting."></textarea>
+          </div>
+          <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+            <label>Share your nice-to-haves—features you'd love</label>
+            <textarea rows="3" formControlName="NiceToHaves"
+              placeholder="For Example: natural light, open spaces, big windows."></textarea>
+          </div>
+        </div>
+  
+        <!-- Name & Email -->
+        <div class="dash-input-wrapper mb-30 row">
+          <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+            <label>What is your name?</label>
+            <input type="text" formControlName="FullName" />
+          </div>
+          <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+            <label>What email should we use to send you your homes?</label>
+            <input type="email" formControlName="Email" />
+          </div>
+        </div>
+  
+        <!-- How did you hear about us -->
+        <div class="dash-input-wrapper mb-30">
+          <div class="row">
+            <div class="col-sm-6">
+              <label>How did you hear about us?</label>
+              <select class="nice-select w-100" formControlName="ReferralSource">
+                <option value="social">Social Media (Instagram, Facebook, etc.)</option>
+                <option value="friend">Friend / Family Recommendation</option>
+                <option value="ads">Online Advertisement (Google Ads, Facebook Ads, etc.)</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+  
+      </div>
+      <div class="form-navigation button-group align-items-center mt-30">
+        <button type="button" class="dash-btn-two tran3s me-3 right">
+          Save
+        </button>
+      </div>
+    </form>
+  </div>

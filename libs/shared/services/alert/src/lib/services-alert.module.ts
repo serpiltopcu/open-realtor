@@ -1,10 +1,19 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AlertComponent } from './alert/alert.component';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { DialogModule } from '@angular/cdk/dialog';
+import { MatTooltipModule } from '@angular/material/tooltip';
+
 
 @NgModule({
-  imports: [CommonModule],
+  imports: [
+    CommonModule,
+    MatSnackBarModule,
+    DialogModule,
+    MatTooltipModule,
+  ],
+  exports: [MatSnackBarModule],
   declarations: [AlertComponent],
-  exports: [AlertComponent],
 })
-export class ServicesAlertModule {}
+export class SharedAlertModule {}

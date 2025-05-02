@@ -1,1 +1,2 @@
-export * from './lib/open-realtor-find-house-form-ui.module';
+export * from './lib/find-house-form.module';
+export * from './lib/find-house-form.component';
