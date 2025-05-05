@@ -64,33 +64,6 @@
             <label for="">Offer Validity Date </label>
             <input type="datetime-local" formControlName="OfferExpirationDate" (ngModelChange)="updatePSSignDate()" />
           </div>
-    
-          <mat-form-field appearance="fill">
-            <mat-label>Offer Expiration Date</mat-label>
-            <input matInput 
-                   [ngxMatDatetimePicker]="pickerOfferExpirationDate"
-                   placeholder="Select date and time"
-                   formControlName="OfferExpirationDate"
-                   [min]="minDate" [max]="maxDate"
-                   [disabled]="disabled">
-            <ngx-mat-datepicker-toggle matSuffix [for]="picker"></ngx-mat-datepicker-toggle>
-            <ngx-mat-datetime-picker #picker
-                                     [showSpinners]="showSpinners"
-                                     [showSeconds]="showSeconds"
-                                     [stepHour]="stepHour"
-                                     [stepMinute]="stepMinute"
-                                     [stepSecond]="stepSecond"
-                                     [touchUi]="touchUi"
-                                     [color]="color">
-            </ngx-mat-datetime-picker>
-          </mat-form-field>
-
-          <mat-form-field appearance="fill">
-            <mat-label>Offer Expiration Date</mat-label>
-            <input matInput [ngxMatDatetimePicker]="pickerOfferExpirationDate2" placeholder="gg.aa.yyyy" >
-            <ngx-mat-datetime-picker #picker></ngx-mat-datetime-picker>
-          </mat-form-field>
-          
         </div>
       </div>
 

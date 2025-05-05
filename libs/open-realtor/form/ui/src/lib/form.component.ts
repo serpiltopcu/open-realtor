@@ -1,9 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ReactiveFormsModule, FormGroup, FormControl, FormBuilder, Validators } from '@angular/forms';
+import {  FormGroup, FormControl, FormBuilder, Validators } from '@angular/forms';
 import { Dialog } from '@angular/cdk/dialog';
 import moment from 'moment';
-import { OfferRequestModel } from '@open-realtor/form/data-access'; // Adjust the path as needed
-import { ThemePalette } from '@angular/material/core';
+import { OfferRequestModel } from '@open-realtor/form/data-access'; 
 import { FormViewComponent } from './view/form-view.component';
 
 
@@ -18,26 +17,13 @@ declare const google: any;
 })
 export class FormComponent implements OnInit, AfterViewInit {
   public date= moment();
-  public disabled = false;
-  public showSpinners = true;
-  public showSeconds = false;
-  public touchUi = false;
-  public enableMeridian = false;
-  public minDate= moment();
-  public maxDate = moment();
-  public stepHour = 1;
-  public stepMinute = 1;
-  public stepSecond = 1;
-  public color: ThemePalette = 'primary'
-
   selectedPayment: string | null = null;
   model: OfferRequestModel = {} as OfferRequestModel;
   selectedPreApprovalFileNames: string[] = [];
   selectedFileNames: string[] = [];
   offerForm!: FormGroup;
-  currentStep = 10; 
+  currentStep = 1; 
   totalSteps = 8; 
-  @ViewChild('picker') picker: any;
 
   constructor(
     private fb: FormBuilder,
@@ -160,8 +146,8 @@ export class FormComponent implements OnInit, AfterViewInit {
     const inputs = document.getElementsByClassName('address-autocomplete') as HTMLCollectionOf<HTMLInputElement>;
 
     const autocomplete = new google.maps.places.Autocomplete(inputs[0], {
-      types: ['address'], // Sadece adres tipi
-      componentRestrictions: { country: 'us' } // Sadece ABD
+      types: ['address'], 
+      componentRestrictions: { country: 'us' }
     });
 
     autocomplete.addListener('place_changed', () => {
@@ -169,7 +155,6 @@ export class FormComponent implements OnInit, AfterViewInit {
 
       console.log('Formatted Address:', place.formatted_address);
       console.log('Address Components:', place.address_components);
-      // Buradan eyalet, şehir, posta kodu gibi parçaları çekebilirsin
     });
   }
 
@@ -230,38 +215,4 @@ export class FormComponent implements OnInit, AfterViewInit {
       this.offerForm.get('step4.PSSignDate')?.setValue(formatted);
     } 
   }
-
-  toggleMinDate(evt: any) {
-    if (evt.checked) {
-      this._setMinDate();
-    } else {
-      this.minDate = moment.invalid();
-    }
-  }
-
-  toggleMaxDate(evt: any) {
-    if (evt.checked) {
-      this._setMaxDate();
-    } else {
-      this.maxDate = moment.invalid();
-    }
-  }
-
-  closePicker() {
-    this.picker.cancel();
-  }
-
-  private _setMinDate() {
-    const now = new Date();
-    this.minDate = moment();
-    this.minDate = moment().subtract(1, 'days');
-  }
-
-
-  private _setMaxDate() {
-    const now = new Date();
-    this.maxDate =moment();
-    this.maxDate = moment().add(1, 'days');
-  }
-
 }

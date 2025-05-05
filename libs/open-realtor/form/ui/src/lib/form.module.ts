@@ -28,13 +28,8 @@ const routes: Routes = [
   imports: [
     CommonModule,
     ReactiveFormsModule ,
-    NgxMatDatetimePickerModule,
-    NgxMatNativeDateModule,
-    NgxMatTimepickerModule,
-    MatDatepickerModule,
     MatInputModule ,
     MatFormFieldModule ,
-    MatNativeDateModule ,
     NgSelectModule,
     FormsModule,
     MatTooltipModule,
