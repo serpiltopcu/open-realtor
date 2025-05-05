@@ -1,0 +1,32 @@
+<div class="add-dashboard-body ">
+    <div class="position-relative">
+        <h6 class="main-title d-block">Add Document</h6>
+        <div class="">
+            <div class="row">
+                <div class="upload-btn d-inline-block position-relative me-4 right">
+                    Upload File
+                    <input type="file" id="uploadPreApproval" name="uploadPreApproval" multiple placeholder=""
+                        (change)="onFilesSelected($event)" />
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-40" *ngIf="selectedFileNames.length > 0">
+<hr>
+            <div *ngFor="let fileName of selectedFileNames; let i = index">
+                <div class="attached-file d-flex align-items-center justify-content-between mb-15">
+                    <span> {{ fileName }}</span>
+                    <button class="remove-btn" (click)="removeFile(i)">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="button-group d-inline-flex align-items-center mt-30">
+            <a href="javascript:void(0);" class="dash-btn-two tran3s me-3">Save</a>
+        </div>
+    </div>
+</div>

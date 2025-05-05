@@ -5,7 +5,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { BrowserModule } from '@angular/platform-browser';
 import { CustomHttpClientModule } from '@open-realtor/shared/http-client';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-
+import { DialogModule } from '@angular/cdk/dialog';
 const routes: Routes = [
   {
     path: '',
@@ -31,6 +31,7 @@ const routes: Routes = [
     CustomHttpClientModule,
     BrowserAnimationsModule,
     BrowserModule,
+    DialogModule,
     MatSnackBarModule,
     RouterModule.forRoot(routes, {
       useHash: true,

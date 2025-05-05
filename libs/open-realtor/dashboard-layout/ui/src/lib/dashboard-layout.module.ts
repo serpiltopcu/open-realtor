@@ -8,6 +8,7 @@ import { SidenavModule } from '@open-realtor/shared/ui/sidenav';
 import { DashboardHeaderModule } from '@open-realtor/shared/ui/dashboard-header';
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
 import { DashboardLayoutComponent } from './dashboard-layout.component';
+import { ConfirmComponent } from '@open-realtor/shared/services/confirm/src/lib/confirm/confirm.component';
 
 const routes: Routes = [
   {
@@ -25,14 +26,23 @@ const routes: Routes = [
           import('@open-realtor/profile/ui').then(
             (m) => m.DashboardProfileModule
           ),
+      },
+      {
+        path: 'offers',
+        loadChildren: () =>
+          import('@open-realtor/offers/ui').then(
+            (m) => m.DashboardOffersModule
+          ),
+      },
+      {
+        path: 'documents',
+        loadChildren: () =>
+          import('@open-realtor/documents/ui').then(
+            (m) => m.DashboardDocumentsModule
+          ),
       }
     ],
-  },
-  {
-    path: '**',
-    redirectTo: 'profile',
-    pathMatch: 'full',
-  },
+  }
 ];
 
 @NgModule({
@@ -44,7 +54,7 @@ const routes: Routes = [
     RouterModule.forChild(routes)
   ],
   exports: [RouterModule],
-  declarations: [DashboardLayoutComponent],
+  declarations: [DashboardLayoutComponent,ConfirmComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 

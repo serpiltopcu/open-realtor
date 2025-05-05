@@ -8,13 +8,7 @@
         </div>
         <nav class="dasboard-main-nav pt-30 pb-30 bottom-line">
             <ul class="style-none">
-                <li class="plr">
-                    <a routerLink="/dashboard/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
-                        <img [src]="activeLink === '/dashboard-index' ? 'assets/dashboard-images/icon/icon_1_active.svg' : 'assets/dashboard-images/icon/icon_1.svg'" alt="">
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-                <li class="bottom-line pt-30 lg-pt-20 mb-40 lg-mb-30"></li>
+             
                 <li>
                     <div class="nav-title">Profile</div>
                 </li>
@@ -37,8 +31,8 @@
                     </a>
                 </li> -->
                 <li class="plr">
-                    <a routerLink="/dashboard/offer-list" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
-                        <img [src]="activeLink === '/dashboard/offer-list' ? 'assets/dashboard-images/icon/icon_6_active.svg' : 'assets/dashboard-images/icon/icon_6.svg'" alt="">
+                    <a routerLink="/dashboard/offers" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/offers' ? 'assets/dashboard-images/icon/icon_6_active.svg' : 'assets/dashboard-images/icon/icon_6.svg'" alt="">
                         <span>My Offers</span>
                     </a>
                 </li>

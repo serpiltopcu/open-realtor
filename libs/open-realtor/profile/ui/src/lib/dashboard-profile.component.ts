@@ -11,21 +11,22 @@ import { AlertService } from '@open-realtor/shared/services/alert';
 })
 export class DashboardProfileComponent implements OnInit {
 
+  form: any;
+
   constructor(
     private fb: FormBuilder,
-    public alertService: AlertService) {
-  }
+    public alertService: AlertService
+  ) {}
 
   ngOnInit(): void {
+    this.form = this.fb.group({
+      firstName: '',
+      lastName: '',
+      email: '',
+      phoneNumber: ''
+    });
     this.getProfile();
   }
-
-  form = this.fb.group({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phoneNumber: ''
-  });
 
   update() {
     console.log(this.form.value);

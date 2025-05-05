@@ -19,6 +19,9 @@
       "@open-realtor/about-us/ui": [
         "libs/open-realtor/about-us/ui/src/index.ts"
       ],
+      "@open-realtor/calculator/ui": [
+        "libs/open-realtor/calculator/ui/src/index.ts"
+      ],
       "@open-realtor/contact-us/data-access": [
         "libs/open-realtor/contact-us/data-access/src/index.ts"
       ],
@@ -90,9 +93,16 @@
         "libs/shared/utils/check/src/index.ts"
       ],
       "@open-realtor/shell": ["libs/open-realtor/shell/src/index.ts"],
-      "@open-realtor/calculator/ui": [
-        "libs/open-realtor/calculator/ui/src/index.ts"
-      ]
+      "@open-realtor/documents/data-access": [
+        "libs/open-realtor/documents/data-access/src/index.ts"
+      ],
+      "@open-realtor/documents/ui": [
+        "libs/open-realtor/documents/ui/src/index.ts"
+      ],
+      "@open-realtor/offers/data-access": [
+        "libs/open-realtor/offers/data-access/src/index.ts"
+      ],
+      "@open-realtor/offers/ui": ["libs/open-realtor/offers/ui/src/index.ts"]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,
