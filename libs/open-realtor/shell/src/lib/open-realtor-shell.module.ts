@@ -23,7 +23,8 @@ const routes: Routes = [
         (m) => m.DashboardLayoutModule
       ),
   },
-  { path: '**', component:NotFoundComponent }
+  //{ path: '**', component:NotFoundComponent }
+  { path: '**', redirectTo:'' }
 ];
 
 
@@ -35,7 +36,7 @@ const routes: Routes = [
     BrowserModule,
     DialogModule,
     MatSnackBarModule,
-    NotFoundModule,
+    //NotFoundModule,
     RouterModule.forRoot(routes, {
       useHash: true,
       onSameUrlNavigation: 'reload'
