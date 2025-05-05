@@ -21,6 +21,7 @@ import {
 } from '@open-realtor/shared/http-client';
 import { AuthService } from '@open-realtor/login/data-access';
 import { JwtHelperService } from '@auth0/angular-jwt';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable({
   providedIn: 'root',
@@ -33,7 +34,9 @@ export class TokenInterceptor implements HttpInterceptor {
   constructor(
     private cookie: CookieService,
     private alertService: AlertService,
-    private authService: AuthService
+    private authService: AuthService,
+    private snackBar: MatSnackBar
+
   ) {
     this.refreshToken();
   }

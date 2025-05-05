@@ -1,0 +1,9 @@
+{
+  "name": "open-realtor-calculator-ui",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/open-realtor/calculator/ui/src",
+  "prefix": "lib",
+  "tags": [],
+  "projectType": "library",
+  "targets": {}
+}

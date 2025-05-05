@@ -35,7 +35,8 @@
           "apps/open-realtor/src/assets/css/style.min.css",
           "apps/open-realtor/src/assets/css/alert.css",
           "apps/open-realtor/src/assets/css/responsive.css",
-          "apps/open-realtor/src/assets/fonts/bootstrap-icons-1.11.1/font/bootstrap-icons.css"
+          "apps/open-realtor/src/assets/fonts/bootstrap-icons-1.11.1/font/bootstrap-icons.css",
+          "node_modules/@angular/material/icon/_icon-theme.scss"
         ],
         "scripts": [
           "apps/open-realtor/src/assets/js/jquery.min.js",

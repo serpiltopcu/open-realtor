@@ -3,7 +3,7 @@ import { Injectable } from "@angular/core";
 import { LoginRequest } from "./login.request";
 import { LoginResponse } from "./login.response";
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class LoginApiService {
   constructor(
     // private http: HttpService

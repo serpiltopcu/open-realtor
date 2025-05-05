@@ -16,13 +16,11 @@ import { AlertService, SharedAlertModule } from '@open-realtor/shared/services/a
       provide: HTTP_INTERCEPTORS,
       useClass: ErrorInterceptor,
       multi: true,
-      deps: [AlertService],
     },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,
       multi: true,
-      deps: [CookieService, AlertService, AuthService, MatSnackBar],
     },
   ],
 })

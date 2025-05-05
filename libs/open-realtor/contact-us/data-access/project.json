@@ -1,0 +1,9 @@
+{
+  "name": "open-realtor-contact-us-data-access",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/open-realtor/contact-us/data-access/src",
+  "prefix": "lib",
+  "tags": [],
+  "projectType": "library",
+  "targets": {}
+}

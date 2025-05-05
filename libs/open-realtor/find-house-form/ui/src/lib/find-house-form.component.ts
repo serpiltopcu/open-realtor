@@ -16,18 +16,33 @@ export class FindHouseFormComponent  {
   findHouseForm!: FormGroup;
 
   constructor(
-    private check: CheckService,
-    private fb: FormBuilder,
-    public dialog: Dialog) {
+    private fb: FormBuilder) {
   }
 
   ngOnInit(): void {
     this.findHouseForm = this.fb.group({
-      MinumimPurchasePrice: [''],
-      MaxiumimPurchasePrice: [''],
-      Type: this.fb.array([])
+      MinimumPurchasePrice: [''],
+      MaximumPurchasePrice: [''],
+      Type: this.fb.array([]),
+      WantToLiveIn: [''],
+      BuyingTimeframe: [''],
+      Bedrooms: [''],
+      MustHaves: ['', [Validators.required, Validators.minLength(10)]],
+      NiceToHaves: [''],
+      FullName: [''],
+      Email: ['', [Validators.required, Validators.email]],
+      ReferralSource: [''],
       })
     }
 
 
+    save() {
+      debugger
+      if (this.findHouseForm.valid) {
+        console.log(this.findHouseForm.value);
+        // Perform save operation here
+      } else {
+        console.log('Form is invalid');
+      }
+    }
 }

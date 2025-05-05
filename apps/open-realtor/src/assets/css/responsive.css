@@ -547,7 +547,7 @@
   .pricing-section-one .dot-bg-wrapper {padding: 15px; border-radius: 15px;}
   .pricing-section-one .pr-column-wrapper .pr-header .plan {font-size: 12px;}
   .pricing-section-one .pr-column-wrapper .pr-header .price {font-size: 32px;}
-  .pricing-section-one .pr-column-wrapper .pr-header {padding: 20px 5px 15px; height: auto;}
+  .pricing-section-one .pr-column-wrapper .pr-header {padding: 20px 5px 15px; }
   .pricing-section-one .pr-column-wrapper ul li span {display: block;}
   .pricing-section-one .pr-column-wrapper:nth-child(2) {border-left: none;}
   .pricing-section-two .pr-column-wrapper .pr-header {padding: 20px 0 10px;}

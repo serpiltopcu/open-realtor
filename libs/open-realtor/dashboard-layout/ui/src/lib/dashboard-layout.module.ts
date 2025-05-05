@@ -23,7 +23,7 @@ const routes: Routes = [
         path: 'profile',
         loadChildren: () =>
           import('@open-realtor/profile/ui').then(
-            (m) => m.DashboardProfileComponent
+            (m) => m.DashboardProfileModule
           ),
       }
     ],

@@ -15,6 +15,7 @@ import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { DialogModule } from '@angular/cdk/dialog';
+import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-format';
 
 const routes: Routes = [
   {
@@ -39,6 +40,7 @@ const routes: Routes = [
     MatTooltipModule,
     MatSnackBarModule,
     DialogModule,
+    CurrencyFormatModule,
     RouterModule.forChild(routes),
   ],
   providers: [

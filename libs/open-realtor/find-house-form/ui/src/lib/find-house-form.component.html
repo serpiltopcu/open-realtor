@@ -16,11 +16,11 @@
           <label class="dash-title-three">What is the price range to purchase home?</label>
           <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
             <label>Min</label>
-            <input type="text" formControlName="MinimumPurchasePrice" placeholder="$1,500,000" />
+            <input type="text" appCurrencyFormat formControlName="MinimumPurchasePrice" placeholder="$1,500,000" />
           </div>
           <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
             <label>Max</label>
-            <input type="text" formControlName="MaximumPurchasePrice" placeholder="$2,000,000" />
+            <input type="text" appCurrencyFormat formControlName="MaximumPurchasePrice" placeholder="$2,000,000" />
           </div>
         </div>
   
@@ -29,16 +29,16 @@
           <label>What type of home are you looking for?</label>
           <ul class="style-none d-flex flex-wrap justify-content-between filter-input">
             <li>
-              <input type="checkbox" formControlName="SingleHome" />
-              <label>Single</label>
+              <input type="checkbox" formControllerName ="Type" id="SingleHome" value="Single"/>
+              <label for="SingleHome">Single</label>
             </li>
             <li>
-              <input type="checkbox" formControlName="MultiHome" />
-              <label>Multi</label>
+              <input type="checkbox" formControllerName ="Type" id="MultiHome" value="Multi" />
+              <label for="MultiHome">Multi</label>
             </li>
             <li>
-              <input type="checkbox" formControlName="ComboHome" />
-              <label>Combo</label>
+              <input type="checkbox" formControllerName ="Type" id="ComboHome" value="Combo"/>
+              <label for="ComboHome">Combo</label>
             </li>
           </ul>
         </div>
@@ -48,7 +48,7 @@
           <div class="row">
             <div class="col-sm-6">
               <label>How soon are you looking to buy?</label>
-              <select class="nice-select w-100" formControlName="BuyingTimeline">
+              <select class="nice-select w-100" formControlName="BuyingTimeframe">
                 <option value="asap">ASAP</option>
                 <option value="1-3">1-3 months</option>
                 <option value="3-6">3-6 months</option>
@@ -58,7 +58,7 @@
             <div class="col-sm-6">
               <div class="dash-input-wrapper mb-30" addRequiredStar>
                 <label>What Massachusetts city do you want to live in?</label>
-                <input type="text" formControlName="City" placeholder="For example: Boston, Somerville" />
+                <input type="text" formControlName="WantToLiveIn" placeholder="For example: Boston, Somerville" />
               </div>
             </div>
           </div>
@@ -124,7 +124,7 @@
   
       </div>
       <div class="form-navigation button-group align-items-center mt-30">
-        <button type="button" class="dash-btn-two tran3s me-3 right">
+        <button type="button" (click)="save()" class="dash-btn-two tran3s me-3">
           Save
         </button>
       </div>

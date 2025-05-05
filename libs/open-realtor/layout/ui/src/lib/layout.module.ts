@@ -7,6 +7,8 @@ import { FooterModule } from '@open-realtor/shared/ui/footer';
 import { RouterModule, Routes } from '@angular/router';
 import { SidenavModule } from '@open-realtor/shared/ui/sidenav';
 import { InterceptorModule } from '@open-realtor/shared/interceptor';
+import { LoginModule } from '@open-realtor/login/ui';
+
 const routes: Routes = [
   {
     path: '',
@@ -44,6 +46,34 @@ const routes: Routes = [
           import('@open-realtor/find-house-form/ui').then(
             (m) => m.FindHouseFormModule
           ),
+      },
+      {
+        path: 'faq',
+        loadChildren: () =>
+          import('@open-realtor/faq/ui').then(
+            (m) => m.FaqModule
+          ),
+      },
+      {
+        path: 'contact-us',
+        loadChildren: () =>
+          import('@open-realtor/contact-us/ui').then(
+            (m) => m.ContactUsModule
+          ),
+      },
+      {
+        path: 'pricing',
+        loadChildren: () =>
+          import('@open-realtor/pricing/ui').then(
+            (m) => m.PricingModule
+          ),
+      },
+      {
+        path: 'calculator',
+        loadChildren: () =>
+          import('@open-realtor/calculator/ui').then(
+            (m) => m.CalculatorModule
+          ),
       }
     ],
   },
@@ -62,6 +92,7 @@ const routes: Routes = [
     HeaderModule,
     FooterModule,
     SidenavModule,
+    LoginModule,
     RouterModule.forChild(routes)
   ],
   exports: [RouterModule],

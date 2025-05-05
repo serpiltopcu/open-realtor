@@ -1,0 +1,40 @@
+<div class="section-one p-5 ">
+    <div class="container mat-dialog-title" >
+
+        <div style="display: flex; justify-content: flex-end;">
+            <button mat-icon-button (click)="closeDialog()">
+                <mat-icon>X</mat-icon>
+            </button>
+        </div>
+        <div class="row">
+            <div class="col-lg-10 m-auto">
+                <div class="title-one text-center mb-40 lg-mb-30 fadeInUp" data-aos="fade-up">
+                    <h4>Affordability Calculator</h4>
+                </div>
+                <div class="dash-input-wrapper mb-30 ">
+                    <div class="col-md-12">
+                        <label for="AnnualIncome">Annual Income</label>
+                        <input id="AnnualIncome" type="text" placeholder="$1,500,000" [(ngModel)]="annualIncome"
+                            name="AnnualIncome" (ngModelChange)="calculatePayment()" appCurrencyFormat />
+                    </div>
+                    <div class="col-md-12 mt-15">
+                        <label for="MonthlyDebts">Monthly Debts</label>
+                        <input id="MonthlyDebts" type="text" [(ngModel)]="monthlyDebts" name="MonthlyDebts"
+                            (ngModelChange)="calculatePayment()" appCurrencyFormat />
+                    </div>
+                    <div class="col-md-12 mt-15">
+                        <label for="DownPayment">Down Payment </label>
+                        <input id="DownPayment" type="text" [(ngModel)]="downPayment" name="DownPayment"
+                            (ngModelChange)="calculatePayment()" appCurrencyFormat />
+                    </div>
+                    <hr>
+                    <div class="col-md-12 mt-15">
+                        <label for="HomeAffordability">Home Affordability</label>
+                        <input id="HomeAffordability" disabled [value]="homeAffordability" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

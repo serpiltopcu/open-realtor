@@ -19,8 +19,21 @@
       "@open-realtor/about-us/ui": [
         "libs/open-realtor/about-us/ui/src/index.ts"
       ],
+      "@open-realtor/contact-us/data-access": [
+        "libs/open-realtor/contact-us/data-access/src/index.ts"
+      ],
+      "@open-realtor/contact-us/ui": [
+        "libs/open-realtor/contact-us/ui/src/index.ts"
+      ],
       "@open-realtor/dashboard-layout/ui": [
         "libs/open-realtor/dashboard-layout/ui/src/index.ts"
+      ],
+      "@open-realtor/faq/ui": ["libs/open-realtor/faq/ui/src/index.ts"],
+      "@open-realtor/find-house-form/data-access": [
+        "libs/open-realtor/find-house-form/data-access/src/index.ts"
+      ],
+      "@open-realtor/find-house-form/ui": [
+        "libs/open-realtor/find-house-form/ui/src/index.ts"
       ],
       "@open-realtor/form/data-access": [
         "libs/open-realtor/form/data-access/src/index.ts"
@@ -32,10 +45,14 @@
         "libs/open-realtor/login/data-access/src/index.ts"
       ],
       "@open-realtor/login/ui": ["libs/open-realtor/login/ui/src/index.ts"],
+      "@open-realtor/pricing/ui": ["libs/open-realtor/pricing/ui/src/index.ts"],
       "@open-realtor/profile/data-access": [
         "libs/open-realtor/profile/data-access/src/index.ts"
       ],
       "@open-realtor/profile/ui": ["libs/open-realtor/profile/ui/src/index.ts"],
+      "@open-realtor/shared/directives/currency-format": [
+        "libs/shared/directives/currency-format/src/index.ts"
+      ],
       "@open-realtor/shared/guards": ["libs/shared/guards/src/index.ts"],
       "@open-realtor/shared/http-client": [
         "libs/shared/http-client/src/index.ts"
@@ -73,11 +90,8 @@
         "libs/shared/utils/check/src/index.ts"
       ],
       "@open-realtor/shell": ["libs/open-realtor/shell/src/index.ts"],
-      "@open-realtor/find-house-form/data-access": [
-        "libs/open-realtor/find-house-form/data-access/src/index.ts"
-      ],
-      "@open-realtor/find-house-form/ui": [
-        "libs/open-realtor/find-house-form/ui/src/index.ts"
+      "@open-realtor/calculator/ui": [
+        "libs/open-realtor/calculator/ui/src/index.ts"
       ]
     },
     "types": ["node"],

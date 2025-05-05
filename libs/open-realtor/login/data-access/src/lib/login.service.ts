@@ -5,12 +5,15 @@ import { Injectable } from "@angular/core";
 import { jwtDecode } from "jwt-decode";
 import { LoginResponse } from "./login.response";
 import { AuthService } from "@open-realtor/login/data-access";
+import { Subject } from "rxjs";
 
 
 @Injectable()
 export class LoginService {
     private clientId = '818652287808-36o2cfestquou97fi72mojnrms00j568.apps.googleusercontent.com';
     private user: any = null;
+    private loginSuccessSubject = new Subject<any>();
+    loginSuccess$ = this.loginSuccessSubject.asObservable();
 
     constructor(
         private loginApiService: LoginApiService,
@@ -41,6 +44,7 @@ export class LoginService {
         const decoded: any = jwtDecode(response.credential);
         console.log('Decoded user info', decoded);
         this.setUserModel(decoded.name, decoded.email);
+        this.loginSuccessSubject.next(response);
     }
 
     setUserModel(name: string = 'Serpil', email: string = 'testmail@gmail.com') {

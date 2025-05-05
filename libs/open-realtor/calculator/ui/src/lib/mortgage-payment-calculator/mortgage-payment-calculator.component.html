@@ -1,0 +1,40 @@
+<div class="section-one p-5 ">
+    <div class="container">
+        <div style="display: flex; justify-content: flex-end;">
+            <button mat-icon-button (click)="closeDialog()">
+                <mat-icon>X</mat-icon>
+            </button>
+        </div>
+        <div class="row">
+            <div class="col-lg-10 m-auto">
+                <div class="title-one text-center mb-40 lg-mb-30 fadeInUp" data-aos="fade-up">
+                    <h4>Mortgage Payment Calculator</h4>
+
+                </div>
+                <div class="dash-input-wrapper mb-30 ">
+                    <div class="col-md-12">
+                        <label for="LoanAmount">Loan Amount</label>
+                        <input id="LoanAmount" type="text" placeholder="$1,500,000" [(ngModel)]="loanAmount"
+                            name="LoanAmount" (ngModelChange)="calculatePayment()" appCurrencyFormat />
+                    </div>
+                    <div class="col-md-12 mt-15">
+                        <label for="AnnualInterest">Annual Interest %</label>
+                        <input id="AnnualInterest" type="text"  [(ngModel)]="annualInterest"
+                            name="AnnualInterest" (ngModelChange)="calculatePayment()"  />
+                    </div>
+                    <div class="col-md-12 mt-15">
+                        <label for="LoanDuration">Loan Duration (years) </label>
+                        <input id="LoanDuration" type="number"  [(ngModel)]="loanDuration"
+                            name="LoanDuration" (ngModelChange)="calculatePayment()"  />
+                    </div>
+                    <hr>
+                    <div class="col-md-12 mt-15">
+                        <label for="MonthlyPayment">Monthly Payment</label>
+                        <input id="MonthlyPayment" disabled  [value]="monthlyPayment" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

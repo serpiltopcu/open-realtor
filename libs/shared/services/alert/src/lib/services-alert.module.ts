@@ -13,6 +13,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     DialogModule,
     MatTooltipModule,
   ],
+  providers: [MatSnackBar],
   exports: [MatSnackBarModule],
   declarations: [AlertComponent],
 })
