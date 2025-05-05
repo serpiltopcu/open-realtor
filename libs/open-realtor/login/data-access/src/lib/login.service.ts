@@ -23,7 +23,11 @@ export class LoginService {
     login(
         params: LoginRequest
     ): void {
-        return this.loginApiService.login(params);
+        
+         this.loginApiService.login(params).subscribe((res)=>
+            this.authService.setUser(res.user)
+        );
+        
     }
 
 

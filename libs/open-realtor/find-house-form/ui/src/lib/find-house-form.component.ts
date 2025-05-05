@@ -37,7 +37,6 @@ export class FindHouseFormComponent  {
 
 
     save() {
-      debugger
       if (this.findHouseForm.valid) {
         console.log(this.findHouseForm.value);
         // Perform save operation here

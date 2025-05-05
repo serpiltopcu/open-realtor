@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Subscription } from 'rxjs';
+import { DialogRef } from '@angular/cdk/dialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ModalService } from '@open-realtor/shared/services/modal';
 import { AuthService, LoginService } from '@open-realtor/login/data-access';
@@ -13,14 +12,12 @@ export class LoginComponent   implements AfterViewInit, OnInit{
   isVisible = false;
   isBackdropVisible = false; // Track backdrop visibility
   loginForm!: FormGroup;
-  private modalSubscription!: Subscription;
-  private backdropSubscription!: Subscription;
 
   constructor(
-    private modalService: ModalService,
     private fb: FormBuilder,
     private authService: AuthService,
-    public loginService: LoginService
+    public loginService: LoginService,
+    private dialogRef: DialogRef<LoginComponent>
   ) {}
 
   ngOnInit() {
@@ -30,36 +27,14 @@ export class LoginComponent   implements AfterViewInit, OnInit{
       remember: [false],
     });
 
-    this.modalSubscription = this.modalService.modalState$.subscribe(
-      (state) => {
-        this.isVisible = state;
-      }
-    );
-
-    this.backdropSubscription = this.modalService.backdropState$.subscribe(
-      (state) => {
-        this.isBackdropVisible = state;
-      }
-    );
   }
 
-  ngOnDestroy() {
-    // Unsubscribe to avoid memory leaks
-    if (this.modalSubscription) {
-      this.modalSubscription.unsubscribe();
-    }
-    if (this.backdropSubscription) {
-      this.backdropSubscription.unsubscribe();
-    }
-  }
-
-  closeModal() {
-    this.modalService.closeModal();
+  close() {
+    this.dialogRef.close();
   }
 
   login() {
 
-    debugger;
     console.log(this.authService.isAuthenticated());
     // const check = this.check.isFormValid(
     //   this.loginForm,
@@ -68,7 +43,7 @@ export class LoginComponent   implements AfterViewInit, OnInit{
   //  if (!check) return;
     console.log(this.loginForm.value);
     this.loginService.login(this.loginForm.value);
-    this.closeModal();
+    this.close();
   }
 
   ngAfterViewInit() {
@@ -76,9 +51,7 @@ export class LoginComponent   implements AfterViewInit, OnInit{
 
     this.loginService.loginSuccess$.subscribe(response => {
       console.log('Login başarılı:', response);
-      if (this.modalService) {
-        this.closeModal();
-      }
+      this.close()
     });
   }
 }

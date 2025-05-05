@@ -87,7 +87,6 @@ const routes: Routes = [
     HeaderModule,
     FooterModule,
     SidenavModule,
-    LoginModule,
     RouterModule.forChild(routes)
   ],
   exports: [RouterModule],

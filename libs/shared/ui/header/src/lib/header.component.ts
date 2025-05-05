@@ -2,7 +2,8 @@ import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ModalService } from '@open-realtor/shared/services/modal';
 import { AuthService } from '@open-realtor/login/data-access';
-
+import { Dialog } from '@angular/cdk/dialog';
+import { LoginComponent } from '@open-realtor/login/ui'; // Adjust the path as needed
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
@@ -39,12 +40,18 @@ export class HeaderComponent {
   }
 
   constructor(
-    private modalService: ModalService,
+    private dialog: Dialog,
     public authService: AuthService
   ) {}
 
   openLogin() {
-    this.modalService.openModal();
+   let dialog = this.dialog.open(LoginComponent, {
+      width: '650px'
+    });
+
+    dialog.closed.subscribe((result) => {
+console.log(this.authService.getUser())    });
+
     
   }
 

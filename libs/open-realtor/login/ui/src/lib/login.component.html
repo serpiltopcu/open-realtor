@@ -1,8 +1,8 @@
-<div class="modal fade" [class.show]="isVisible" [ngStyle]="{display: isVisible ? 'block' : 'none'}" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-fullscreen modal-dialog-centered">
+<div>
+    <div class="modal-dialog modal-dialog-centered">
         <div class="container">
             <div class="user-data-form modal-content">
-                <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close"></button>
+                <button type="button" class="btn-close" (click)="close()" aria-label="Close"></button>
                 <div class="form-wrapper m-auto">
                     <ul class="nav nav-tabs w-100" role="tablist">
                         <li class="nav-item" role="presentation">
@@ -83,7 +83,7 @@
                                         </div>
                                     </div>
                                     <div class="col-12">
-                                        <button class="btn-two w-100 text-uppercase d-block mt-20" (click)="closeModal()">Sign Up</button>
+                                        <button class="btn-two w-100 text-uppercase d-block mt-20" (click)="close()">Sign Up</button>
                                     </div>
                                 </div>
                             </form>
