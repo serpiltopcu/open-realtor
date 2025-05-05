@@ -31,6 +31,12 @@
       "@open-realtor/dashboard-layout/ui": [
         "libs/open-realtor/dashboard-layout/ui/src/index.ts"
       ],
+      "@open-realtor/documents/data-access": [
+        "libs/open-realtor/documents/data-access/src/index.ts"
+      ],
+      "@open-realtor/documents/ui": [
+        "libs/open-realtor/documents/ui/src/index.ts"
+      ],
       "@open-realtor/faq/ui": ["libs/open-realtor/faq/ui/src/index.ts"],
       "@open-realtor/find-house-form/data-access": [
         "libs/open-realtor/find-house-form/data-access/src/index.ts"
@@ -48,6 +54,10 @@
         "libs/open-realtor/login/data-access/src/index.ts"
       ],
       "@open-realtor/login/ui": ["libs/open-realtor/login/ui/src/index.ts"],
+      "@open-realtor/offers/data-access": [
+        "libs/open-realtor/offers/data-access/src/index.ts"
+      ],
+      "@open-realtor/offers/ui": ["libs/open-realtor/offers/ui/src/index.ts"],
       "@open-realtor/pricing/ui": ["libs/open-realtor/pricing/ui/src/index.ts"],
       "@open-realtor/profile/data-access": [
         "libs/open-realtor/profile/data-access/src/index.ts"
@@ -93,16 +103,9 @@
         "libs/shared/utils/check/src/index.ts"
       ],
       "@open-realtor/shell": ["libs/open-realtor/shell/src/index.ts"],
-      "@open-realtor/documents/data-access": [
-        "libs/open-realtor/documents/data-access/src/index.ts"
-      ],
-      "@open-realtor/documents/ui": [
-        "libs/open-realtor/documents/ui/src/index.ts"
-      ],
-      "@open-realtor/offers/data-access": [
-        "libs/open-realtor/offers/data-access/src/index.ts"
-      ],
-      "@open-realtor/offers/ui": ["libs/open-realtor/offers/ui/src/index.ts"]
+      "@open-realtor/not-found/ui": [
+        "libs/open-realtor/not-found/ui/src/index.ts"
+      ]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,

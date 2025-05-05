@@ -6,6 +6,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CustomHttpClientModule } from '@open-realtor/shared/http-client';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { DialogModule } from '@angular/cdk/dialog';
+import {NotFoundModule, NotFoundComponent} from '@open-realtor/not-found/ui'
+
 const routes: Routes = [
   {
     path: '',
@@ -21,7 +23,7 @@ const routes: Routes = [
         (m) => m.DashboardLayoutModule
       ),
   },
-  { path: '**', redirectTo: '' }
+  { path: '**', component:NotFoundComponent }
 ];
 
 
@@ -33,9 +35,10 @@ const routes: Routes = [
     BrowserModule,
     DialogModule,
     MatSnackBarModule,
+    NotFoundModule,
     RouterModule.forRoot(routes, {
       useHash: true,
-      onSameUrlNavigation: 'reload',
+      onSameUrlNavigation: 'reload'
     }),
   ],
 })
