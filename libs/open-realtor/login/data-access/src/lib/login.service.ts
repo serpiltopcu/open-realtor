@@ -5,7 +5,7 @@ import { Injectable } from "@angular/core";
 import { jwtDecode } from "jwt-decode";
 import { LoginResponse } from "./login.response";
 import { AuthService } from "@open-realtor/login/data-access";
-import { Subject } from "rxjs";
+import { Observable, Subject } from "rxjs";
 
 
 @Injectable()
@@ -22,12 +22,8 @@ export class LoginService {
 
     login(
         params: LoginRequest
-    ): void {
-        
-         this.loginApiService.login(params).subscribe((res)=>
-            this.authService.setUser(res.user)
-        );
-        
+    ): Observable<CustomHttpResponse<LoginResponse>> {
+       return this.loginApiService.login(params);
     }
 
 

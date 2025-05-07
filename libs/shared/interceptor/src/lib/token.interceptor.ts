@@ -15,13 +15,13 @@ import {
 import { CookieService } from 'ngx-cookie-service';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import moment from 'moment';
+import { JwtHelperService } from '@auth0/angular-jwt';
 import {
   DISABLE_AUTHORIZATION,
   DISABLE_INTERCEPTOR,
 } from '@open-realtor/shared/http-client';
+import { EnvironmentUrlService } from '@open-realtor/shared/environments';
 import { AuthService } from '@open-realtor/login/data-access';
-import { JwtHelperService } from '@auth0/angular-jwt';
-import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable({
   providedIn: 'root',
@@ -30,13 +30,12 @@ export class TokenInterceptor implements HttpInterceptor {
   completeSession = false;
   refreshToken$ = new BehaviorSubject<string>('');
   refreshTokenSubscription$ = this.refreshToken$.asObservable();
+  environmentUrlService = inject(EnvironmentUrlService);
 
   constructor(
     private cookie: CookieService,
     private alertService: AlertService,
-    private authService: AuthService,
-    private snackBar: MatSnackBar
-
+    private authService: AuthService
   ) {
     this.refreshToken();
   }
@@ -85,7 +84,9 @@ export class TokenInterceptor implements HttpInterceptor {
           this.completeSession = false;
         } else {
           if (!this.completeSession) {
-            const url =              '/gateway.api/api/account/logout';
+            const url = this.environmentUrlService.getEnvironmentURL(
+              '/gateway.api/api/account/logout'
+            );
             fetch(url, {
               method: 'GET',
               headers: {
@@ -167,7 +168,9 @@ export class TokenInterceptor implements HttpInterceptor {
         filter((refreshToken) => refreshToken !== ''),
         distinctUntilChanged(),
         switchMap((refreshToken: string) => {
-          const url =             '/gateway.api/api/account/RefreshToken';
+          const url = this.environmentUrlService.getEnvironmentURL(
+            '/gateway.api/api/account/RefreshToken'
+          );
           return fetch(url, {
             method: 'POST',
             headers: {
