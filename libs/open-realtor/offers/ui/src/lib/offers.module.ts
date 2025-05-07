@@ -4,7 +4,6 @@ import { DashboardOffersComponent } from './offers.component';
 import { RouterModule, Routes } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
-import { InterceptorModule } from '@open-realtor/shared/interceptor';
 const routes: Routes = [
   {
     path: '',
@@ -18,7 +17,6 @@ const routes: Routes = [
     DashboardNavbarModule,
     FormsModule,
     ReactiveFormsModule,
-    InterceptorModule,
     RouterModule.forChild(routes),
   ],
   declarations: [DashboardOffersComponent],

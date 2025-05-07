@@ -33,7 +33,6 @@ export class HttpService {
   }
 
   post<T, D>(url: string, data?: D, httpContext?: HttpContext): Observable<T> {
-    debugger
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.httpClient.post<T>(
       this.environmentUrlService.getEnvironmentURL(url),

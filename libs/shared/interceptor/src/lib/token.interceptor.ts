@@ -44,6 +44,7 @@ export class TokenInterceptor implements HttpInterceptor {
     request: HttpRequest<unknown>,
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
+    console.log('TokenInterceptor çalıştı', request.url);
     const accessToken = this.cookie.get('access_token');
 
     if (accessToken && !request.context.get(DISABLE_AUTHORIZATION)) {
@@ -85,7 +86,7 @@ export class TokenInterceptor implements HttpInterceptor {
         } else {
           if (!this.completeSession) {
             const url = this.environmentUrlService.getEnvironmentURL(
-              '/gateway.api/api/account/logout'
+              '/api/user/logout'
             );
             fetch(url, {
               method: 'GET',
@@ -169,7 +170,7 @@ export class TokenInterceptor implements HttpInterceptor {
         distinctUntilChanged(),
         switchMap((refreshToken: string) => {
           const url = this.environmentUrlService.getEnvironmentURL(
-            '/gateway.api/api/account/RefreshToken'
+            '/api/user/RefreshToken'
           );
           return fetch(url, {
             method: 'POST',
@@ -200,13 +201,12 @@ export class TokenInterceptor implements HttpInterceptor {
 
   private setToken(token: string, refreshToken: string) {
     this.cookie.set('access_token', token, 365, '/');
-    this.cookie.set('refresh_token', refreshToken, 365, '/');
   }
 
   private getToken(): void {
-    const refreshToken = this.cookie.get('refresh_token');
+    const refreshToken = this.cookie.get('access_token');
     if (refreshToken) {
-      this.refreshToken$.next(this.cookie.get('refresh_token'));
+      this.refreshToken$.next(this.cookie.get('access_token'));
     } else {
       this.logout();
     }

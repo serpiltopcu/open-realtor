@@ -28,10 +28,7 @@ export class LayoutComponent {
     private modalService: ModalService,
     private authService: AuthService,
   ) { 
-    const userJson = localStorage.getItem('user');
-    if (userJson) {
-      this.authService.setUser(JSON.parse(userJson));
-    }
+  
   }
 
   scrollToTop() {

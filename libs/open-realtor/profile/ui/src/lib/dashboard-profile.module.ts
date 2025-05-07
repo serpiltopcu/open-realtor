@@ -5,7 +5,8 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DashboardProfileComponent } from './dashboard-profile.component';
 import { RouterModule, Routes } from '@angular/router';
-
+import {ProfileService} from '@open-realtor/profile/data-access'
+import { DashboardChangePasswordComponent } from './change-password/change-password.component';
 const routes: Routes = [
   {
     path: '',
@@ -19,9 +20,11 @@ const routes: Routes = [
     DashboardNavbarModule,
     FormsModule,
     ReactiveFormsModule,
+    
     RouterModule.forChild(routes),
   ],
-  declarations: [DashboardProfileComponent],
+  providers: [ProfileService],
+  declarations: [DashboardProfileComponent, DashboardChangePasswordComponent],
  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class DashboardProfileModule {}

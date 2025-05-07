@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FindHouseFormComponent } from './find-house-form.component';
 import { RouterLink, RouterModule, Routes } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
-import { InterceptorModule } from '@open-realtor/shared/interceptor';
 import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-format';
 
 
@@ -18,7 +17,6 @@ const routes: Routes = [
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    InterceptorModule,
     RouterModule.forChild(routes),
     CurrencyFormatModule
   ],

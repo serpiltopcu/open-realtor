@@ -7,41 +7,34 @@ import moment from 'moment';
   providedIn: 'root'
 })
 export class AuthService {
-  private user: any = null;
-
   constructor(
     private cookieService: CookieService
   ) { }
 
-  setUser(userData: any) {
-    this.user = userData;
-  }
-
   setCookies(data: LoginResponse) {
     this.clear();
 
-    this.cookieService.set('userId', data.user.id.toString(), 365, '/');
-    this.cookieService.set('access_token', data.token, 365, '/');
-    this.cookieService.set('NameSurname', data.user.name, 365, '/');
+    this.cookieService.set('userId', data.User.Id.toString(), 365, '/');
+    this.cookieService.set('access_token', data.Token, 365, '/');
+    this.cookieService.set('NameSurname', data.User.Name, 365, '/');
     this.cookieService.set(
       'session_end_time',
       moment().add(180, 'm').toISOString(true),
       365
     );
 
-    this.setUser(data);
   }
 
-  getUser() {
-    return this.user;
+  getUserId(): string {
+    return this.cookieService.get('userId');
   }
 
-  getUserId(): number {
-    return this.user?.id;
+  getAccessToken(): string {
+    return this.cookieService.get('access_token');
   }
 
   getUserName(): string {
-    return this.user?.name;
+    return this.cookieService.get('NameSurname');
   }
 
 
@@ -58,7 +51,7 @@ export class AuthService {
   }
 
   logout() {
-    this.user = null;
+    this.clear();
     localStorage.removeItem('user');
     localStorage.removeItem('token');
   }

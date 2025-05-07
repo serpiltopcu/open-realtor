@@ -7,6 +7,7 @@ import { CustomHttpClientModule } from '@open-realtor/shared/http-client';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { DialogModule } from '@angular/cdk/dialog';
 import {NotFoundModule, NotFoundComponent} from '@open-realtor/not-found/ui'
+import { InterceptorModule } from '@open-realtor/shared/interceptor';
 
 const routes: Routes = [
   {
@@ -36,6 +37,7 @@ const routes: Routes = [
     BrowserModule,
     DialogModule,
     MatSnackBarModule,
+    InterceptorModule,
     //NotFoundModule,
     RouterModule.forRoot(routes, {
       useHash: true,

@@ -6,35 +6,42 @@
                 <div class="form-wrapper m-auto">
                     <ul class="nav nav-tabs w-100" role="tablist">
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#fc1" role="tab">Login</button>
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#fc1"
+                                role="tab">Login</button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#fc2" role="tab">Signup</button>
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#fc2"
+                                role="tab">Signup</button>
                         </li>
                     </ul>
                     <div class="tab-content mt-30">
                         <div class="tab-pane show active" role="tabpanel" id="fc1">
                             <div class="text-center mb-20">
                                 <h2>Welcome Back!</h2>
-                                <p class="fs-20 color-dark">Still don't have an account? <a href="javascript:void(0);">Sign up</a></p>
+                                <p class="fs-20 color-dark">Still don't have an account? <a
+                                        href="javascript:void(0);">Sign up</a></p>
                             </div>
                             <form [formGroup]="loginForm">
                                 <div class="row">
                                     <div class="col-12">
                                         <div class="input-group-meta position-relative mb-25">
                                             <label>Email*</label>
-                                            <input type="email" formControlName="email" required placeholder="Youremail@gmail.com">
+                                            <input type="email" formControlName="email" required
+                                                placeholder="Youremail@gmail.com">
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="input-group-meta position-relative mb-20">
                                             <label>Password*</label>
-                                            <input type="password" formControlName="password" required placeholder="Enter Password" class="pass_log_id">
-                                            <span class="placeholder_icon"><span class="passVicon"><img src="assets/images/icon/icon_68.svg" alt=""></span></span>
+                                            <input type="password" formControlName="password" required
+                                                placeholder="Enter Password" class="pass_log_id">
+                                            <span class="placeholder_icon"><span class="passVicon"><img
+                                                        src="assets/images/icon/icon_68.svg" alt=""></span></span>
                                         </div>
                                     </div>
                                     <div class="col-12">
-                                        <div class="agreement-checkbox d-flex justify-content-between align-items-center">
+                                        <div
+                                            class="agreement-checkbox d-flex justify-content-between align-items-center">
                                             <div>
                                                 <input type="checkbox" formControlName="remember" id="remember">
                                                 <label for="remember">Keep me logged in</label>
@@ -43,7 +50,8 @@
                                         </div>
                                     </div>
                                     <div class="col-12">
-                                        <button class="btn-two w-100 text-uppercase d-block mt-20" (click)="login()">Login</button>
+                                        <button class="btn-two w-100 text-uppercase d-block mt-20"
+                                            (click)="login()">Login</button>
                                     </div>
                                 </div>
                             </form>
@@ -51,39 +59,64 @@
                         <div class="tab-pane" role="tabpanel" id="fc2">
                             <div class="text-center mb-20">
                                 <h2>Register</h2>
-                                <p class="fs-20 color-dark">Already have an account? <a href="javascript:void(0);">Login</a></p>
+                                <p class="fs-20 color-dark">Already have an account? <a
+                                        href="javascript:void(0);">Login</a></p>
                             </div>
-                            <form action="javascript:void(0);">
+                            <form action="javascript:void(0);" [formGroup]="registerForm">
                                 <div class="row">
                                     <div class="col-12">
                                         <div class="input-group-meta position-relative mb-25">
                                             <label>Name*</label>
-                                            <input type="text" placeholder="Zubayer Hasan">
+                                            <input type="text" formControlName="name" placeholder="Zubayer Hasan">
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="input-group-meta position-relative mb-25">
                                             <label>Email*</label>
-                                            <input type="email" placeholder="zubayerhasan@gmail.com">
+                                            <input type="email" formControlName="email"
+                                                placeholder="zubayerhasan@gmail.com">
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="input-group-meta position-relative mb-20">
                                             <label>Password*</label>
-                                            <input type="password" placeholder="Enter Password" class="pass_log_id">
-                                            <span class="placeholder_icon"><span class="passVicon"><img src="assets/images/icon/icon_68.svg" alt=""></span></span>
+                                            <input type="password" formControlName="password"
+                                                placeholder="Enter Password" class="pass_log_id">
+                                            <span class="placeholder_icon"><span class="passVicon"><img
+                                                        src="assets/images/icon/icon_68.svg" alt=""></span></span>
                                         </div>
                                     </div>
                                     <div class="col-12">
-                                        <div class="agreement-checkbox d-flex justify-content-between align-items-center">
+                                        <div class="input-group-meta position-relative mb-20">
+                                            <label>Confirm Password*</label>
+                                            <input type="password" formControlName="confirmPassword"
+                                                placeholder="Enter Confirm Password" class="pass_log_id">
+                                            <span class="placeholder_icon"><span class="passVicon"><img
+                                                        src="assets/images/icon/icon_68.svg" alt=""></span></span>
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="registerForm.get('confirmPassword')?.errors?.['minlength']">
+                                            Password must be at least 8 characters long and contain at least one uppercase letter and one number.
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="registerForm.get('confirmPassword')?.errors?.['mismatch'] && registerForm.get('confirmPassword')?.touched">
+                                            Passwords do not match.
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div
+                                            class="agreement-checkbox d-flex justify-content-between align-items-center">
                                             <div>
                                                 <input type="checkbox" id="rememberRegister">
-                                                <label for="rememberRegister">By hitting the "Register" button, you agree to the <a href="javascript:void(0);">Terms conditions</a> & <a href="javascript:void(0);">Privacy Policy</a></label>
+                                                <label for="rememberRegister">By hitting the "Register" button, you
+                                                    agree to the <a href="javascript:void(0);">Terms conditions</a> & <a
+                                                        href="javascript:void(0);">Privacy Policy</a></label>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-12">
-                                        <button class="btn-two w-100 text-uppercase d-block mt-20" (click)="close()">Sign Up</button>
+                                        <button class="btn-two w-100 text-uppercase d-block mt-20"
+                                            (click)="register()">Sign Up</button>
                                     </div>
                                 </div>
                             </form>
@@ -97,13 +130,15 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            <a href="javascript:void(0);" id="google-button" class="social-use-btn d-flex align-items-center justify-content-center tran3s w-100 mt-10">
+                            <a href="javascript:void(0);" id="google-button"
+                                class="social-use-btn d-flex align-items-center justify-content-center tran3s w-100 mt-10">
                                 <img src="assets/images/icon/google.png" alt="">
                                 <span class="ps-3">Signup with Google</span>
                             </a>
                         </div>
                         <div class="col-sm-6">
-                            <a href="javascript:void(0);" class="social-use-btn d-flex align-items-center justify-content-center tran3s w-100 mt-10">
+                            <a href="javascript:void(0);"
+                                class="social-use-btn d-flex align-items-center justify-content-center tran3s w-100 mt-10">
                                 <img src="assets/images/icon/facebook.png" alt="">
                                 <span class="ps-3">Signup with Facebook</span>
                             </a>
