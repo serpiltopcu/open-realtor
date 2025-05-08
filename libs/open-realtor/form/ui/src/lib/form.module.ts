@@ -16,6 +16,10 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { DialogModule } from '@angular/cdk/dialog';
 import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-format';
+import { OverlayModule } from '@angular/cdk/overlay';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { CustomTooltipComponent } from './tooltip/custom-tooltip.component';
 
 const routes: Routes = [
   {
@@ -36,13 +40,15 @@ const routes: Routes = [
     MatSnackBarModule,
     DialogModule,
     CurrencyFormatModule,
+    MatMenuModule,
+    MatIconModule,
     RouterModule.forChild(routes),
   ],
   providers: [
     AlertService,
   ],
-  exports: [FormComponent, FormViewComponent],
-  declarations: [FormComponent, FormViewComponent],
+  exports: [FormComponent, FormViewComponent, CustomTooltipComponent],
+  declarations: [FormComponent, FormViewComponent, CustomTooltipComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FormModule { }

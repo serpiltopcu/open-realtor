@@ -106,14 +106,11 @@ export class FormViewComponent {
         radonInspectionDate: "N/A"
     };
 
-
     constructor(
         @Inject(DIALOG_DATA) public data: OfferRequestModel,
         public dialog: Dialog,
         public dialogRef: DialogRef
     ) { }
-
-
 
     openSignature() {
         const dialogRef = this.dialog.open(SignatureComponent, {
@@ -126,8 +123,6 @@ export class FormViewComponent {
             this.signatureDate = new Date().toLocaleString();
         });
     }
-
-
 
     generatePDF() {
         const element = document.getElementById('pdf-content'); // PDF'e çevrilecek HTML alanı
