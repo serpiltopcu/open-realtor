@@ -13,12 +13,12 @@ import { TooltipContent } from '@open-realtor/open-realtor/form/data-access/src'
       border-radius: 7px;} .mat-icon{overflow:visible}`]
 })
 export class CustomTooltipComponent {
-  // Input dekoratörü ile sınıf özelliği olarak tanımlanmalı
   @Input() data: any; 
 
   currentTooltipText: TooltipContent | null = null;
 
   setTooltipText(content: TooltipContent): void {
+    console.log('test')
     this.currentTooltipText = content;
   }
 }

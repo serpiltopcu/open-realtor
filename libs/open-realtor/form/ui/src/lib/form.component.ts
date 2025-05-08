@@ -12,7 +12,7 @@ declare const google: any;
   selector: 'app-form',
   templateUrl: './form.component.html',
   styles: [
-    `input .ng-invalid{border:1px solid red!important}.field-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.progress-bar-container{background-color:#f3f3f3;height:10px;border-radius:5px;margin-bottom:20px}.progress-bar{background-color:#4caf50;height:100%;border-radius:5px}.upload-btn input{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;width:175px;line-height:40px;height:42px;text-align:center;border-radius:7px;color:#ff6725;border:1px solid #ff6725;cursor:pointer}.form-navigation.button-group{display:flow-root}
+    `input .ng-invalid{border:1px solid red!important}.field-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.progress-bar-container{background-color:#f3f3f3;height:10px;border-radius:5px;margin-bottom:20px}.progress-bar{background-color:#4caf50;height:100%;border-radius:5px}.upload-btn input{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;width:175px;line-height:40px;height:42px;text-align:center;border-radius:7px;color:#3474ba;border:1px solid #3474ba;cursor:pointer}.form-navigation.button-group{display:flow-root}
     `]
 })
 export class FormComponent implements OnInit, AfterViewInit {

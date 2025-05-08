@@ -19,8 +19,7 @@ import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-f
 import { OverlayModule } from '@angular/cdk/overlay';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { CustomTooltipComponent } from './tooltip/custom-tooltip.component';
-
+import {CustomTooltipModule} from '@open-realtor/shared/services/tooltip';
 const routes: Routes = [
   {
     path: '',
@@ -40,15 +39,14 @@ const routes: Routes = [
     MatSnackBarModule,
     DialogModule,
     CurrencyFormatModule,
-    MatMenuModule,
-    MatIconModule,
+    CustomTooltipModule,
     RouterModule.forChild(routes),
   ],
   providers: [
     AlertService,
   ],
-  exports: [FormComponent, FormViewComponent, CustomTooltipComponent],
-  declarations: [FormComponent, FormViewComponent, CustomTooltipComponent],
+  exports: [FormComponent, FormViewComponent],
+  declarations: [FormComponent, FormViewComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FormModule { }

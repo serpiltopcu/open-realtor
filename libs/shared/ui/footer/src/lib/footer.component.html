@@ -19,16 +19,14 @@
 					</div>
 				</div>
 			</div>
-			<!-- /.news-letter-area -->
 			<div class="row justify-content-between">
 				<div class="col-xl-3">
 					<div class="footer-intro position-relative z-1 pt-70 pb-150 lg-pb-20">
-						<div class="logo mb-15">
-							<a href="index.html">
-								<img src="assets/images/logo/logo_05.svg" alt="">
+						<div class="logo mb-15" style="width: 70%;">
+							<a routerLink="/">
+								<img src="assets/images/logo/opentrue.png" alt="">
 							</a>
 						</div> 
-						<!-- logo -->
 						<p class="mb-45 lg-mb-30 pe-2 pe-lg-5">11910 Clyde Rapid Suite 210, Wil, Virginia, USA</p>
 						<ul class="style-none contact-info">
 							<li class="d-flex align-items-center">
@@ -55,13 +53,10 @@
 								<div class="footer-nav pt-30">
 									<h5 class="footer-title">Links</h5>
 									<ul class="footer-nav-link style-none">
-										<li><a href="index.html">Home</a></li>
-										<li><a href="dashboard/membership.html" target="_blank">Membership</a></li>
-										<li><a href="about_us_01.html">About Company</a></li>
-										<li><a href="blog_01.html">Blog</a></li>
-										<li><a href="blog_02.html">Explore Careers</a></li>
-										<li><a href="pricing_02.html">Pricing</a></li>
-										<li><a href="dashboard/dashboard-index.html" target="_blank">Dashboard</a></li>
+										<li><a routerLink="/">Home</a></li>
+										<li><a routerLink="/about-us">About Company</a></li>
+										<li><a routerLink="/pricing">Pricing</a></li>
+										<li *ngIf="authService.isAuthenticated()"><a routerLink="/profile" target="_blank">Dashboard</a></li>
 									</ul>
 								</div>
 							</div>
@@ -69,23 +64,17 @@
 								<div class="footer-nav pt-30">
 									<h5 class="footer-title">Legal</h5>
 									<ul class="footer-nav-link style-none">
-										<li><a href="faq.html">Terms & conditions</a></li>
-										<li><a href="faq.html">Cookie</a></li>
-										<li><a href="faq.html">Privacy policy</a></li>
-										<li><a href="faq.html">Faq’s</a></li>
+										<li><a routerLink="/privacy-policy">Privacy policy</a></li>
+										<li><a routerLink="/faq">Faq’s</a></li>
 									</ul>
 								</div>
 							</div>
 							<div class="col-lg-3 col-md-4">
 								<div class="footer-nav pt-30">
-									<h5 class="footer-title">New Listing</h5>
+									<h5 class="footer-title">Offers</h5>
 									<ul class="footer-nav-link style-none">
-										<li><a href="listing_01.html">​Buy Apartments</a></li>
-										<li><a href="listing_02.html">Buy Condos</a></li>
-										<li><a href="listing_03.html">Rent Houses</a></li>
-										<li><a href="listing_04.html">Rent Industrial</a></li>
-										<li><a href="listing_05.html">Buy Villas</a></li>
-										<li><a href="listing_06.html">Rent Office</a></li>
+										<li><a routerLink="/form">Create Offer</a></li>
+										<li><a routerLink="/find-house">Find Your House</a></li>
 									</ul>
 								</div>
 							</div>
@@ -97,16 +86,16 @@
 				</div>
 			</div>
 		</div>
-		<!-- /.bg-wrapper -->
+		
 		<div class="bottom-footer">
 			<div class="d-md-flex justify-content-center justify-content-md-between align-items-center">
 				<ul class="style-none bottom-nav d-flex flex-wrap justify-content-center">
-					<li><a href="faq.html">Privacy &amp; Terms</a></li>
-					<li><a href="faq.html">Cookies</a></li>
-					<li><a href="contact.html">Contact Us</a></li>
+					<li><a routerLink="/privacy-policy">Privacy &amp; Terms</a></li>
+					<li><a routerLink="/cookies">Cookies</a></li>
+					<li><a routerLink="/contact-us">Contact Us</a></li>
 				</ul>
-				<p class="mb-15 text-center text-lg-start order-md-first">Copyright &#64;024 Homy inc.</p>
+				<p class="mb-15 text-center text-lg-start order-md-first">Copyright &#64;2025 OpenReraltor</p>
 			</div>
 		</div>
 	</div>
-</div> <!-- /.footer-two -->
+</div> 

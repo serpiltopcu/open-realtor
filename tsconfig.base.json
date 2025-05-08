@@ -54,6 +54,9 @@
         "libs/open-realtor/login/data-access/src/index.ts"
       ],
       "@open-realtor/login/ui": ["libs/open-realtor/login/ui/src/index.ts"],
+      "@open-realtor/not-found/ui": [
+        "libs/open-realtor/not-found/ui/src/index.ts"
+      ],
       "@open-realtor/offers/data-access": [
         "libs/open-realtor/offers/data-access/src/index.ts"
       ],
@@ -103,9 +106,6 @@
         "libs/shared/utils/check/src/index.ts"
       ],
       "@open-realtor/shell": ["libs/open-realtor/shell/src/index.ts"],
-      "@open-realtor/not-found/ui": [
-        "libs/open-realtor/not-found/ui/src/index.ts"
-      ]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,

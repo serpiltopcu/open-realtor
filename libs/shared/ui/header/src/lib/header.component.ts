@@ -1,9 +1,7 @@
 import { Component, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ModalService } from '@open-realtor/shared/services/modal';
 import { AuthService } from '@open-realtor/login/data-access';
 import { Dialog } from '@angular/cdk/dialog';
-import { LoginComponent } from '@open-realtor/login/ui'; // Adjust the path as needed
+import { LoginComponent } from '@open-realtor/login/ui'; 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',

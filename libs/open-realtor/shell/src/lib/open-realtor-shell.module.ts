@@ -39,7 +39,8 @@ const routes: Routes = [
     //NotFoundModule,
     RouterModule.forRoot(routes, {
       useHash: true,
-      onSameUrlNavigation: 'reload'
+      onSameUrlNavigation: 'reload',
+      scrollPositionRestoration: 'enabled',
     }),
   ],
 })
