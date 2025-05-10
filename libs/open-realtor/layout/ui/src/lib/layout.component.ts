@@ -12,8 +12,8 @@ import * as Aos from 'aos';
 export class LayoutComponent {
   scrollVisible: boolean = false;
   isVisible = false;
-  isBackdropVisible = false; // Track backdrop visibility
-  private modalSubscription!: Subscription;
+  isBackdropVisible = false; 
+  modalSubscription!: Subscription;
   
   @HostListener('window:scroll', [])
   onWindowScroll() {

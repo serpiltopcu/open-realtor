@@ -2,9 +2,9 @@
     <div class="inner-content gap-one">
         <div class="top-header position-relative">
             <div class="d-flex align-items-center">
-                <div class="logo order-lg-0">
+                <div class="logo order-lg-0" style="width: 15%;">
                     <a routerLink="/" class="d-flex align-items-center">
-                        <img src="assets/images/logo/logo_04.svg" alt="">
+                        <img src="assets/images/logo/opentrue.png" alt="">
                     </a>
                 </div>
                 <div class="right-widget ms-auto me-3 me-lg-0 order-lg-3">
@@ -16,16 +16,16 @@
                         </li>
                         <li class="d-none d-md-inline-block user-data position-relative"
                             *ngIf="authService.isAuthenticated()">
-                            <button class="position-relative label-text dropdown-toggle"
-                                type="button" id="profile-dropdown" data-bs-toggle="dropdown"
-                                data-bs-auto-close="outside" aria-expanded="false">
+                            <button class="position-relative label-text dropdown-toggle" type="button"
+                                id="profile-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                aria-expanded="false">
                                 Hello {{ this.authService.getUserName() }}
                             </button>
                             <div class="user-name-data">
                                 <ul class="dropdown-menu" aria-labelledby="profile-dropdown">
                                     <li>
-                                        <a class="dropdown-item d-flex align-items-center" routerLink="/dashboard/profile"><span
-                                                class="ms-2 ps-1">Profile</span></a>
+                                        <a class="dropdown-item d-flex align-items-center"
+                                            routerLink="/dashboard/profile"><span class="ms-2 ps-1">Dashboard</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item d-flex align-items-center" href="javascript:void(0);"
@@ -58,7 +58,7 @@
                             <li class="nav-item dropdown">
                                 <a class="nav-link" routerLink="/about-us">About Us
                                 </a>
-                            </li>                            
+                            </li>
                             <li class="nav-item dropdown">
                                 <a class="nav-link" routerLink="/pricing">Pricing
                                 </a>
@@ -76,10 +76,12 @@
                                 </a>
                             </li>
                             <li class="d-md-none ps-2 pe-2 mt-20">
-                                <a routerLink="/form" class="btn-two w-100" target="_blank"><span>Add Offer</span> <i class="fa-thin fa-arrow-up-right"></i></a>
+                                <a routerLink="/form" class="btn-two w-100" target="_blank"><span>Add Offer</span> <i
+                                        class="fa-thin fa-arrow-up-right"></i></a>
                             </li>
                             <li class="d-md-none ps-2 pe-2 mt-20">
-                                <a routerLink="/find-house" class="btn-two w-100" target="_blank"><span>Find Your House</span> <i class="fa-thin fa-arrow-up-right"></i></a>
+                                <a routerLink="/find-house" class="btn-two w-100" target="_blank"><span>Find Your
+                                        House</span> <i class="fa-thin fa-arrow-up-right"></i></a>
                             </li>
                         </ul>
                     </div>

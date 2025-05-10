@@ -57,6 +57,9 @@
       "@open-realtor/not-found/ui": [
         "libs/open-realtor/not-found/ui/src/index.ts"
       ],
+      "@open-realtor/not-found/ui": [
+        "libs/open-realtor/not-found/ui/src/index.ts"
+      ],
       "@open-realtor/offers/data-access": [
         "libs/open-realtor/offers/data-access/src/index.ts"
       ],

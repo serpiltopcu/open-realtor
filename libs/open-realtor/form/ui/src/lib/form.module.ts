@@ -16,7 +16,10 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { DialogModule } from '@angular/cdk/dialog';
 import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-format';
-
+import { OverlayModule } from '@angular/cdk/overlay';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import {CustomTooltipModule} from '@open-realtor/shared/services/tooltip';
 const routes: Routes = [
   {
     path: '',
@@ -36,6 +39,7 @@ const routes: Routes = [
     MatSnackBarModule,
     DialogModule,
     CurrencyFormatModule,
+    CustomTooltipModule,
     RouterModule.forChild(routes),
   ],
   providers: [

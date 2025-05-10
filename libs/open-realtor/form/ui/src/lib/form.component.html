@@ -22,12 +22,12 @@
     <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 1 || currentStep === 10"
       formGroupName="step1">
       <h4 class="dash-title-three">
-        What is the property address you would like to make on offer ?
+        What is the property address you would like to make an offer ?
       </h4>
       <div class="dash-input-wrapper mb-30" addRequiredStar>
         <label for="">Address</label>
         <input type="text" class="address-autocomplete" formControlName="PropertyAddress"
-          placeholder="16 River Road, Newton, MA 01778" />
+          placeholder="e.g. 16 River Road, Newton, MA 01778" />
       </div>
 
       <div class="dash-input-wrapper mb-30">
@@ -38,11 +38,13 @@
             <label class="radio-label" for="PropertyUsingTypePrimary">Primary</label>
           </li>
           <li>
-            <input type="radio" formControlName="PropertyUsingType" id="PropertyUsingTypeSecondary" [value]="'Secondary'" />
+            <input type="radio" formControlName="PropertyUsingType" id="PropertyUsingTypeSecondary"
+              [value]="'Secondary'" />
             <label class="radio-label" for="PropertyUsingTypeSecondary">Secondary</label>
           </li>
           <li>
-            <input type="radio" formControlName="PropertyUsingType" id="PropertyUsingTypeInvestment" [value]="'Investment'" />
+            <input type="radio" formControlName="PropertyUsingType" id="PropertyUsingTypeInvestment"
+              [value]="'Investment'" />
             <label class="radio-label" for="PropertyUsingTypeInvestment">Investment</label>
           </li>
         </ul>
@@ -55,20 +57,26 @@
       <div class="row">
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
-            <label for="">Purchase Price </label>
+            <label for="">Purchase Price
+              <app-custom-tooltip [data]="findTooltipData('PurchasePrice')"></app-custom-tooltip>
+            </label>
             <input type="text" formControlName="PurchasePrice" appCurrencyFormat placeholder="$" />
           </div>
         </div>
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
-            <label for="">Offer Validity Date </label>
+            <label for="">Offer Validity Date
+              <app-custom-tooltip [data]="findTooltipData('OfferExpirationDate')"></app-custom-tooltip>
+            </label>
             <input type="datetime-local" formControlName="OfferExpirationDate" (ngModelChange)="updatePSSignDate()" />
           </div>
         </div>
       </div>
 
       <div class="dash-input-wrapper mb-30">
-        <label for="">Pay Option </label>
+        <label for="">Pay Option
+          <app-custom-tooltip [data]="findTooltipData('PayOptionType')"></app-custom-tooltip>
+        </label>
         <ul class="style-none d-flex flex-wrap filter-input">
           <li>
             <input type="radio" formControlName="PayOptionType" id="PayOptionTypeC" [value]="'c'" />
@@ -82,8 +90,11 @@
       </div>
 
       <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'l'">
-        <label for="">Down Payment %</label>
-        <input type="number" formControlName="DownPayment" min="0" max="99" oninput="this.value = this.value.slice(0, 2)" placeholder="e.g. 30" />
+        <label for="">Down Payment %
+          <app-custom-tooltip [data]="findTooltipData('DownPayment')"></app-custom-tooltip>
+        </label>
+        <input type="text" formControlName="DownPayment" [value]="formattedDownPayment"
+          (input)="onDownPaymentInput($event)" placeholder="e.g. %30" />
       </div>
 
       <div class="row" *ngIf="
@@ -92,12 +103,12 @@
         ">
         <p>
           Based on your entry: Down payment: {{
-          offerForm.get('step2.PurchasePrice')?.value.slice(1) | currency:'USD':'symbol':'1.0-0'
+          this.formattedDownPayment
           }}
-          Loan Amount:        {{
-        (  offerForm.get('step2.PurchasePrice')?.value.slice(1) -
+          Loan Amount: {{
+          ( offerForm.get('step2.PurchasePrice')?.value.slice(1) -
           (offerForm.get('step2.PurchasePrice')?.value.slice(1) *
-          offerForm.get('step2.DownPayment')?.value) /
+          this.formattedDownPayment.slice(1)) /
           100) | currency:'USD':'symbol':'1.0-0'
           }}
         </p>
@@ -110,14 +121,18 @@
       <div class="row">
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
-            <label for="">Initial Deposit</label>
-            <input type="text" formControlName="InitialDeposit"  appCurrencyFormat  placeholder="$5,000" />
+            <label for="">Initial Deposit
+              <app-custom-tooltip [data]="findTooltipData('InitialDeposit')"></app-custom-tooltip>
+            </label>
+            <input type="text" formControlName="InitialDeposit" appCurrencyFormat placeholder="$" />
           </div>
         </div>
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
-            <label for="">Additional deposit upon signed purchase agreement</label>
-            <input type="number" formControlName="AdditionalDeposit" appCurrencyFormat placeholder="$2,500" />
+            <label for="">Additional deposit upon signed purchase agreement
+              <app-custom-tooltip [data]="findTooltipData('AdditionalDeposit')"></app-custom-tooltip>
+            </label>
+            <input type="text" formControlName="AdditionalDeposit" appCurrencyFormat placeholder="$" />
           </div>
         </div>
       </div>
@@ -130,17 +145,15 @@
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
             <label for="">P&S Sign Date
-              <i matTooltip="The Purchase & Sales Agreement Date is the date when the contract outlining the
-            terms and conditions of the property sale is signed by both the buyer and the seller."
-                class="fa fa-info-circle"></i></label>
+              <app-custom-tooltip [data]="findTooltipData('PSSignDate')"></app-custom-tooltip>
+            </label>
             <input type="date" formControlName="PSSignDate" />
           </div>
         </div>
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
             <label for="">Closing Date
-              <i matTooltip="The closing date is the date when the final transfer of ownership of the property
-              occurs, completing the real estate transaction."></i>
+              <app-custom-tooltip [data]="findTooltipData('ClosingDate')"></app-custom-tooltip>
             </label>
             <input type="datetime-local" formControlName="ClosingDate" />
           </div>
@@ -160,8 +173,7 @@
         <div class="row mb-3">
           <div class="col-md-6 left">
             <label>Pre-approval
-              <i matTooltip="Pre-approval is a statement from your lender confirming that you qualify for a loan based on your financial information, showing you're ready to proceed with the purchase."
-                class="fa fa-info-circle"></i>
+              <app-custom-tooltip [data]="findTooltipData('PreApprovalDocuments')"></app-custom-tooltip>
             </label>
           </div>
           <div class="col-md-6 left">
@@ -187,8 +199,7 @@
         <div class="row mb-3">
           <div class="col-md-6 left">
             <label>Attached Picture of Check
-              <i matTooltip="A picture of the initial deposit is proof of the earnest money provided to show your
-          commitment to purchasing the property." class="fa fa-info-circle"></i>
+              <app-custom-tooltip [data]="findTooltipData('CheckDocuments')"></app-custom-tooltip>
             </label>
           </div>
           <div class="col-md-6 left">
@@ -217,8 +228,7 @@
         <div class="dash-input-wrapper mb-30" formGroupName="Mortgage">
           <label for="">
             Would you like to add Mortgage Contingency?
-            <i matTooltip="A mortgage contingency protects the buyer by allowing them to back out of the purchase
-          if they are unable to secure mortgage financing." class="fa fa-info-circle"></i>
+            <app-custom-tooltip [data]="findTooltipData('MortgageIsSelect')"></app-custom-tooltip>
           </label>
           <ul class="style-none d-flex flex-wrap filter-input">
             <li>
@@ -237,8 +247,7 @@
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Loan Application Date
-                  <i matTooltip="The loan application date is the date on which a borrower submits their
-                application for a mortgage loan to a lender or mortgage broker." class="fa fa-info-circle"></i>
+                  <app-custom-tooltip [data]="findTooltipData('MortgageFromDate')"></app-custom-tooltip>
                 </label>
                 <input type="date" formControlName="FromDate" />
               </div>
@@ -246,8 +255,7 @@
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Loan Commitment Date
-                  <i matTooltip="The loan application date is the date on which a borrower submits their
-                application for a mortgage loan to a lender or mortgage broker." class="fa fa-info-circle"></i>
+                  <app-custom-tooltip [data]="findTooltipData('MortgageToDate')"></app-custom-tooltip>
                 </label>
                 <input type="date" formControlName="ToDate" />
               </div>
@@ -256,9 +264,7 @@
         </div>
         <div class="dash-input-wrapper mb-30" formGroupName="Inspection">
           <label for="">Would you like to add Inspection Contingency ?
-            <i matTooltip="An Inspection contingency is a clause in a real estate contract that protects the buyer
-          by allowing them to back out of the purchase if they are unable to secure mortgage financing."
-              class="fa fa-info-circle"></i>
+            <app-custom-tooltip [data]="findTooltipData('InspectionIsSelect')"></app-custom-tooltip>
           </label>
           <ul class="style-none d-flex flex-wrap filter-input">
             <li>
@@ -277,9 +283,7 @@
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Inspection Date
-                  <i matTooltip="The inspection revoke date is the deadline by which the buyer must complete their
-                inspection of the property and decide whether to revoke their offer based on the inspection findings."
-                    class="fa fa-info-circle"></i>
+                  <app-custom-tooltip [data]="findTooltipData('InspectionFromDate')"></app-custom-tooltip>
                 </label>
                 <input type="date" formControlName="FromDate" />
               </div>
@@ -287,9 +291,7 @@
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Inspection Revoke Date
-                  <i matTooltip="The inspection revoke date is the deadline by which the buyer must complete their
-                inspection of the property and decide whether to revoke their offer based on the inspection findings."
-                    class="fa fa-info-circle"></i>
+                  <app-custom-tooltip [data]="findTooltipData('InspectionToDate')"></app-custom-tooltip>
                 </label>
                 <input type="date" formControlName="ToDate" />
               </div>
@@ -298,9 +300,7 @@
               <label>
                 Do want to add a defect allowance? (it is not very common to put
                 allowance but it can useful for competitive markets)
-                <i matTooltip="The defect allowance is a specified amount of money set aside in the contract
-              to cover any repairs or corrections needed for defects discovered during the inspection period."
-                  class="fa fa-info-circle"></i>
+                <app-custom-tooltip [data]="findTooltipData('InspectionIsDefectAllowance')"></app-custom-tooltip>
               </label>
               <ul class="style-none d-flex flex-wrap filter-input">
                 <li>
@@ -319,7 +319,7 @@
                 ">
                 <div class="dash-input-wrapper mb-30">
                   <label for="">Defect Allowance</label>
-                  <input type="text" formControlName="DefectAllowance" appCurrencyFormat placeholder="$2,500" />
+                  <input type="text" formControlName="DefectAllowance" appCurrencyFormat placeholder="$" />
                 </div>
               </div>
             </div>
@@ -327,9 +327,7 @@
         </div>
         <div class="dash-input-wrapper mb-30" formGroupName="Pest">
           <label for="">Would you like to add PEST Inspection Contingency ?
-            <i matTooltip=" This contingency allows the buyer to conduct a professional inspection for pests, such
-          as termites, and to request remedies or withdraw from the contract if significant issues are found."
-              class="fa fa-info-circle"></i>
+            <app-custom-tooltip [data]="findTooltipData('PestIsSelect')"></app-custom-tooltip>
           </label>
           <ul class="style-none d-flex flex-wrap filter-input">
             <li>
@@ -348,9 +346,7 @@
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Pest Inspection Date
-                  <i matTooltip="This contingency allows the buyer to conduct a professional inspection for pests,
-                such as termites, and to request remedies or withdraw from the contract if significant issues are found."
-                    class="fa fa-info-circle"></i>
+                  <app-custom-tooltip [data]="findTooltipData('PestFromDate')"></app-custom-tooltip>
                 </label>
                 <input type="date" formControlName="FromDate" />
               </div>
@@ -358,9 +354,7 @@
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Pest Inspection Revoke Date
-                  <i matTooltip="The pest inspection revoke date is the deadline by which the buyer must complete
-                the pest inspection and decide whether to revoke their offer based on any findings related to pest
-                infestation or damage." class="fa fa-info-circle"></i>
+                  <app-custom-tooltip [data]="findTooltipData('PestToDate')"></app-custom-tooltip>
                 </label>
                 <input type="date" formControlName="ToDate" />
               </div>
@@ -369,10 +363,7 @@
         </div>
         <div class="dash-input-wrapper mb-30" formGroupName="Radon">
           <label for="">Would you like to add Radon Contingency ?
-            <i matTooltip="A Radon Contingency is a clause in a real estate contract that allows the buyer to
-          conduct a radon test on the property and, if high levels of radon are detected, to request mitigation measures
-          or negotiate with the seller to address the issue before finalizing the purchase."
-              class="fa fa-info-circle"></i>
+            <app-custom-tooltip [data]="findTooltipData('RadonIsSelect')"></app-custom-tooltip>
           </label>
           <ul class="style-none d-flex flex-wrap filter-input">
             <li>
@@ -391,8 +382,7 @@
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Radon Test Date
-                  <i matTooltip="The radon test date is the date when the radon inspection was conducted to check
-                for radon gas levels in the property." class="fa fa-info-circle"></i>
+                  <app-custom-tooltip [data]="findTooltipData('RadonFromDate')"></app-custom-tooltip>
                 </label>
                 <input type="date" formControlName="FromDate" />
               </div>
@@ -400,9 +390,7 @@
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Radon Test Revoke Date
-                  <i matTooltip="The radon test revoke date is the deadline by which the buyer must complete the
-                radon test and decide whether to revoke their offer based on the results of the radon test."
-                    class="fa fa-info-circle"></i>
+                  <app-custom-tooltip [data]="findTooltipData('RadonToDate')"></app-custom-tooltip>
                 </label>
                 <input type="date" formControlName="ToDate" />
               </div>
@@ -411,8 +399,7 @@
         </div>
         <div class="dash-input-wrapper mb-30" formGroupName="LeadPaint">
           <label for="">Would you like to add Lead Paint Contingency ?
-            <i matTooltip="If lead-based paint is found, the buyer may have the option to request remediation or
-          negotiate with the seller for a resolution before finalizing the purchase." class="fa fa-info-circle"></i>
+            <app-custom-tooltip [data]="findTooltipData('LeadPaintIsSelect')"></app-custom-tooltip>
           </label>
           <ul class="style-none d-flex flex-wrap filter-input">
             <li>
@@ -427,15 +414,12 @@
         </div>
         <div class="dash-input-wrapper mb-30" formGroupName="OtherContingency">
           <label for="">Would you like to add Other Contingency ?
-            <i matTooltip="A Radon Contingency is a clause in a real estate contract that allows the buyer to
-          conduct a radon test on the property and, if high levels of radon are detected, to request mitigation measures
-          or negotiate with the seller to address the issue before finalizing the purchase."
-              class="fa fa-info-circle"></i>
+            <app-custom-tooltip [data]="findTooltipData('OtherContingencyIsSelect')"></app-custom-tooltip>
           </label>
           <ul class="style-none d-flex flex-wrap filter-input">
             <li>
               <input type="radio" formControlName="IsSelect" id="OtherContingencyIsSelectT" [value]="true" />
-              <label class="radio-label" for="OtherContingencyIsSelectT">Yes</label>
+              <label class="radio-label" for="OtherContingencyIsSelectT">Yes, Home Sale Contingency</label>
             </li>
             <li>
               <input type="radio" formControlName="IsSelect" id="OtherContingencyIsSelectF" [value]="false" />
@@ -460,12 +444,12 @@
       formGroupName="step7">
       <h4 class="dash-title-three">
         Escalation Clause
-        <i matTooltip=" An escalation clause automatically increases your offer if there are competing bids,
-        up to a maximum limit you set." class="fa fa-info-circle"></i>
       </h4>
       <div class="dash-input-wrapper mb-20">
         <div class="dash-input-wrapper mb-30" formGroupName="EscalationClause">
-          <label for="">Would you like to add Escalation Clause ?</label>
+          <label for="">Would you like to add Escalation Clause ?
+            <app-custom-tooltip [data]="findTooltipData('EscalationClauseIsSelect')"></app-custom-tooltip>
+          </label>
           <ul class="style-none d-flex flex-wrap filter-input">
             <li>
               <input type="radio" formControlName="IsSelect" id="IsSelectT" [value]="true" />
@@ -483,19 +467,18 @@
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Maximum Offer Price
-                  <i matTooltip="The maximum offer price is the highest amount your offer can escalate to if
-                  competing bids trigger your escalation clause." class="fa fa-info-circle"></i>
+                  <app-custom-tooltip
+                    [data]="findTooltipData('EscalationClauseMaximumOfferPrice')"></app-custom-tooltip>
                 </label>
-                <input type="text" formControlName="MaximumOfferPrice" appCurrencyFormat/>
+                <input type="text" formControlName="MaximumOfferPrice" appCurrencyFormat placeholder="$" />
               </div>
             </div>
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Increment Amount
-                  <i matTooltip="Specify the amount you want to increase your offer by each time a competing bid
-                  triggers the escalation clause." class="fa fa-info-circle"></i>
+                  <app-custom-tooltip [data]="findTooltipData('EscalationClauseIncrementAmount')"></app-custom-tooltip>
                 </label>
-                <input type="text" formControlName="IncrementAmount" appCurrencyFormat />
+                <input type="text" formControlName="IncrementAmount" appCurrencyFormat placeholder="$" />
               </div>
             </div>
           </div>
@@ -524,23 +507,26 @@
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
             <label for="">Email</label>
-            <input type="email" formControlName="Email" placeholder="mail@mail.com" />
+            <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
           </div>
         </div>
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
             <label for="">Phone Number</label>
-            <input type="tel" formControlName="PhoneNumber" placeholder="+880 01723801729" />
+            <input type="tel" formControlName="PhoneNumber" [value]="formattedBuyerPhone"
+              (input)="onPhoneInput($event, 'buyer')" placeholder="e.g. (000) 000-0000" />
           </div>
         </div>
       </div>
       <div class="dash-input-wrapper mb-30">
         <label for="">Address</label>
-        <input type="text" formControlName="Address" placeholder="16 River Road, Newton, MA 01778" />
+        <input type="text" class="address-autocomplete" formControlName="Address"
+          placeholder="e.g. 16 River Road, Newton, MA 01778" />
       </div>
 
       <div class="dash-input-wrapper mb-30">
         <label for="">Are you buying this property with someone else(Co-buyer)?
+          <app-custom-tooltip [data]="findTooltipData('Co-buyer')"></app-custom-tooltip>
         </label>
         <ul class="style-none d-flex flex-wrap filter-input">
           <li>
@@ -558,13 +544,13 @@
           <div class="col-md-6">
             <div class="dash-input-wrapper mb-30" addRequiredStar>
               <label for="">First Name (Co-buyer)</label>
-              <input type="text" formControlName="FirstName" placeholder="Your First Name" />
+              <input type="text" formControlName="FirstName" placeholder="Co-buyer Name" />
             </div>
           </div>
           <div class="col-md-6">
             <div class="dash-input-wrapper mb-30">
               <label for="">Last Name (Co-buyer)</label>
-              <input type="text" formControlName="LastName" placeholder="Your Last Name" />
+              <input type="text" formControlName="LastName" placeholder="Co-buyer Last Name" />
             </div>
           </div>
         </div>
@@ -572,29 +558,30 @@
           <div class="col-md-6">
             <div class="dash-input-wrapper mb-30">
               <label for="">Email (Co-buyer)</label>
-              <input type="email" formControlName="Email" placeholder="mail@mail.com" />
+              <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
             </div>
           </div>
           <div class="col-md-6">
             <div class="dash-input-wrapper mb-30">
               <label for="">Phone Number (Co-buyer)</label>
-              <input type="tel" formControlName="PhoneNumber" placeholder="+880 01723801729" />
+              <input type="tel" formControlName="PhoneNumber" [value]="formattedCoBuyerPhone"
+                (input)="onPhoneInput($event, 'coBuyer')" placeholder="e.g. (000) 000-0000" />
             </div>
           </div>
         </div>
         <div class="dash-input-wrapper mb-30">
           <label for="">Co-buyer's address is same as with primary buyer ? (If it is No,
             please fill-out below)
-            <i matTooltip=" Co-buyer: The person is buying with you and his/her name will be on the title of the property."
-              class="fa fa-info-circle"></i>
           </label>
           <ul class="style-none d-flex flex-wrap filter-input">
             <li>
-              <input type="radio" formControlName="IsSameAddressWithBuyer" id="IsSameAddressWithBuyerT" [value]="true" />
+              <input type="radio" formControlName="IsSameAddressWithBuyer" id="IsSameAddressWithBuyerT"
+                [value]="true" />
               <label class="radio-label" for="IsSameAddressWithBuyerT">Yes</label>
             </li>
             <li>
-              <input type="radio" formControlName="IsSameAddressWithBuyer" id="IsSameAddressWithBuyerF" [value]="false" />
+              <input type="radio" formControlName="IsSameAddressWithBuyer" id="IsSameAddressWithBuyerF"
+                [value]="false" />
               <label class="radio-label" for="IsSameAddressWithBuyerF">No</label>
             </li>
           </ul>
@@ -604,17 +591,34 @@
             false
           ">
           <label for="">Address</label>
-          <input type="text" formControlName="Address" placeholder="16 River Road, Newton, MA 01778" />
+          <input type="text" class="address-autocomplete" formControlName="Address"
+            placeholder="e.g. 16 River Road, Newton, MA 01778" />
+        </div>
+      </div>
+   
+    </div>
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 9 || currentStep === 10"
+    formGroupName="step9">
+    <div class="dash-input-wrapper mb-30">
+      <div class="row">
+        <div class="col-sm-6">
+          <label>How did you hear about us?</label>
+          <select class="nice-select w-100" formControlName="ReferralSource">
+            <option value="social">Social Media (Instagram, Facebook, etc.)</option>
+            <option value="friend">Friend / Family Recommendation</option>
+            <option value="ads">Online Advertisement (Google Ads, Facebook Ads, etc.)</option>
+            <option value="other">Other</option>
+          </select>
         </div>
       </div>
     </div>
-
+    </div>
     <div class="form-navigation button-group align-items-center mt-30">
-      <button type="button" (click)="prevStep()" [disabled]="currentStep === 1" class="dash-btn-one tran3s left btn"                 [hidden]="currentStep === 1">
+      <button type="button" (click)="prevStep()" [disabled]="currentStep === 1" class="dash-btn-one tran3s left btn"
+        [hidden]="currentStep === 1">
         Back
       </button>
-      <button type="button" (click)="nextStep()"
-        class="dash-btn-two tran3s me-3 right">
+      <button type="button" (click)="nextStep()" class="dash-btn-two tran3s me-3 right">
         Next
       </button>
     </div>

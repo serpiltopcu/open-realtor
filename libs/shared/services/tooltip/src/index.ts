@@ -1,1 +1,1 @@
-export * from './lib/services-tooltip.module';
+export * from './lib/custom-tooltip.module';
