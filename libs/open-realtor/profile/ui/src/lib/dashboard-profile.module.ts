@@ -19,8 +19,7 @@ const routes: Routes = [
     CommonModule,
     DashboardNavbarModule,
     FormsModule,
-    ReactiveFormsModule,
-    
+    ReactiveFormsModule,    
     RouterModule.forChild(routes),
   ],
   providers: [ProfileService],

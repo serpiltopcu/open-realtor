@@ -46,15 +46,35 @@
         <div class="row">
             <div class="col-xl-7 col-lg-6">
                 <div class="form-style-one fadeInUp" data-aos="fade-up">
-                    <form action="inc/contact.php" id="contact-form" data-toggle="validator">
+                    <form   [formGroup]="form">
+                        <div class="form-group">
+                          <input
+                            type="text"
+                            name="Name"
+                            required
+                            formControlName="Name"
+                            class="form-control"
+                            placeholder="Your Name*"
+                          />
+                          <div class="help-block with-errors" *ngIf="form.get('Name').invalid && (form.get('Name').errors || form.get('Name').touched)">
+                            Name is required.
+                          </div>
+                        </div>
+                      
+                        <button type="button" (click)="submitForm()" class="btn btn-primary">Submit</button>
+                      </form>
+                      
+                    <form  id="contact-form" data-toggle="validator">
                         <h3>Send Message</h3>
                         <div class="messages"></div>
                         <div class="row controls">
                             <div class="col-12">
                                 <div class="input-group-meta form-group mb-30">
                                     <label for="">Name*</label>
-                                    <input type="text" placeholder="Your Name*" name="name" required="required" data-error="Name is required.">
-                                    <div class="help-block with-errors"></div>
+                                    <input type="text" placeholder="Your Name*" name="name" required="required">
+                                    <!-- <div class="help-block with-errors" *ngIf="nameInput.invalid && (nameInput.dirty || nameInput.touched)">
+                                        Name is required.
+                                      </div> -->
                                 </div>
                             </div>
                             <div class="col-12">
