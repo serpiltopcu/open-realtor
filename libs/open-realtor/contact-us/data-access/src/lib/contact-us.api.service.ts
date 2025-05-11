@@ -12,6 +12,6 @@ export class ContactUsApiService {
   addContactMessage(model: AddContactRequest): Observable<CustomHttpResponse> {
     return this.http.post<
       CustomHttpResponse,
-      AddContactRequest>('/api/Contact/addContactMessage', model);
+      AddContactRequest>('/api/ContactUs/AddContactRequest', model);
   }
 }

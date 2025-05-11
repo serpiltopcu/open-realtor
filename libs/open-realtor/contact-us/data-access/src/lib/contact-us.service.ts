@@ -12,7 +12,7 @@ export class ContactUsService {
         private contactUsApiService: ContactUsApiService
     ) { }
 
-    updateProfile(model: AddContactRequest
+    addContactMessage(model: AddContactRequest
     ): Observable<CustomHttpResponse> {
        return this.contactUsApiService.addContactMessage(model)
        .pipe(takeUntil(this.destroy$));

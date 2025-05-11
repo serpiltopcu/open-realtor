@@ -13,7 +13,8 @@
             <div class="d-flex flex-wrap justify-content-center justify-content-lg-between">
                 <div class="block position-relative z-1 mt-25">
                     <div class="d-xl-flex align-items-center">
-                        <div class="icon rounded-circle d-flex align-items-center justify-content-center"><img src="assets/images/icon/icon_39.svg" alt="" class="lazy-img"></div>
+                        <div class="icon rounded-circle d-flex align-items-center justify-content-center"><img
+                                src="assets/images/icon/icon_39.svg" alt="" class="lazy-img"></div>
                         <div class="text">
                             <p class="fs-22">We’r always happy to help.</p>
                             <a href="javascript:void(0);" class="tran3s">ask&#64;homy.com</a>
@@ -22,7 +23,8 @@
                 </div>
                 <div class="block position-relative skew-line z-1 mt-25">
                     <div class="d-xl-flex align-items-center">
-                        <div class="icon rounded-circle d-flex align-items-center justify-content-center"><img src="assets/images/icon/icon_39.svg" alt="" class="lazy-img"></div>
+                        <div class="icon rounded-circle d-flex align-items-center justify-content-center"><img
+                                src="assets/images/icon/icon_39.svg" alt="" class="lazy-img"></div>
                         <div class="text">
                             <p class="fs-22">Our hotline number</p>
                             <a href="javascript:void(0);" class="tran3s">+757 699 4478,</a>
@@ -32,7 +34,8 @@
                 </div>
                 <div class="block position-relative z-1 mt-25">
                     <div class="d-xl-flex align-items-center">
-                        <div class="icon rounded-circle d-flex align-items-center justify-content-center"><img src="assets/images/icon/icon_39.svg" alt="" class="lazy-img"></div>
+                        <div class="icon rounded-circle d-flex align-items-center justify-content-center"><img
+                                src="assets/images/icon/icon_39.svg" alt="" class="lazy-img"></div>
                         <div class="text">
                             <p class="fs-22">Live chat</p>
                             <a href="javascript:void(0);" class="tran3s">www.homylivechat.com</a>
@@ -45,52 +48,53 @@
     <div class="bg-pink mt-150 xl-mt-120 md-mt-80">
         <div class="row">
             <div class="col-xl-7 col-lg-6">
-                <div class="form-style-one fadeInUp" data-aos="fade-up">
-                    <form   [formGroup]="form">
-                        <div class="form-group">
-                          <input
-                            type="text"
-                            name="Name"
-                            required
-                            formControlName="Name"
-                            class="form-control"
-                            placeholder="Your Name*"
-                          />
-                          <div class="help-block with-errors" *ngIf="form.get('Name').invalid && (form.get('Name').errors || form.get('Name').touched)">
-                            Name is required.
-                          </div>
-                        </div>
-                      
-                        <button type="button" (click)="submitForm()" class="btn btn-primary">Submit</button>
-                      </form>
-                      
-                    <form  id="contact-form" data-toggle="validator">
+                <div class="alert alert-success mt-50" role="alert" *ngIf="IsSuccess">
+                    <strong>Thank you!</strong> Your message has been received. We will get back to you as soon as possible.
+                </div>
+                <div class="form-style-one fadeInUp" data-aos="fade-up" *ngIf="!IsSuccess">
+                    <form id="contact-form"  (ngSubmit)="submitForm()" [formGroup]="form">
                         <h3>Send Message</h3>
                         <div class="messages"></div>
                         <div class="row controls">
                             <div class="col-12">
-                                <div class="input-group-meta form-group mb-30">
+                                <div class="input-group-meta form-group mb-10">
                                     <label for="">Name*</label>
-                                    <input type="text" placeholder="Your Name*" name="name" required="required">
-                                    <!-- <div class="help-block with-errors" *ngIf="nameInput.invalid && (nameInput.dirty || nameInput.touched)">
+                                    <input type="text" placeholder="Your Name*" formControlName="Name" name="name"
+                                        required="required">
+                                    <div class="help-block with-errors"
+                                        *ngIf="form.get('Name').invalid && form.get('Name')?.errors?.['invalid']">
                                         Name is required.
-                                      </div> -->
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-12">
-                                <div class="input-group-meta form-group mb-40">
+                                <div class="input-group-meta form-group mb-20">
                                     <label for="">Email*</label>
-                                    <input type="email" placeholder="Email Address*" name="email" required="required" data-error="Valid email is required.">
-                                    <div class="help-block with-errors"></div>
+                                    <input type="email" placeholder="Email Address*" formControlName="Email"
+                                        name="email" required="required">
+                                    <div class="help-block with-errors"
+                                        *ngIf="form.get('Email').invalid && form.get('Email')?.errors?.['invalid'] ">
+                                        Email is required.
+                                    </div>
+                                    <div class="help-block with-errors"
+                                    *ngIf="form.get('Email').invalid && form.get('Email').hasError('email')">
+                                    Invalid email format.
+                                </div>
+
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="input-group-meta form-group mb-35">
-                                    <textarea placeholder="Your message*" name="message" required="required" data-error="Please,leave us a message."></textarea>
-                                    <div class="help-block with-errors"></div>
+                                    <textarea placeholder="Your message*" name="message" formControlName="Message"
+                                        required="required" ></textarea>
+                                    <div class="help-block with-errors"
+                                        *ngIf="form.get('Message').invalid && form.get('Message')?.errors?.['invalid']">
+                                        Please,leave us a message.
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-12"><button class="btn-nine text-uppercase rounded-3 fw-normal w-100">Send Message</button></div>
+                            <div class="col-12"><button class="btn-nine text-uppercase rounded-3 fw-normal w-100"
+                                    type="submit">Send Message</button></div>
                         </div>
                     </form>
                 </div>
@@ -98,7 +102,8 @@
             <div class="col-xl-5 col-lg-6 d-flex order-lg-first">
                 <div class="contact-map-banner w-100">
                     <div class="gmap_canvas h-100 w-100">
-                        <iframe class="gmap_iframe h-100 w-100" src="https://maps.google.com/maps?width=600&amp;height=400&amp;hl=en&amp;q=dhaka collage&amp;t=&amp;z=12&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
+                        <iframe class="gmap_iframe h-100 w-100"
+                            src="https://maps.google.com/maps?width=600&amp;height=400&amp;hl=en&amp;q=dhaka collage&amp;t=&amp;z=12&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
                     </div>
                 </div>
             </div>
