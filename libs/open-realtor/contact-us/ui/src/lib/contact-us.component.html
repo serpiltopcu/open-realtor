@@ -49,10 +49,11 @@
         <div class="row">
             <div class="col-xl-7 col-lg-6">
                 <div class="alert alert-success mt-50" role="alert" *ngIf="IsSuccess">
-                    <strong>Thank you!</strong> Your message has been received. We will get back to you as soon as possible.
+                    <strong>Thank you!</strong> Your message has been received. We will get back to you as soon as
+                    possible.
                 </div>
                 <div class="form-style-one fadeInUp" data-aos="fade-up" *ngIf="!IsSuccess">
-                    <form id="contact-form"  (ngSubmit)="submitForm()" [formGroup]="form">
+                    <form id="contact-form" (ngSubmit)="submitForm()" [formGroup]="form">
                         <h3>Send Message</h3>
                         <div class="messages"></div>
                         <div class="row controls">
@@ -77,16 +78,15 @@
                                         Email is required.
                                     </div>
                                     <div class="help-block with-errors"
-                                    *ngIf="form.get('Email').invalid && form.get('Email').hasError('email')">
-                                    Invalid email format.
-                                </div>
-
+                                        *ngIf="form.get('Email').invalid && form.get('Email').hasError('email')">
+                                        Invalid email format.
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="input-group-meta form-group mb-35">
                                     <textarea placeholder="Your message*" name="message" formControlName="Message"
-                                        required="required" ></textarea>
+                                        required="required"></textarea>
                                     <div class="help-block with-errors"
                                         *ngIf="form.get('Message').invalid && form.get('Message')?.errors?.['invalid']">
                                         Please,leave us a message.

@@ -8,18 +8,28 @@
     </h3>
   </div>
 
-  <form [formGroup]="findHouseForm" class="dashboard-form">
+  <form [formGroup]="form" class="dashboard-form">
     <div class="bg-white card-box border-20 mt-40">
 
       <div class="row dash-input-wrapper">
         <label class="dash-title-three">What is the price range to purchase home?</label>
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+        <div class="dash-input-wrapper mb-30 col-sm-6">
           <label>Min</label>
-          <input type="text" appCurrencyFormat formControlName="MinimumPurchasePrice" placeholder="$" />
+          <input type="text" required appCurrencyFormat formControlName="MinimumPurchasePrice" placeholder="$" />
+          <div class="help-block with-errors" *ngIf="submitted && form.get('MinimumPurchasePrice').invalid ">
+            This field is required.
+          </div>
         </div>
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+        <div class="dash-input-wrapper mb-30 col-sm-6">
           <label>Max</label>
-          <input type="text" appCurrencyFormat formControlName="MaximumPurchasePrice" placeholder="$" />
+          <input type="text" required appCurrencyFormat formControlName="MaximumPurchasePrice" placeholder="$" />
+          <div class="help-block with-errors" *ngIf="submitted && form.get('MaximumPurchasePrice').invalid && !form.get('MaximumPurchasePrice')?.hasError('maxLessThanMin') ">
+            This field is required.
+          </div>
+          <div class="help-block with-errors"
+            *ngIf="form.get('MaximumPurchasePrice')?.hasError('maxLessThanMin') && form.get('MaximumPurchasePrice').touched">
+            Maximum price must be greater than minimum price.
+          </div>
         </div>
       </div>
 
@@ -27,15 +37,15 @@
         <label>What type of home are you looking for?</label>
         <ul class="style-none d-flex flex-wrap justify-content-between filter-input">
           <li>
-            <input type="checkbox" formControllerName="Type" id="SingleHome" value="Single" />
+            <input type="checkbox" checked formControlName="HomeTypeSingle" id="SingleHome" />
             <label for="SingleHome">Single</label>
           </li>
           <li>
-            <input type="checkbox" formControllerName="Type" id="MultiHome" value="Multi" />
+            <input type="checkbox" formControlName="HomeTypeMulti" id="MultiHome" />
             <label for="MultiHome">Multi</label>
           </li>
           <li>
-            <input type="checkbox" formControllerName="Type" id="ComboHome" value="Combo" />
+            <input type="checkbox" formControlName="HomeTypeCombo" id="ComboHome" />
             <label for="ComboHome">Combo</label>
           </li>
         </ul>
@@ -45,17 +55,23 @@
         <div class="row">
           <div class="col-sm-6">
             <label>How soon are you looking to buy?</label>
-            <select class="nice-select w-100" formControlName="BuyingTimeframe">
+            <select required class="nice-select w-100" formControlName="BuyingTimeframe">
               <option value="asap">ASAP</option>
               <option value="1-3">1-3 months</option>
               <option value="3-6">3-6 months</option>
               <option value="6-12">6-12 months</option>
             </select>
+            <div class="help-block with-errors" *ngIf="submitted && form.get('BuyingTimeframe').invalid ">
+              This field is required.
+            </div>
           </div>
           <div class="col-sm-6">
-            <div class="dash-input-wrapper mb-30" addRequiredStar>
+            <div class="dash-input-wrapper mb-30">
               <label>What Massachusetts city do you want to live in?</label>
-              <input type="text" formControlName="WantToLiveIn" placeholder="e.g. Boston, Somerville" />
+              <input type="text" required formControlName="WantToLiveIn" placeholder="e.g. Boston, Somerville" />
+              <div class="help-block with-errors" *ngIf="submitted && form.get('WantToLiveIn').invalid ">
+                This field is required.
+              </div>
             </div>
           </div>
         </div>
@@ -73,31 +89,51 @@
               <option value="4">4+</option>
               <option value="5">5+</option>
             </select>
+            <div class="help-block with-errors" *ngIf="submitted && form.get('Bedrooms').invalid ">
+              This field is required.
+            </div>
           </div>
         </div>
       </div>
 
       <div class="dash-input-wrapper mb-30 row">
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+        <div class="dash-input-wrapper mb-30 col-sm-6">
           <label>Tell us about your must-haves for your home and ideal location</label>
           <textarea rows="3" formControlName="MustHaves"
             placeholder="e.g. Layout, outdoor space, natural lighting."></textarea>
+          <div class="help-block with-errors" *ngIf="submitted && form.get('MustHaves').invalid ">
+            This field is required.
+          </div>
         </div>
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+        <div class="dash-input-wrapper mb-30 col-sm-6">
           <label>Share your nice-to-haves—features you'd love</label>
           <textarea rows="3" formControlName="NiceToHaves"
             placeholder="e.g. natural light, open spaces, big windows."></textarea>
+          <div class="help-block with-errors" *ngIf="submitted && form.get('NiceToHaves').invalid ">
+            This field is required.
+          </div>
         </div>
       </div>
 
       <div class="dash-input-wrapper mb-30 row">
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+        <div class="dash-input-wrapper mb-30 col-sm-6">
           <label>What is your name?</label>
-          <input type="text" formControlName="FullName" placeholder="Your Full Name" />
+          <input type="text" formControlName="Name" required placeholder="Your Full Name" />
+          <div class="help-block with-errors" *ngIf="submitted && form.get('Name').invalid">
+            This field is required.
+          </div>
         </div>
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
+        <div class="dash-input-wrapper mb-30 col-sm-6">
           <label>What email should we use to send you your homes?</label>
-          <input type="email" formControlName="Email" placeholder="e.g. abcq@mail.com" />
+          <input type="email" formControlName="Email" required placeholder="e.g. abc@mail.com" />
+          <div class="help-block with-errors"
+            *ngIf="submitted && form.get('Email').invalid && form.get('Email')?.errors?.['invalid'] ">
+            This field is required.
+          </div>
+          <div class="help-block with-errors"
+            *ngIf="submitted && form.get('Email').invalid && form.get('Email').hasError('email')">
+            Invalid email format.
+          </div>
         </div>
       </div>
 

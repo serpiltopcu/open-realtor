@@ -28,7 +28,7 @@ export class AlertService {
       : await this.getTranslatedTitle(config.type);
 
     if (
-      defaultConfig.type === 'success' &&
+      defaultConfig.type === 'success' &&  !defaultConfig.isOpenDialog &&
       typeof defaultConfig.message === 'string'
     ) {
       this.openSnackBar({ ...defaultConfig, title: translatedTitle });

@@ -10465,7 +10465,7 @@ iframe {
   border-radius: 8px;
 }
 
-#contact-form .help-block {
+.help-block {
   left: 0;
   bottom: -18px;
   font-size: 13px;
@@ -10473,7 +10473,7 @@ iframe {
   color: #ff4d44;
 }
 
-#contact-form .help-block ul {
+.help-block ul {
   margin: 0;
 }
 

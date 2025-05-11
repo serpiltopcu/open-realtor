@@ -1,7 +1,10 @@
 
 <div class="error-dialog">
-  <div class="icon-section">
-    <div class="error-icon">✖</div>
+  <div class="icon-section" *ngIf="data.type != 'success'">
+    <div class="error-icon" >✖</div>
+  </div>
+  <div class="icon-section-success" *ngIf="data.type === 'success'">
+    <div class="success-icon" >&#10003;</div>
   </div>
   <div class="content-section">
     <h2>{{

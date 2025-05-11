@@ -4,6 +4,7 @@ import { FindHouseFormComponent } from './find-house-form.component';
 import { RouterLink, RouterModule, Routes } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-format';
+import { FindFormHouseService } from '@open-realtor/find-house-form/data-access';
 
 
 const routes: Routes = [
@@ -20,8 +21,8 @@ const routes: Routes = [
     RouterModule.forChild(routes),
     CurrencyFormatModule
   ],
-  declarations: [FindHouseFormComponent
-  ],
+  providers: [FindFormHouseService],
+  declarations: [FindHouseFormComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FindHouseFormModule {}

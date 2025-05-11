@@ -1,7 +1,5 @@
 import { CustomHttpResponse } from "@open-realtor/shared/http-client";
 import { Injectable } from "@angular/core";
-import { jwtDecode } from "jwt-decode";
-import { AuthService } from "@open-realtor/login/data-access";
 import { Observable, Subject, takeUntil } from "rxjs";
 import { ProfileApiService } from "./profile.api.service";
 import { GetProfileResponse } from "./profile.response";

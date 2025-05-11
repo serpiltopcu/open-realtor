@@ -17,8 +17,24 @@
   min-width: 7rem;
 }
 
+.icon-section-success {
+  background: #34ba9c75;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0 0, 100% 0, 75% 100%, 0% 100%);
+  min-width: 7rem;
+}
+
 .error-icon {
   color: #e11d48;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.success-icon {
+  color: #06885f;
   font-size: 32px;
   font-weight: bold;
 }

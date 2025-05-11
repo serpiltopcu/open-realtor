@@ -32,7 +32,6 @@ export class ContactUsComponent {
   submitForm() {
 
     if (!this.form.valid) {
-      this.form.markAllAsTouched();
       if (this.form.controls.Name.invalid) {
         this.form.get('Name')?.setErrors({ invalid: true });
       }

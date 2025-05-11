@@ -1,0 +1,15 @@
+export interface FindFormHouseRequest{
+    PriceMin: number,
+    PriceMax: number,
+    HomeTypeSingle: boolean,
+    HomeTypeCombo: boolean,
+    HomeTypeMulti: boolean,
+    WantToLiveIn: string,
+    BuyingTimelineKey: string,
+    BedroomCount: string,
+    MustHaves: string,
+    NiceToHaves: string,
+    Name: string,
+    Email: string,
+    ReferralSourceKey: string,
+}
