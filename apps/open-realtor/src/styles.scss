@@ -26,7 +26,10 @@ $my-theme: mat.define-light-theme((
   --datetime-primary-color: #{mat.get-color-from-palette($my-primary)};
   --datetime-accent-color: #{mat.get-color-from-palette($my-accent)};
 }
-
+.mat-mdc-elevation-specific.mat-elevation-z8 {
+  --mat-elevation-shadow: none;
+  box-shadow: none !important;
+}
 .mdc-text-field--filled:not(.mdc-text-field--disabled) {
      background-color: white !important;
          border: 1px solid #e5e5e5;
