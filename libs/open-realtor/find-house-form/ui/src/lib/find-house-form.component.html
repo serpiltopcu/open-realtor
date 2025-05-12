@@ -23,7 +23,8 @@
         <div class="dash-input-wrapper mb-30 col-sm-6">
           <label>Max</label>
           <input type="text" required appCurrencyFormat formControlName="MaximumPurchasePrice" placeholder="$" />
-          <div class="help-block with-errors" *ngIf="submitted && form.get('MaximumPurchasePrice').invalid && !form.get('MaximumPurchasePrice')?.hasError('maxLessThanMin') ">
+          <div class="help-block with-errors"
+            *ngIf="submitted && form.get('MaximumPurchasePrice').invalid && !form.get('MaximumPurchasePrice')?.hasError('maxLessThanMin') ">
             This field is required.
           </div>
           <div class="help-block with-errors"
@@ -126,8 +127,7 @@
         <div class="dash-input-wrapper mb-30 col-sm-6">
           <label>What email should we use to send you your homes?</label>
           <input type="email" formControlName="Email" required placeholder="e.g. abc@mail.com" />
-          <div class="help-block with-errors"
-            *ngIf="submitted && form.get('Email').invalid && form.get('Email')?.errors?.['invalid'] ">
+          <div class="help-block with-errors" *ngIf="submitted && form.get('Email').invalid">
             This field is required.
           </div>
           <div class="help-block with-errors"

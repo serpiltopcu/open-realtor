@@ -28,7 +28,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   formattedBuyerPhone: string = '';
   formattedCoBuyerPhone: string = '';
   tooltipFields!: any[]  ;
-
+submitted = false;
   constructor(
     private fb: FormBuilder,
     public dialog: Dialog,
@@ -40,22 +40,22 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.date = moment([2021, 9, 4, 5, 6, 7]);
     this.offerForm = this.fb.group({
       step1: this.fb.group({
-        PropertyAddress: [''],
-        PropertyUsingType: [''],
+        PropertyAddress: ['', Validators.required],
+        PropertyUsingType: ['', Validators.required],
       }),
       step2: this.fb.group({
-        PurchasePrice: [''],
-        OfferExpirationDate: [''],
-        PayOptionType: [''],
-        DownPayment: ['']
+        PurchasePrice: ['', Validators.required],
+        OfferExpirationDate: ['', Validators.required],
+        PayOptionType: ['', Validators.required],
+        DownPayment: ['', Validators.required]
       }),
       step3: this.fb.group({
-        InitialDeposit: [''],
-        AdditionalDeposit: [''],
+        InitialDeposit: ['', Validators.required],
+        AdditionalDeposit: ['', Validators.required],
       }),
       step4: this.fb.group({
-        PSSignDate: [''],
-        ClosingDate: [''],
+        PSSignDate: ['', Validators.required],
+        ClosingDate: ['', Validators.required],
       }),
       step5: this.fb.group({
         PreApprovalDocuments: this.fb.array([]),
@@ -64,32 +64,32 @@ export class FormComponent implements OnInit, AfterViewInit {
       step6: this.fb.group({
         Contingency: this.fb.group({
           Inspection: this.fb.group({
-            IsSelect: [null],
+            IsSelect: [false, Validators.required],
             FromDate: [null],
             ToDate: [null],
             IsDefectAllowance: [false],
             DefectAllowance: [null]
           }),
           Mortgage: this.fb.group({
-            IsSelect: [null],
+            IsSelect: [false, Validators.required],
             FromDate: [null],
             ToDate: [null]
           }),
           Pest: this.fb.group({
-            IsSelect: [null],
+            IsSelect: [false, Validators.required],
             FromDate: [null],
             ToDate: [null]
           }),
           Radon: this.fb.group({
-            IsSelect: [null],
+            IsSelect: [false, Validators.required],
             FromDate: [null],
             ToDate: [null]
           }),
           LeadPaint: this.fb.group({
-            IsSelect: [null]
+            IsSelect: [false, Validators.required]
           }),
           OtherContingency: this.fb.group({
-            IsSelect: [false],
+            IsSelect: [false, Validators.required],
             Address: ['']
           })
         })
@@ -102,12 +102,12 @@ export class FormComponent implements OnInit, AfterViewInit {
         })
       }),
       step8: this.fb.group({
-        FirstName: [''],
-        LastName: [''],
-        Email: [''],
-        PhoneNumber: [''],
-        WillBuyWithSomeoneElse: [''],
-        Address: [''],
+        FirstName: ['', Validators.required],
+        LastName: ['', Validators.required],
+        Email: ['', [Validators.required, Validators.email]],
+        PhoneNumber: ['', Validators.required],
+        WillBuyWithSomeoneElse: [false, Validators.required],
+        Address: ['', Validators.required],
         CoBuyer: this.fb.group
           ({
             FirstName: [''],
@@ -365,6 +365,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   nextStep() {
+    this.submitted = true;
     // const check = this.check.isFormValid(
     //   this.offerForm,
     //   'Please fill all required fields.'
@@ -377,6 +378,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.currentStep++;
       }
     } else {
+      debugger
       //this.check.showError('Please fill all required fields.');
       console.log('Please fill all required fields.');
     }
