@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { FormGroup, FormControl, FormBuilder, Validators } from '@angular/forms';
 import { Dialog } from '@angular/cdk/dialog';
 import moment from 'moment';
@@ -17,6 +17,7 @@ declare const google: any;
 })
 export class FormComponent implements OnInit, AfterViewInit {
   public date = moment();
+  @ViewChild('picker') picker: any;
   selectedPayment: string | null = null;
   model: OfferRequestModel = {} as OfferRequestModel;
   selectedPreApprovalFileNames: string[] = [];
@@ -28,6 +29,11 @@ export class FormComponent implements OnInit, AfterViewInit {
   formattedBuyerPhone: string = '';
   formattedCoBuyerPhone: string = '';
   tooltipFields!: any[]  ;
+
+  dateControl = new FormControl(new Date()); // veya null
+minDate = new Date(2020, 0, 1);
+maxDate = new Date(2030, 11, 31);
+disabled = false;
 
   constructor(
     private fb: FormBuilder,
@@ -131,7 +137,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       return;
         }
   
-    this.formattedDownPayment = '%' + (isNaN(number) ? '' : number.toString());
+    this.formattedDownPayment = (isNaN(number) ? '' : number.toString())+'%';
   }
 
   getTooltipField(){

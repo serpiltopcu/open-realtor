@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormComponent } from './form.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormViewComponent } from './view/form-view.component';
-import { NgxMatDatetimePickerModule, NgxMatNativeDateModule, NgxMatTimepickerModule } from '@angular-material-components/datetime-picker';
+import { NgxMatDateAdapter, NgxMatDatetimePickerModule, NgxMatNativeDateModule, NgxMatTimepickerModule } from '@angular-material-components/datetime-picker';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -19,7 +19,11 @@ import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-f
 import { OverlayModule } from '@angular/cdk/overlay';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import {CustomTooltipModule} from '@open-realtor/shared/services/tooltip';
+import { CustomTooltipModule } from '@open-realtor/shared/services/tooltip';
+import { HttpClientModule } from '@angular/common/http';
+import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MatButtonModule } from '@angular/material/button';
 const routes: Routes = [
   {
     path: '',
@@ -30,9 +34,7 @@ const routes: Routes = [
 @NgModule({
   imports: [
     CommonModule,
-    ReactiveFormsModule ,
-    MatInputModule ,
-    MatFormFieldModule ,
+    ReactiveFormsModule,
     NgSelectModule,
     FormsModule,
     MatTooltipModule,
@@ -40,10 +42,18 @@ const routes: Routes = [
     DialogModule,
     CurrencyFormatModule,
     CustomTooltipModule,
+    HttpClientModule,
+     NgxMatDatetimePickerModule,
+    NgxMatTimepickerModule,
+    NgxMatNativeDateModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
     RouterModule.forChild(routes),
   ],
   providers: [
-    AlertService,
+    AlertService
   ],
   exports: [FormComponent, FormViewComponent],
   declarations: [FormComponent, FormViewComponent],

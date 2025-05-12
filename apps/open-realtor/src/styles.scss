@@ -1,4 +1,79 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$my-primary: mat.define-palette(mat.$indigo-palette);
+$my-accent: mat.define-palette(mat.$pink-palette);
+$my-warn: mat.define-palette(mat.$red-palette);
+
+$my-theme: mat.define-light-theme((
+  color: (
+    primary: $my-primary,
+    accent: $my-accent,
+    warn: $my-warn,
+  )
+));
+
+// Yalnızca datepicker ve takvim overlay'lerini ekle
+@include mat.datepicker-theme($my-theme);
+@include mat.form-field-theme($my-theme);
+@include mat.input-theme($my-theme);
+@include mat.core-theme($my-theme);
+@include mat.button-theme($my-theme); // datepicker açma butonu için
+@include mat.icon-button-theme($my-theme); // takvimdeki navigasyonlar için
+
+:root {
+  --datetime-primary-color: #{mat.get-color-from-palette($my-primary)};
+  --datetime-accent-color: #{mat.get-color-from-palette($my-accent)};
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+     background-color: white !important;
+         border: 1px solid #e5e5e5;
+    border-radius: 8px;
+}
+mat-form-field.mat-mdc-form-field{width: 100% !important}
+
+.mdc-line-ripple::before, .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before {
+    border-bottom-width: 0;
+    border-bottom: none;
+}
+
+ngx-mat-datetime-picker,
+ngx-mat-timepicker,
+ngx-mat-calendar,
+ngx-mat-datepicker-content {
+
+    .mat-datepicker-content-container, .mat-datepicker-content, .mat-datepicker-popup{
+    display: block;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, .2), 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12);
+    background-color: #fff;
+    color: rgba(0, 0, 0, .87);
+}
+
+
+  // Calendar highlight color (selected date)
+  .mat-calendar-body-selected {
+    background-color: mat.get-color-from-palette($my-primary);
+    color: white;
+  }
+.mat-calendar-body-cell-content{border:none}
+  // Today’s date outline
+  .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+    border-color: mat.get-color-from-palette($my-accent);
+  }
+
+  // Active cell (hover/focus)
+  .mat-calendar-body-active {
+    color: white;
+  }
+
+  // Icon buttons
+  .mat-icon-button {
+    color: mat.get-color-from-palette($my-primary);
+  }
+}
 
 .dropdown-menu-end {
     right: 0;
@@ -192,3 +267,6 @@
 
     }
 }
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
