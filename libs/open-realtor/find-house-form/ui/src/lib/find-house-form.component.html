@@ -1,9 +1,15 @@
 <div class="dashboard-body margin-0 pos-rel">
-  <form [formGroup]="priceForm" class="mt-50">
+  <div class="title-one mb-30 md-mb-20">
+    <h3>
+    Find Your
+      <span>House
+        <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" /></span>
+    </h3>
+  </div>
+  <form [formGroup]="priceForm">
 
-    <mat-horizontal-stepper [linear]="true" #stepper>
-
-      <mat-step [stepControl]="priceForm">
+    <mat-horizontal-stepper  headerPosition="bottom"  #stepper (selectionChange)="onStepChange($event)">
+      <mat-step #step1 [completed]="-1 < currentStep">
         <div class="mt-50">
           <h4>What price range have you been considering?</h4>
 
@@ -30,8 +36,11 @@
         </div>
       </mat-step>
 
-      <mat-step>
-        <div class="mt-50">
+      <mat-step [ngClass]="{
+    'completed-step': 0 < currentStep,
+    'active-step': 1 === currentStep
+  }">
+        <div class="mt-10">
           <h4>What kind of home are you looking for?</h4>
           <div class="row justify-content-center gx-xxl-5">
             <div class="col-lg-4 col-md-6 mt-30 ">
@@ -39,7 +48,7 @@
                 class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
                 [class.selected]="selectedOptions.includes(1)" (click)="toggleSelection(1)">
                 <img src="assets/images/icon/icon_15.svg" alt="" class="lazy-img icon">
-                <b class="mt-35 mb-20">Any</b>
+                <b class="mt-35">Any</b>
               </div>
             </div>
             <div class="col-lg-4 col-md-6 mt-30">
@@ -47,7 +56,7 @@
                 class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
                 [class.selected]="selectedOptions.includes(2)" (click)="toggleSelection(2)">
                 <img src="assets/images/icon/icon_16.svg" alt="" class="lazy-img icon">
-                <b class="mt-35 mb-20">Single Family</b>
+                <b class="mt-35">Single Family</b>
               </div>
             </div>
             <div class="col-lg-4 col-md-6 mt-30 ">
@@ -55,7 +64,7 @@
                 class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
                 (click)="toggleSelection(3)" [class.selected]="selectedOptions.includes(3)">
                 <img src="assets/images/icon/icon_17.svg" alt="" class="lazy-img icon">
-                <b class="mt-35 mb-20">Combo</b>
+                <b class="mt-35">Combo</b>
               </div>
             </div>
             <div class="col-lg-4 col-md-6 mt-30 ">
@@ -63,7 +72,7 @@
                 class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
                 [class.selected]="selectedOptions.includes(4)" (click)="toggleSelection(4)">
                 <img src="assets/images/icon/icon_18.svg" alt="" class="lazy-img icon">
-                <b class="mt-35 mb-20">Townhouse</b>
+                <b class="mt-35">Townhouse</b>
               </div>
             </div>
           </div>
@@ -75,8 +84,11 @@
         </div>
       </mat-step>
 
-      <mat-step>
-        <div class="mt-50">
+      <mat-step [ngClass]="{
+    'completed-step': 2 < currentStep,
+    'active-step': 3 === currentStep
+  }">
+        <div class="mt-10">
           <h4>What are you planning to buy your home?</h4>
           <div class="row justify-content-center gx-xxl-5 planning-part">
             <div class=" mt-30 ">
@@ -110,8 +122,11 @@
         </div>
       </mat-step>
 
-      <mat-step>
-        <div class="mt-50">
+      <mat-step [ngClass]="{
+    'completed-step': 3 < currentStep,
+    'active-step': 3 === currentStep
+  }">
+        <div class="mt-10">
           <h4>Where would you like to your dream home?</h4>
           <span>We are only operational in Massachusetts right now</span>
           <div class="row justify-content-center gx-xxl-5 planning-part">
@@ -127,8 +142,11 @@
         </div>
       </mat-step>
 
-      <mat-step>
-        <div class="mt-50">
+      <mat-step [ngClass]="{
+    'completed-step': 4 < currentStep,
+    'active-step': 4 === currentStep
+  }">
+        <div class="mt-10">
           <h4>How many bedrooms are bathrooms will you need?</h4>
           <div class="row justify-content-center gx-xxl-5 planning-part">
             <div class=" mt-30 ">
@@ -202,8 +220,11 @@
         </div>
       </mat-step>
 
-      <mat-step>
-        <div class="mt-50">
+      <mat-step [ngClass]="{
+    'completed-step': 5 < currentStep,
+    'active-step': 5 === currentStep
+  }">
+        <div class="mt-10">
           <h4>Select the amenities and features you need in a home</h4>
 
           <div class="row justify-content-center gx-xxl-5">

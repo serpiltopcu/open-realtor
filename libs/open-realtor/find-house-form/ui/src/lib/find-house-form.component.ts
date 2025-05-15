@@ -1,6 +1,8 @@
 import { Options } from '@angular-slider/ngx-slider';
-import { Component, OnInit } from '@angular/core';
+import { StepperSelectionEvent } from '@angular/cdk/stepper';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatStep } from '@angular/material/stepper';
 
 @Component({
   selector: 'app-find-house-form',
@@ -15,7 +17,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
   
   .mat-stepper-vertical, .mat-stepper-horizontal{
          background-color: white;
-    padding: 6%;
+    padding: 3%;
     border-radius: 9px;}
     
   ::ng-deep .mat-step-header .mat-step-icon {
@@ -23,16 +25,17 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
     color: #fff;
 }
 
- ::ng-deep .mat-step-header .mat-step-icon-state-edit
-Specificity: (0,2,0)
- {
+ ::ng-deep  .mat-step-icon-state-edit:not(.mat-step-icon-state-completed)  {
     background-color: #3474ba;
     color: #fff;
 }
 
     ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled){border-radius:0 ; border:none;  box-shadow: none;
- background-color: transparent !important; border-bottom: 1px solid;} ::ng-deep .ngx-slider .ngx-slider-selection {
-    background: black !important;}::ng-deep .ngx-slider .ngx-slider-pointer{background-color:black !important} .floating-button {
+ background-color: transparent !important; border-bottom: 1px solid;} 
+ ::ng-deep .ngx-slider .ngx-slider-selection {
+    background: black !important;}
+    ::ng-deep .ngx-slider .ngx-slider-pointer{background-color:black !important} 
+    .floating-button {
   position: absolute;
   bottom: 20px;
   right: 20px;
@@ -76,10 +79,43 @@ padding:10px 20px 10px 20px;
 background: #fff;
     border: 1px solid #e1e1e1;
     border-radius: 30px;     margin-left: 1%;
-    min-width: 10%;} .ml-1{margin-left:.25rem !important;}`]
+    min-width: 10%;} .ml-1{margin-left:.25rem !important;}
+    
+::ng-deep .mat-step-header {
+  flex: 1;
+  justify-content: center;
+  padding-top: 16px;
+    border-radius: 4px;
+    border-top: 8px solid #ccc;
+    margin-right: 1%;
+        margin-top: 3%;
+        padding:0px !important;
+}
+
+::ng-deep .mat-step-header.completed-step , ::ng-deep .mat-step-header.active-step{
+  border-top: 8px solid #000; /* Siyah kalın çizgi */
+}
+
+
+::ng-deep .mat-step-label {
+  font-size: 14px;
+  font-weight: 500;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 0 8px;
+}
+
+::ng-deep .mat-step-icon {
+  display: none !important;
+}
+  
+   ::ng-deep .mat-stepper-horizontal-line{display:none !important}`]
 })
 export class FindHouseFormComponent {
-
+  currentStep = 0;
   minValue = 100000;
   maxValue = 2600000;
   priceForm: FormGroup;
@@ -89,6 +125,8 @@ export class FindHouseFormComponent {
     step: 1000,
     translate: (value: number): string => `$${value.toLocaleString()}`
   };
+  selectedOptions: number[] = [];
+  @ViewChild('step1') step1!: MatStep;
 
   constructor(private fb: FormBuilder) {
     this.priceForm = this.fb.group({
@@ -102,21 +140,26 @@ export class FindHouseFormComponent {
       this.maxValue = Number(val.maxPrice.replace(/[^0-9]/g, ''));
     });
   }
-selectedOptions: number[] = [];
 
-toggleSelection(option: number): void {
-  const index = this.selectedOptions.indexOf(option);
-  if (index > -1) {
-    this.selectedOptions.splice(index, 1); // varsa çıkar
-  } else {
-    this.selectedOptions.push(option); // yoksa ekle
+  onStepChange(event: StepperSelectionEvent) {
+    console.log(event.selectedIndex);
+    this.currentStep = event.selectedIndex;
+    this.step1.completed = true;
+    this.step1.editable = false;
   }
-}
+  toggleSelection(option: number): void {
+    const index = this.selectedOptions.indexOf(option);
+    if (index > -1) {
+      this.selectedOptions.splice(index, 1); // varsa çıkar
+    } else {
+      this.selectedOptions.push(option); // yoksa ekle
+    }
+  }
 
-  convertFormatToString(input:string){
-      const numericValue = input.replace(/[^0-9]/g, '');
+  convertFormatToString(input: string) {
+    const numericValue = input.replace(/[^0-9]/g, '');
 
-   return `$${numericValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+    return `$${numericValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
   }
   onSliderChange(): void {
     this.priceForm.patchValue({
