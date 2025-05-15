@@ -1,47 +1,127 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ReactiveFormsModule, FormGroup, FormControl, FormBuilder, Validators } from '@angular/forms';
-import { Dialog } from '@angular/cdk/dialog';
-import { CheckService } from '@open-realtor/shared/utils/check';
-
-declare const google: any;
+import { Options } from '@angular-slider/ngx-slider';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-find-house-form',
   templateUrl: './find-house-form.component.html',
-  // styles: [ `input.ng-invalid {
-  //   border: 1px solid red !important;
-  // } `],
+  styles: [`.input-seperator{padding:3%}.price-inputs {
+  display: flex;
+  gap: 16px;
+
+  mat-form-field {
+    flex: 1;
+  } }  
+  
+  .mat-stepper-vertical, .mat-stepper-horizontal{
+         background-color: white;
+    padding: 6%;
+    border-radius: 9px;}
+    
+  ::ng-deep .mat-step-header .mat-step-icon {
+    background-color: rgba(0, 0, 0, .38);
+    color: #fff;
+}
+
+ ::ng-deep .mat-step-header .mat-step-icon-state-edit
+Specificity: (0,2,0)
+ {
+    background-color: #3474ba;
+    color: #fff;
+}
+
+    ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled){border-radius:0 ; border:none;  box-shadow: none;
+ background-color: transparent !important; border-bottom: 1px solid;} ::ng-deep .ngx-slider .ngx-slider-selection {
+    background: black !important;}::ng-deep .ngx-slider .ngx-slider-pointer{background-color:black !important} .floating-button {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 24px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+} .pos-rel{position:relative} .card-style-five>img{width:50px} .button-group {
+ display: flex; justify-content: space-between;
+}
+.next-button {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+} 
+.option-box {
+  padding: 20px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  min-width: 120px;
+  text-align: center;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.option-box:hover, .card-style-four:hover {
+  border-color: black;
+}
+
+.option-box.selected, .card-style-four.selected {
+  border-color: black;
+  background-color: rgba(0, 0, 0, 0.14);
+}
+  
+.card-style-four{
+padding:10px 20px 10px 20px;
+background: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 30px;     margin-left: 1%;
+    min-width: 10%;} .ml-1{margin-left:.25rem !important;}`]
 })
-export class FindHouseFormComponent  {
-  findHouseForm!: FormGroup;
+export class FindHouseFormComponent {
 
-  constructor(
-    private fb: FormBuilder) {
+  minValue = 100000;
+  maxValue = 2600000;
+  priceForm: FormGroup;
+  sliderOptions: Options = {
+    floor: 100000,
+    ceil: 10000000,
+    step: 1000,
+    translate: (value: number): string => `$${value.toLocaleString()}`
+  };
+
+  constructor(private fb: FormBuilder) {
+    this.priceForm = this.fb.group({
+      minPrice: [this.convertFormatToString('100000')],
+      maxPrice: [this.convertFormatToString('2600000')],
+    });
+
+    // Slider'dan inputlara senkronizasyon
+    this.priceForm.valueChanges.subscribe(val => {
+      this.minValue = Number(val.minPrice.replace(/[^0-9]/g, ''));
+      this.maxValue = Number(val.maxPrice.replace(/[^0-9]/g, ''));
+    });
   }
+selectedOptions: number[] = [];
 
-  ngOnInit(): void {
-    this.findHouseForm = this.fb.group({
-      MinimumPurchasePrice: [''],
-      MaximumPurchasePrice: [''],
-      Type: this.fb.array([]),
-      WantToLiveIn: [''],
-      BuyingTimeframe: [''],
-      Bedrooms: [''],
-      MustHaves: ['', [Validators.required, Validators.minLength(10)]],
-      NiceToHaves: [''],
-      FullName: [''],
-      Email: ['', [Validators.required, Validators.email]],
-      ReferralSource: [''],
-      })
-    }
+toggleSelection(option: number): void {
+  const index = this.selectedOptions.indexOf(option);
+  if (index > -1) {
+    this.selectedOptions.splice(index, 1); // varsa çıkar
+  } else {
+    this.selectedOptions.push(option); // yoksa ekle
+  }
+}
 
+  convertFormatToString(input:string){
+      const numericValue = input.replace(/[^0-9]/g, '');
 
-    save() {
-      if (this.findHouseForm.valid) {
-        console.log(this.findHouseForm.value);
-        // Perform save operation here
-      } else {
-        console.log('Form is invalid');
-      }
-    }
+   return `$${numericValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+  }
+  onSliderChange(): void {
+    this.priceForm.patchValue({
+      minPrice: this.convertFormatToString(this.minValue.toString()),
+      maxPrice: this.convertFormatToString(this.maxValue.toString())
+    }, { emitEvent: false });
+  }
 }

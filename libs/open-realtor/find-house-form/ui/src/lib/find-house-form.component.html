@@ -1,125 +1,277 @@
-<div class="dashboard-body margin-0">
-  <div class="title-one mb-30 md-mb-20">
-    <h3>
-      Find
-      <span>Your Home
-        <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" />
-      </span>
-    </h3>
-  </div>
+<div class="dashboard-body margin-0 pos-rel">
+  <form [formGroup]="priceForm" class="mt-50">
 
-  <form [formGroup]="findHouseForm" class="dashboard-form">
-    <div class="bg-white card-box border-20 mt-40">
+    <mat-horizontal-stepper [linear]="true" #stepper>
 
-      <div class="row dash-input-wrapper">
-        <label class="dash-title-three">What is the price range to purchase home?</label>
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
-          <label>Min</label>
-          <input type="text" appCurrencyFormat formControlName="MinimumPurchasePrice" placeholder="$" />
-        </div>
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
-          <label>Max</label>
-          <input type="text" appCurrencyFormat formControlName="MaximumPurchasePrice" placeholder="$" />
-        </div>
-      </div>
+      <mat-step [stepControl]="priceForm">
+        <div class="mt-50">
+          <h4>What price range have you been considering?</h4>
 
-      <div class="dash-input-wrapper mb-30">
-        <label>What type of home are you looking for?</label>
-        <ul class="style-none d-flex flex-wrap justify-content-between filter-input">
-          <li>
-            <input type="checkbox" formControllerName="Type" id="SingleHome" value="Single" />
-            <label for="SingleHome">Single</label>
-          </li>
-          <li>
-            <input type="checkbox" formControllerName="Type" id="MultiHome" value="Multi" />
-            <label for="MultiHome">Multi</label>
-          </li>
-          <li>
-            <input type="checkbox" formControllerName="Type" id="ComboHome" value="Combo" />
-            <label for="ComboHome">Combo</label>
-          </li>
-        </ul>
-      </div>
-
-      <div class="dash-input-wrapper">
-        <div class="row">
-          <div class="col-sm-6">
-            <label>How soon are you looking to buy?</label>
-            <select class="nice-select w-100" formControlName="BuyingTimeframe">
-              <option value="asap">ASAP</option>
-              <option value="1-3">1-3 months</option>
-              <option value="3-6">3-6 months</option>
-              <option value="6-12">6-12 months</option>
-            </select>
+          <!-- RANGE SLIDER -->
+          <div class="mt-50">
+            <ngx-slider [(value)]="minValue" [(highValue)]="maxValue" [options]="sliderOptions"
+              (userChangeEnd)="onSliderChange()">
+            </ngx-slider>
           </div>
-          <div class="col-sm-6">
-            <div class="dash-input-wrapper mb-30" addRequiredStar>
-              <label>What Massachusetts city do you want to live in?</label>
-              <input type="text" formControlName="WantToLiveIn" placeholder="e.g. Boston, Somerville" />
+          <!-- INPUTLAR -->
+          <div class="price-inputs mt-50">
+            <mat-form-field>
+              <input matInput type="text" appCurrencyFormat formControlName="minPrice" placeholder="Min Price">
+            </mat-form-field>
+            <b class="input-seperator">-</b>
+            <mat-form-field>
+              <input matInput type="text" appCurrencyFormat formControlName="maxPrice" placeholder="Max Price">
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="mt-50 button-group ">
+          <button mat-button disabled color="primary" matStepperPrevious>Previous</button>
+          <button mat-raised-button color="primary" matStepperNext>Next</button>
+        </div>
+      </mat-step>
+
+      <mat-step>
+        <div class="mt-50">
+          <h4>What kind of home are you looking for?</h4>
+          <div class="row justify-content-center gx-xxl-5">
+            <div class="col-lg-4 col-md-6 mt-30 ">
+              <div
+                class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
+                [class.selected]="selectedOptions.includes(1)" (click)="toggleSelection(1)">
+                <img src="assets/images/icon/icon_15.svg" alt="" class="lazy-img icon">
+                <b class="mt-35 mb-20">Any</b>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mt-30">
+              <div
+                class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
+                [class.selected]="selectedOptions.includes(2)" (click)="toggleSelection(2)">
+                <img src="assets/images/icon/icon_16.svg" alt="" class="lazy-img icon">
+                <b class="mt-35 mb-20">Single Family</b>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mt-30 ">
+              <div
+                class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
+                (click)="toggleSelection(3)" [class.selected]="selectedOptions.includes(3)">
+                <img src="assets/images/icon/icon_17.svg" alt="" class="lazy-img icon">
+                <b class="mt-35 mb-20">Combo</b>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mt-30 ">
+              <div
+                class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
+                [class.selected]="selectedOptions.includes(4)" (click)="toggleSelection(4)">
+                <img src="assets/images/icon/icon_18.svg" alt="" class="lazy-img icon">
+                <b class="mt-35 mb-20">Townhouse</b>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="dash-input-wrapper mb-30">
-        <div class="row">
-          <div class="col-sm-6">
-            <label>How many bedrooms do you need?</label>
-            <select class="nice-select w-100" formControlName="Bedrooms">
-              <option value="studio">Studio</option>
-              <option value="1">1+</option>
-              <option value="2">2+</option>
-              <option value="3">3+</option>
-              <option value="4">4+</option>
-              <option value="5">5+</option>
-            </select>
+        <div class="mt-50 button-group ">
+          <button mat-button color="primary" matStepperPrevious>Previous</button>
+          <button mat-raised-button color="primary" matStepperNext>Next</button>
+        </div>
+      </mat-step>
+
+      <mat-step>
+        <div class="mt-50">
+          <h4>What are you planning to buy your home?</h4>
+          <div class="row justify-content-center gx-xxl-5 planning-part">
+            <div class=" mt-30 ">
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(10)" (click)="toggleSelection(10)">
+                <b>I'm just exploring</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(11)" (click)="toggleSelection(11)">
+                <b>Within a month</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                (click)="toggleSelection(12)" [class.selected]="selectedOptions.includes(12)">
+                <b>1-3 months</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(13)" (click)="toggleSelection(13)">
+                <b>3-6 months</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(13)" (click)="toggleSelection(13)">
+                <b>6-12 months</b>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="dash-input-wrapper mb-30 row">
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
-          <label>Tell us about your must-haves for your home and ideal location</label>
-          <textarea rows="3" formControlName="MustHaves"
-            placeholder="e.g. Layout, outdoor space, natural lighting."></textarea>
+        <div class="mt-50 button-group ">
+          <button mat-button color="primary" matStepperPrevious>Previous</button>
+          <button mat-raised-button color="primary" matStepperNext>Next</button>
         </div>
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
-          <label>Share your nice-to-haves—features you'd love</label>
-          <textarea rows="3" formControlName="NiceToHaves"
-            placeholder="e.g. natural light, open spaces, big windows."></textarea>
-        </div>
-      </div>
+      </mat-step>
 
-      <div class="dash-input-wrapper mb-30 row">
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
-          <label>What is your name?</label>
-          <input type="text" formControlName="FullName" placeholder="Your Full Name" />
-        </div>
-        <div class="dash-input-wrapper mb-30 col-sm-6" addRequiredStar>
-          <label>What email should we use to send you your homes?</label>
-          <input type="email" formControlName="Email" placeholder="e.g. abcq@mail.com" />
-        </div>
-      </div>
-
-      <div class="dash-input-wrapper mb-30">
-        <div class="row">
-          <div class="col-sm-6">
-            <label>How did you hear about us?</label>
-            <select class="nice-select w-100" formControlName="ReferralSource">
-              <option value="social">Social Media (Instagram, Facebook, etc.)</option>
-              <option value="friend">Friend / Family Recommendation</option>
-              <option value="ads">Online Advertisement (Google Ads, Facebook Ads, etc.)</option>
-              <option value="other">Other</option>
-            </select>
+      <mat-step>
+        <div class="mt-50">
+          <h4>Where would you like to your dream home?</h4>
+          <span>We are only operational in Massachusetts right now</span>
+          <div class="row justify-content-center gx-xxl-5 planning-part">
+            <div class="dash-input-wrapper mt-30 ">
+              <input type="text" class="address-autocomplete" placeholder="e.g. 16 River Road, Newton, MA 01778" />
+            </div>
           </div>
         </div>
-      </div>
 
-    </div>
-    <div class="form-navigation button-group align-items-center mt-30">
-      <button type="button" (click)="save()" class="dash-btn-two tran3s me-3">
-        Save
-      </button>
-    </div>
+        <div class="mt-50 button-group ">
+          <button mat-button color="primary" matStepperPrevious>Previous</button>
+          <button mat-raised-button color="primary" matStepperNext>Next</button>
+        </div>
+      </mat-step>
+
+      <mat-step>
+        <div class="mt-50">
+          <h4>How many bedrooms are bathrooms will you need?</h4>
+          <div class="row justify-content-center gx-xxl-5 planning-part">
+            <div class=" mt-30 ">
+              <p>Bedrooms</p>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(10)" (click)="toggleSelection(10)">
+                <b>Any</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(11)" (click)="toggleSelection(11)">
+                <b>1+</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                (click)="toggleSelection(12)" [class.selected]="selectedOptions.includes(12)">
+                <b>2+</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(13)" (click)="toggleSelection(13)">
+                <b>3+</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(14)" (click)="toggleSelection(14)">
+                <b>4+</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(15)" (click)="toggleSelection(15)">
+                <b>5+</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(16)" (click)="toggleSelection(16)">
+                <b>6+</b>
+              </div>
+            </div>
+            <div class=" mt-30 ">
+              <p>Bathrooms</p>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(10)" (click)="toggleSelection(10)">
+                <b>Any</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(11)" (click)="toggleSelection(11)">
+                <b>1+</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                (click)="toggleSelection(12)" [class.selected]="selectedOptions.includes(12)">
+                <b>2+</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(13)" (click)="toggleSelection(13)">
+                <b>3+</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(14)" (click)="toggleSelection(14)">
+                <b>4+</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(15)" (click)="toggleSelection(15)">
+                <b>5+</b>
+              </div>
+              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
+                [class.selected]="selectedOptions.includes(16)" (click)="toggleSelection(16)">
+                <b>6+</b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-50 button-group ">
+          <button mat-button color="primary" matStepperPrevious>Previous</button>
+          <button mat-raised-button color="primary" matStepperNext>Next</button>
+        </div>
+      </mat-step>
+
+      <mat-step>
+        <div class="mt-50">
+          <h4>Select the amenities and features you need in a home</h4>
+
+          <div class="row justify-content-center gx-xxl-5">
+            <div class="mt-30">
+              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
+                (click)="toggleSelection(10)">
+                <i class="fa fa-garage pt-1"></i>
+                <b class="ml-1">Garage</b>
+              </div>
+              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
+                (click)="toggleSelection(10)">
+                <i class="fa fa-person-swimming  pt-1"></i>
+                <b class="ml-1">Pool</b>
+              </div>
+              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
+                (click)="toggleSelection(10)">
+                <i class="fa fa-built  pt-1"></i>
+                <b class="ml-1">Recently Built</b>
+              </div>
+              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
+                (click)="toggleSelection(10)">
+                <i class="fa fa-porch  pt-1"></i>
+                <b class="ml-1">Patio/Porch</b>
+              </div>
+              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
+                (click)="toggleSelection(10)">
+                <i class="fa fa-porch  pt-1"></i>
+                <b class="ml-1">Fenced Yard</b>
+              </div>
+              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
+                (click)="toggleSelection(10)">
+                <i class="fa fa-porch  pt-1"></i>
+                <b class="ml-1">Single Story</b>
+              </div>
+              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
+                (click)="toggleSelection(10)">
+                <i class="fa fa-porch  pt-1"></i>
+                <b class="ml-1">Hardwood Flowers</b>
+              </div>
+              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
+                (click)="toggleSelection(10)">
+                <i class="fa fa-porch pt-1"></i>
+                <b class="ml-1">Stone Countertops</b>
+              </div>
+              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
+                (click)="toggleSelection(10)">
+                <i class="fa fa-porch pt-1"></i>
+                <b class="ml-1">Waterfront</b>
+              </div>
+              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
+                (click)="toggleSelection(10)">
+                <i class="fa fa-porch pt-1"></i>
+                <b class="ml-1">No HOA</b>
+              </div>
+              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
+                (click)="toggleSelection(10)">
+                <i class="fa fa-porch pt-1"></i>
+                <b class="ml-1">Gated Community</b>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-50 button-group ">
+          <button mat-button color="primary" matStepperPrevious>Previous</button>
+          <button mat-raised-button color="primary" matStepperNext>Next</button>
+        </div>
+      </mat-step>
+
+    </mat-horizontal-stepper>
   </form>
 </div>
