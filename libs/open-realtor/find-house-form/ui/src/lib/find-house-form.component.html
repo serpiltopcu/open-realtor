@@ -1,298 +1,361 @@
 <div class="dashboard-body margin-0 pos-rel">
   <div class="title-one mb-30 md-mb-20">
     <h3>
-    Find Your
+      Find Your
       <span>House
         <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" /></span>
     </h3>
   </div>
-  <form [formGroup]="priceForm">
+  <div class="progress-bar-container mt-40 mb-100">
+    <div class="progress-bar" [style.width.%]="progress"></div>
+    <div>
+      <label class="step-label left">
+        <small>{{ progress | number : '1.0-0' }}% Completed</small>
+      </label>
+      <label class="step-label right">
+        <small> {{ currentStep }} / {{ totalSteps }}</small>
+      </label>
+    </div>
+  </div>
 
-    <mat-horizontal-stepper  headerPosition="bottom"  #stepper (selectionChange)="onStepChange($event)">
-      <mat-step #step1 [completed]="-1 < currentStep">
-        <div class="mt-50">
-          <h4>What price range have you been considering?</h4>
+  <form [formGroup]="form" class="dashboard-form">
 
-          <!-- RANGE SLIDER -->
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 1 || currentStep === 10"
+      formGroupName="step1">
+      <div class="row">
+        <div class="d-none d-md-block col-md-6 listing-card-seven">
+          <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
+            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <h4 class="dash-title-three">What price range have you been considering?</h4>
           <div class="mt-50">
             <ngx-slider [(value)]="minValue" [(highValue)]="maxValue" [options]="sliderOptions"
               (userChangeEnd)="onSliderChange()">
             </ngx-slider>
           </div>
-          <!-- INPUTLAR -->
-          <div class="price-inputs mt-50">
-            <mat-form-field>
-              <input matInput type="text" appCurrencyFormat formControlName="minPrice" placeholder="Min Price">
-            </mat-form-field>
-            <b class="input-seperator">-</b>
-            <mat-form-field>
-              <input matInput type="text" appCurrencyFormat formControlName="maxPrice" placeholder="Max Price">
-            </mat-form-field>
+
+          <div class="row mt-50">
+            <div class="col-sm-5">
+              <div class="dash-input-wrapper mb-30">
+                <label>Min Price</label>
+                <input type="text" appCurrencyFormat formControlName="minPrice" placeholder="Min Price">
+              </div>
+            </div>
+            <div class="col-sm-2 text-center">
+              <label></label>
+              <p class="input-seperator">-</p>
+            </div>
+            <div class="col-sm-5">
+              <div class="dash-input-wrapper mb-30">
+                <label>Max Price</label>
+                <input type="text" appCurrencyFormat formControlName="maxPrice" placeholder="Max Price">
+              </div>
+            </div>
           </div>
         </div>
-        <div class="mt-50 button-group ">
-          <button mat-button disabled color="primary" matStepperPrevious>Previous</button>
-          <button mat-raised-button color="primary" matStepperNext>Next</button>
-        </div>
-      </mat-step>
+      </div>
+    </div>
 
-      <mat-step [ngClass]="{
-    'completed-step': 0 < currentStep,
-    'active-step': 1 === currentStep
-  }">
-        <div class="mt-10">
-          <h4>What kind of home are you looking for?</h4>
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 2 || currentStep === 10"
+      formGroupName="step2">
+
+      <div class="row">
+        <div class="d-none d-md-block col-md-6 listing-card-seven">
+          <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
+            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <h4 class="dash-title-three">What kind of home are you looking for?</h4>
+
           <div class="row justify-content-center gx-xxl-5">
-            <div class="col-lg-4 col-md-6 mt-30 ">
+            <div class="col-sm-4 col-xs-6 mt-30 ">
               <div
                 class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
-                [class.selected]="selectedOptions.includes(1)" (click)="toggleSelection(1)">
+                [class.selected]="form.get('step2.HomeTypes').value.includes('any')"
+                (click)="toggleMultiSelect('any', 'step2.HomeTypes')">
                 <img src="assets/images/icon/icon_15.svg" alt="" class="lazy-img icon">
-                <b class="mt-35">Any</b>
+                <label class="mt-20">Any</label>
               </div>
             </div>
-            <div class="col-lg-4 col-md-6 mt-30">
+            <div class="col-sm-4 col-xs-6 mt-30">
               <div
                 class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
-                [class.selected]="selectedOptions.includes(2)" (click)="toggleSelection(2)">
+                [class.selected]="form.get('step2.HomeTypes').value.includes('single')"
+                (click)="toggleMultiSelect('single', 'step2.HomeTypes')">
                 <img src="assets/images/icon/icon_16.svg" alt="" class="lazy-img icon">
-                <b class="mt-35">Single Family</b>
+                <label class="mt-20">Single Family</label>
               </div>
             </div>
-            <div class="col-lg-4 col-md-6 mt-30 ">
+            <div class="col-sm-4 col-s-6 mt-30 ">
               <div
                 class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
-                (click)="toggleSelection(3)" [class.selected]="selectedOptions.includes(3)">
+                [class.selected]="form.get('step2.HomeTypes').value.includes('combo')"
+                (click)="toggleMultiSelect('combo', 'step2.HomeTypes')">
                 <img src="assets/images/icon/icon_17.svg" alt="" class="lazy-img icon">
-                <b class="mt-35">Combo</b>
+                <label class="mt-20">Combo</label>
               </div>
             </div>
-            <div class="col-lg-4 col-md-6 mt-30 ">
+            <div class="col-sm-4 col-xs-6 mt-30 ">
               <div
                 class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
-                [class.selected]="selectedOptions.includes(4)" (click)="toggleSelection(4)">
+                [class.selected]="form.get('step2.HomeTypes').value.includes('town')"
+                (click)="toggleMultiSelect('town', 'step2.HomeTypes')">
                 <img src="assets/images/icon/icon_18.svg" alt="" class="lazy-img icon">
-                <b class="mt-35">Townhouse</b>
+                <label class="mt-20">Townhouse</label>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </div>
 
-        <div class="mt-50 button-group ">
-          <button mat-button color="primary" matStepperPrevious>Previous</button>
-          <button mat-raised-button color="primary" matStepperNext>Next</button>
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 3 || currentStep === 10"
+      formGroupName="step3">
+      <div class="row">
+        <div class="d-none d-md-block col-md-6 listing-card-seven">
+          <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
+            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+          </div>
         </div>
-      </mat-step>
-
-      <mat-step [ngClass]="{
-    'completed-step': 2 < currentStep,
-    'active-step': 3 === currentStep
-  }">
-        <div class="mt-10">
-          <h4>What are you planning to buy your home?</h4>
+        <div class="col-12 col-md-6">
+          <h4 class="dash-title-three">What are you planning to buy your home?</h4>
           <div class="row justify-content-center gx-xxl-5 planning-part">
             <div class=" mt-30 ">
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(10)" (click)="toggleSelection(10)">
-                <b>I'm just exploring</b>
+                [class.selected]="form.get('step3.BuyingTimeframe').value === 'exploring'"
+                (click)="form.get('step3.BuyingTimeframe').setValue('exploring')">
+                <label>I'm just exploring</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(11)" (click)="toggleSelection(11)">
-                <b>Within a month</b>
+                [class.selected]="form.get('step3.BuyingTimeframe').value === 'within'"
+                (click)="form.get('step3.BuyingTimeframe').setValue('within')">
+                <label>Within a month</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                (click)="toggleSelection(12)" [class.selected]="selectedOptions.includes(12)">
-                <b>1-3 months</b>
+                [class.selected]="form.get('step3.BuyingTimeframe').value === 'from1to3months'"
+                (click)="form.get('step3.BuyingTimeframe').setValue('from1to3months')">
+                <label>1-3 months</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(13)" (click)="toggleSelection(13)">
-                <b>3-6 months</b>
+                [class.selected]="form.get('step3.BuyingTimeframe').value === 'from3to6months'"
+                (click)="form.get('step3.BuyingTimeframe').setValue('from3to6months')">
+                <label>3-6 months</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(13)" (click)="toggleSelection(13)">
-                <b>6-12 months</b>
+                [class.selected]="form.get('step3.BuyingTimeframe').value === 'from6to12months'"
+                (click)="form.get('step3.BuyingTimeframe').setValue('from6to12months')">
+                <label>6-12 months</label>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="mt-50 button-group ">
-          <button mat-button color="primary" matStepperPrevious>Previous</button>
-          <button mat-raised-button color="primary" matStepperNext>Next</button>
+      </div>
+    </div>
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 4 || currentStep === 10"
+      formGroupName="step4">
+      <div class="row">
+        <div class="d-none d-md-block col-md-6 listing-card-seven">
+          <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
+            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+          </div>
         </div>
-      </mat-step>
-
-      <mat-step [ngClass]="{
-    'completed-step': 3 < currentStep,
-    'active-step': 3 === currentStep
-  }">
-        <div class="mt-10">
-          <h4>Where would you like to your dream home?</h4>
+        <div class="col-12 col-md-6">
+          <h4 class="dash-title-three">Tell us about your must-haves for your home and ideal location</h4>
           <span>We are only operational in Massachusetts right now</span>
           <div class="row justify-content-center gx-xxl-5 planning-part">
             <div class="dash-input-wrapper mt-30 ">
-              <input type="text" class="address-autocomplete" placeholder="e.g. 16 River Road, Newton, MA 01778" />
+              <textarea rows="4" formControlName="WantToLiveIn" placeholder="e.g. Boston, Somerville"></textarea>
             </div>
           </div>
         </div>
-
-        <div class="mt-50 button-group ">
-          <button mat-button color="primary" matStepperPrevious>Previous</button>
-          <button mat-raised-button color="primary" matStepperNext>Next</button>
+      </div>
+    </div>
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 5 || currentStep === 10"
+      formGroupName="step5">
+      <div class="row">
+        <div class="d-none d-md-block col-md-6 listing-card-seven">
+          <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
+            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+          </div>
         </div>
-      </mat-step>
-
-      <mat-step [ngClass]="{
-    'completed-step': 4 < currentStep,
-    'active-step': 4 === currentStep
-  }">
-        <div class="mt-10">
-          <h4>How many bedrooms are bathrooms will you need?</h4>
+        <div class="col-12 col-md-6">
+          <h4 class="dash-title-three">How many bedrooms are bathrooms will you need?</h4>
           <div class="row justify-content-center gx-xxl-5 planning-part">
             <div class=" mt-30 ">
               <p>Bedrooms</p>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(10)" (click)="toggleSelection(10)">
-                <b>Any</b>
+                [class.selected]="form.get('step5.Bedrooms').value === 'any'"
+                (click)="form.get('step5.Bedrooms').setValue('any')">
+                <label>Any</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(11)" (click)="toggleSelection(11)">
-                <b>1+</b>
+                [class.selected]="form.get('step5.Bedrooms').value === '1'"
+                (click)="form.get('step5.Bedrooms').setValue('1')">
+                <label>1+</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                (click)="toggleSelection(12)" [class.selected]="selectedOptions.includes(12)">
-                <b>2+</b>
+                [class.selected]="form.get('step5.Bedrooms').value === '2'"
+                (click)="form.get('step5.Bedrooms').setValue('2')">
+                <label>2+</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(13)" (click)="toggleSelection(13)">
-                <b>3+</b>
+                [class.selected]="form.get('step5.Bedrooms').value === '3'"
+                (click)="form.get('step5.Bedrooms').setValue('3')">
+                <label>3+</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(14)" (click)="toggleSelection(14)">
-                <b>4+</b>
+                [class.selected]="form.get('step5.Bedrooms').value === '4'"
+                (click)="form.get('step5.Bedrooms').setValue('4')">
+                <label>4+</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(15)" (click)="toggleSelection(15)">
-                <b>5+</b>
+                [class.selected]="form.get('step5.Bedrooms').value === '5'"
+                (click)="form.get('step5.Bedrooms').setValue('5')">
+                <label>5+</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(16)" (click)="toggleSelection(16)">
-                <b>6+</b>
+                [class.selected]="form.get('step5.Bedrooms').value === '6'"
+                (click)="form.get('step5.Bedrooms').setValue('6')">
+                <label>6+</label>
               </div>
             </div>
             <div class=" mt-30 ">
               <p>Bathrooms</p>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(10)" (click)="toggleSelection(10)">
-                <b>Any</b>
+                [class.selected]="form.get('step5.Bathrooms').value === 'any'"
+                (click)="form.get('step5.Bathrooms').setValue('any')">
+                <label>Any</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(11)" (click)="toggleSelection(11)">
-                <b>1+</b>
+                [class.selected]="form.get('step5.Bathrooms').value === '1'"
+                (click)="form.get('step5.Bathrooms').setValue('1')">
+                <label>1+</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                (click)="toggleSelection(12)" [class.selected]="selectedOptions.includes(12)">
-                <b>2+</b>
+                [class.selected]="form.get('step5.Bathrooms').value === '2'"
+                (click)="form.get('step5.Bathrooms').setValue('2')">
+                <label>2+</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(13)" (click)="toggleSelection(13)">
-                <b>3+</b>
+                [class.selected]="form.get('step5.Bathrooms').value === '3'"
+                (click)="form.get('step5.Bathrooms').setValue('3')">
+                <label>3+</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(14)" (click)="toggleSelection(14)">
-                <b>4+</b>
+                [class.selected]="form.get('step5.Bathrooms').value === '4'"
+                (click)="form.get('step5.Bathrooms').setValue('4')">
+                <label>4+</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(15)" (click)="toggleSelection(15)">
-                <b>5+</b>
+                [class.selected]="form.get('step5.Bathrooms').value === '5'"
+                (click)="form.get('step5.Bathrooms').setValue('5')">
+                <label>5+</label>
               </div>
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="selectedOptions.includes(16)" (click)="toggleSelection(16)">
-                <b>6+</b>
+                [class.selected]="form.get('step5.Bathrooms').value === '6'"
+                (click)="form.get('step5.Bathrooms').setValue('6')">
+                <label>6+</label>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="mt-50 button-group ">
-          <button mat-button color="primary" matStepperPrevious>Previous</button>
-          <button mat-raised-button color="primary" matStepperNext>Next</button>
+      </div>
+    </div>
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 6 || currentStep === 10"
+      formGroupName="step6">
+      <div class="row">
+        <div class="d-none d-md-block col-md-6 listing-card-seven">
+          <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
+            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+          </div>
         </div>
-      </mat-step>
-
-      <mat-step [ngClass]="{
-    'completed-step': 5 < currentStep,
-    'active-step': 5 === currentStep
-  }">
-        <div class="mt-10">
-          <h4>Select the amenities and features you need in a home</h4>
+        <div class="col-12 col-md-6">
+          <h4 class="dash-title-three">Select the amenities and features you need in a home, and let us know the
+            <u>must-to-haves</u> you'd love.
+          </h4>
 
           <div class="row justify-content-center gx-xxl-5">
             <div class="mt-30">
-              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
-                (click)="toggleSelection(10)">
-                <i class="fa fa-garage pt-1"></i>
-                <b class="ml-1">Garage</b>
-              </div>
-              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
-                (click)="toggleSelection(10)">
-                <i class="fa fa-person-swimming  pt-1"></i>
-                <b class="ml-1">Pool</b>
-              </div>
-              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
-                (click)="toggleSelection(10)">
-                <i class="fa fa-built  pt-1"></i>
-                <b class="ml-1">Recently Built</b>
-              </div>
-              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
-                (click)="toggleSelection(10)">
-                <i class="fa fa-porch  pt-1"></i>
-                <b class="ml-1">Patio/Porch</b>
-              </div>
-              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
-                (click)="toggleSelection(10)">
-                <i class="fa fa-porch  pt-1"></i>
-                <b class="ml-1">Fenced Yard</b>
-              </div>
-              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
-                (click)="toggleSelection(10)">
-                <i class="fa fa-porch  pt-1"></i>
-                <b class="ml-1">Single Story</b>
-              </div>
-              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
-                (click)="toggleSelection(10)">
-                <i class="fa fa-porch  pt-1"></i>
-                <b class="ml-1">Hardwood Flowers</b>
-              </div>
-              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
-                (click)="toggleSelection(10)">
-                <i class="fa fa-porch pt-1"></i>
-                <b class="ml-1">Stone Countertops</b>
-              </div>
-              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
-                (click)="toggleSelection(10)">
-                <i class="fa fa-porch pt-1"></i>
-                <b class="ml-1">Waterfront</b>
-              </div>
-              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
-                (click)="toggleSelection(10)">
-                <i class="fa fa-porch pt-1"></i>
-                <b class="ml-1">No HOA</b>
-              </div>
-              <div class="card-style-four mt-5 d-inline-flex " [class.selected]="selectedOptions.includes(10)"
-                (click)="toggleSelection(10)">
-                <i class="fa fa-porch pt-1"></i>
-                <b class="ml-1">Gated Community</b>
+              <div class="card-style-four mt-5 d-inline-flex" *ngFor="let item of mustHaveOptions"
+                [class.selected]="this.form.get('step6.MustToHaves').value.includes(item.label)"
+                (click)="toggleMultiSelect(item.label, 'step6.MustToHaves')">
+                <i class="fa {{item.icon}} pt-1"></i>
+                <label class="ml-1">{{item.label}}</label>
               </div>
             </div>
           </div>
         </div>
-        <div class="mt-50 button-group ">
-          <button mat-button color="primary" matStepperPrevious>Previous</button>
-          <button mat-raised-button color="primary" matStepperNext>Next</button>
+      </div>
+    </div>
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 7 || currentStep === 10"
+      formGroupName="step7">
+      <div class="row">
+        <div class="d-none d-md-block col-md-6 listing-card-seven">
+          <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
+            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+          </div>
         </div>
-      </mat-step>
+        <div class="col-12 col-md-6">
+          <h4 class="dash-title-three">Select the amenities and features you need in a home, and let us know the
+            <u>nice-to-haves</u> you'd love.
+          </h4>
 
-    </mat-horizontal-stepper>
+          <div class="row justify-content-center gx-xxl-5">
+            <div class="mt-30">
+              <div class="card-style-four mt-5 d-inline-flex" *ngFor="let item of mustHaveOptions"
+                [class.selected]="this.form.get('step7.NiceToHaves').value.includes(item.label)"
+                (click)="toggleMultiSelect(item.label, 'step7.NiceToHaves')">
+                <i class="fa {{item.icon}} pt-1"></i>
+                <label class="ml-1">{{item.label}}</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 8 || currentStep === 10"
+      formGroupName="step8">
+      <div class="row">
+        <div class="d-none d-md-block col-md-6 listing-card-seven">
+          <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
+            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <h4 class="dash-title-three">Your Contact Information</h4>
+          <div class="dash-input-wrapper mb-30">
+            <label>What is your name ?</label>
+            <input type="text" formControlName="Name" placeholder="Your Name" />
+          </div>
+          <div class="dash-input-wrapper mb-30">
+            <label>What email should we use to send you your homes?</label>
+            <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
+          </div>
+          <div class="dash-input-wrapper mb-30">
+             <label>How did you hear about us?</label>
+            <select class="nice-select w-100" formControlName="ReferralSource">
+              <option value="social">Social Media (Instagram, Facebook, etc.)</option>
+              <option value="friend">Friend / Family Recommendation</option>
+              <option value="ads">Online Advertisement (Google Ads, Facebook Ads, etc.)</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+
+    <div class="form-navigation button-group align-items-center mt-30">
+      <button type="button" (click)="prevStep()" [disabled]="currentStep === 1" class="dash-btn-one tran3s left btn"
+        [hidden]="currentStep === 1">
+        Back
+      </button>
+      <button type="button" (click)="nextStep()" class="dash-btn-two tran3s me-3 right">
+        Next
+      </button>
+    </div>
   </form>
 </div>
