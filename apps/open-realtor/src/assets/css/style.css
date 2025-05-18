@@ -16388,7 +16388,19 @@ html.with-fancybox body.hide-scrollbar {
 
 input .ng-invalid{border:1px solid red!important}
 .field-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.progress-bar-container{background-color:#f3f3f3;height:10px;border-radius:5px;margin-bottom:20px}
+.progress-bar-container{background-color:#e0e0e0;height:10px;border-radius:5px;margin-bottom:20px}
     .progress-bar{background-color:#4caf50;height:100%;border-radius:5px}
     .form-navigation.button-group{display:flow-root}
     .ml-1{margin-left:.25rem !important;}
+       .dropdown-menu {
+        width: 220px;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+        padding: 12px 0;
+      }
+      .label-text {
+        font-weight: 500;
+        color: #000;
+        text-align: center;
+      }
