@@ -274,3 +274,28 @@ ngx-mat-datepicker-content {
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
+.logo {
+  width: 15%;
+}
+
+@media (max-width: 992px) {
+  .logo {
+    width: 25%;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo {
+    width: 35%;
+  }
+}
+
+.footer-logo {
+  width: 70%;
+  height: auto;
+}
+@media (max-width: 1199px) {
+   .footer-logo {
+    width: 30%;
+  }
+}

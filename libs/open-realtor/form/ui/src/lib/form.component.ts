@@ -124,6 +124,9 @@ export class FormComponent implements OnInit, AfterViewInit {
             IsSameAddressWithBuyer: [true],
             Address: [''],
           })
+      }),
+      step9: this.fb.group({
+        ReferralSource: ['']
       })
     });
   }
@@ -382,6 +385,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.openPdfForm();
       } else {
         this.currentStep++;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } else {
       //this.check.showError('Please fill all required fields.');
@@ -416,8 +420,10 @@ export class FormComponent implements OnInit, AfterViewInit {
   openPdfForm() {
     console.log(this.offerForm.value);
     this.dialog.open(FormViewComponent, {
-      width: '1000px',
-      disableClose: true,
+      width: '80%',
+      height: '90%',
+      panelClass: 'fullscreen-dialog',
+      disableClose: false,
       data: this.offerForm.value
     });
   }

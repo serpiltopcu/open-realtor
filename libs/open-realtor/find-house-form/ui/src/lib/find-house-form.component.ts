@@ -129,6 +129,7 @@ export class FindHouseFormComponent {
       this.saveForm();
     } else {
       this.currentStep++;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
 
     }
   }

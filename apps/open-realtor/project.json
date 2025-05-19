@@ -13,7 +13,7 @@
         "outputPath": "dist/apps/open-realtor",
         "index": "apps/open-realtor/src/index.html",
         "main": "apps/open-realtor/src/main.ts",
-         "polyfills": "apps/open-realtor/src/polyfills.ts",
+        "polyfills": "apps/open-realtor/src/polyfills.ts",
         "tsConfig": "apps/open-realtor/tsconfig.app.json",
         "assets": [
           "apps/open-realtor/src/favicon.ico",
@@ -25,9 +25,9 @@
           "node_modules/aos/dist/aos.css",
           "node_modules/@ng-select/ng-select/themes/default.theme.css",
           "node_modules/@fancyapps/ui/dist/fancybox/fancybox.css",
-          // "node_modules/swiper/swiper.scss",
-          // "node_modules/swiper/swiper-bundle.min.css",
-          // "node_modules/ngx-lightbox/lightbox.css",
+          "node_modules/swiper/swiper.scss",
+          "node_modules/swiper/swiper-bundle.min.css",
+          "node_modules/ngx-lightbox/lightbox.css",
           "apps/open-realtor/src/assets/css/style.min.css",
           "apps/open-realtor/src/assets/css/alert.css",
           "apps/open-realtor/src/assets/css/responsive.css",
@@ -52,7 +52,7 @@
       },
       "configurations": {
         "production": {
-           "index": {
+          "index": {
             "input": "apps/open-realtor/src/index.html",
             "output": "index.html"
           },

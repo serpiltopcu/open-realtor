@@ -2,9 +2,9 @@
     <div class="inner-content gap-one">
         <div class="top-header position-relative">
             <div class="d-flex align-items-center">
-                <div class="logo order-lg-0" style="width: 15%;">
+                <div class="logo">
                     <a routerLink="/" class="d-flex align-items-center">
-                        <img src="assets/images/logo/opentrue.png" alt="">
+                        <img src="assets/images/logo/opentrue.png" alt="Opentrue Logo" class="img-fluid logo-img">
                     </a>
                 </div>
                 <div class="right-widget ms-auto me-3 me-lg-0 order-lg-3">
@@ -36,14 +36,10 @@
                                 </ul>
                             </div>
                         </li>
-                         <li class="d-none d-md-inline-block ms-3" *ngIf="!isHomePage()">
-                                <a routerLink="/form" class="btn-two" ><span>Add Offer</span> <i
-                                        class="fa-thin fa-arrow-up-right"></i></a>
-                            </li>
-                            <li class="d-none d-md-inline-block ms-3" *ngIf="!isHomePage()">
-                                <a routerLink="/find-house" class="btn-two" ><span>Find Your
-                                        House</span> <i class="fa-thin fa-arrow-up-right"></i></a>
-                            </li>
+                        <li class="d-none d-md-inline-block ms-3" *ngIf="!isHomePage()">
+                            <a routerLink="/form" class="btn-two"><span>Add Offer</span> <i
+                                    class="fa-thin fa-arrow-up-right"></i></a>
+                        </li>
                     </ul>
                 </div>
                 <nav class="navbar navbar-expand-lg p0 ms-lg-5 order-lg-2">
