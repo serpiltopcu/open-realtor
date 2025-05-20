@@ -1,1 +1,1 @@
-export * from './lib/custom-tooltip.module';
+export  { CustomTooltipModule } from './lib/custom-tooltip.module';

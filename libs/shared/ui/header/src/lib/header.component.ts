@@ -1,26 +1,11 @@
 import { Component, HostListener } from '@angular/core';
 import { AuthService } from '@open-realtor/login/data-access';
 import { Dialog } from '@angular/cdk/dialog';
-import { LoginComponent } from '@open-realtor/login/ui'; 
+import { LoginComponent } from '@open-realtor/login/ui';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-header',
-  templateUrl: './header.component.html',
-  styles: [
-    `
-      .dropdown-menu {
-        width: 220px;
-        border: none;
-        border-radius: 15px;
-        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
-        padding: 12px 0;
-      }
-      .label-text {
-        font-weight: 500;
-        color: #000;
-        text-align: center;
-      }
-    `,
-  ],
+  templateUrl: './header.component.html'
 })
 export class HeaderComponent {
   isNavbarCollapsed = false;
@@ -39,13 +24,23 @@ export class HeaderComponent {
 
   constructor(
     private dialog: Dialog,
-    public authService: AuthService
-  ) {}
+    public authService: AuthService,
+    public router: Router
+  ) { }
+
+  isHomePage(): boolean {
+    return this.router.url === '/' || this.router.url === '/home';
+  }
 
   openLogin() {
-   this.dialog.open(LoginComponent, {
+   let dialog = this.dialog.open(LoginComponent, {
       width: '650px'
-    });    
+    });
+
+    dialog.closed.subscribe((result) => {
+console.log(this.authService.getUser())    });
+
+    
   }
 
   logout() {

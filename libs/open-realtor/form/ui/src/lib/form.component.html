@@ -19,11 +19,13 @@
   </div>
 
   <form [formGroup]="offerForm" class="dashboard-form">
+
     <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 1 || currentStep === 10"
       formGroupName="step1">
       <h4 class="dash-title-three">
         What is the property address you would like to make an offer ?
       </h4>
+
       <div class="dash-input-wrapper mb-30" addRequiredStar>
         <label for="">Address</label>
         <input type="text" class="address-autocomplete" required="required" formControlName="PropertyAddress"
@@ -74,10 +76,26 @@
             <label for="">Offer Validity Date
               <app-custom-tooltip [data]="findTooltipData('OfferExpirationDate')"></app-custom-tooltip>
             </label>
-            <input type="datetime-local" required formControlName="OfferExpirationDate" (ngModelChange)="updatePSSignDate()" />
-              <div class="help-block with-errors" *ngIf="submitted && form.get('step2.OfferExpirationDate').invalid ">
-            This field is required.
-          </div>
+            <div class="date-time-row">
+              <div class="form-field">
+                <mat-form-field>
+                  <input matInput  (input)="onDateInput($event, 'step2.OfferExpirationDate')"  [matDatepicker]="picker" [matDatepickerFilter]="isWeekday" (click)="picker.open()"  
+                    [min]="minDate" formControlName="OfferExpirationDate" placeholder="MM/DD/YYYY">
+                  <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                  <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+              </div>
+
+              <div class="form-field time-section">
+                <div class="time-input-wrapper">
+                  <input type="text" placeholder="hh:mm" formControlName="OfferExpirationTime" mask="Hh:m0" />
+                  <select formControlName="OfferExpirationAmPm" class="nice-select w-100">
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                  </select>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -103,7 +121,7 @@
           <app-custom-tooltip [data]="findTooltipData('DownPayment')"></app-custom-tooltip>
         </label>
         <input type="text" formControlName="DownPayment" [value]="formattedDownPayment"
-          (input)="onDownPaymentInput($event)" placeholder="e.g. %30" />
+          (input)="onDownPaymentInput($event)" placeholder="e.g. 30%" />
       </div>
 
       <div class="row" *ngIf="
@@ -112,12 +130,13 @@
         ">
         <p>
           Based on your entry: Down payment: {{
-          this.formattedDownPayment
+          (offerForm.get('step2.PurchasePrice')?.value.slice(1) * this.formattedDownPayment.slice(0,-1)/100)|
+          currency:'USD':'symbol':'1.0-0'
           }}
           Loan Amount: {{
           ( offerForm.get('step2.PurchasePrice')?.value.slice(1) -
           (offerForm.get('step2.PurchasePrice')?.value.slice(1) *
-          this.formattedDownPayment.slice(1)) /
+          this.formattedDownPayment.slice(0,-1)) /
           100) | currency:'USD':'symbol':'1.0-0'
           }}
         </p>
@@ -162,8 +181,14 @@
             <label for="">P&S Sign Date
               <app-custom-tooltip [data]="findTooltipData('PSSignDate')"></app-custom-tooltip>
             </label>
-            <input type="date" required  formControlName="PSSignDate" /> 
-            <div class="help-block with-errors" *ngIf="submitted && form.get('step4.PSSignDate').invalid ">
+            <mat-form-field>
+              <input matInput  (input)="onDateInput($event, 'step4.PSSignDate')"  [matDatepicker]="pickerPSSignDate" formControlName="PSSignDate" 
+                (click)="pickerPSSignDate.open()" [matDatepickerFilter]="isWeekday" placeholder="Choose a date"
+                [min]="minDate" [max]="maxDate" >
+              <mat-datepicker-toggle matSuffix [for]="pickerPSSignDate"></mat-datepicker-toggle>
+              <mat-datepicker #pickerPSSignDate></mat-datepicker>
+            </mat-form-field>
+              <div class="help-block with-errors" *ngIf="submitted && form.get('step4.PSSignDate').invalid ">
             This field is required.
           </div>
           </div>
@@ -173,13 +198,35 @@
             <label for="">Closing Date
               <app-custom-tooltip [data]="findTooltipData('ClosingDate')"></app-custom-tooltip>
             </label>
-            <input type="datetime-local" required formControlName="ClosingDate" />
-            <div class="help-block with-errors" *ngIf="submitted && form.get('step4.ClosingDate').invalid ">
+
+            <div class="date-time-row">
+              <div class="form-field">
+                <mat-form-field>
+                  <input matInput  (input)="onDateInput($event, 'step4.ClosingDate')"  [matDatepicker]="pickerClosingDate" [matDatepickerFilter]="isWeekday" 
+                    (click)="pickerClosingDate.open()" [min]="minDate" formControlName="ClosingDate"  
+                    placeholder="MM/DD/YYYY">
+                    
+                  <mat-datepicker-toggle matSuffix [for]="pickerClosingDate"></mat-datepicker-toggle>
+                  <mat-datepicker #pickerClosingDate></mat-datepicker>
+                </mat-form-field>
+                  <div class="help-block with-errors" *ngIf="submitted && form.get('step4.ClosingDate').invalid ">
             This field is required.
           </div>
+              </div>
+
+              <div class="form-field time-section">
+                <div class="time-input-wrapper">
+                  <input type="text" placeholder="hh:mm" formControlName="ClosingTime" mask="Hh:m0" />
+                  <select formControlName="ClosingAmPm" class="nice-select w-100">
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                  </select>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <small class="text-muted d-block mt-1">
+        <small class="text-muted d-block">
           * We pre-populted Sales Agreement Date is based on 30 days after offer
           acceptance date but if you have specific losing date in your mind
           please revise the date.
@@ -276,7 +323,13 @@
                 <label for="">Loan Application Date
                   <app-custom-tooltip [data]="findTooltipData('MortgageFromDate')"></app-custom-tooltip>
                 </label>
-                <input type="date" formControlName="FromDate" />
+                <mat-form-field>
+                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Mortgage.MortgageFromDate')"  [matDatepicker]="pickerMortgageFromDate" formControlName="FromDate"  
+                    (click)="pickerMortgageFromDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
+                    >
+                  <mat-datepicker-toggle matSuffix [for]="pickerMortgageFromDate"></mat-datepicker-toggle>
+                  <mat-datepicker #pickerMortgageFromDate></mat-datepicker>
+                </mat-form-field>
               </div>
             </div>
             <div class="col-md-6">
@@ -284,9 +337,20 @@
                 <label for="">Loan Commitment Date
                   <app-custom-tooltip [data]="findTooltipData('MortgageToDate')"></app-custom-tooltip>
                 </label>
-                <input type="date" formControlName="ToDate" />
+                <mat-form-field>
+                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Mortgage.MortgageToDate')"  [matDatepicker]="pickerMortgageToDate" formControlName="ToDate"  
+                    (click)="pickerMortgageToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
+                    >
+                  <mat-datepicker-toggle matSuffix [for]="pickerMortgageToDate"></mat-datepicker-toggle>
+                  <mat-datepicker #pickerMortgageToDate></mat-datepicker>
+                </mat-form-field>
               </div>
             </div>
+            <small class="text-muted d-block">
+              * We pre-populted Mortgage Date is based on 21 days after offer
+              acceptance date but if you have specific losing date in your mind
+              please revise the date.
+            </small>
           </div>
         </div>
         <div class="dash-input-wrapper mb-30" formGroupName="Inspection">
@@ -312,7 +376,13 @@
                 <label for="">Inspection Date
                   <app-custom-tooltip [data]="findTooltipData('InspectionFromDate')"></app-custom-tooltip>
                 </label>
-                <input type="date" formControlName="FromDate" />
+                <mat-form-field>
+                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Inspection.InspectionFromDate')"  [matDatepicker]="pickerInspectionFromDate" formControlName="FromDate"  
+                    (click)="pickerInspectionFromDate.open()" placeholder="Choose a date" [min]="minDate"
+                    [max]="maxDate" >
+                  <mat-datepicker-toggle matSuffix [for]="pickerInspectionFromDate"></mat-datepicker-toggle>
+                  <mat-datepicker #pickerInspectionFromDate></mat-datepicker>
+                </mat-form-field>
               </div>
             </div>
             <div class="col-md-6">
@@ -320,9 +390,20 @@
                 <label for="">Inspection Revoke Date
                   <app-custom-tooltip [data]="findTooltipData('InspectionToDate')"></app-custom-tooltip>
                 </label>
-                <input type="date" formControlName="ToDate" />
+                <mat-form-field>
+                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Inspection.InspectionToDate')"  [matDatepicker]="pickerInspectionToDate" formControlName="ToDate"  
+                    (click)="pickerInspectionToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
+                    >
+                  <mat-datepicker-toggle matSuffix [for]="pickerInspectionToDate"></mat-datepicker-toggle>
+                  <mat-datepicker #pickerInspectionToDate></mat-datepicker>
+                </mat-form-field>
               </div>
             </div>
+            <small class="text-muted d-block">
+              * We pre-populted Inspection Date is based on 21 days after offer
+              acceptance date but if you have specific losing date in your mind
+              please revise the date.
+            </small>
             <div class="dash-input-wrapper mb-30">
               <label>
                 Do want to add a defect allowance? (it is not very common to put
@@ -375,7 +456,13 @@
                 <label for="">Pest Inspection Date
                   <app-custom-tooltip [data]="findTooltipData('PestFromDate')"></app-custom-tooltip>
                 </label>
-                <input type="date" formControlName="FromDate" />
+                <mat-form-field>
+                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Pest.PestFromDate')"  [matDatepicker]="pickerPestFromDate" formControlName="FromDate"  
+                    (click)="pickerPestFromDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
+                    >
+                  <mat-datepicker-toggle matSuffix [for]="pickerPestFromDate"></mat-datepicker-toggle>
+                  <mat-datepicker #pickerPestFromDate></mat-datepicker>
+                </mat-form-field>
               </div>
             </div>
             <div class="col-md-6">
@@ -383,9 +470,20 @@
                 <label for="">Pest Inspection Revoke Date
                   <app-custom-tooltip [data]="findTooltipData('PestToDate')"></app-custom-tooltip>
                 </label>
-                <input type="date" formControlName="ToDate" />
+                <mat-form-field>
+                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Pest.PestToDate')"  [matDatepicker]="pickerPestToDate" formControlName="ToDate"  
+                    (click)="pickerPestToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
+                    >
+                  <mat-datepicker-toggle matSuffix [for]="pickerPestToDate"></mat-datepicker-toggle>
+                  <mat-datepicker #pickerPestToDate></mat-datepicker>
+                </mat-form-field>
               </div>
             </div>
+            <small class="text-muted d-block">
+              * We pre-populted Inspection Date is based on 21 days after offer
+              acceptance date but if you have specific losing date in your mind
+              please revise the date.
+            </small>
           </div>
         </div>
         <div class="dash-input-wrapper mb-30" formGroupName="Radon">
@@ -411,7 +509,13 @@
                 <label for="">Radon Test Date
                   <app-custom-tooltip [data]="findTooltipData('RadonFromDate')"></app-custom-tooltip>
                 </label>
-                <input type="date" formControlName="FromDate" />
+                <mat-form-field>
+                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Radon.RadonFromDate')"  [matDatepicker]="pickerRadonFromDate" formControlName="FromDate"  
+                    (click)="pickerRadonFromDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
+                    >
+                  <mat-datepicker-toggle matSuffix [for]="pickerRadonFromDate"></mat-datepicker-toggle>
+                  <mat-datepicker #pickerRadonFromDate></mat-datepicker>
+                </mat-form-field>
               </div>
             </div>
             <div class="col-md-6">
@@ -419,9 +523,20 @@
                 <label for="">Radon Test Revoke Date
                   <app-custom-tooltip [data]="findTooltipData('RadonToDate')"></app-custom-tooltip>
                 </label>
-                <input type="date" formControlName="ToDate" />
+                <mat-form-field>
+                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Radon.RadonToDate')"  [matDatepicker]="pickerRadonToDate" formControlName="ToDate"  
+                    (click)="pickerRadonToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
+                    >
+                  <mat-datepicker-toggle matSuffix [for]="pickerRadonToDate"></mat-datepicker-toggle>
+                  <mat-datepicker #pickerRadonToDate></mat-datepicker>
+                </mat-form-field>
               </div>
             </div>
+            <small class="text-muted d-block">
+              * We pre-populted Inspection Date is based on 21 days after offer
+              acceptance date but if you have specific losing date in your mind
+              please revise the date.
+            </small>
           </div>
         </div>
         <div class="dash-input-wrapper mb-30" formGroupName="LeadPaint">
@@ -637,23 +752,23 @@
             placeholder="e.g. 16 River Road, Newton, MA 01778" />
         </div>
       </div>
-   
+
     </div>
     <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 9 || currentStep === 10"
-    formGroupName="step9">
-    <div class="dash-input-wrapper mb-30">
-      <div class="row">
-        <div class="col-sm-6">
-          <label>How did you hear about us?</label>
-          <select class="nice-select w-100" formControlName="ReferralSource">
-            <option value="social">Social Media (Instagram, Facebook, etc.)</option>
-            <option value="friend">Friend / Family Recommendation</option>
-            <option value="ads">Online Advertisement (Google Ads, Facebook Ads, etc.)</option>
-            <option value="other">Other</option>
-          </select>
+      formGroupName="step9">
+      <div class="dash-input-wrapper mb-30">
+        <div class="row">
+          <div class="col-sm-6">
+            <label>How did you hear about us?</label>
+            <select class="nice-select w-100" formControlName="ReferralSource">
+              <option value="social">Social Media (Instagram, Facebook, etc.)</option>
+              <option value="friend">Friend / Family Recommendation</option>
+              <option value="ads">Online Advertisement (Google Ads, Facebook Ads, etc.)</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
         </div>
       </div>
-    </div>
     </div>
     <div class="form-navigation button-group align-items-center mt-30">
       <button type="button" (click)="prevStep()" [disabled]="currentStep === 1" class="dash-btn-one tran3s left btn"

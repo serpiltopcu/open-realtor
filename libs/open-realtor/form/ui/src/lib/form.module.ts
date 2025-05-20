@@ -3,12 +3,11 @@ import { CommonModule } from '@angular/common';
 import { FormComponent } from './form.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormViewComponent } from './view/form-view.component';
-import { NgxMatDatetimePickerModule, NgxMatNativeDateModule, NgxMatTimepickerModule } from '@angular-material-components/datetime-picker';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MAT_DATE_LOCALE, MatNativeDateModule } from '@angular/material/core';
-import { RouterLink, RouterModule, Routes } from '@angular/router';
+import { MatNativeDateModule } from '@angular/material/core';
+import { RouterModule, Routes } from '@angular/router';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { FormsModule } from '@angular/forms';
@@ -16,10 +15,9 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { DialogModule } from '@angular/cdk/dialog';
 import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-format';
-import { OverlayModule } from '@angular/cdk/overlay';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
-import {CustomTooltipModule} from '@open-realtor/shared/services/tooltip';
+import { CustomTooltipModule } from '@open-realtor/shared/services/tooltip';
+import { HttpClientModule } from '@angular/common/http';
+import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 const routes: Routes = [
   {
     path: '',
@@ -27,12 +25,11 @@ const routes: Routes = [
   },
 ];
 
+
 @NgModule({
   imports: [
     CommonModule,
-    ReactiveFormsModule ,
-    MatInputModule ,
-    MatFormFieldModule ,
+    ReactiveFormsModule,
     NgSelectModule,
     FormsModule,
     MatTooltipModule,
@@ -40,10 +37,18 @@ const routes: Routes = [
     DialogModule,
     CurrencyFormatModule,
     CustomTooltipModule,
+    HttpClientModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    NgxMaskDirective,
+    NgxMaskPipe,
     RouterModule.forChild(routes),
   ],
   providers: [
     AlertService,
+    provideNgxMask()
   ],
   exports: [FormComponent, FormViewComponent],
   declarations: [FormComponent, FormViewComponent],
