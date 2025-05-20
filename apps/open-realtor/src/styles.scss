@@ -6,13 +6,10 @@ $my-primary: mat.define-palette(mat.$indigo-palette);
 $my-accent: mat.define-palette(mat.$pink-palette);
 $my-warn: mat.define-palette(mat.$red-palette);
 
-$my-theme: mat.define-light-theme((
-  color: (
-    primary: $my-primary,
-    accent: $my-accent,
-    warn: $my-warn,
-  )
-));
+$my-theme: mat.define-light-theme((color: (primary: $my-primary,
+                accent: $my-accent,
+                warn: $my-warn,
+            )));
 
 // Yalnızca datepicker ve takvim overlay'lerini ekle
 @include mat.datepicker-theme($my-theme);
@@ -23,21 +20,27 @@ $my-theme: mat.define-light-theme((
 @include mat.icon-button-theme($my-theme); // takvimdeki navigasyonlar için
 
 :root {
-  --datetime-primary-color: #{mat.get-color-from-palette($my-primary)};
-  --datetime-accent-color: #{mat.get-color-from-palette($my-accent)};
+    --datetime-primary-color: #{mat.get-color-from-palette($my-primary)};
+    --datetime-accent-color: #{mat.get-color-from-palette($my-accent)};
 }
+
 .mat-mdc-elevation-specific.mat-elevation-z8 {
-  --mat-elevation-shadow: none;
-  box-shadow: none !important;
+    --mat-elevation-shadow: none;
+    box-shadow: none !important;
 }
+
 .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-     background-color: white !important;
-         border: 1px solid #e5e5e5;
+    background-color: white !important;
+    border: 1px solid #e5e5e5;
     border-radius: 8px;
 }
-mat-form-field.mat-mdc-form-field{width: 100% !important}
 
-.mdc-line-ripple::before, .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before {
+mat-form-field.mat-mdc-form-field {
+    width: 100% !important
+}
+
+.mdc-line-ripple::before,
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before {
     border-bottom-width: 0;
     border-bottom: none;
 }
@@ -47,35 +50,46 @@ ngx-mat-timepicker,
 ngx-mat-calendar,
 ngx-mat-datepicker-content {
 
-    .mat-datepicker-content-container, .mat-datepicker-content, .mat-datepicker-popup{
-    display: block;
-    border-radius: 4px;
-    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, .2), 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12);
-    background-color: #fff;
-    color: rgba(0, 0, 0, .87);
-}
+    .mat-datepicker-content-container,
+    .mat-datepicker-content,
+    .mat-datepicker-popup {
+        display: block;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px -1px rgba(0, 0, 0, .2), 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12);
+        background-color: #fff;
+        color: rgba(0, 0, 0, .87);
+    }
 
 
-  // Calendar highlight color (selected date)
-  .mat-calendar-body-selected {
-    background-color: mat.get-color-from-palette($my-primary);
-    color: white;
-  }
-.mat-calendar-body-cell-content{border:none}
-  // Today’s date outline
-  .mat-calendar-body-today:not(.mat-calendar-body-selected) {
-    border-color: mat.get-color-from-palette($my-accent);
-  }
+    // Calendar highlight color (selected date)
+    .mat-calendar-body-selected {
+        background-color: mat.get-color-from-palette($my-primary);
+        color: white;
+    }
 
-  // Active cell (hover/focus)
-  .mat-calendar-body-active {
-    color: white;
-  }
+    .mat-calendar-body-disabled {
+        opacity: 0.5;
+        cursor: default !important;
+    }
 
-  // Icon buttons
-  .mat-icon-button {
-    color: mat.get-color-from-palette($my-primary);
-  }
+    .mat-calendar-body-cell-content {
+        border: none
+    }
+
+    // Today’s date outline
+    .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+        border-color: mat.get-color-from-palette($my-accent);
+    }
+
+    // Active cell (hover/focus)
+    .mat-calendar-body-active {
+        color: white;
+    }
+
+    // Icon buttons
+    .mat-icon-button {
+        color: mat.get-color-from-palette($my-primary);
+    }
 }
 
 .dropdown-menu-end {
@@ -271,31 +285,39 @@ ngx-mat-datepicker-content {
     }
 }
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
 
 .logo {
-  width: 15%;
+    width: 15%;
 }
 
 @media (max-width: 992px) {
-  .logo {
-    width: 25%;
-  }
+    .logo {
+        width: 25%;
+    }
 }
 
 @media (max-width: 768px) {
-  .logo {
-    width: 35%;
-  }
+    .logo {
+        width: 35%;
+    }
 }
 
 .footer-logo {
-  width: 70%;
-  height: auto;
+    width: 70%;
+    height: auto;
 }
+
 @media (max-width: 1199px) {
-   .footer-logo {
-    width: 30%;
-  }
+    .footer-logo {
+        width: 30%;
+    }
 }
