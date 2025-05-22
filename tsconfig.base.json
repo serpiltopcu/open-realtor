@@ -1,15 +1,15 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+     "module": "esnext",       // veya "nodenext" veya "commonjs"
+    "moduleResolution": "node",
     "rootDir": ".",
     "sourceMap": true,
     "declaration": false,
-    "moduleResolution": "bundler",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "ESNext",
     "lib": ["ES2022", "DOM"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,

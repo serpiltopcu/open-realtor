@@ -4,8 +4,8 @@ import { SignatureComponent } from '../signature/signature.component';
 import { OfferRequestModel } from '@open-realtor/open-realtor/form/data-access/src';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 
 
 @Component({

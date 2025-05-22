@@ -18,6 +18,11 @@ export class AuthService {
     this.cookieService.set('access_token', data.Token, 365, '/');
     this.cookieService.set('NameSurname', data.User.Name, 365, '/');
     this.cookieService.set(
+      'session_start_time',
+      moment().toISOString(true),
+      365
+    );
+     this.cookieService.set(
       'session_end_time',
       moment().add(180, 'm').toISOString(true),
       365

@@ -9,6 +9,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { NgxSliderModule } from '@angular-slider/ngx-slider';
+import { FindFormHouseService } from '@open-realtor/open-realtor/find-house-form/data-access/src';
 
 const routes: Routes = [
   {

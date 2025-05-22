@@ -89,14 +89,17 @@
                                     <div class="col-12">
                                         <div class="input-group-meta position-relative mb-20">
                                             <label>Confirm Password*</label>
-                                            <input type="password" formControlName="confirmPassword"
+                                            <input [type]="isEyeSlashActive ? 'text' : 'password'" formControlName="confirmPassword"
                                                 placeholder="Enter Confirm Password" class="pass_log_id">
-                                            <span class="placeholder_icon"><span class="passVicon"><img
+                                            <span class="placeholder_icon" (click)="toggleIcon()">
+                                                <span class="passVicon"
+                                                    [ngClass]="{ 'eye-slash': isEyeSlashActive }"><img
                                                         src="assets/images/icon/icon_68.svg" alt=""></span></span>
                                         </div>
                                         <div class="text-danger"
                                             *ngIf="registerForm.get('confirmPassword')?.errors?.['minlength']">
-                                            Password must be at least 8 characters long and contain at least one uppercase letter and one number.
+                                            Password must be at least 8 characters long and contain at least one
+                                            uppercase letter and one number.
                                         </div>
                                         <div class="text-danger"
                                             *ngIf="registerForm.get('confirmPassword')?.errors?.['mismatch'] && registerForm.get('confirmPassword')?.touched">

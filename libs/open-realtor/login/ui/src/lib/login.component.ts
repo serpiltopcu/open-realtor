@@ -16,6 +16,7 @@ export class LoginComponent   implements AfterViewInit{
   loginForm!: FormGroup;
   registerForm!: FormGroup;
   returnUrl: string | null = null;
+  isEyeSlashActive = false;
   loader = loadingFor('register', 'login');
 
   constructor(
@@ -40,6 +41,10 @@ export class LoginComponent   implements AfterViewInit{
       remember:[false]
     });
   }
+
+  toggleIcon() {
+  this.isEyeSlashActive = !this.isEyeSlashActive;
+}
 
   registerFormInit() {
     this.registerForm = this.fb.group({

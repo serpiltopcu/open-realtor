@@ -22,6 +22,7 @@ import {
 } from '@open-realtor/shared/http-client';
 import { EnvironmentUrlService } from '@open-realtor/shared/environments';
 import { AuthService } from '@open-realtor/login/data-access';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
@@ -35,7 +36,8 @@ export class TokenInterceptor implements HttpInterceptor {
   constructor(
     private cookie: CookieService,
     private alertService: AlertService,
-    private authService: AuthService
+    private authService: AuthService,
+    private router: Router
   ) {
     this.refreshToken();
   }
@@ -44,9 +46,7 @@ export class TokenInterceptor implements HttpInterceptor {
     request: HttpRequest<unknown>,
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
-    console.log('TokenInterceptor çalıştı', request.url);
     const accessToken = this.cookie.get('access_token');
-
     if (accessToken && !request.context.get(DISABLE_AUTHORIZATION)) {
       request = request.clone({
         setHeaders: {
@@ -89,7 +89,7 @@ export class TokenInterceptor implements HttpInterceptor {
               '/api/user/logout'
             );
             fetch(url, {
-              method: 'GET',
+              method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${this.cookie.get('access_token')}`,
@@ -219,9 +219,6 @@ export class TokenInterceptor implements HttpInterceptor {
     });
     this.authService.clear();
 
-    window.location.href =
-      window.location.origin +
-      '/#/login?returnUrl=' +
-      encodeURIComponent(window.location.href);
+    this.router.navigate(['/']);
   }
 }
