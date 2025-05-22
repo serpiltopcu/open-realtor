@@ -13,7 +13,7 @@ import {
 import { Dialog } from '@angular/cdk/dialog';
 import moment from 'moment';
 
-import { OfferRequestModel } from '@open-realtor/form/data-access';
+import { AttachmentModel, FormService, OfferRequestModel } from '@open-realtor/form/data-access';
 import { FormViewComponent } from './view/form-view.component';
 
 declare const google: any;
@@ -72,7 +72,6 @@ declare const google: any;
   `]
 })
 export class FormComponent implements OnInit, AfterViewInit {
-  @ViewChild('picker') picker: any;
 
   public date = moment();
   public dateControl = new FormControl(null);
@@ -81,11 +80,11 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   model: OfferRequestModel = {} as OfferRequestModel;
   offerForm!: FormGroup;
-  currentStep = 1;
+  currentStep = 10;
   totalSteps = 9;
 
-  selectedPreApprovalFileNames: string[] = [];
-  selectedFileNames: string[] = [];
+  selectedPreApprovalFiles: AttachmentModel[] = [];
+  selectedFiles: AttachmentModel[] = [];
 
   formattedDownPayment = '%';
   formattedBuyerPhone = '';
@@ -93,7 +92,10 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   tooltipFields: any[] = [];
 
-  constructor(private fb: FormBuilder, public dialog: Dialog) {
+  constructor(
+    private fb: FormBuilder,
+    private formService: FormService,
+    public dialog: Dialog) {
     this.getTooltipField();
   }
 
@@ -113,8 +115,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
       autocomplete.addListener('place_changed', () => {
         const place = autocomplete.getPlace();
-        console.log('Formatted Address:', place.formatted_address);
-        console.log('Address Components:', place.address_components);
+        this.offerForm.get('step1.PropertyAddress')?.setValue(place.formatted_address);
       });
     }
   }
@@ -133,7 +134,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         OfferExpirationTime: ['05:00', [Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
         OfferExpirationAmPm: ['PM'],
         PayOptionType: ['', Validators.required],
-        DownPayment: ['', Validators.required],
+        DownPayment: [''],
       }),
       step3: this.fb.group({
         InitialDeposit: ['', Validators.required],
@@ -146,8 +147,8 @@ export class FormComponent implements OnInit, AfterViewInit {
         ClosingAmPm: ['PM'],
       }),
       step5: this.fb.group({
-        PreApprovalDocuments: this.fb.array([]),
-        InitialDepositDocuments: this.fb.array([]),
+        PreApprovalDocuments: this.fb.array([], Validators.required),
+        InitialDepositDocuments: this.fb.array([], Validators.required),
       }),
       step6: this.fb.group({
         Contingency: this.fb.group({
@@ -205,6 +206,9 @@ export class FormComponent implements OnInit, AfterViewInit {
             IsSameAddressWithBuyer: [true],
             Address: [''],
           })
+      }),
+      step9: this.fb.group({
+        ReferralSource: [''],
       })
     });
 
@@ -222,6 +226,19 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.offerForm.get('step6.Contingency.Radon.FromDate')?.setValue(this.addBusinessDays(new Date(offerDate), 13));
       }
     });
+
+    this.offerForm.get('step2.PayOptionType')?.valueChanges.subscribe(value => {
+      const downPaymentControl = this.offerForm.get('step2.DownPayment');
+
+      if (value === 'l') {
+        downPaymentControl?.setValidators([Validators.required]);
+      } else {
+        downPaymentControl?.clearValidators();
+      }
+
+      downPaymentControl?.updateValueAndValidity();
+    });
+
   }
 
   // -------------------- Helpers --------------------
@@ -272,23 +289,31 @@ export class FormComponent implements OnInit, AfterViewInit {
     if (start) {
       const startDate = new Date(start);
       const endDate = this.addBusinessDays(startDate, 30);
-      this.offerForm.get('step4.PSSignDate')?.setValue(endDate.toISOString().split('T')[0]);
+      this.offerForm.get('step4.PSSignDate')?.setValue(endDate?.toISOString().split('T')[0]);
     }
   }
 
   // -------------------- Step Navigation --------------------
 
   nextStep(): void {
-    if (this.offerForm.valid) {
-      if (this.currentStep === this.totalSteps || this.currentStep === 10) {
-        this.openPdfForm();
-      } else {
-        this.currentStep++;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+    // const currentStepKey = `step${this.currentStep}`;
+    // const currentFormGroup = this.offerForm.get(currentStepKey) as FormGroup;
+
+    // if (!currentFormGroup) return;
+
+    // currentFormGroup.markAllAsTouched();
+    // currentFormGroup.updateValueAndValidity();
+
+    // if (currentFormGroup.valid) {
+    if (this.currentStep === this.totalSteps || this.currentStep === 10) {
+      this.openPdfForm();
     } else {
-      console.log('Please fill all required fields.');
+      this.currentStep++;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    // } else {
+    //   console.log('Please fill all required fields.');
+    // }
   }
 
   prevStep(): void {
@@ -301,23 +326,69 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   // -------------------- File Handling --------------------
 
-  onFilesSelected(event: Event, type: string): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const fileNames = Array.from(input.files).map(file => file.name);
-      type === 'PreApprovalDocuments'
-        ? this.selectedPreApprovalFileNames = fileNames
-        : this.selectedFileNames = fileNames;
-    }
+ onFilesSelected(event: Event, type: string): void {
+  const input = event.target as HTMLInputElement;
+
+  if (input.files && input.files.length > 0) {
+    const files = Array.from(input.files);
+
+    const fileReadPromises = files.map(file => {
+      return new Promise<AttachmentModel>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = (reader.result as string).split(',')[1]; 
+          resolve({
+            Base64: base64,
+            FileName: file.name,
+            ContentType: file.type
+          });
+        };
+        reader.onerror = error => reject(error);
+        reader.readAsDataURL(file);
+      });
+    });
+
+    Promise.all(fileReadPromises).then((fileModels: AttachmentModel[]) => {
+      if (type === 'PreApprovalDocuments') {
+        this.selectedPreApprovalFiles = fileModels;
+      } else {
+        this.selectedFiles = fileModels;
+      }
+    }).catch(error => {
+      console.error('Dosya okuma hatası:', error);
+    });
   }
+}
+
 
   removeFile(index: number, type: 'PreApprovalDocuments' | 'CheckDocuments'): void {
     type === 'PreApprovalDocuments'
-      ? this.selectedPreApprovalFileNames.splice(index, 1)
-      : this.selectedFileNames.splice(index, 1);
+      ? this.selectedPreApprovalFiles.splice(index, 1)
+      : this.selectedFiles.splice(index, 1);
   }
 
-  // -------------------- Formatting --------------------
+  combineDateAndTime(date: Date | string, time: string, ampm: string): Date | null{
+    if(!date || !time || !ampm) {
+      return null;
+    }
+    const baseDate = new Date(date);
+
+    const [hourStr, minuteStr] = time.split(':');
+    let hour = parseInt(hourStr, 10);
+    const minute = parseInt(minuteStr, 10);
+
+    if (ampm === 'PM' && hour < 12) {
+      hour += 12;
+    }
+    if (ampm === 'AM' && hour === 12) {
+      hour = 0;
+    }
+
+    baseDate.setHours(hour, minute, 0, 0);
+
+    return baseDate;
+  }
+
 
   onDownPaymentInput(event: any): void {
     const input = event.target.value.replace(/\D/g, '');
@@ -358,11 +429,106 @@ export class FormComponent implements OnInit, AfterViewInit {
   // -------------------- Dialog --------------------
 
   openPdfForm(): void {
+    this.saveForm();
     this.dialog.open(FormViewComponent, {
       width: '80%',
       height: '90%',
       disableClose: false,
       data: this.offerForm.value,
     });
+  }
+
+  saveForm(): void {
+    const formValue = this.offerForm.value;
+
+    const offerExpirationDateTime = this.combineDateAndTime(
+      formValue.step2.OfferExpirationDate,
+      formValue.step2.OfferExpirationTime,
+      formValue.step2.OfferExpirationAmPm
+    );
+    const closingDateTime = this.combineDateAndTime(
+      formValue.step4.ClosingDate,
+      formValue.step4.ClosingTime,
+      formValue.step4.ClosingAmPm
+    );
+
+    var data: OfferRequestModel = {
+      PropertyAddress: formValue.step1.PropertyAddress,
+      PropertyUsingType: formValue.step1.PropertyUsingType,
+      PurchasePrice: Number(formValue.step2.PurchasePrice.slice(1)),
+      OfferValidityDate: offerExpirationDateTime?.toISOString(),
+      UseLoan: formValue.step2.PayOptionType === 'l',
+      DownPayment: Number(formValue.step2.DownPayment),
+      InitialDeposit: formValue.step3.InitialDeposit.slice(1),
+      AdditionalDeposit: formValue.step3.AdditionalDeposit?.slice(1),
+      PSSignDate: formValue.step4.PSSignDate?.toISOString(),
+      ClosingDate: closingDateTime?.toISOString(),
+      PreApprovalDocuments: this.selectedPreApprovalFiles.map(a => ({
+        Base64: a.Base64,
+        ContentType: a.ContentType,
+        FileName: a.FileName
+      })),
+      InitialDepositDocuments: this.selectedFiles.map(a => ({
+        Base64: a.Base64,
+        ContentType: a.ContentType,
+        FileName: a.FileName
+      })),
+      Contingency: {
+        Inspection: {
+          IsSelect: formValue.step6.Contingency.Inspection.IsSelect,
+          FromDate: formValue.step6.Contingency.Inspection.FromDate?.toISOString(),
+          ToDate: formValue.step6.Contingency.Inspection.ToDate?.toISOString(),
+          IsDefectAllowance: formValue.step6.Contingency.Inspection.IsDefectAllowance,
+          DefectAllowance: Number(formValue.step6.Contingency.Inspection.DefectAllowance)
+        },
+        Mortgage: {
+          IsSelect: formValue.step6.Contingency.Mortgage.IsSelect,
+          FromDate: formValue.step6.Contingency.Mortgage.FromDate?.toISOString(),
+          ToDate: formValue.step6.Contingency.Mortgage.ToDate?.toISOString()
+        },
+        Pest: {
+          IsSelect: formValue.step6.Contingency.Pest.IsSelect,
+          FromDate: formValue.step6.Contingency.Pest.FromDate?.toISOString(),
+          ToDate: formValue.step6.Contingency.Pest.ToDate?.toISOString()
+        },
+        Radon: {
+          IsSelect: formValue.step6.Contingency.Radon.IsSelect,
+          FromDate: formValue.step6.Contingency.Radon.FromDate?.toISOString(),
+          ToDate: formValue.step6.Contingency.Radon.ToDate?.toISOString()
+        },
+        LeadPaint: {
+          IsSelect: formValue.step6.Contingency.LeadPaint.IsSelect
+        },
+        OtherContingency: {
+          IsSelect: formValue.step6.Contingency.OtherContingency.IsSelect,
+          Address: formValue.step6.Contingency.OtherContingency.Address
+        }
+      },
+      EscalationClause: {
+        IsSelect: formValue.step7.EscalationClause.IsSelect,
+        MaximumOfferPrice: Number(formValue.step7.EscalationClause.MaximumOfferPrice?.slice(1)),
+        IncrementAmount: Number(formValue.step7.EscalationClause.IncrementAmount?.slice(1))
+      },
+      FirstName: formValue.step8.FirstName,
+      LastName: formValue.step8.LastName,
+      Email: formValue.step8.Email,
+      PhoneNumber: formValue.step8.PhoneNumber,
+      BuyerWithSomeone: formValue.step8.WillBuyWithSomeoneElse,
+      Address: formValue.step8.Address,
+      CoBuyer: {
+        FirstName: formValue.step8.CoBuyer.FirstName,
+        LastName: formValue.step8.CoBuyer.LastName,
+        Email: formValue.step8.CoBuyer.Email,
+        PhoneNumber: formValue.step8.CoBuyer.PhoneNumber,
+        IsSameAddressWithBuyer: formValue.step8.CoBuyer.IsSameAddressWithBuyer,
+        Address: formValue.step8.CoBuyer.Address
+      },
+      ReferralSource: formValue.step9.ReferralSource
+    };
+
+    this.formService.addForm(data).subscribe(
+      (response) => {
+        console.log('Form saved successfully:', response);
+      })
   }
 }

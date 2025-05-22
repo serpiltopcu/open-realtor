@@ -18,6 +18,7 @@ import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-f
 import { CustomTooltipModule } from '@open-realtor/shared/services/tooltip';
 import { HttpClientModule } from '@angular/common/http';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
+import { FormService } from '@open-realtor/open-realtor/form/data-access/src';
 const routes: Routes = [
   {
     path: '',
@@ -48,7 +49,8 @@ const routes: Routes = [
   ],
   providers: [
     AlertService,
-    provideNgxMask()
+    provideNgxMask(),
+    FormService
   ],
   exports: [FormComponent, FormViewComponent],
   declarations: [FormComponent, FormViewComponent],

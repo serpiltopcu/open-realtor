@@ -18,7 +18,6 @@ export class CustomTooltipComponent {
   currentTooltipText: TooltipContent | null = null;
 
   setTooltipText(content: TooltipContent): void {
-    console.log('test')
     this.currentTooltipText = content;
   }
 }

@@ -3,15 +3,12 @@ import { FormBuilder, Validators, AbstractControl } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { DialogRef } from '@angular/cdk/dialog';
 import { loadingFor } from '@ngneat/loadoff';
-
 import {
   AuthService,
   LoginRequest,
   LoginService,
   RegisterRequest
 } from '@open-realtor/login/data-access';
-
-import { CheckService } from '@open-realtor/shared/utils/check';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 
 @Component({
@@ -22,7 +19,6 @@ export class LoginComponent implements AfterViewInit {
 
   loginForm!: any;
   registerForm!: any;
-  returnUrl: string | null = null;
   isEyeSlashActiveForConfirm = false;
   isEyeSlashActiveForLoginPassword = false;
   isEyeSlashActiveForPassword = false;

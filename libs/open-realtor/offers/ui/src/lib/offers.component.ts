@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { FormBuilder } from '@angular/forms';
-import { GetOfferListRequest, GetOfferListResponseModel, OffersService } from '@open-realtor/offers/data-access';
+import { DeleteOfferRequest, GetOfferListRequest, GetOfferListResponseModel, OffersService } from '@open-realtor/offers/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert';
 
 @Component({
@@ -73,25 +73,25 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
       .subscribe((response) => {
         if (response) {
           const data = {
-            Id: Id,
-          };
+            id: Id,
+          } as DeleteOfferRequest;
 
-          // this.adminLocationService
-          //   .removeLocationFromSpecialty(data)
-          //   .subscribe((res: any) => {
-          //     if (res.Success) {
-          //       this.alertService.open({
-          //         message: res.ResultText,
-          //         type: 'success',
-          //       });
-          //       this.getLocationSpecialty();
-          //     } else {
-          //       this.alertService.open({
-          //         message: res.ResultText,
-          //         type: 'danger',
-          //       });
-          //     }
-          //   });
+          this.offersService
+            .deleteOffer(data)
+            .subscribe((res: any) => {
+              if (res.Success) {
+                this.alertService.open({
+                  message: res.ResultText,
+                  type: 'success',
+                });
+                this.getList();
+              } else {
+                this.alertService.open({
+                  message: res.ResultText,
+                  type: 'danger',
+                });
+              }
+            });
         }
       });
   }

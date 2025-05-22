@@ -57,7 +57,6 @@ export class FindHouseFormComponent {
   minValue = 100000;
   maxValue = 2600000;
   form: FormGroup;
-  submitted = false;
 
   sliderOptions: Options = {
     floor: 100000,
@@ -98,17 +97,17 @@ export class FindHouseFormComponent {
         BuyingTimeframe: ['', Validators.required],
       }),
       step4: this.fb.group({
-        WantToLiveIn: ['']
+        WantToLiveIn: ['', Validators.required]
       }),
       step5: this.fb.group({
-        Bedrooms: [''],
-        Bathrooms: [''],
+        Bedrooms: ['', Validators.required],
+        Bathrooms: ['', Validators.required],
       }),
       step6: this.fb.group({
-        MustToHaves: this.fb.array([])
+        MustToHaves: this.fb.array([], Validators.required)
       }),
       step7: this.fb.group({
-        NiceToHaves: this.fb.array([])
+        NiceToHaves: this.fb.array([], Validators.required)
       }),
       step8: this.fb.group({
         Name: ['', Validators.required],
@@ -124,12 +123,15 @@ export class FindHouseFormComponent {
 
 
   nextStep() {
-    // const check = this.check.isFormValid(
-    //   this.offerForm,
-    //   'Please fill all required fields.'
-    // );
-    // if (!check) return;
-    // if (this.form.valid) {
+  const currentStepKey = `step${this.currentStep}`;
+  const currentFormGroup = this.form.get(currentStepKey) as FormGroup;
+
+  if (!currentFormGroup) return;
+
+  currentFormGroup.markAllAsTouched();
+  currentFormGroup.updateValueAndValidity();
+
+    if (currentFormGroup.valid) {
     if (this.currentStep === this.totalSteps || this.currentStep === 10) {
 
       this.saveForm();
@@ -137,6 +139,7 @@ export class FindHouseFormComponent {
       this.currentStep++;
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
+    }
     }
   }
 
@@ -185,7 +188,6 @@ export class FindHouseFormComponent {
   }
 
   save() {
-    this.submitted = true;
     if (this.form.valid) {
       {
         let model: FindFormHouseRequest = {
@@ -211,7 +213,6 @@ export class FindHouseFormComponent {
               type: 'success',
               isOpenDialog: true
             });
-            this.submitted = false;
             this.form.reset();
           } else {
             this.alertService.open({

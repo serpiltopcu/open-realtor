@@ -41,7 +41,7 @@
               <div class="dash-input-wrapper mb-30">
                 <label>Min Price</label>
                 <input type="text" appCurrencyFormat formControlName="minPrice" placeholder="Min Price">
-                <div class="help-block with-errors" *ngIf="submitted && form.get('MinimumPurchasePrice').invalid ">
+                <div class="help-block with-errors" *ngIf=" form.get('step1.minPrice').errors?.required ">
                   This field is required.
                 </div>
               </div>
@@ -52,14 +52,14 @@
             </div>
             <div class="col-sm-5">
               <div class="dash-input-wrapper mb-30">
-                <label>Max Price</label>
+                <label>Max Price </label>
                 <input type="text" appCurrencyFormat formControlName="maxPrice" placeholder="Max Price">
                 <div class="help-block with-errors"
-                  *ngIf="submitted && form.get('MaximumPurchasePrice').invalid && !form.get('MaximumPurchasePrice')?.hasError('maxLessThanMin') ">
+                  *ngIf=" form.get('step1.maxPrice').errors?.required && !form.get('step1.maxPrice')?.hasError('maxLessThanMin') ">
                   This field is required.
                 </div>
                 <div class="help-block with-errors"
-                  *ngIf="form.get('MaximumPurchasePrice')?.hasError('maxLessThanMin') && form.get('MaximumPurchasePrice').touched">
+                  *ngIf="form.get('step1.maxPrice')?.hasError('maxLessThanMin') && form.get('step1.maxPrice').touched">
                   Maximum price must be greater than minimum price.
                 </div>
               </div>

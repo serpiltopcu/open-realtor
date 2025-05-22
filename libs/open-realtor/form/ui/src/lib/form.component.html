@@ -30,7 +30,7 @@
         <label for="">Address</label>
         <input type="text" class="address-autocomplete" required="required" formControlName="PropertyAddress"
           placeholder="e.g. 16 River Road, Newton, MA 01778" />
-           <div class="help-block with-errors" *ngIf="submitted && form.get('step1.PropertyAddress').invalid ">
+           <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step1.PropertyAddress').errors?.required && offerForm.get('step1.PropertyAddress').touched ">
             This field is required.
           </div>
       </div>
@@ -53,6 +53,9 @@
             <label class="radio-label" for="PropertyUsingTypeInvestment">Investment</label>
           </li>
         </ul>
+        <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step1.PropertyUsingType').errors?.required && offerForm.get('step1.PropertyUsingType').touched ">
+            This field is required.
+          </div>
       </div>
     </div>
 
@@ -66,7 +69,7 @@
               <app-custom-tooltip [data]="findTooltipData('PurchasePrice')"></app-custom-tooltip>
             </label>
             <input type="text" required formControlName="PurchasePrice" appCurrencyFormat placeholder="$" />
-             <div class="help-block with-errors" *ngIf="submitted && form.get('step2.PurchasePrice').invalid ">
+             <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step2.PurchasePrice').touched && offerForm.get('step2.PurchasePrice').errors?.required ">
             This field is required.
           </div>
           </div>
@@ -79,7 +82,7 @@
             <div class="date-time-row">
               <div class="form-field">
                 <mat-form-field>
-                  <input matInput  (input)="onDateInput($event, 'step2.OfferExpirationDate')"  [matDatepicker]="picker" [matDatepickerFilter]="isWeekday" (click)="picker.open()"  
+                  <input matInput class="border-none"  (input)="onDateInput($event, 'step2.OfferExpirationDate')"  [matDatepicker]="picker" [matDatepickerFilter]="isWeekday" (click)="picker.open()"  
                     [min]="minDate" formControlName="OfferExpirationDate" placeholder="MM/DD/YYYY">
                   <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                   <mat-datepicker #picker></mat-datepicker>
@@ -88,7 +91,7 @@
 
               <div class="form-field time-section">
                 <div class="time-input-wrapper">
-                  <input type="text" placeholder="hh:mm" formControlName="OfferExpirationTime" mask="Hh:m0" />
+                  <input type="text" placeholder="hh:mm" formControlName="OfferExpirationTime" mask="Hh:m0" [dropSpecialCharacters]="false"/>
                   <select formControlName="OfferExpirationAmPm" class="nice-select w-100">
                     <option value="AM">AM</option>
                     <option value="PM">PM</option>
@@ -96,6 +99,9 @@
                 </div>
               </div>
             </div>
+              <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step2.OfferExpirationDate').touched && offerForm.get('step2.OfferExpirationDate').errors?.required ">
+            This field is required.
+          </div>
           </div>
         </div>
       </div>
@@ -113,15 +119,21 @@
             <input type="radio" formControlName="PayOptionType" id="PayOptionTypeL" [value]="'l'" />
             <label class="radio-label" for="PayOptionTypeL">Loan</label>
           </li>
-        </ul>
+        </ul>  
+        <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step2.PayOptionType').touched && offerForm.get('step2.PayOptionType').errors?.required ">
+            This field is required.
+          </div>
       </div>
 
       <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'l'">
         <label for="">Down Payment %
-          <app-custom-tooltip [data]="findTooltipData('DownPayment')"></app-custom-tooltip>
+          <app-custom-tooltip [data]="findTooltipData('DownPayment')" ></app-custom-tooltip>
         </label>
-        <input type="text" formControlName="DownPayment" [value]="formattedDownPayment"
-          (input)="onDownPaymentInput($event)" placeholder="e.g. 30%" />
+        <input type="text" formControlName="DownPayment" 
+          placeholder="e.g. 30%" />
+  <div class="text-danger fs-12 mt-2" *ngIf="offerForm.get('step2.DownPayment').touched && offerForm.get('step2.DownPayment').errors?.required">
+            This field is required.
+          </div>
       </div>
 
       <div class="row" *ngIf="
@@ -153,7 +165,7 @@
               <app-custom-tooltip [data]="findTooltipData('InitialDeposit')"></app-custom-tooltip>
             </label>
             <input type="text" required formControlName="InitialDeposit" appCurrencyFormat placeholder="$" />
-              <div class="help-block with-errors" *ngIf="submitted && form.get('step3.InitialDeposit').invalid ">
+              <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step3.InitialDeposit').errors?.required && offerForm.get('step3.InitialDeposit').touched">
             This field is required.
           </div>
           </div>
@@ -164,7 +176,7 @@
               <app-custom-tooltip [data]="findTooltipData('AdditionalDeposit')"></app-custom-tooltip>
             </label>
             <input type="text" required formControlName="AdditionalDeposit" appCurrencyFormat placeholder="$" />
-             <div class="help-block with-errors" *ngIf="submitted && form.get('step3.AdditionalDeposit').invalid ">
+             <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step3.AdditionalDeposit').errors?.required && offerForm.get('step3.AdditionalDeposit').touched">
             This field is required.
           </div>
           </div>
@@ -182,13 +194,13 @@
               <app-custom-tooltip [data]="findTooltipData('PSSignDate')"></app-custom-tooltip>
             </label>
             <mat-form-field>
-              <input matInput  (input)="onDateInput($event, 'step4.PSSignDate')"  [matDatepicker]="pickerPSSignDate" formControlName="PSSignDate" 
+              <input matInput class="border-none"  (input)="onDateInput($event, 'step4.PSSignDate')"  [matDatepicker]="pickerPSSignDate" formControlName="PSSignDate" 
                 (click)="pickerPSSignDate.open()" [matDatepickerFilter]="isWeekday" placeholder="Choose a date"
                 [min]="minDate" [max]="maxDate" >
               <mat-datepicker-toggle matSuffix [for]="pickerPSSignDate"></mat-datepicker-toggle>
               <mat-datepicker #pickerPSSignDate></mat-datepicker>
             </mat-form-field>
-              <div class="help-block with-errors" *ngIf="submitted && form.get('step4.PSSignDate').invalid ">
+              <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step4.PSSignDate').errors?.required && offerForm.get('step4.PSSignDate').touched ">
             This field is required.
           </div>
           </div>
@@ -202,14 +214,14 @@
             <div class="date-time-row">
               <div class="form-field">
                 <mat-form-field>
-                  <input matInput  (input)="onDateInput($event, 'step4.ClosingDate')"  [matDatepicker]="pickerClosingDate" [matDatepickerFilter]="isWeekday" 
+                  <input matInput class="border-none" (input)="onDateInput($event, 'step4.ClosingDate')"  [matDatepicker]="pickerClosingDate" [matDatepickerFilter]="isWeekday" 
                     (click)="pickerClosingDate.open()" [min]="minDate" formControlName="ClosingDate"  
                     placeholder="MM/DD/YYYY">
                     
                   <mat-datepicker-toggle matSuffix [for]="pickerClosingDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerClosingDate></mat-datepicker>
                 </mat-form-field>
-                  <div class="help-block with-errors" *ngIf="submitted && form.get('step4.ClosingDate').invalid ">
+                  <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step4.ClosingDate').errors?.required && offerForm.get('step4.ClosingDate').touched ">
             This field is required.
           </div>
               </div>
@@ -232,6 +244,9 @@
           please revise the date.
         </small>
       </div>
+        <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step4.ClosingDate').touched && offerForm.get('step4.ClosingDate').errors?.required ">
+            This field is required.
+          </div>
     </div>
 
     <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 5 || currentStep === 10"
@@ -249,15 +264,13 @@
               Upload File
               <input type="file" required id="uploadPreApproval" name="uploadPreApproval" multiple placeholder=""
                 (change)="onFilesSelected($event, 'PreApprovalDocuments')" />
-                   <div class="help-block with-errors" *ngIf="submitted && form.get('step5.PreApprovalDocuments').invalid ">
-            This field is required.
-          </div>
+                  
             </div>
           </div>
         </div>
-        <div *ngFor="let fileName of selectedPreApprovalFileNames; let i = index">
+        <div *ngFor="let file of selectedPreApprovalFiles; let i = index">
           <div class="attached-file d-flex align-items-center justify-content-between mb-15">
-            <span> {{ fileName }}</span>
+            <span> {{ file.FileName }}</span>
             <button class="remove-btn" (click)="removeFile(i, 'PreApprovalDocuments')">
               <i class="bi bi-x"></i>
             </button>
@@ -277,16 +290,13 @@
             <div class="upload-btn d-inline-block position-relative me-4 right">
               Upload File
               <input type="file" required id="uploadPictureOfCheck" name="uploadPictureOfCheck" multiple placeholder=""
-                (change)="onFilesSelected($event, 'CheckDocuments')" />
-                  <div class="help-block with-errors" *ngIf="submitted && form.get('step5.CheckDocuments').invalid ">
-            This field is required.
-          </div>
+                (change)="onFilesSelected($event, 'CheckDocuments')" />                  
             </div>
           </div>
         </div>
-        <div *ngFor="let fileName of selectedFileNames; let i = index">
+        <div *ngFor="let file of selectedFiles; let i = index">
           <div class="attached-file d-flex align-items-center justify-content-between mb-15">
-            <span> {{ fileName }}</span>
+            <span> {{  file.FileName }}</span>
             <button class="remove-btn" (click)="removeFile(i, 'CheckDocuments')">
               <i class="bi bi-x"></i>
             </button>
@@ -324,7 +334,7 @@
                   <app-custom-tooltip [data]="findTooltipData('MortgageFromDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Mortgage.MortgageFromDate')"  [matDatepicker]="pickerMortgageFromDate" formControlName="FromDate"  
+                  <input matInput class="border-none"   (input)="onDateInput($event, 'step6.Contingency.Mortgage.MortgageFromDate')"  [matDatepicker]="pickerMortgageFromDate" formControlName="FromDate"  
                     (click)="pickerMortgageFromDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
                     >
                   <mat-datepicker-toggle matSuffix [for]="pickerMortgageFromDate"></mat-datepicker-toggle>
@@ -338,7 +348,7 @@
                   <app-custom-tooltip [data]="findTooltipData('MortgageToDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Mortgage.MortgageToDate')"  [matDatepicker]="pickerMortgageToDate" formControlName="ToDate"  
+                  <input matInput class="border-none"   (input)="onDateInput($event, 'step6.Contingency.Mortgage.MortgageToDate')"  [matDatepicker]="pickerMortgageToDate" formControlName="ToDate"  
                     (click)="pickerMortgageToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
                     >
                   <mat-datepicker-toggle matSuffix [for]="pickerMortgageToDate"></mat-datepicker-toggle>
@@ -377,7 +387,7 @@
                   <app-custom-tooltip [data]="findTooltipData('InspectionFromDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Inspection.InspectionFromDate')"  [matDatepicker]="pickerInspectionFromDate" formControlName="FromDate"  
+                  <input matInput class="border-none"   (input)="onDateInput($event, 'step6.Contingency.Inspection.InspectionFromDate')"  [matDatepicker]="pickerInspectionFromDate" formControlName="FromDate"  
                     (click)="pickerInspectionFromDate.open()" placeholder="Choose a date" [min]="minDate"
                     [max]="maxDate" >
                   <mat-datepicker-toggle matSuffix [for]="pickerInspectionFromDate"></mat-datepicker-toggle>
@@ -391,7 +401,7 @@
                   <app-custom-tooltip [data]="findTooltipData('InspectionToDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Inspection.InspectionToDate')"  [matDatepicker]="pickerInspectionToDate" formControlName="ToDate"  
+                  <input matInput class="border-none"   (input)="onDateInput($event, 'step6.Contingency.Inspection.InspectionToDate')"  [matDatepicker]="pickerInspectionToDate" formControlName="ToDate"  
                     (click)="pickerInspectionToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
                     >
                   <mat-datepicker-toggle matSuffix [for]="pickerInspectionToDate"></mat-datepicker-toggle>
@@ -457,7 +467,7 @@
                   <app-custom-tooltip [data]="findTooltipData('PestFromDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Pest.PestFromDate')"  [matDatepicker]="pickerPestFromDate" formControlName="FromDate"  
+                  <input matInput class="border-none"   (input)="onDateInput($event, 'step6.Contingency.Pest.PestFromDate')"  [matDatepicker]="pickerPestFromDate" formControlName="FromDate"  
                     (click)="pickerPestFromDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
                     >
                   <mat-datepicker-toggle matSuffix [for]="pickerPestFromDate"></mat-datepicker-toggle>
@@ -471,7 +481,7 @@
                   <app-custom-tooltip [data]="findTooltipData('PestToDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Pest.PestToDate')"  [matDatepicker]="pickerPestToDate" formControlName="ToDate"  
+                  <input matInput class="border-none"   (input)="onDateInput($event, 'step6.Contingency.Pest.PestToDate')"  [matDatepicker]="pickerPestToDate" formControlName="ToDate"  
                     (click)="pickerPestToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
                     >
                   <mat-datepicker-toggle matSuffix [for]="pickerPestToDate"></mat-datepicker-toggle>
@@ -510,7 +520,7 @@
                   <app-custom-tooltip [data]="findTooltipData('RadonFromDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Radon.RadonFromDate')"  [matDatepicker]="pickerRadonFromDate" formControlName="FromDate"  
+                  <input matInput class="border-none"   (input)="onDateInput($event, 'step6.Contingency.Radon.RadonFromDate')"  [matDatepicker]="pickerRadonFromDate" formControlName="FromDate"  
                     (click)="pickerRadonFromDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
                     >
                   <mat-datepicker-toggle matSuffix [for]="pickerRadonFromDate"></mat-datepicker-toggle>
@@ -524,7 +534,7 @@
                   <app-custom-tooltip [data]="findTooltipData('RadonToDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput  (input)="onDateInput($event, 'step6.Contingency.Radon.RadonToDate')"  [matDatepicker]="pickerRadonToDate" formControlName="ToDate"  
+                  <input matInput class="border-none"   (input)="onDateInput($event, 'step6.Contingency.Radon.RadonToDate')"  [matDatepicker]="pickerRadonToDate" formControlName="ToDate"  
                     (click)="pickerRadonToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate"
                     >
                   <mat-datepicker-toggle matSuffix [for]="pickerRadonToDate"></mat-datepicker-toggle>
@@ -636,7 +646,7 @@
           <div class="dash-input-wrapper mb-30" addRequiredStar>
             <label for="">First Name</label>
             <input type="text" required formControlName="FirstName" placeholder="Your First Name" />
-              <div class="help-block with-errors" *ngIf="submitted && form.get('step8.FirstName').invalid ">
+              <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step8.FirstName').errors?.required && offerForm.get('step8.FirstName').touched ">
             This field is required.
           </div>
           </div>
@@ -645,7 +655,7 @@
           <div class="dash-input-wrapper mb-30">
             <label for="">Last Name</label>
             <input type="text" formControlName="LastName" placeholder="Your Last Name" />
-            <div class="help-block with-errors" *ngIf="submitted && form.get('step8.LastName').invalid ">
+            <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step8.LastName').errors?.required && offerForm.get('step8.LastName').touched ">
             This field is required.
           </div>
           </div>
@@ -656,7 +666,7 @@
           <div class="dash-input-wrapper mb-30">
             <label for="">Email</label>
             <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
-             <div class="help-block with-errors" *ngIf="submitted && form.get('step8.Email').invalid ">
+             <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step8.Email').errors?.required && offerForm.get('step8.Email').touched ">
             This field is required.
           </div>
           </div>
@@ -666,7 +676,7 @@
             <label for="">Phone Number</label>
             <input type="tel" formControlName="PhoneNumber" [value]="formattedBuyerPhone"
               (input)="onPhoneInput($event, 'buyer')" placeholder="e.g. (000) 000-0000" />
-               <div class="help-block with-errors" *ngIf="submitted && form.get('step8.PhoneNumber').invalid ">
+               <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step8.PhoneNumber').errors?.required && offerForm.get('step8.PhoneNumber').touched ">
             This field is required.
           </div>
           </div>
@@ -676,7 +686,7 @@
         <label for="">Address</label>
         <input type="text" required  class="address-autocomplete" formControlName="Address"
           placeholder="e.g. 16 River Road, Newton, MA 01778" />
-           <div class="help-block with-errors" *ngIf="submitted && form.get('step8.Address').invalid ">
+           <div class="text-danger fs-12 mt-2" *ngIf=" offerForm.get('step8.Address').errors?.required && offerForm.get('step8.Address').touched ">
             This field is required.
           </div>
       </div>

@@ -62,7 +62,8 @@
                                     </div>
                                     <div class="col-12">
                                         <button class="btn-two w-100 text-uppercase d-block mt-20"
-                                            (click)="login()">Login</button>
+                                            (click)="login()"  [attr.loading]="loader.login.inProgress$ | async"
+      [disabled]="loader.login.inProgress$ | async">Login</button>
                                     </div>
                                 </div>
                             </form>
@@ -150,7 +151,8 @@
                                     </div>
                                     <div class="col-12">
                                         <button class="btn-two w-100 text-uppercase d-block mt-20"
-                                            (click)="register()">Sign Up</button>
+                                            (click)="register()"  [attr.loading]="loader.register.inProgress$ | async"
+      [disabled]="loader.register.inProgress$ | async">Sign Up</button>
                                     </div>
                                 </div>
                             </form>

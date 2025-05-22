@@ -42,7 +42,7 @@
                         <td>{{ property.List[0].CreatedDate }}</td>
                         <td>
                             <div
-                                [ngClass]="{'property-status': true, 'pending': property.Status === 'Pending', 'processing': property.List[0].Status === 'Processing'}">
+                                [ngClass]="{'property-status': true, 'pending': property.List[0].Status === 'Pending', 'processing': property.List[0].Status === 'Processing'}">
                                 {{ property.List[0].Status }}
                             </div>
                         </td>
@@ -51,7 +51,7 @@
                         </td>
                     </tr>
                     <ng-container *ngFor="let item of property.List; let x = index">
-                        <tr *ngIf="expandedItemId === property.Id" class="accordion-row">
+                        <tr *ngIf="expandedItemId === property.List[0].Id" class="accordion-row">
                             <td>{{x+1}}</td>
                             <td class="accordion-content">
                                 <div class=" d-lg-flex position-relative">

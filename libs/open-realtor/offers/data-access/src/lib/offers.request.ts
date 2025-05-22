@@ -4,3 +4,7 @@ export interface GetOfferListRequest {
     take: number;
     search: string;
 }
+
+export interface DeleteOfferRequest {
+    id: number;
+}
