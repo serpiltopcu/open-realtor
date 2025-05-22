@@ -321,3 +321,10 @@ body {
         width: 30%;
     }
 }
+
+#google-button {
+    div {
+    border: 0px;
+}
+div:hover{background-color: transparent !important;}
+}

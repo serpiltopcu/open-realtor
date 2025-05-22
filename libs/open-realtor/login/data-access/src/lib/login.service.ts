@@ -48,6 +48,7 @@ export class LoginService {
             document.getElementById('google-button'),
             { size: 'large' }
         );
+        
     }
 
     handleCredentialResponse(response: any) {

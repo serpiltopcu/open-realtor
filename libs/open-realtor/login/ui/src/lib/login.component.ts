@@ -1,22 +1,31 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
-import { DialogRef } from '@angular/cdk/dialog';
-import { AbstractControl, EmailValidator, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AuthService, LoginRequest, LoginService, RegisterRequest } from '@open-realtor/login/data-access';
-import { CheckService } from '@open-realtor/shared/utils/check'; 
+import { AfterViewInit, Component } from '@angular/core';
+import { FormBuilder, Validators, AbstractControl } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { DialogRef } from '@angular/cdk/dialog';
 import { loadingFor } from '@ngneat/loadoff';
-import { CookieService } from 'ngx-cookie-service';
+
+import {
+  AuthService,
+  LoginRequest,
+  LoginService,
+  RegisterRequest
+} from '@open-realtor/login/data-access';
+
+import { CheckService } from '@open-realtor/shared/utils/check';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
+
 @Component({
   selector: 'app-login',
-  templateUrl: './login.component.html',
+  templateUrl: './login.component.html'
 })
-export class LoginComponent   implements AfterViewInit{
-  
-  loginForm!: FormGroup;
-  registerForm!: FormGroup;
+export class LoginComponent implements AfterViewInit {
+
+  loginForm!: any;
+  registerForm!: any;
   returnUrl: string | null = null;
-  isEyeSlashActive = false;
+  isEyeSlashActiveForConfirm = false;
+  isEyeSlashActiveForLoginPassword = false;
+  isEyeSlashActiveForPassword = false;
   loader = loadingFor('register', 'login');
 
   constructor(
@@ -24,8 +33,7 @@ export class LoginComponent   implements AfterViewInit{
     private authService: AuthService,
     public loginService: LoginService,
     private dialogRef: DialogRef<LoginComponent>,
-    public route: ActivatedRoute,    
-    private check: CheckService,
+    public route: ActivatedRoute,
     private alertService: AlertService
   ) {
     this.authService.clear();
@@ -33,132 +41,121 @@ export class LoginComponent   implements AfterViewInit{
     this.registerFormInit();
   }
 
-
-  loginFormInit() {
-    this.loginForm = this.fb.group({
-      email: [null, Validators.required],
-      password: [null, Validators.required],
-      remember:[false]
-    });
+  ngAfterViewInit(): void {
+    this.loginService.initializeGoogleSignIn();
+    this.loginService.loginSuccess$.subscribe(() => this.close());
   }
-
-  toggleIcon() {
-  this.isEyeSlashActive = !this.isEyeSlashActive;
-}
 
   registerFormInit() {
     this.registerForm = this.fb.group({
       name: [null, Validators.required],
-      email: [null, Validators.required],
+      email: [null, [Validators.required, Validators.email]],
       password: [null, [
         Validators.required,
         Validators.minLength(8),
         Validators.pattern(/^(?=.*[A-Z])(?=.*\d).+$/),
       ]
-    ],
+      ],
       confirmPassword: [null, Validators.required]
     }, { validator: this.passwordMatchValidator });
   }
 
-  close() {
+  loginFormInit() {
+    this.loginForm = this.fb.group({
+      email: [null, [Validators.required, Validators.email]],
+      password: [null, Validators.required],
+      remember: [false]
+    });
+  }
+
+  toggleIcon(type: string): void {
+    if (type === 'LoginPassword') {
+      this.isEyeSlashActiveForLoginPassword = !this.isEyeSlashActiveForLoginPassword;
+    } else if (type === 'ConfirmPassword') {
+      this.isEyeSlashActiveForConfirm = !this.isEyeSlashActiveForConfirm;
+    } else if (type === 'Password') {
+      this.isEyeSlashActiveForPassword = !this.isEyeSlashActiveForPassword;
+    }
+  }
+
+  close(): void {
     this.dialogRef.close();
   }
 
-  passwordMatchValidator(form: AbstractControl) {
+  goToSignupTab(): void {
+    const signupTab = document.querySelector('[data-bs-target="#fc2"]') as HTMLElement;
+    signupTab?.click();
+  }
+
+  goToLoginTab(): void {
+    const loginTab = document.querySelector('[data-bs-target="#fc1"]') as HTMLElement;
+    loginTab?.click();
+  }
+
+  passwordMatchValidator(form: AbstractControl): null {
     const password = form.get('password')?.value;
     const confirmPassword = form.get('confirmPassword')?.value;
-  
     if (password !== confirmPassword) {
       form.get('confirmPassword')?.setErrors({ mismatch: true });
-    }   
+    }
     return null;
   }
-  
-  login() {
-    this.returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-    const check = this.check.isFormValid(
-      this.loginForm,
-      'login.loginFormWarning'
-    );
-    if (!check) return;
+
+  login(): void {
+    if (this.loginForm.invalid) {
+      this.markFormFieldsInvalid(this.loginForm);
+      return;
+    }
+
     const user = {
       email: this.loginForm.controls['email'].value,
       password: this.loginForm.controls['password'].value,
     } as LoginRequest;
 
-    this.loginService
-    .login(user)
-    .pipe(this.loader.login.track())
-    .subscribe((response) => {
-      if (response.Success === true) {
+    this.loginService.login(user).pipe(this.loader.login.track()).subscribe(response => {
+      if (response.Success) {
         this.authService.setCookies(response.Result);
-        
-        let url = '';
-        if (this.returnUrl !== null) {
-          url = this.returnUrl;
-        } else {
-          url = window.location.origin;
-        }
-
-        this.close()
+        this.close();
       } else {
-        this.alertService.open({
-          message: 'Wrong username or password!',
-          type: 'danger',
-        });
+        this.alertService.open({ message: 'Wrong username or password!', type: 'danger' });
       }
     });
   }
 
-  register() {
-    this.returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-    const check = this.check.isFormValid(
-      this.registerForm,
-      'login.registerFormWarning'
-    );
-    if (!check) return;
-
-    const user = {
-      name: this.registerForm.controls['name'].value,
-      email: this.registerForm.controls['email'].value,
-      password: this.registerForm.controls['password'].value,
-    } as RegisterRequest;
-
-    if(user.password.length<6){
-      this.registerForm.get('confirmPassword')?.setErrors({ minlength: true});
+  register(): void {
+    if (this.registerForm.invalid) {
+      this.markFormFieldsInvalid(this.registerForm);
       return;
     }
 
-    this.loginService
-    .register(user)
-    .pipe(this.loader.login.track())
-    .subscribe((response) => {
-      if (response.Success === true) {
-        this.authService.setCookies(response.Result);
-        
-        let url = '';
-        if (this.returnUrl !== null) {
-          url = this.returnUrl;
-        } else {
-          url = window.location.origin;
-        }
+    const user: RegisterRequest = {
+      name: this.registerForm.value.name,
+      email: this.registerForm.value.email,
+      password: this.registerForm.value.password
+    };
 
-        this.close()
+    if (user.password.length < 6) {
+      this.registerForm.get('confirmPassword')?.setErrors({ minlength: true });
+      return;
+    }
+
+    this.loginService.register(user).pipe(this.loader.login.track()).subscribe(response => {
+      if (response.Success) {
+        this.authService.setCookies(response.Result);
+        this.close();
       } else {
-        this.alertService.open({
-          message: response.ResultText,
-          type: 'danger',
-        });
+        this.alertService.open({ message: response.ResultText, type: 'danger' });
       }
     });
   }
 
-  ngAfterViewInit() {
-    this.loginService.initializeGoogleSignIn();
-
-    this.loginService.loginSuccess$.subscribe(response => {
-      console.log('Login başarılı:', response);
-      this.close()
+  private markFormFieldsInvalid(form: any): void {
+    Object.keys(form.controls).forEach(field => {
+      const control = form.get(field);
+      if (control && control.invalid) {
+        control.markAsTouched();
+        control.setErrors({ ...control.errors, invalid: true });
+      }
     });
   }
-}
+} 

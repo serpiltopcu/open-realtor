@@ -62,7 +62,7 @@
                                     <label for="">Name*</label>
                                     <input type="text" placeholder="Your Name*" formControlName="Name" name="name"
                                         required="required">
-                                    <div class="help-block with-errors"
+                                    <div class="text-danger fs-12 mt-2"
                                         *ngIf="form.get('Name').invalid && form.get('Name')?.errors?.['invalid']">
                                         Name is required.
                                     </div>
@@ -73,11 +73,11 @@
                                     <label for="">Email*</label>
                                     <input type="email" placeholder="Email Address*" formControlName="Email"
                                         name="email" required="required">
-                                    <div class="help-block with-errors"
+                                    <div class="text-danger fs-12 mt-2"
                                         *ngIf="form.get('Email').invalid && form.get('Email')?.errors?.['invalid'] ">
                                         Email is required.
                                     </div>
-                                    <div class="help-block with-errors"
+                                    <div class="text-danger fs-12 mt-2"
                                         *ngIf="form.get('Email').invalid && form.get('Email').hasError('email')">
                                         Invalid email format.
                                     </div>
@@ -87,7 +87,7 @@
                                 <div class="input-group-meta form-group mb-35">
                                     <textarea placeholder="Your message*" name="message" formControlName="Message"
                                         required="required"></textarea>
-                                    <div class="help-block with-errors"
+                                    <div class="text-danger fs-12 mt-2"
                                         *ngIf="form.get('Message').invalid && form.get('Message')?.errors?.['invalid']">
                                         Please,leave us a message.
                                     </div>

@@ -18,8 +18,8 @@
                         <div class="tab-pane show active" role="tabpanel" id="fc1">
                             <div class="text-center mb-20">
                                 <h2>Welcome Back!</h2>
-                                <p class="fs-20 color-dark">Still don't have an account? <a
-                                        href="javascript:void(0);">Sign up</a></p>
+                                <p class="fs-20 color-dark">Still don't have an account? <a href="javascript:void(0);"
+                                        (click)="goToSignupTab()">Sign up</a></p>
                             </div>
                             <form [formGroup]="loginForm">
                                 <div class="row">
@@ -28,15 +28,26 @@
                                             <label>Email*</label>
                                             <input type="email" formControlName="email" required
                                                 placeholder="Youremail@gmail.com">
+                                            <div class="text-danger fs-12 mt-1"
+                                                *ngIf="loginForm.get('email').invalid && loginForm.get('email')?.errors?.['invalid'] ">
+                                                Email is required.
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="input-group-meta position-relative mb-20">
                                             <label>Password*</label>
-                                            <input type="password" formControlName="password" required
-                                                placeholder="Enter Password" class="pass_log_id">
-                                            <span class="placeholder_icon"><span class="passVicon"><img
+                                            <input [type]="isEyeSlashActiveForLoginPassword ? 'text' : 'password'"
+                                                formControlName="password" required placeholder="Enter Password"
+                                                class="pass_log_id">
+                                            <span class="placeholder_icon" (click)="toggleIcon('LoginPassword')">
+                                                <span class="passVicon"
+                                                    [ngClass]="{ 'eye-slash': isEyeSlashActiveForLoginPassword }"><img
                                                         src="assets/images/icon/icon_68.svg" alt=""></span></span>
+                                            <div class="text-danger fs-12 mt-1"
+                                                *ngIf="loginForm.get('password').invalid && loginForm.get('password')?.errors?.['invalid'] ">
+                                                Password is required.
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-12">
@@ -59,49 +70,69 @@
                         <div class="tab-pane" role="tabpanel" id="fc2">
                             <div class="text-center mb-20">
                                 <h2>Register</h2>
-                                <p class="fs-20 color-dark">Already have an account? <a
-                                        href="javascript:void(0);">Login</a></p>
+                                <p class="fs-20 color-dark">Already have an account? <a href="javascript:void(0);"
+                                        (click)="goToLoginTab()">Login</a></p>
                             </div>
                             <form action="javascript:void(0);" [formGroup]="registerForm">
                                 <div class="row">
                                     <div class="col-12">
                                         <div class="input-group-meta position-relative mb-25">
                                             <label>Name*</label>
-                                            <input type="text" formControlName="name" placeholder="Zubayer Hasan">
+                                            <input type="text" formControlName="name" placeholder="Your Full Name">
+                                            <div class="text-danger fs-12 mt-1"
+                                                *ngIf="registerForm.get('name').invalid && registerForm.get('name')?.errors?.['invalid'] ">
+                                                Name is required.
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="input-group-meta position-relative mb-25">
                                             <label>Email*</label>
                                             <input type="email" formControlName="email"
-                                                placeholder="zubayerhasan@gmail.com">
+                                                placeholder="yourmail@gmail.com">
+                                            <div class="text-danger fs-12 mt-1"
+                                                *ngIf="registerForm.get('email').invalid && registerForm.get('email')?.errors?.['invalid'] ">
+                                                Email is required.
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="input-group-meta position-relative mb-20">
                                             <label>Password*</label>
-                                            <input type="password" formControlName="password"
-                                                placeholder="Enter Password" class="pass_log_id">
-                                            <span class="placeholder_icon"><span class="passVicon"><img
+                                            <input [type]="isEyeSlashActiveForPassword ? 'text' : 'password'"
+                                                formControlName="password" placeholder="Enter Password"
+                                                class="pass_log_id">
+                                            <span class="placeholder_icon" (click)="toggleIcon('Password')">
+                                                <span class="passVicon"
+                                                    [ngClass]="{ 'eye-slash': isEyeSlashActiveForPassword }"><img
                                                         src="assets/images/icon/icon_68.svg" alt=""></span></span>
+                                            <div class="text-danger fs-12 mt-1"
+                                                *ngIf="registerForm.get('password').invalid && registerForm.get('password')?.errors?.['invalid'] ">
+                                                Password is required.
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="input-group-meta position-relative mb-20">
                                             <label>Confirm Password*</label>
-                                            <input [type]="isEyeSlashActive ? 'text' : 'password'" formControlName="confirmPassword"
-                                                placeholder="Enter Confirm Password" class="pass_log_id">
-                                            <span class="placeholder_icon" (click)="toggleIcon()">
+                                            <input [type]="isEyeSlashActiveForConfirm ? 'text' : 'password'"
+                                                formControlName="confirmPassword" placeholder="Enter Confirm Password"
+                                                class="pass_log_id">
+                                            <span class="placeholder_icon" (click)="toggleIcon('ConfirmPassword')">
                                                 <span class="passVicon"
-                                                    [ngClass]="{ 'eye-slash': isEyeSlashActive }"><img
+                                                    [ngClass]="{ 'eye-slash': isEyeSlashActiveForConfirm }"><img
                                                         src="assets/images/icon/icon_68.svg" alt=""></span></span>
                                         </div>
-                                        <div class="text-danger"
+                                        <div class="text-danger fs-12 mt-1"
+                                            *ngIf="registerForm.get('confirmPassword').invalid && registerForm.get('confirmPassword')?.errors?.['invalid'] ">
+                                            Confirm Password is required.
+                                        </div>
+                                        <div class="text-danger fs-12 mt-1"
                                             *ngIf="registerForm.get('confirmPassword')?.errors?.['minlength']">
                                             Password must be at least 8 characters long and contain at least one
                                             uppercase letter and one number.
                                         </div>
-                                        <div class="text-danger"
+                                        <div class="text-danger fs-12 mt-1"
                                             *ngIf="registerForm.get('confirmPassword')?.errors?.['mismatch'] && registerForm.get('confirmPassword')?.touched">
                                             Passwords do not match.
                                         </div>
@@ -131,7 +162,7 @@
                         <span class="pe-3 ps-3 fs-6">OR</span>
                         <div class="line"></div>
                     </div>
-                    <div class="row">
+                    <div class="row ">
                         <div class="col-sm-6">
                             <a href="javascript:void(0);" id="google-button"
                                 class="social-use-btn d-flex align-items-center justify-content-center tran3s w-100 mt-10">
