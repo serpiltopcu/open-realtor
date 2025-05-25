@@ -1,0 +1,14 @@
+<div class="chat-container">
+  <div class="chat-header">Opentrue AI Assistant</div>
+
+  <div class="chat-messages" #scrollMe>
+    <div *ngFor="let msg of messages" [ngClass]="msg.sender">
+      <span>{{ msg.text }}</span>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input [(ngModel)]="userMessage" placeholder="Mesaj yaz..." (keyup.enter)="sendMessage()" />
+    <button (click)="sendMessage()">Gönder</button>
+  </div>
+</div>
