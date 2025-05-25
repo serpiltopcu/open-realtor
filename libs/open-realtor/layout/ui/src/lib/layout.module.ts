@@ -7,7 +7,7 @@ import { FooterModule } from '@open-realtor/shared/ui/footer';
 import { RouterModule, Routes } from '@angular/router';
 import { SidenavModule } from '@open-realtor/shared/ui/sidenav';
 import { InterceptorModule } from '@open-realtor/shared/interceptor';
-import { LoginModule } from '@open-realtor/login/ui';
+
 
 const routes: Routes = [
   {

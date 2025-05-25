@@ -9,7 +9,8 @@
                 </div>
                 <div class="right-widget ms-auto me-3 me-lg-0 order-lg-3">
                     <ul class="d-flex align-items-center style-none">
-                        <li class="d-flex align-items-center login-btn-one" *ngIf="!authService.isAuthenticated()">
+                        <li class="d-flex align-items-center"> <button class="chat-toggle-btn" (click)="toggleChat()">💬 AI</button></li>
+                        <li class="d-flex align-items-center login-btn-one ms-3" *ngIf="!authService.isAuthenticated()">
                             <i class="fa-regular fa-lock"></i>
                             <a href="javascript:void(0);" (click)="openLogin()" class="fw-500 tran3s">Login <span
                                     class="d-none d-sm-inline-block">/ Sign up</span></a>
@@ -86,3 +87,5 @@
         </div>
     </div>
 </header>
+
+<app-chat *ngIf="isChatOpen" class="chat-popup"></app-chat>

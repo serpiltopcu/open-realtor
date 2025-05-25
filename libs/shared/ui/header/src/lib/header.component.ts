@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 export class HeaderComponent {
   isNavbarCollapsed = false;
   headerClass = 'theme-main-menu menu-overlay menu-style-three sticky-menu';
-
+  isChatOpen = false;
   @HostListener('window:scroll', ['$event'])
   onWindowScroll() {
     if (window.pageYOffset > 100) {
@@ -40,6 +40,10 @@ export class HeaderComponent {
     dialog.closed.subscribe((result) => {
       console.log(this.authService.getUser())
     });
+  }
+
+  toggleChat() {
+    this.isChatOpen = !this.isChatOpen;
   }
 
   logout() {

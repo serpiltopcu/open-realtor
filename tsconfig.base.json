@@ -106,6 +106,7 @@
         "libs/shared/utils/check/src/index.ts"
       ],
       "@open-realtor/shell": ["libs/open-realtor/shell/src/index.ts"],
+      "@open-realtor/services/ai": ["libs/shared/services/ai/src/index.ts"]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,
