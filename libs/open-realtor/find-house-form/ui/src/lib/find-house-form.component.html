@@ -25,7 +25,7 @@
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
           <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
-            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+            [style.backgroundImage]="'url(assets/images/find-house/find-home-1.png)'">
           </div>
         </div>
         <div class="col-12 col-md-6">
@@ -64,47 +64,20 @@
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
           <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
-            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+            [style.backgroundImage]="'url(assets/images/find-house/find-home-2.png)'">
           </div>
         </div>
         <div class="col-12 col-md-6">
           <h4 class="dash-title-three">What kind of home are you looking for?</h4>
 
           <div class="row justify-content-center gx-xxl-5">
-            <div class="col-sm-4 col-xs-6 mt-30 ">
+            <div class="col-sm-3 col-xs-6 mt-30 " *ngFor="let item of homeTypeOptions">
               <div
                 class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
-                [class.selected]="form.get('step2.HomeTypes').value.includes('any')"
-                (click)="toggleMultiSelect('any', 'step2.HomeTypes')">
-                <img src="assets/images/icon/icon_15.svg" alt="" class="lazy-img icon">
-                <label class="mt-20">Any</label>
-              </div>
-            </div>
-            <div class="col-sm-4 col-xs-6 mt-30">
-              <div
-                class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
-                [class.selected]="form.get('step2.HomeTypes').value.includes('single')"
-                (click)="toggleMultiSelect('single', 'step2.HomeTypes')">
-                <img src="assets/images/icon/icon_16.svg" alt="" class="lazy-img icon">
-                <label class="mt-20">Single Family</label>
-              </div>
-            </div>
-            <div class="col-sm-4 col-s-6 mt-30 ">
-              <div
-                class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
-                [class.selected]="form.get('step2.HomeTypes').value.includes('combo')"
-                (click)="toggleMultiSelect('combo', 'step2.HomeTypes')">
-                <img src="assets/images/icon/icon_17.svg" alt="" class="lazy-img icon">
-                <label class="mt-20">Combo</label>
-              </div>
-            </div>
-            <div class="col-sm-4 col-xs-6 mt-30 ">
-              <div
-                class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
-                [class.selected]="form.get('step2.HomeTypes').value.includes('town')"
-                (click)="toggleMultiSelect('town', 'step2.HomeTypes')">
-                <img src="assets/images/icon/icon_18.svg" alt="" class="lazy-img icon">
-                <label class="mt-20">Townhouse</label>
+                [class.selected]="this.form.get('step2.HomeTypes').value.includes(item.label)"
+                (click)="toggleMultiSelect(item.label, 'step2.HomeTypes')">
+                <img src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
+                <label class="mt-20">{{item.label}}</label>
               </div>
             </div>
           </div>
@@ -117,11 +90,11 @@
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
           <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
-            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+            [style.backgroundImage]="'url(assets/images/find-house/find-home-3.png)'">
           </div>
         </div>
         <div class="col-12 col-md-6">
-          <h4 class="dash-title-three">What are you planning to buy your home?</h4>
+          <h4 class="dash-title-three">When are you planning to buy your home?</h4>
           <div class="row justify-content-center gx-xxl-5 planning-part">
             <div class=" mt-30 ">
               <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
@@ -159,7 +132,7 @@
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
           <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
-            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+            [style.backgroundImage]="'url(assets/images/find-house/find-home-4.jpg)'">
           </div>
         </div>
         <div class="col-12 col-md-6">
@@ -178,11 +151,11 @@
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
           <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
-            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+            [style.backgroundImage]="'url(assets/images/find-house/find-home-5.png)'">
           </div>
         </div>
         <div class="col-12 col-md-6">
-          <h4 class="dash-title-three">How many bedrooms are bathrooms will you need?</h4>
+          <h4 class="dash-title-three">How many bedrooms and bathrooms will you need?</h4>
           <div class="row justify-content-center gx-xxl-5 planning-part">
             <div class=" mt-30 ">
               <p>Bedrooms</p>
@@ -269,12 +242,12 @@
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
           <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
-            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+            [style.backgroundImage]="'url(assets/images/find-house/find-home-6.png)'">
           </div>
         </div>
         <div class="col-12 col-md-6">
-          <h4 class="dash-title-three">Select the amenities and features you need in a home, and let us know the
-            <u>must-to-haves</u> you'd love.
+          <h4 class="dash-title-three">Select the amenities and features you
+            <u>must to have</u> in a home.
           </h4>
 
           <div class="row justify-content-center gx-xxl-5">
@@ -282,7 +255,7 @@
               <div class="card-style-four mt-5 d-inline-flex" *ngFor="let item of mustHaveOptions"
                 [class.selected]="this.form.get('step6.MustToHaves').value.includes(item.label)"
                 (click)="toggleMultiSelect(item.label, 'step6.MustToHaves')">
-                <i class="fa {{item.icon}} pt-1"></i>
+                <img src="{{item.img}}" alt="" class="lazy-img icon-img" *ngIf="item.img">
                 <label class="ml-1">{{item.label}}</label>
               </div>
             </div>
@@ -295,20 +268,20 @@
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
           <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
-            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
+            [style.backgroundImage]="'url(assets/images/find-house/find-home-7.png)'">
           </div>
         </div>
         <div class="col-12 col-md-6">
-          <h4 class="dash-title-three">Select the amenities and features you need in a home, and let us know the
-            <u>nice-to-haves</u> you'd love.
+          <h4 class="dash-title-three">Select the amenities and features that would be
+            <u>nice-to-have</u> in a home.
           </h4>
 
           <div class="row justify-content-center gx-xxl-5">
             <div class="mt-30">
-              <div class="card-style-four mt-5 d-inline-flex" *ngFor="let item of mustHaveOptions"
+              <div class="card-style-four mt-5 d-inline-flex" *ngFor="let item of getNiceToHaveOptions()"
                 [class.selected]="this.form.get('step7.NiceToHaves').value.includes(item.label)"
                 (click)="toggleMultiSelect(item.label, 'step7.NiceToHaves')">
-                <i class="fa {{item.icon}} pt-1"></i>
+                <img src="{{item.img}}" alt="" class="lazy-img icon-img" *ngIf="item.img">
                 <label class="ml-1">{{item.label}}</label>
               </div>
             </div>
@@ -321,32 +294,35 @@
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
           <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
-            [style.backgroundImage]="'url(assets/images/listing/img_28.jpg)'">
-          </div>
+            [style.backgroundImage]="'url(assets/images/find-house/find-home-1.png)'"></div>
         </div>
         <div class="col-12 col-md-6">
-          <h4 class="dash-title-three">Your Contact Information</h4>
+          <h4 class="dash-title-three">Contact Information</h4>
           <div class="dash-input-wrapper mb-30">
-            <label>What is your name ?</label>
+            <label>What’s your name ?</label>
             <input type="text" formControlName="Name" placeholder="Your Name" />
           </div>
           <div class="dash-input-wrapper mb-30">
-            <label>What email should we use to send you your homes?</label>
+            <label>What’s the best email to send your home matches to?</label>
             <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
           </div>
           <div class="dash-input-wrapper mb-30">
-             <label>How did you hear about us?</label>
+            <label>How did you hear about us?</label>
             <select class="nice-select w-100" formControlName="ReferralSource">
               <option value="social">Social Media (Instagram, Facebook, etc.)</option>
               <option value="friend">Friend / Family Recommendation</option>
               <option value="ads">Online Advertisement (Google Ads, Facebook Ads, etc.)</option>
               <option value="other">Other</option>
             </select>
+            <div *ngIf="form.get('step8.ReferralSource')?.value === 'other'" class="mt-3">
+              <textarea class="form-control" formControlName="ReferralSourceOther"
+                placeholder="Please specify..."></textarea>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  
+
 
     <div class="form-navigation button-group align-items-center mt-30">
       <button type="button" (click)="prevStep()" [disabled]="currentStep === 1" class="dash-btn-one tran3s left btn"
@@ -354,7 +330,8 @@
         Back
       </button>
       <button type="button" (click)="nextStep()" class="dash-btn-two tran3s me-3 right">
-        Next
+        <span *ngIf="currentStep === this.totalSteps">Find my home</span>
+        <span *ngIf="currentStep < this.totalSteps">Next</span>
       </button>
     </div>
   </form>

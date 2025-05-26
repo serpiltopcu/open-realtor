@@ -5,76 +5,56 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
 @Component({
   selector: 'app-find-house-form',
   templateUrl: './find-house-form.component.html',
-  styles: [`    ::ng-deep .ngx-slider .ngx-slider-selection {
-    background: black !important;}
-    ::ng-deep .ngx-slider .ngx-slider-pointer{background-color:black !important} 
- .card-style-five>img{width:50px} 
-.option-box {
-  padding: 20px;
-  border: 2px solid #ccc;
-  border-radius: 8px;
-  cursor: pointer;
-  text-align: center;
-  user-select: none;
-  transition: all 0.2s ease;
-}
-
-.option-box:hover, .card-style-four:hover {
-  border-color: black;
-}
-
-.option-box.selected, .card-style-four.selected {
-  border-color: black;
-  background-color: rgba(0, 0, 0, 0.14);
-}
-  
-.card-style-four{
-padding:4px 18px 4px 18px;
-background: #fff;
-    border: 1px solid #e1e1e1;
-    border-radius: 30px;     margin-left: 1%;
-    min-width: 10%;} 
-@media (max-width: 768px) {
-  .img-gallery {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-@media (min-width: 769px) {
-  .img-gallery {
-    aspect-ratio: 16 / 9;
-  }
-}
+  styles: [`::ng-deep .ngx-slider .ngx-slider-selection{background:#000!important}::ng-deep .ngx-slider .ngx-slider-pointer{background-color:#000!important}.card-style-five>img{width:50px;height:50px;}.option-box{padding:20px;border:2px solid #ccc;border-radius:8px;cursor:pointer;text-align:center;user-select:none;transition:.2s}.card-style-four:hover,.option-box:hover{border-color:#000}.card-style-four.selected,.option-box.selected{border-color:#000;background-color:rgba(0,0,0,.14)}.card-style-four{padding:4px 18px;background:#fff;border:1px solid #e1e1e1;border-radius:30px;margin-left:1%;min-width:10%}@media (max-width:768px){.img-gallery{aspect-ratio:4/3}}@media (min-width:769px){.img-gallery{aspect-ratio:16/9}} .icon-img{width: 30px;height: 30px;}
     
 `]
 })
 export class FindHouseFormComponent {
-  currentStep = 1;
+  currentStep = 10;
   totalSteps = 8;
-  minValue = 100000;
-  maxValue = 2600000;
+  minValue = 0;
+  maxValue = 500000;
   form: FormGroup;
 
   sliderOptions: Options = {
-    floor: 100000,
-    ceil: 10000000,
+    floor: 0,
+    ceil: 2000000,
     step: 1000,
-    translate: (value: number): string => `$${value.toLocaleString()}`
+    translate: (value: number): string => {
+      if (value === 2000000) {
+        return '$2,000,000+';
+      }
+      return `$${value.toLocaleString()}`;
+    }
   };
   selectedOptions: number[] = [];
 
   mustHaveOptions = [
-    { label: 'Garage', icon: 'fa-garage' },
-    { label: 'Pool', icon: 'fa-person-swimming' },
-    { label: 'Recently Built', icon: 'fa-garage' },
-    { label: 'Patio/Porch', icon: 'fa-garage' },
-    { label: 'Fenced Yard', icon: 'fa-garage' },
-    { label: 'Single Story', icon: 'fa-garage' },
-    { label: 'Hardwood Floors', icon: 'fa-garage' },
-    { label: 'Stone Countertops', icon: 'fa-garage' },
-    { label: 'Waterfront', icon: 'fa-garage' },
-    { label: 'No HOA', icon: 'fa-garage' },
-    { label: 'Gated Community', icon: 'fa-garage' }
+    { label: 'Garage', img: 'assets/images/find-house/FindHome-garage.png', val: '1' },
+    { label: 'Pool', img: 'assets/images/find-house/FindHome-pool.png', val: '2' },
+    { label: 'Outdoor Space', img: 'assets/images/find-house/FindHome-outdoor.png', val: '3' },
+    { label: 'View', img: 'assets/images/find-house/FindHome-View.png', val: '4' },
+    { label: 'Central Air', img: 'assets/images/find-house/FindHome-AC.png', val: '5' },
+    { label: 'Finished Basement', img: 'assets/images/find-house/FindHome-basement.png', val: '6' },
+    { label: 'Open Floor Plan', img: 'assets/images/find-house/FindHome-open-floor.png', val: '7' },
+    { label: 'Patio/Porch', img: 'assets/images/find-house/FindHome-porch.png', val: '8' },
+    { label: 'Large Kitchen', img: 'assets/images/find-house/FindHome-kitchen.png', val: '9' },
+    { label: 'Hardwood Floor', img: 'assets/images/find-house/FindHome-hardwood.png', val: '10' },
+    { label: 'Good School District', img: 'assets/images/find-house/FindHome-School.png', val: '11' },
+    { label: 'Home Office', img: 'assets/images/find-house/FindHome-home-office.png', val: '12' },
+    { label: 'Fenced Backyard', img: 'assets/images/find-house/FindHome-backyard.png', val: '13' },
+    { label: 'Fireplace', img: 'assets/images/find-house/FindHome-fireplace.png', val: '14' },
+    { label: 'Recently Built', img: 'assets/images/find-house/Findhome-recent built.png', val: '15' },
+    { label: 'No HOA', img: 'assets/images/find-house/FindHome-no-HOA.png', val: '16' },
+  ];
+
+  homeTypeOptions = [
+    { label: 'House', img: 'assets/images/find-house/house.png', val: '1' },
+    { label: 'Condo/Co-op', img: 'assets/images/find-house/condo.png', val: '2' },
+    { label: 'Townhome', img: 'assets/images/find-house/townhouse.png', val: '3' },
+    { label: 'Lot/Land', img: 'assets/images/find-house/land.png', val: '4' },
+    { label: 'Multi-family', img: 'assets/images/find-house/multifamily.png', val: '5' },
+    { label: 'Manufactured', img: 'assets/images/find-house/Manufactured.png', val: '5' },
   ];
 
   constructor(private fb: FormBuilder,
@@ -82,8 +62,8 @@ export class FindHouseFormComponent {
   ) {
     this.form = this.fb.group({
       step1: this.fb.group({
-        minPrice: [this.convertFormatToString('100000'), Validators.required],
-        maxPrice: [this.convertFormatToString('2600000'), Validators.required],
+        minPrice: [this.convertFormatToString(this.minValue.toString()), Validators.required],
+        maxPrice: [this.convertFormatToString(this.maxValue.toString()), Validators.required],
       }),
       step2: this.fb.group({
         HomeTypes: this.fb.array([])
@@ -108,6 +88,7 @@ export class FindHouseFormComponent {
         Name: ['', Validators.required],
         Email: ['', [Validators.required, Validators.email]],
         ReferralSource: ['', Validators.required],
+        ReferralSourceOther: [''],
       }),
     })
     this.form.valueChanges.subscribe(val => {
@@ -137,18 +118,18 @@ export class FindHouseFormComponent {
   saveForm() {
     const formData = this.form.value;
     console.log('Form Data:', formData);
-       this.alertService.open({
-              title: 'Form submitted successfully!',
-              message: 'success',
-              type: 'danger',
-            });
+    this.alertService.open({
+      title: 'Form submitted successfully!',
+      message: 'success',
+      type: 'danger',
+    });
   }
   prevStep() {
     this.currentStep--;
   }
 
   get progress() {
-    return ((this.currentStep - 1) / this.totalSteps) * 100;
+    return ((this.currentStep) / this.totalSteps) * 100;
   }
 
 
@@ -160,6 +141,11 @@ export class FindHouseFormComponent {
     } else {
       arr.push(this.fb.control(option));
     }
+  }
+
+  getNiceToHaveOptions() {
+    const selectedMusts = this.form.get('step6.MustToHaves')?.value || [];
+    return this.mustHaveOptions.filter(option => !selectedMusts.includes(option.label));
   }
 
   convertFormatToString(input: string) {
