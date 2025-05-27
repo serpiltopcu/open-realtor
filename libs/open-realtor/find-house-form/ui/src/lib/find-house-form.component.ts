@@ -110,9 +110,7 @@ export class FindHouseFormComponent implements OnInit {
     "Williamsburg", "Williamstown", "Wilmington", "Winchendon", "Winchester", "Windsor", "Winthrop",
     "Woburn", "Worcester", "Worthington", "Wrentham", "Yarmouth"
   ];
-  filteredTowns!: Observable<string[]>;
 
-  separatorKeysCodes: number[] = [ENTER, COMMA];
   constructor(private fb: FormBuilder,
     public alertService: AlertService,
     public dialog: Dialog
@@ -182,17 +180,16 @@ export class FindHouseFormComponent implements OnInit {
     console.log('Form Data:', formData);
     this.dialog.open(ThankYouFindHomeComponent, {
       width: '80%',
-      disableClose: false,
+      disableClose: false
     });
   }
-
 
   prevStep() {
     this.currentStep--;
   }
 
   get progress() {
-    return ((this.currentStep - 1) / this.totalSteps) * 100;
+    return ((this.currentStep) / this.totalSteps) * 100;
   }
 
   getNiceToHaveOptions() {
