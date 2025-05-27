@@ -10,7 +10,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { NgxSliderModule } from '@angular-slider/ngx-slider';
-
+import { MatChipsModule } from '@angular/material/chips';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { TagInputModule } from 'ngx-chips';
 const routes: Routes = [
   {
     path: '',
@@ -30,6 +32,9 @@ const routes: Routes = [
     MatButtonModule,
     NgxSliderModule,
     MatIconModule,
+    MatChipsModule,
+    MatAutocompleteModule,
+    TagInputModule
   ],
   declarations: [FindHouseFormComponent
   ],

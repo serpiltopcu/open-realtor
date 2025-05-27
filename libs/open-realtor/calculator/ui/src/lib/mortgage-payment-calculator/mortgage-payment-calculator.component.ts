@@ -4,20 +4,7 @@ import { NgControl } from "@angular/forms";
 
 @Component({
   selector: 'app-mortgage-payment-calculator',
-  templateUrl: './mortgage-payment-calculator.component.html',
-  styles: [
-    `.section-one {
-    background:#f9f3ef;
-} 
-  .dash-input-wrapper input:not([type="radio"]) {
-    width: 100%;
-    height: 55px;
-    letter-spacing: -0.16px;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-    padding: 0 20px;
-    font-size: 16px;
-} .p-5{padding:5%}`]
+  templateUrl: './mortgage-payment-calculator.component.html'
 })
 export class MortgagePaymentCalculatorComponent {
   constructor(private dialogRef: DialogRef<MortgagePaymentCalculatorComponent>) { }

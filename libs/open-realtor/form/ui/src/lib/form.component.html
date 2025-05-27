@@ -665,11 +665,16 @@
           <div class="col-sm-6">
             <label>How did you hear about us?</label>
             <select class="nice-select w-100" formControlName="ReferralSource">
+               <option value="" disabled selected hidden>Select referral source</option>
               <option value="social">Social Media (Instagram, Facebook, etc.)</option>
               <option value="friend">Friend / Family Recommendation</option>
               <option value="ads">Online Advertisement (Google Ads, Facebook Ads, etc.)</option>
               <option value="other">Other</option>
             </select>
+              <div *ngIf="offerForm.get('step9.ReferralSource')?.value === 'other'" class="mt-3">
+              <textarea class="form-control" formControlName="ReferralSourceOther"
+                placeholder="Please specify..."></textarea>
+            </div>
           </div>
         </div>
       </div>
@@ -680,7 +685,8 @@
         Back
       </button>
       <button type="button" (click)="nextStep()" class="dash-btn-two tran3s me-3 right">
-        Next
+      <span *ngIf="currentStep === this.totalSteps">Submit</span>
+        <span *ngIf="currentStep < this.totalSteps">Next</span>
       </button>
     </div>
   </form>

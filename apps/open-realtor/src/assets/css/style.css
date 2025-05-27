@@ -16386,21 +16386,71 @@ html.with-fancybox body.hide-scrollbar {
   margin-right: 50px;
 }
 
-input .ng-invalid{border:1px solid red!important}
-.field-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.progress-bar-container{background-color:#e0e0e0;height:10px;border-radius:5px;margin-bottom:20px}
-    .progress-bar{background-color:#4caf50;height:100%;border-radius:5px}
-    .form-navigation.button-group{display:flow-root}
-    .ml-1{margin-left:.25rem !important;}
-       .dropdown-menu {
-        width: 220px;
-        border: none;
-        border-radius: 15px;
-        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
-        padding: 12px 0;
-      }
-      .label-text {
-        font-weight: 500;
-        color: #000;
-        text-align: center;
-      }
+input .ng-invalid {
+  border: 1px solid red !important
+}
+
+.field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px
+}
+
+.progress-bar-container {
+  background-color: #e0e0e0;
+  height: 10px;
+  border-radius: 5px;
+  margin-bottom: 20px
+}
+
+.progress-bar {
+  background-color: #4caf50;
+  height: 100%;
+  border-radius: 5px
+}
+
+.form-navigation.button-group {
+  display: flow-root
+}
+
+.ml-1 {
+  margin-left: .25rem !important;
+}
+
+.dropdown-menu {
+  width: 220px;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+  padding: 12px 0;
+}
+
+.label-text {
+  font-weight: 500;
+  color: #000;
+  text-align: center;
+}
+
+
+.calculatorDialog.section-one {
+  background: #f9f3ef;
+}
+
+.calculatorDialog .dash-input-wrapper input:not([type="radio"]) {
+  width: 100%;
+  height: 55px;
+  letter-spacing: -0.16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+
+.p-5 {
+  padding: 5%
+}
+
+.dialog-background {
+  background: #f9f3ef;
+}
