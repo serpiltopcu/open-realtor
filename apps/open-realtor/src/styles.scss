@@ -3,7 +3,7 @@
 @include mat.core();
 
 $my-primary: mat.define-palette(mat.$indigo-palette);
-$my-accent: mat.define-palette(mat.$pink-palette);
+$my-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
 $my-warn: mat.define-palette(mat.$red-palette);
 
 $my-theme: mat.define-light-theme((color: (primary: $my-primary,
@@ -18,7 +18,7 @@ $my-theme: mat.define-light-theme((color: (primary: $my-primary,
 @include mat.core-theme($my-theme);
 @include mat.button-theme($my-theme); // datepicker açma butonu için
 @include mat.icon-button-theme($my-theme); // takvimdeki navigasyonlar için
-
+@include mat.all-component-themes($my-theme);
 :root {
     --datetime-primary-color: #{mat.get-color-from-palette($my-primary)};
     --datetime-accent-color: #{mat.get-color-from-palette($my-accent)};
@@ -127,7 +127,7 @@ ngx-mat-datepicker-content {
     }
 
     .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
-        color: #3474ba;
+        color:  #0082E6;
         background: rgba(255, 103, 37, .03);
     }
 
@@ -140,7 +140,7 @@ ngx-mat-datepicker-content {
 
     .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected,
     .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked {
-        color: #3474ba;
+        color:  #0082E6;
         background: rgba(255, 103, 37, .03);
     }
 }
@@ -153,7 +153,7 @@ ngx-mat-datepicker-content {
         opacity: 100;
 
         &.swiper-pagination-bullet-active {
-            background: #3474ba;
+            background:  #0082E6;
         }
     }
 }
@@ -183,7 +183,7 @@ ngx-mat-datepicker-content {
     }
 
     &:hover {
-        background: #3474ba;
+        background:  #0082E6;
         color: #fff;
     }
 }
@@ -237,7 +237,7 @@ ngx-mat-datepicker-content {
     }
 
     .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
-        color: #3474ba;
+        color:  #0082E6;
         background: rgba(255, 103, 37, .03);
     }
 
@@ -250,7 +250,7 @@ ngx-mat-datepicker-content {
 
     .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected,
     .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked {
-        color: #3474ba;
+        color:  #0082E6;
         background: rgba(255, 103, 37, .03);
     }
 }

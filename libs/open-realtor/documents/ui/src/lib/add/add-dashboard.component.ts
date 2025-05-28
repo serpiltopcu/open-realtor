@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
     padding: 0 25px;
     line-height: 45px;
     border-radius: 10px;
-    background: #3474ba;
+    background:  #0082E6;
 }
     .add-dashboard-body .card-box {
     padding: 45px 60px 50px;

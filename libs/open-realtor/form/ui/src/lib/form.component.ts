@@ -15,13 +15,14 @@ import moment from 'moment';
 
 import { OfferRequestModel } from '@open-realtor/form/data-access';
 import { FormViewComponent } from './view/form-view.component';
+import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 
 declare const google: any;
 
 @Component({
   selector: 'app-form',
   templateUrl: './form.component.html',
-  styles: [`.upload-btn input{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;width:175px;line-height:40px;height:42px;text-align:center;border-radius:7px;color:#3474ba;border:1px solid #3474ba;cursor:pointer}.date-time-row{display:flex;gap:16px;flex-wrap:wrap}.form-field{display:flex;flex-direction:column}.time-section{max-width:220px}.time-input-wrapper{display:flex;gap:8px;align-items:center}.hint{font-size:12px;color:gray;margin-top:4px}`]
+  styles: [`.upload-btn input{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;width:175px;line-height:40px;height:42px;text-align:center;border-radius:7px;color: #0082E6;border:1px solid  #0082E6;cursor:pointer}.date-time-row{display:flex;gap:16px;flex-wrap:wrap}.form-field{display:flex;flex-direction:column}.time-section{max-width:220px}.time-input-wrapper{display:flex;gap:8px;align-items:center}.hint{font-size:12px;color:gray;margin-top:4px}`]
 })
 export class FormComponent implements OnInit, AfterViewInit {
   @ViewChild('picker') picker: any;
@@ -33,7 +34,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   model: OfferRequestModel = {} as OfferRequestModel;
   offerForm!: FormGroup;
-  currentStep = 1;
+  currentStep = 10;
   totalSteps = 9;
 
   selectedPreApprovalFileNames: string[] = [];
@@ -513,11 +514,24 @@ export class FormComponent implements OnInit, AfterViewInit {
   // -------------------- Dialog --------------------
 
   openPdfForm(): void {
-    this.dialog.open(FormViewComponent, {
+    var dialogRef = this.dialog.open(FormViewComponent, {
       width: '80%',
       height: '90%',
       disableClose: false,
       data: this.offerForm.value,
+    });
+
+    dialogRef.closed.subscribe(result => {
+      if (result === 'submit') {
+        this.submit();
+      }
+    });
+  }
+
+  submit(): void {
+    this.dialog.open(ThankYouFormComponent, {
+      width: '80%',
+      disableClose: false,
     });
   }
 }

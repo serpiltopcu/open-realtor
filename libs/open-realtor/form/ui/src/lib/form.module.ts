@@ -18,6 +18,7 @@ import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-f
 import { CustomTooltipModule } from '@open-realtor/shared/services/tooltip';
 import { HttpClientModule } from '@angular/common/http';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
+
 const routes: Routes = [
   {
     path: '',

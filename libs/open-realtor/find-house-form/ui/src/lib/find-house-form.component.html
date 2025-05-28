@@ -26,6 +26,7 @@
         <div class="d-none d-md-block col-md-6 listing-card-seven">
           <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
             [style.backgroundImage]="'url(assets/images/find-house/find-home-1.png)'">
+            [style.backgroundImage]="'url(assets/images/find-house/find-home-1.png)'">
           </div>
         </div>
         <div class="col-12 col-md-6">
@@ -37,17 +38,17 @@
           </div>
 
           <div class="row mt-50">
-            <div class="col-sm-5">
+            <div class="col-lg-5 col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label>Min Price</label>
                 <input type="text" appCurrencyFormat formControlName="minPrice" placeholder="Min Price">
               </div>
             </div>
-            <div class="col-sm-2 text-center">
+            <div class="col-lg-2 text-center d-none d-lg-block">
               <label></label>
               <p class="input-seperator">-</p>
             </div>
-            <div class="col-sm-5">
+            <div class="col-lg-5 col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label>Max Price</label>
                 <input type="text" appCurrencyFormat formControlName="maxPrice" placeholder="Max Price">
@@ -65,22 +66,17 @@
         <div class="d-none d-md-block col-md-6 listing-card-seven">
           <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
             [style.backgroundImage]="'url(assets/images/find-house/find-home-2.png)'">
+            [style.backgroundImage]="'url(assets/images/find-house/find-home-2.png)'">
           </div>
         </div>
         <div class="col-12 col-md-6">
           <h4 class="dash-title-three">What kind of home are you looking for?</h4>
 
-          <div class="row justify-content-center gx-xxl-5">
-            <div class="col-sm-3 col-xs-6 mt-30 " *ngFor="let item of homeTypeOptions">
-              <div
-                class="card-style-five text-center d-inline-flex flex-column align-items-center tran3s h-100 w-100 option-box"
-                [class.selected]="this.form.get('step2.HomeTypes').value.includes(item.label)"
-                (click)="toggleMultiSelect(item.label, 'step2.HomeTypes')">
-                <img src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
-                <label class="mt-20">{{item.label}}</label>
-              </div>
-            </div>
-          </div>
+          <mat-chip-listbox hideSingleSelectionIndicator multiple="false" formControlName="HomeTypes">
+            <mat-chip-option *ngFor="let item of homeTypeOptions" [value]="item.value">
+              <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
+              {{item.label}}</mat-chip-option>
+          </mat-chip-listbox>
         </div>
       </div>
     </div>
@@ -96,33 +92,13 @@
         <div class="col-12 col-md-6">
           <h4 class="dash-title-three">When are you planning to buy your home?</h4>
           <div class="row justify-content-center gx-xxl-5 planning-part">
-            <div class=" mt-30 ">
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step3.BuyingTimeframe').value === 'exploring'"
-                (click)="form.get('step3.BuyingTimeframe').setValue('exploring')">
-                <label>I'm just exploring</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step3.BuyingTimeframe').value === 'within'"
-                (click)="form.get('step3.BuyingTimeframe').setValue('within')">
-                <label>Within a month</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step3.BuyingTimeframe').value === 'from1to3months'"
-                (click)="form.get('step3.BuyingTimeframe').setValue('from1to3months')">
-                <label>1-3 months</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step3.BuyingTimeframe').value === 'from3to6months'"
-                (click)="form.get('step3.BuyingTimeframe').setValue('from3to6months')">
-                <label>3-6 months</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step3.BuyingTimeframe').value === 'from6to12months'"
-                (click)="form.get('step3.BuyingTimeframe').setValue('from6to12months')">
-                <label>6-12 months</label>
-              </div>
-            </div>
+            <mat-chip-listbox hideSingleSelectionIndicator multiple="false" formControlName="BuyingTimeframe">
+              <mat-chip-option [value]="0">I'm just exploring</mat-chip-option>
+              <mat-chip-option [value]="1">Within a month</mat-chip-option>
+              <mat-chip-option [value]="2">1-3 months</mat-chip-option>
+              <mat-chip-option [value]="3">3-6 months</mat-chip-option>
+              <mat-chip-option [value]="4">6-12 months</mat-chip-option>
+            </mat-chip-listbox>
           </div>
         </div>
       </div>
@@ -139,8 +115,11 @@
           <h4 class="dash-title-three">Tell us about your must-haves for your home and ideal location</h4>
           <span>We are only operational in Massachusetts right now</span>
           <div class="row justify-content-center gx-xxl-5 planning-part">
-            <div class="dash-input-wrapper mt-30 ">
-              <textarea rows="4" formControlName="WantToLiveIn" placeholder="e.g. Boston, Somerville"></textarea>
+            <div class="mt-30 tag-input " >
+              <tag-input formControlName="WantToLiveIn" [placeholder]="''"   [secondaryPlaceholder]="'Please enter your town'">
+                <tag-input-dropdown   [autocompleteItems]="allTowns"  [showDropdownIfEmpty]="true"
+      [dynamicUpdate]="false"></tag-input-dropdown>
+              </tag-input>
             </div>
           </div>
         </div>
@@ -157,82 +136,28 @@
         <div class="col-12 col-md-6">
           <h4 class="dash-title-three">How many bedrooms and bathrooms will you need?</h4>
           <div class="row justify-content-center gx-xxl-5 planning-part">
-            <div class=" mt-30 ">
-              <p>Bedrooms</p>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bedrooms').value === 'any'"
-                (click)="form.get('step5.Bedrooms').setValue('any')">
-                <label>Any</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bedrooms').value === '1'"
-                (click)="form.get('step5.Bedrooms').setValue('1')">
-                <label>1+</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bedrooms').value === '2'"
-                (click)="form.get('step5.Bedrooms').setValue('2')">
-                <label>2+</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bedrooms').value === '3'"
-                (click)="form.get('step5.Bedrooms').setValue('3')">
-                <label>3+</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bedrooms').value === '4'"
-                (click)="form.get('step5.Bedrooms').setValue('4')">
-                <label>4+</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bedrooms').value === '5'"
-                (click)="form.get('step5.Bedrooms').setValue('5')">
-                <label>5+</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bedrooms').value === '6'"
-                (click)="form.get('step5.Bedrooms').setValue('6')">
-                <label>6+</label>
-              </div>
-            </div>
-            <div class=" mt-30 ">
-              <p>Bathrooms</p>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bathrooms').value === 'any'"
-                (click)="form.get('step5.Bathrooms').setValue('any')">
-                <label>Any</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bathrooms').value === '1'"
-                (click)="form.get('step5.Bathrooms').setValue('1')">
-                <label>1+</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bathrooms').value === '2'"
-                (click)="form.get('step5.Bathrooms').setValue('2')">
-                <label>2+</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bathrooms').value === '3'"
-                (click)="form.get('step5.Bathrooms').setValue('3')">
-                <label>3+</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bathrooms').value === '4'"
-                (click)="form.get('step5.Bathrooms').setValue('4')">
-                <label>4+</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bathrooms').value === '5'"
-                (click)="form.get('step5.Bathrooms').setValue('5')">
-                <label>5+</label>
-              </div>
-              <div class="card-style-four mt-5 text-center d-inline-flex flex-column align-items-center "
-                [class.selected]="form.get('step5.Bathrooms').value === '6'"
-                (click)="form.get('step5.Bathrooms').setValue('6')">
-                <label>6+</label>
-              </div>
-            </div>
+            <b>Bedrooms</b>
+            <mat-chip-listbox hideSingleSelectionIndicator multiple="false" formControlName="Bedrooms">
+              <mat-chip-option>Any</mat-chip-option>
+              <mat-chip-option>1+</mat-chip-option>
+              <mat-chip-option>2+</mat-chip-option>
+              <mat-chip-option>3+</mat-chip-option>
+              <mat-chip-option>4+</mat-chip-option>
+              <mat-chip-option>5+</mat-chip-option>
+              <mat-chip-option>6+</mat-chip-option>
+            </mat-chip-listbox>
+          </div>
+          <div class=" mt-30 ">
+            <b>Bathrooms</b>
+            <mat-chip-listbox hideSingleSelectionIndicator multiple="false" formControlName="Bathrooms">
+              <mat-chip-option>Any</mat-chip-option>
+              <mat-chip-option>1+</mat-chip-option>
+              <mat-chip-option>2+</mat-chip-option>
+              <mat-chip-option>3+</mat-chip-option>
+              <mat-chip-option>4+</mat-chip-option>
+              <mat-chip-option>5+</mat-chip-option>
+              <mat-chip-option>6+</mat-chip-option>
+            </mat-chip-listbox>
           </div>
         </div>
       </div>
@@ -246,19 +171,16 @@
           </div>
         </div>
         <div class="col-12 col-md-6">
-          <h4 class="dash-title-three">Select the amenities and features you
-            <u>must to have</u> in a home.
+          <h4 class="dash-title-three">Select the amenities and features you <u>must haves</u> in your home.
           </h4>
 
           <div class="row justify-content-center gx-xxl-5">
-            <div class="mt-30">
-              <div class="card-style-four mt-5 d-inline-flex" *ngFor="let item of mustHaveOptions"
-                [class.selected]="this.form.get('step6.MustToHaves').value.includes(item.label)"
-                (click)="toggleMultiSelect(item.label, 'step6.MustToHaves')">
-                <img src="{{item.img}}" alt="" class="lazy-img icon-img" *ngIf="item.img">
-                <label class="ml-1">{{item.label}}</label>
-              </div>
-            </div>
+            <mat-chip-listbox hideSingleSelectionIndicator multiple="true" formControlName="MustToHaves">
+              <mat-chip-option *ngFor="let item of mustHaveOptions" [value]="item.value"> <img matChipAvatar
+                  src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
+                {{item.label}}</mat-chip-option>
+            </mat-chip-listbox>
+
           </div>
         </div>
       </div>
@@ -272,19 +194,14 @@
           </div>
         </div>
         <div class="col-12 col-md-6">
-          <h4 class="dash-title-three">Select the amenities and features that would be
-            <u>nice-to-have</u> in a home.
+          <h4 class="dash-title-three">Select the amenities and features that would be <u>nice to haves</u> in your home.
           </h4>
-
           <div class="row justify-content-center gx-xxl-5">
-            <div class="mt-30">
-              <div class="card-style-four mt-5 d-inline-flex" *ngFor="let item of getNiceToHaveOptions()"
-                [class.selected]="this.form.get('step7.NiceToHaves').value.includes(item.label)"
-                (click)="toggleMultiSelect(item.label, 'step7.NiceToHaves')">
-                <img src="{{item.img}}" alt="" class="lazy-img icon-img" *ngIf="item.img">
-                <label class="ml-1">{{item.label}}</label>
-              </div>
-            </div>
+            <mat-chip-listbox hideSingleSelectionIndicator multiple="true" formControlName="NiceToHaves">
+              <mat-chip-option *ngFor="let item of getNiceToHaveOptions()" [value]="item.value"> <img matChipAvatar
+                  src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
+                {{item.label}}</mat-chip-option>
+            </mat-chip-listbox>
           </div>
         </div>
       </div>
@@ -294,12 +211,13 @@
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
           <div class="img-gallery position-relative z-1 border-20 overflow-hidden fancybox__viewport"
-            [style.backgroundImage]="'url(assets/images/find-house/find-home-1.png)'"></div>
+            [style.backgroundImage]="'url(assets/images/find-house/find-home-1.png)'">
+          </div>
         </div>
         <div class="col-12 col-md-6">
           <h4 class="dash-title-three">Contact Information</h4>
           <div class="dash-input-wrapper mb-30">
-            <label>What’s your name ?</label>
+            <label>What's your name ?</label>
             <input type="text" formControlName="Name" placeholder="Your Name" />
           </div>
           <div class="dash-input-wrapper mb-30">
@@ -309,6 +227,7 @@
           <div class="dash-input-wrapper mb-30">
             <label>How did you hear about us?</label>
             <select class="nice-select w-100" formControlName="ReferralSource">
+              <option value="" disabled selected hidden>Select referral source</option>
               <option value="social">Social Media (Instagram, Facebook, etc.)</option>
               <option value="friend">Friend / Family Recommendation</option>
               <option value="ads">Online Advertisement (Google Ads, Facebook Ads, etc.)</option>
