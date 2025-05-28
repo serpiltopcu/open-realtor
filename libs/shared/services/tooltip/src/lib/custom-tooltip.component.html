@@ -1,14 +1,12 @@
-<mat-icon
-  [matMenuTriggerFor]="tooltipMenu"
-  (mouseenter)="setTooltipText(data)"
-  class="icon-info fa fa-info-circle fs-17 d-inline-grid"
-  style="cursor: pointer;"
->
+<mat-icon [matMenuTriggerFor]="tooltipMenu" (mouseenter)="setTooltipText(data)"
+  class="icon-info fa fa-info-circle fs-17 d-inline-grid" style="cursor: pointer;">
 </mat-icon>
 
 <mat-menu #tooltipMenu="matMenu" class="custom-tooltip">
-  <div  class="custom-tooltip-info">
+  <div class="custom-tooltip-info">
     {{ data?.text }} <br /><br />
-    <a *ngIf="data?.link" [href]="data.link" target="_blank"><u>Read more</u></a>
+    <button *ngIf="data?.more" class="p-0" mat-menu-item (click)="openDialog(data.more)">
+      <u>Read more</u>
+    </button>
   </div>
 </mat-menu>

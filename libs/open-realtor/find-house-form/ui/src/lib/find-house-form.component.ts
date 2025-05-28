@@ -11,7 +11,47 @@ import { Dialog } from '@angular/cdk/dialog';
 @Component({
   selector: 'app-find-house-form',
   templateUrl: './find-house-form.component.html',
-  styles: [`::ng-deep .ngx-slider .ngx-slider-selection{background:#000!important}::ng-deep .ngx-slider .ngx-slider-pointer{background-color:#000!important}.card-style-five>img{width:50px;height:50px;}.option-box{padding:20px;border:2px solid #ccc;border-radius:8px;cursor:pointer;text-align:center;user-select:none;transition:.2s}.card-style-four:hover,.option-box:hover{border-color:#000}.card-style-four.selected,.option-box.selected{border-color:#000;background-color:rgba(0,0,0,.14)}.card-style-four{padding:4px 18px;background:#fff;border:1px solid #e1e1e1;border-radius:30px;margin-left:1%;min-width:10%}@media (max-width:768px){.img-gallery{aspect-ratio:4/3}}@media (min-width:769px){.img-gallery{aspect-ratio:16/9}} .icon-img{width: 30px;height: 30px;}`]
+  styles: [`::ng-deep .ngx-slider .ngx-slider-selection{background:#000!important}::ng-deep .ngx-slider .ngx-slider-pointer{background-color:#000!important}.card-style-five>img{width:50px;height:50px;}.option-box{padding:20px;border:2px solid #ccc;border-radius:8px;cursor:pointer;text-align:center;user-select:none;transition:.2s}.card-style-four:hover,.option-box:hover{border-color:#000}.card-style-four.selected,.option-box.selected{border-color:#000;background-color:rgba(0,0,0,.14)}.card-style-four{padding:4px 18px;background:#fff;border:1px solid #e1e1e1;border-radius:30px;margin-left:1%;min-width:10%}@media (max-width:768px){.img-gallery{aspect-ratio:4/3}}@media (min-width:769px){.img-gallery{aspect-ratio:16/9}} .icon-img{width: 30px;height: 30px;}.tag-input{
+    letter-spacing: -0.16px;border: 1px solid #e5e5e5;border-radius: 8px;} ::ng-deep .ng2-tag-input {
+  border:none;
+}.tag-input-container {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 20px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Etiket input padding ayarı */
+.custom-tag-input ::ng-deep .ng2-tag-input__text-input {
+  padding-left: 36px !important; /* ikon için boşluk */
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+/* Mobil uyumlu font ve boşluklar */
+@media (max-width: 600px) {
+  .search-icon {
+    font-size: 18px;
+    left: 10px;
+  }
+
+  .custom-tag-input ::ng-deep .ng2-tag-input__text-input {
+    font-size: 14px;
+    padding-left: 32px !important;
+  }
+}
+`]
 })
 export class FindHouseFormComponent implements OnInit {
   currentStep = 1;
@@ -19,6 +59,7 @@ export class FindHouseFormComponent implements OnInit {
   minValue = 0;
   maxValue = 500000;
   form!: FormGroup;
+formattedPhone='';
 
   sliderOptions: Options = {
    floor: 0,
@@ -34,22 +75,22 @@ export class FindHouseFormComponent implements OnInit {
   selectedOptions: number[] = [];
 
   mustHaveOptions = [
-    { label: 'Garage', img: 'assets/images/find-house/FindHome-garage.png', val: '1' },
-    { label: 'Pool', img: 'assets/images/find-house/FindHome-pool.png', val: '2' },
-    { label: 'Outdoor Space', img: 'assets/images/find-house/FindHome-outdoor.png', val: '3' },
-    { label: 'View', img: 'assets/images/find-house/FindHome-View.png', val: '4' },
-    { label: 'Central Air', img: 'assets/images/find-house/FindHome-AC.png', val: '5' },
-    { label: 'Finished Basement', img: 'assets/images/find-house/FindHome-basement.png', val: '6' },
-    { label: 'Open Floor Plan', img: 'assets/images/find-house/FindHome-open-floor.png', val: '7' },
-    { label: 'Patio/Porch', img: 'assets/images/find-house/FindHome-porch.png', val: '8' },
-    { label: 'Large Kitchen', img: 'assets/images/find-house/FindHome-kitchen.png', val: '9' },
-    { label: 'Hardwood Floor', img: 'assets/images/find-house/FindHome-hardwood.png', val: '10' },
-    { label: 'Good School District', img: 'assets/images/find-house/FindHome-School.png', val: '11' },
-    { label: 'Home Office', img: 'assets/images/find-house/FindHome-home-office.png', val: '12' },
-    { label: 'Fenced Backyard', img: 'assets/images/find-house/FindHome-backyard.png', val: '13' },
-    { label: 'Fireplace', img: 'assets/images/find-house/FindHome-fireplace.png', val: '14' },
-    { label: 'Recently Built', img: 'assets/images/find-house/Findhome-recent-built.png', val: '15' },
-    { label: 'No HOA', img: 'assets/images/find-house/FindHome-no-HOA.png', val: '16' },
+    { label: 'Garage', img: 'assets/images/find-house/FindHome-garage.png', value: '1' },
+    { label: 'Pool', img: 'assets/images/find-house/FindHome-pool.png', value: '2' },
+    { label: 'Outdoor Space', img: 'assets/images/find-house/FindHome-outdoor.png', value: '3' },
+    { label: 'View', img: 'assets/images/find-house/FindHome-View.png', value: '4' },
+    { label: 'Central Air', img: 'assets/images/find-house/FindHome-AC.png', value: '5' },
+    { label: 'Finished Basement', img: 'assets/images/find-house/FindHome-basement.png', value: '6' },
+    { label: 'Open Floor Plan', img: 'assets/images/find-house/FindHome-open-floor.png', value: '7' },
+    { label: 'Patio/Porch', img: 'assets/images/find-house/FindHome-porch.png', value: '8' },
+    { label: 'Large Kitchen', img: 'assets/images/find-house/FindHome-kitchen.png', value: '9' },
+    { label: 'Hardwood Floor', img: 'assets/images/find-house/FindHome-hardwood.png', value: '10' },
+    { label: 'Good School District', img: 'assets/images/find-house/FindHome-School.png', value: '11' },
+    { label: 'Home Office', img: 'assets/images/find-house/FindHome-home-office.png', value: '12' },
+    { label: 'Fenced Backyard', img: 'assets/images/find-house/FindHome-backyard.png', value: '13' },
+    { label: 'Fireplace', img: 'assets/images/find-house/FindHome-fireplace.png', value: '14' },
+    { label: 'Recently Built', img: 'assets/images/find-house/Findhome-recent-built.png', value: '15' },
+    { label: 'No HOA', img: 'assets/images/find-house/FindHome-no-HOA.png', value: '16' },
   ];
 
   homeTypeOptions = [
@@ -153,11 +194,26 @@ export class FindHouseFormComponent implements OnInit {
       }),
       step8: this.fb.group({
         Name: ['', Validators.required],
+        PhoneNumber: ['', Validators.required],
         Email: ['', [Validators.required, Validators.email]],
         ReferralSource: ['', Validators.required],
         ReferralSourceOther: ['' ],
       }),
     })
+  }
+
+   onPhoneInput(event: any): void {
+    let digits = event.target.value.replace(/\D/g, '').slice(0, 10);
+    let formatted = '';
+
+    if (digits.length > 0) formatted += '(' + digits.slice(0, 3);
+    if (digits.length >= 3) formatted += ') ' + digits.slice(3, 6);
+    if (digits.length >= 6) formatted += '-' + digits.slice(6, 10);
+
+      this.formattedPhone = formatted;
+    
+
+    event.target.value = formatted;
   }
 
   nextStep() {

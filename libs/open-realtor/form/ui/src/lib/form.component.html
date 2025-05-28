@@ -26,7 +26,7 @@
         What is the property address you would like to make an offer ?
       </h4>
 
-      <div class="dash-input-wrapper mb-30" addRequiredStar>
+      <div class="dash-input-wrapper mb-30" >
         <label for="">Address</label>
         <input type="text" class="address-autocomplete" formControlName="PropertyAddress"
           placeholder="e.g. 16 River Road, Newton, MA 01778" />
@@ -73,7 +73,7 @@
             <div class="date-time-row">
               <div class="form-field">
                 <mat-form-field>
-                  <input matInput  (input)="onDateInput($event, 'step2.OfferExpirationDate')"  [matDatepicker]="picker" [matDatepickerFilter]="isWeekday" (click)="picker.open()"  
+                  <input matInput  (input)="onDateInput($event, 'step2.OfferExpirationDate')"  [matDatepicker]="picker" (click)="picker.open()"  
                     [min]="minDate" formControlName="OfferExpirationDate" placeholder="MM/DD/YYYY">
                   <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                   <mat-datepicker #picker></mat-datepicker>
@@ -537,7 +537,7 @@
           <ul class="style-none d-flex flex-wrap filter-input">
             <li>
               <input type="radio" formControlName="IsSelect" id="OtherContingencyIsSelectT" [value]="true" />
-              <label class="radio-label" for="OtherContingencyIsSelectT">Yes, Home Sale Contingency</label>
+              <label class="radio-label" for="OtherContingencyIsSelectT">Yes</label>
             </li>
             <li>
               <input type="radio" formControlName="IsSelect" id="OtherContingencyIsSelectF" [value]="false" />
@@ -549,9 +549,8 @@
                 ?.value === true
             ">
             <div class="dash-input-wrapper mb-30">
-              <label for="">Address</label>
-              <input type="text" class="address-autocomplete" formControlName="Address"
-                placeholder="16 River Road, Newton, MA 01778" />
+              <label for="">Custom Contingency</label>
+              <input type="text"  formControlName="Address" />
             </div>
           </div>
         </div>
@@ -609,7 +608,7 @@
       <h4 class="dash-title-three">Who is making the offer ?</h4>
       <div class="row">
         <div class="col-md-6">
-          <div class="dash-input-wrapper mb-30" addRequiredStar>
+          <div class="dash-input-wrapper mb-30" >
             <label for="">First Name</label>
             <input type="text" formControlName="FirstName" placeholder="Your First Name" />
           </div>
@@ -638,7 +637,7 @@
       </div>
       <div class="dash-input-wrapper mb-30">
         <label for="">Address</label>
-        <input type="text" class="address-autocomplete" formControlName="Address"
+       <input type="text" class="address-autocomplete" formControlName="Address"
           placeholder="e.g. 16 River Road, Newton, MA 01778" />
       </div>
 
@@ -660,7 +659,7 @@
       <div class="row" *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true" formGroupName="CoBuyer">
         <div class="row">
           <div class="col-md-6">
-            <div class="dash-input-wrapper mb-30" addRequiredStar>
+            <div class="dash-input-wrapper mb-30" >
               <label for="">First Name (Co-buyer)</label>
               <input type="text" formControlName="FirstName" placeholder="Co-buyer Name" />
             </div>
