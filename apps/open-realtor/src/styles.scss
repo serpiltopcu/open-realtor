@@ -9,9 +9,7 @@ $my-warn: mat.define-palette(mat.$red-palette);
 $my-theme: mat.define-light-theme((color: (primary: $my-primary,
                 accent: $my-accent,
                 warn: $my-warn,
-            ),
-            typography: mat.define-typography-config()
-        ));
+            )));
 
 // Yalnızca datepicker ve takvim overlay'lerini ekle
 @include mat.datepicker-theme($my-theme);

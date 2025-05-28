@@ -155,6 +155,7 @@ export class FindHouseFormComponent implements OnInit {
         Name: ['', Validators.required],
         Email: ['', [Validators.required, Validators.email]],
         ReferralSource: ['', Validators.required],
+        ReferralSourceOther: ['' ],
       }),
     })
   }

@@ -34,7 +34,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   model: OfferRequestModel = {} as OfferRequestModel;
   offerForm!: FormGroup;
-  currentStep = 9;
+  currentStep = 10;
   totalSteps = 9;
 
   selectedPreApprovalFileNames: string[] = [];
@@ -513,8 +513,8 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   // -------------------- Dialog --------------------
 
- openPdfForm(): void {
-  var dialogRef = this.dialog.open(FormViewComponent, {
+  openPdfForm(): void {
+    var dialogRef = this.dialog.open(FormViewComponent, {
       width: '80%',
       height: '90%',
       disableClose: false,
@@ -522,17 +522,16 @@ export class FormComponent implements OnInit, AfterViewInit {
     });
 
     dialogRef.closed.subscribe(result => {
-    if (result === 'submit') {
-      this.submit(); 
-    }
-  });
+      if (result === 'submit') {
+        this.submit();
+      }
+    });
   }
 
   submit(): void {
-   this.dialog.open(ThankYouFormComponent, {
+    this.dialog.open(ThankYouFormComponent, {
       width: '80%',
       disableClose: false,
     });
-
   }
 }

@@ -10,7 +10,7 @@ import { TooltipContent } from '@open-realtor/open-realtor/form/data-access/src'
       max-width: 250px;
       font-size: 12px;
       opacity: 1;
-      border-radius: 7px;}  `]
+      border-radius: 7px;} .icon-info{cursor: pointer; margin-right: 8px;font-size:17px;display: inline;} `]
 })
 export class CustomTooltipComponent {
   @Input() data: any; 

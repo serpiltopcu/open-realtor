@@ -113,9 +113,9 @@
           <h4 class="dash-title-three">Tell us about your must-haves for your home and ideal location</h4>
           <span>We are only operational in Massachusetts right now</span>
           <div class="row justify-content-center gx-xxl-5 planning-part">
-            <div class="mt-30 tag-input" >
-              <tag-input formControlName="WantToLiveIn">
-                <tag-input-dropdown  [autocompleteItems]="allTowns"  [showDropdownIfEmpty]="true"
+            <div class="mt-30 tag-input " >
+              <tag-input formControlName="WantToLiveIn" [placeholder]="''"   [secondaryPlaceholder]="'Please enter your town'">
+                <tag-input-dropdown   [autocompleteItems]="allTowns"  [showDropdownIfEmpty]="true"
       [dynamicUpdate]="false"></tag-input-dropdown>
               </tag-input>
             </div>
@@ -169,8 +169,7 @@
           </div>
         </div>
         <div class="col-12 col-md-6">
-          <h4 class="dash-title-three">Select the amenities and features you need in a home, and let us know the
-            <u>must-to-haves</u> you'd love.
+          <h4 class="dash-title-three">Select the amenities and features you <u>must haves</u> in your home.
           </h4>
 
           <div class="row justify-content-center gx-xxl-5">
@@ -193,10 +192,8 @@
           </div>
         </div>
         <div class="col-12 col-md-6">
-          <h4 class="dash-title-three">Select the amenities and features you need in a home, and let us know the
-            <u>nice-to-haves</u> you'd love.
+          <h4 class="dash-title-three">Select the amenities and features that would be <u>nice to haves</u> in your home.
           </h4>
-
           <div class="row justify-content-center gx-xxl-5">
             <mat-chip-listbox hideSingleSelectionIndicator multiple="true" formControlName="NiceToHaves">
               <mat-chip-option *ngFor="let item of getNiceToHaveOptions()" [value]="item.value"> <img matChipAvatar
@@ -218,11 +215,11 @@
         <div class="col-12 col-md-6">
           <h4 class="dash-title-three">Your Contact Information</h4>
           <div class="dash-input-wrapper mb-30">
-            <label>What is your name ?</label>
+            <label>What's your name ?</label>
             <input type="text" formControlName="Name" placeholder="Your Name" />
           </div>
           <div class="dash-input-wrapper mb-30">
-            <label>What email should we use to send you your homes?</label>
+            <label>What’s the best email to send your home matches to?</label>
             <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
           </div>
           <div class="dash-input-wrapper mb-30">
