@@ -58,15 +58,16 @@ export class FindHouseFormComponent implements OnInit {
   totalSteps = 8;
   minValue = 0;
   maxValue = 500000;
+  sliderMaxValue = 2000000;
   form!: FormGroup;
-formattedPhone='';
+  formattedPhone = '';
 
   sliderOptions: Options = {
-   floor: 0,
-    ceil: 2000000,
+    floor: 0,
+    ceil: this.sliderMaxValue,
     step: 1000,
     translate: (value: number): string => {
-      if (value === 2000000) {
+      if (value === this.sliderMaxValue) {
         return '$2,000,000+';
       }
       return `$${value.toLocaleString()}`;
@@ -161,9 +162,19 @@ formattedPhone='';
   ngOnInit(): void {
     this.init();
     this.form.valueChanges.subscribe(val => {
-      this.minValue = Number(val.step1.minPrice.replace(/[^0-9]/g, ''));
-      this.maxValue = Number(val.step1.maxPrice.replace(/[^0-9]/g, ''));
+      const minRaw = val.step1.minPrice || '';
+      const maxRaw = val.step1.maxPrice || '';
+
+      this.minValue = Number(minRaw.replace(/[^0-9]/g, ''));
+
+      if (maxRaw.includes('+')) {
+        this.maxValue = this.sliderMaxValue;
+      } else {
+        this.maxValue = Number(maxRaw.replace(/[^0-9]/g, ''));
+      }
     });
+
+
 
   }
 
@@ -197,12 +208,12 @@ formattedPhone='';
         PhoneNumber: ['', Validators.required],
         Email: ['', [Validators.required, Validators.email]],
         ReferralSource: ['', Validators.required],
-        ReferralSourceOther: ['' ],
+        ReferralSourceOther: [''],
       }),
     })
   }
 
-   onPhoneInput(event: any): void {
+  onPhoneInput(event: any): void {
     let digits = event.target.value.replace(/\D/g, '').slice(0, 10);
     let formatted = '';
 
@@ -210,8 +221,8 @@ formattedPhone='';
     if (digits.length >= 3) formatted += ') ' + digits.slice(3, 6);
     if (digits.length >= 6) formatted += '-' + digits.slice(6, 10);
 
-      this.formattedPhone = formatted;
-    
+    this.formattedPhone = formatted;
+
 
     event.target.value = formatted;
   }
@@ -255,18 +266,67 @@ formattedPhone='';
     return this.mustHaveOptions.filter(option => !selectedMusts.includes(option.label));
   }
 
-  convertFormatToString(input: string) {
-    const numericValue = input.replace(/[^0-9]/g, '');
-    return `$${numericValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+  convertFormatToString(input: string | number): string {
+    const numeric = typeof input === 'string' ? input.replace(/[^0-9]/g, '') : input.toString();
+    const numValue = parseInt(numeric, 10);
+
+    if (numValue >= this.sliderMaxValue) {
+      return '$2,000,000+';
+    }
+
+    return `$${numValue.toLocaleString()}`;
   }
 
   onSliderChange(): void {
     this.form.patchValue({
       step1: {
-        minPrice: this.convertFormatToString(this.minValue.toString()),
-        maxPrice: this.convertFormatToString(this.maxValue.toString())
+        minPrice: this.convertFormatToString(this.minValue),
+        maxPrice: this.convertFormatToString(this.maxValue),
       }
     }, { emitEvent: false });
   }
+
+
+// 1. Sadece rakam ve kontrol tuşlarına izin ver
+onMaxPriceKeyDown(event: KeyboardEvent): void {
+  const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
+  const isControlKey = allowedKeys.includes(event.key);
+  const isNumber = /^\d$/.test(event.key);
+
+  const input = event.target as HTMLInputElement;
+
+  // '+' varsa ve imleç '+' işaretinden sonra ise: engelle
+  const plusIndex = input.value.indexOf('+');
+  if (plusIndex !== -1 && input.selectionStart !== null && input.selectionStart > plusIndex) {
+    event.preventDefault();
+    return;
+  }
+
+  if (!isNumber && !isControlKey) {
+    event.preventDefault();
+  }
+}
+
+// 2. Sadece sayı + max kontrolü + + sonrası yazım engeli
+onMaxPriceInput(event: Event): void {
+  const input = event.target as HTMLInputElement;
+  let raw = input.value;
+
+  // Sadece rakamları al
+  let numeric = Number(raw.replace(/[^0-9]/g, ''));
+
+  // Max sınır kontrolü
+  if (numeric >= this.sliderMaxValue) {
+    input.value = '$' + this.sliderMaxValue.toLocaleString() + '+';
+    this.form.get('step1.maxPrice')?.setValue(input.value, { emitEvent: false });
+    return;
+  }
+
+  // Normal format
+  if (!isNaN(numeric)) {
+    input.value = '$' + numeric.toLocaleString();
+    this.form.get('step1.maxPrice')?.setValue(input.value, { emitEvent: false });
+  }
+}
 
 }
