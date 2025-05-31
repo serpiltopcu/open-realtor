@@ -18,6 +18,8 @@ import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-f
 import { CustomTooltipModule } from '@open-realtor/shared/services/tooltip';
 import { HttpClientModule } from '@angular/common/http';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
+import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
+import { MatIconModule } from '@angular/material/icon';
 
 const routes: Routes = [
   {
@@ -45,14 +47,15 @@ const routes: Routes = [
     MatNativeDateModule,
     NgxMaskDirective,
     NgxMaskPipe,
+    MatIconModule,
     RouterModule.forChild(routes),
   ],
   providers: [
     AlertService,
     provideNgxMask()
   ],
-  exports: [FormComponent, FormViewComponent],
-  declarations: [FormComponent, FormViewComponent],
+  exports: [FormComponent, FormViewComponent, ThankYouFormComponent],
+  declarations: [FormComponent, FormViewComponent, ThankYouFormComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FormModule { }

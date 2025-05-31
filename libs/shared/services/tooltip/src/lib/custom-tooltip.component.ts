@@ -2,6 +2,7 @@ import { Dialog } from '@angular/cdk/dialog';
 import { Component, Input } from '@angular/core';
 import { TooltipContent } from '@open-realtor/open-realtor/form/data-access/src';
 import { TooltipReadMoreComponent } from './tooltip-read-more/tooltip-read-more.component';
+import { MatMenuTrigger } from '@angular/material/menu';
 
 @Component({
   selector: 'app-custom-tooltip',
@@ -16,9 +17,19 @@ import { TooltipReadMoreComponent } from './tooltip-read-more/tooltip-read-more.
 })
 export class CustomTooltipComponent {
   @Input() data: any;
+  private closeTooltipTimeout: any;
 
   currentTooltipText: TooltipContent | null = null;
   constructor(private dialog: Dialog) { }
+
+  openTooltip(trigger: MatMenuTrigger, data: any): void {
+    this.setTooltipText(data);
+    trigger.openMenu();
+  }
+
+  cancelCloseTooltip(): void {
+    clearTimeout(this.closeTooltipTimeout);
+  }
 
   setTooltipText(content: TooltipContent): void {
     this.currentTooltipText = content;

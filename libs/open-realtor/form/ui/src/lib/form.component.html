@@ -33,7 +33,7 @@
       </div>
 
       <div class="dash-input-wrapper mb-30">
-        <label for="">How will you be using this property</label>
+        <label for="">How will you be using this property?</label>
         <ul class="style-none d-flex flex-wrap filter-input">
           <li>
             <input type="radio" formControlName="PropertyUsingType" id="PropertyUsingTypePrimary" [value]="'Primary'" />
@@ -274,7 +274,7 @@
     <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 6 || currentStep === 10"
       formGroupName="step6">
       <div formGroupName="Contingency">
-        <h4 class="dash-title-three">Contingency</h4>
+        <h4 class="dash-title-three">Contingencies</h4>
         <div class="dash-input-wrapper mb-30" formGroupName="Mortgage">
           <label for="">
             Would you like to add Mortgage Contingency?
@@ -530,22 +530,32 @@
             </li>
           </ul>
         </div>
-        <div class="dash-input-wrapper mb-30" formGroupName="OtherContingency">
-          <label for="">Would you like to add Other Contingency ?
-            <app-custom-tooltip [data]="findTooltipData('OtherContingencyIsSelect')"></app-custom-tooltip>
+      </div>
+    </div>
+
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 7 || currentStep === 10"
+      formGroupName="step7">
+      <h4 class="dash-title-three">
+        Custom Contingency & Escalation Clause
+      </h4>
+      <div class="dash-input-wrapper mb-20">
+        
+         <div class="dash-input-wrapper mb-30" formGroupName="CustomContingency">
+          <label for="">Would you like to add a Custom Contingency ?
+            <app-custom-tooltip [data]="findTooltipData('CustomContingencyIsSelect')"></app-custom-tooltip>
           </label>
           <ul class="style-none d-flex flex-wrap filter-input">
             <li>
-              <input type="radio" formControlName="IsSelect" id="OtherContingencyIsSelectT" [value]="true" />
-              <label class="radio-label" for="OtherContingencyIsSelectT">Yes</label>
+              <input type="radio" formControlName="IsSelect" id="CustomContingencyIsSelectT" [value]="true" />
+              <label class="radio-label" for="CustomContingencyIsSelectT">Yes</label>
             </li>
             <li>
-              <input type="radio" formControlName="IsSelect" id="OtherContingencyIsSelectF" [value]="false" />
-              <label class="radio-label" for="OtherContingencyIsSelectF">No</label>
+              <input type="radio" formControlName="IsSelect" id="CustomContingencyIsSelectF" [value]="false" />
+              <label class="radio-label" for="CustomContingencyIsSelectF">No</label>
             </li>
           </ul>
           <div class="row" *ngIf="
-              offerForm.get('step6.Contingency.OtherContingency.IsSelect')
+              offerForm.get('step7.CustomContingency.IsSelect')
                 ?.value === true
             ">
             <div class="dash-input-wrapper mb-30">
@@ -554,15 +564,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 7 || currentStep === 10"
-      formGroupName="step7">
-      <h4 class="dash-title-three">
-        Escalation Clause
-      </h4>
-      <div class="dash-input-wrapper mb-20">
         <div class="dash-input-wrapper mb-30" formGroupName="EscalationClause">
           <label for="">Would you like to add Escalation Clause ?
             <app-custom-tooltip [data]="findTooltipData('EscalationClauseIsSelect')"></app-custom-tooltip>
@@ -630,8 +631,8 @@
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
             <label for="">Phone Number</label>
-            <input type="tel" formControlName="PhoneNumber" [value]="formattedBuyerPhone"
-              (input)="onPhoneInput($event, 'buyer')" placeholder="e.g. (000) 000-0000" />
+            <input type="tel" formControlName="PhoneNumber" 
+              mask="(000) 000-0000" placeholder="e.g. (000) 000-0000" />
           </div>
         </div>
       </div>
@@ -681,8 +682,8 @@
           <div class="col-md-6">
             <div class="dash-input-wrapper mb-30">
               <label for="">Phone Number (Co-buyer)</label>
-              <input type="tel" formControlName="PhoneNumber" [value]="formattedCoBuyerPhone"
-                (input)="onPhoneInput($event, 'coBuyer')" placeholder="e.g. (000) 000-0000" />
+              <input type="tel" formControlName="PhoneNumber" mask="(000) 000-0000" 
+                 placeholder="e.g. (000) 000-0000" />
             </div>
           </div>
         </div>

@@ -34,15 +34,13 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   model: OfferRequestModel = {} as OfferRequestModel;
   offerForm!: FormGroup;
-  currentStep = 1;
+  currentStep = 9;
   totalSteps = 9;
 
   selectedPreApprovalFileNames: string[] = [];
   selectedFileNames: string[] = [];
 
   formattedDownPayment = '%';
-  formattedBuyerPhone = '';
-  formattedCoBuyerPhone = '';
 
   tooltipFields: any[] = [];
 
@@ -130,13 +128,13 @@ export class FormComponent implements OnInit, AfterViewInit {
           LeadPaint: this.fb.group({
             IsSelect: [null],
           }),
-          OtherContingency: this.fb.group({
-            IsSelect: [false],
-            Address: [''],
-          }),
         }),
       }),
       step7: this.fb.group({
+        CustomContingency: this.fb.group({
+            IsSelect: [false],
+            Address: [''],
+          }),
         EscalationClause: this.fb.group({
           IsSelect: [false],
           MaximumOfferPrice: [''],
@@ -293,23 +291,6 @@ export class FormComponent implements OnInit, AfterViewInit {
     if (number > 99) return;
     this.formattedDownPayment = (isNaN(number) ? '' : number.toString()) + '%';
     event.target.value = this.formattedDownPayment;
-  }
-
-  onPhoneInput(event: any, type: string): void {
-    let digits = event.target.value.replace(/\D/g, '').slice(0, 10);
-    let formatted = '';
-
-    if (digits.length > 0) formatted += '(' + digits.slice(0, 3);
-    if (digits.length >= 3) formatted += ') ' + digits.slice(3, 6);
-    if (digits.length >= 6) formatted += '-' + digits.slice(6, 10);
-
-    if (type === 'buyer') {
-      this.formattedBuyerPhone = formatted;
-    } else {
-      this.formattedCoBuyerPhone = formatted;
-    }
-
-    event.target.value = formatted;
   }
 
   // -------------------- Tooltip --------------------
@@ -490,14 +471,14 @@ export class FormComponent implements OnInit, AfterViewInit {
         }
       },
       {
-        name: 'OtherContingencyIsSelect',
+        name: 'CustomContingencyIsSelect',
         tooltip: {
           text: 'A home sale contingency allows your offer to depend on selling your current home first, but it may weaken your offer in a competitive market.',
           more: 'A home sale contingency allows your offer to depend on selling your current home first, but it may weaken your offer in a competitive market.'
         }
       },
       {
-        name: 'OtherContingencyAddress',
+        name: 'CustomContingencyAddress',
         tooltip: {
           text: 'Enter the address of the property you need to sell as part of the home sale contingency. This information is required to inform the seller about the dependency of your offer on the sale of your current property. Providing accurate details helps ensure clarity in the negotiation process.',
           more: 'Enter the address of the property you need to sell as part of the home sale contingency. This information is required to inform the seller about the dependency of your offer on the sale of your current property. Providing accurate details helps ensure clarity in the negotiation process.'

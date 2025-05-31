@@ -3,15 +3,32 @@
         <div class="row">
             <div class="col-lg-10 m-auto">
                 <div class="text-center mb-40 lg-mb-30 fadeInUp" data-aos="fade-up">
-                    <h1>Thank You! We're On It.</h1>
-                    <b>We’ve received your home preferences.</b>
-                    <p>Our AI is now scanning thousands of listings to find the best matches based on what matters most
-                        to you.</p>
-                    <p class="mt-30">Expect your matches in your inbox within 24 hours.</p>
+                    <h1>Congratulations!</h1>
+                    <b>Your offer has been successfully sent.</b>
+                    <label>You can typically expect a response from the seller’s side within 24 hours.</label>
+                    <b>Please keep an eye on your email for updates.</b>
                     <div class="container mt-50">
-                        <h5>Have a home buying question?</h5>
-                        <p>Ask OpentrueAI, your home buying assistant.</p>
-                        <button type="button" class="btn-two mt-30">Ask OpentrueAI</button>
+                        <b>Please rate your experience (1 = Low, 10 = Amazing):</b>
+                        <div class="stars">
+                            <div class="stars">
+                                <ng-container *ngFor="let star of stars">
+                                    <div class="star-item">
+                                        <mat-icon (click)="setRating(star)" (mouseenter)="hoverRating = star"
+                                            (mouseleave)="hoverRating = 0" [ngClass]="{
+            active: star <= (hoverRating || rating)
+          }">
+                                            {{ star <= (hoverRating || rating) ? 'star' : 'star_border' }} </mat-icon>
+                                                <div class="star-label">{{ star }}</div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+
+                        <div appearance="fill" class="comment-field">
+                            <p>Addition Feedback / Suggestion</p>
+                            <textarea class="form-control" matInput rows="3"></textarea>
+                        </div>
+                        <button type="button" [disabled]="rating === 0" class="btn-two mt-30">Submit</button>
                     </div>
                 </div>
             </div>
