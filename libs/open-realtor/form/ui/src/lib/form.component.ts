@@ -34,7 +34,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   model: OfferRequestModel = {} as OfferRequestModel;
   offerForm!: FormGroup;
-  currentStep = 9;
+  currentStep = 2;
   totalSteps = 9;
 
   selectedPreApprovalFileNames: string[] = [];
