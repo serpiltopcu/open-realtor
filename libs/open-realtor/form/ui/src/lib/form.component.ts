@@ -284,14 +284,33 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   // -------------------- Formatting --------------------
 
-  onDownPaymentInput(event: any): void {
-    const input = event.target.value.replace(/\D/g, '');
-    const number = Number(input);
+onDownPaymentInput(event: any): void {
+  const inputElement = event.target as HTMLInputElement;
+  let value = inputElement.value;
 
-    if (number > 99) return;
-    this.formattedDownPayment = (isNaN(number) ? '' : number.toString()) + '%';
-    event.target.value = this.formattedDownPayment;
+  value = value.replace('%', '').replace(/\D/g, '');
+
+  if (value.length > 2) {
+    value = value.slice(0, 2);
   }
+
+  const number = Number(value);
+
+  if (!isNaN(number)) {
+    this.formattedDownPayment = number.toString() + '%';
+    inputElement.value = this.formattedDownPayment;
+  } else {
+    this.formattedDownPayment = '';
+    inputElement.value = '';
+  }
+
+  const cursorPosition = inputElement.value.length - 1;
+  setTimeout(() => {
+    inputElement.setSelectionRange(cursorPosition, cursorPosition);
+  });
+}
+
+
 
   // -------------------- Tooltip --------------------
 
