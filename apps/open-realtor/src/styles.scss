@@ -24,26 +24,37 @@ $my-theme: mat.define-light-theme((color: (primary: $my-primary,
     --datetime-accent-color: #{mat.get-color-from-palette($my-accent)};
 }
 
-.mat-mdc-elevation-specific.mat-elevation-z8 {
-    --mat-elevation-shadow: none;
-    box-shadow: none !important;
+.mat-mdc-chip {
+  --mdc-chip-elevated-container-color: #f4f4f4;
+  
 }
 
-.mdc-text-field--filled:not(.mdc-text-field--disabled) {
-    background-color: white !important;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
+.mat-mdc-standard-chip.mat-mdc-chip-selected.mat-primary, .mat-mdc-standard-chip.mat-mdc-chip-highlighted.mat-primary {
+    --mdc-chip-disabled-label-text-color: white;
+    --mdc-chip-elevated-container-color: #0082E6;
 }
 
-mat-form-field.mat-mdc-form-field {
-    width: 100% !important
-}
 
-.mdc-line-ripple::before,
-.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before {
-    border-bottom-width: 0;
-    border-bottom: none;
-}
+// .mat-mdc-elevation-specific.mat-elevation-z8 {
+//     --mat-elevation-shadow: none;
+//     box-shadow: none !important;
+// }
+
+// .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+//     background-color: white !important;
+//     border: 1px solid #e5e5e5;
+//     border-radius: 8px;
+// }
+
+// mat-form-field.mat-mdc-form-field {
+//     width: 100% !important
+// }
+
+// .mdc-line-ripple::before,
+// .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before {
+//     border-bottom-width: 0;
+//     border-bottom: none;
+// }
 
 ngx-mat-datetime-picker,
 ngx-mat-timepicker,

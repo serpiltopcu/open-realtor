@@ -51,6 +51,14 @@ import { Dialog } from '@angular/cdk/dialog';
     padding-left: 32px !important;
   }
 }
+  ::ng-deep mat-chip-option {
+      padding: 18px 35px;
+    color: #000;
+    background: #f4f4f4;
+}
+    ::ng-deep mat-chip-option.mat-mdc-chip-selected {
+  background-color: #0082E6;
+}
 `]
 })
 export class FindHouseFormComponent implements OnInit {

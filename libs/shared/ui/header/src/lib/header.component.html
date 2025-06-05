@@ -9,8 +9,6 @@
                 </div>
                 <div class="right-widget ms-auto me-3 me-lg-0 order-lg-3">
                     <ul class="d-flex align-items-center style-none">
-                        <li class="d-flex align-items-center login-btn-one"> <button class="chat-toggle-btn" (click)="toggleChat()">
-                            <i class="fa fa-comment"></i> AI</button></li>
                         <li class="d-flex align-items-center login-btn-one ms-3" *ngIf="!authService.isAuthenticated()">
                             <i class="fa-regular fa-lock"></i>
                             <a href="javascript:void(0);" (click)="openLogin()" class="fw-500 tran3s">Login <span
@@ -38,10 +36,13 @@
                                 </ul>
                             </div>
                         </li>
-                         <li class="d-none d-md-inline-block ms-3" *ngIf="!isHomePage()">
-                                <a routerLink="/form" class="btn-two" ><span>Add Offer</span> <i
-                                        class="fa-thin fa-arrow-up-right"></i></a>
-                            </li>
+                        <li class="d-none d-md-inline-block ms-3" *ngIf="!isHomePage()">
+                            <a routerLink="/form" class="btn-two"><span>Add Offer</span> <i
+                                    class="fa-thin fa-arrow-up-right"></i></a>
+                        </li>
+                        <li class="d-flex align-items-center login-btn-one"> <button class="chat-toggle-btn"
+                                (click)="toggleChat()">
+                                <i class="fa fa-comment"></i> AI</button></li>
                     </ul>
                 </div>
                 <nav class="navbar navbar-expand-lg p0 ms-lg-5 order-lg-2">
@@ -74,12 +75,21 @@
                                 </a>
                             </li>
                             <li class="nav-item dropdown">
-                                <a class="nav-link" routerLink="/calculator">Calculator
+                                <a class="nav-link dropdown-toggle" href="javascript:void(0);" role="button"
+                                    data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Resources
                                 </a>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link" routerLink="/faq">FAQ
-                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a routerLink="/blog_01" class="dropdown-item" routerLinkActive="active"
+                                            [routerLinkActiveOptions]="{ exact: true }"><span>Home Purchasing Steps</span></a></li>
+                                    <li><a routerLink="/calculator" class="dropdown-item" routerLinkActive="active"
+                                            [routerLinkActiveOptions]="{ exact: true }"><span>Calculators</span></a></li>
+                                    <li><a  routerLink="/faq" class="dropdown-item" routerLinkActive="active"
+                                            [routerLinkActiveOptions]="{ exact: true }"><span>Questions & Answers</span></a>
+                                    </li>
+                                    <li><a routerLink="/blog_details" class="dropdown-item" routerLinkActive="active"
+                                            [routerLinkActiveOptions]="{ exact: true }"><span>Service Providers</span></a>
+                                    </li>
+                                </ul>
                             </li>
                         </ul>
                     </div>
