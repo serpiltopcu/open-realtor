@@ -1,5 +1,5 @@
 import { Options } from '@angular-slider/ngx-slider';
-import { Component, OnInit, ViewChild, } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild, } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatChipInputEvent, MatChipListbox } from '@angular/material/chips';
@@ -11,53 +11,10 @@ import { Dialog } from '@angular/cdk/dialog';
 @Component({
   selector: 'app-find-house-form',
   templateUrl: './find-house-form.component.html',
-  styles: [`::ng-deep .ngx-slider .ngx-slider-selection{background:#000!important}::ng-deep .ngx-slider .ngx-slider-pointer{background-color:#000!important}.card-style-five>img{width:50px;height:50px;}.option-box{padding:20px;border:2px solid #ccc;border-radius:8px;cursor:pointer;text-align:center;user-select:none;transition:.2s}.card-style-four:hover,.option-box:hover{border-color:#000}.card-style-four.selected,.option-box.selected{border-color:#000;background-color:rgba(0,0,0,.14)}.card-style-four{padding:4px 18px;background:#fff;border:1px solid #e1e1e1;border-radius:30px;margin-left:1%;min-width:10%}@media (max-width:768px){.img-gallery{aspect-ratio:4/3}}@media (min-width:769px){.img-gallery{aspect-ratio:16/9}} .icon-img{width: 30px;height: 30px;}.tag-input{
-    letter-spacing: -0.16px;border: 1px solid #e5e5e5;border-radius: 8px;} ::ng-deep .ng2-tag-input {
-  border:none;
-}.tag-input-container {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-}
-
-.search-icon {
-  position: absolute;
-  top: 50%;
-  left: 12px;
-  transform: translateY(-50%);
-  color: #888;
-  font-size: 20px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Etiket input padding ayarı */
-.custom-tag-input ::ng-deep .ng2-tag-input__text-input {
-  padding-left: 36px !important; /* ikon için boşluk */
-  width: 100%;
-  box-sizing: border-box;
-  font-size: 16px;
-}
-
-/* Mobil uyumlu font ve boşluklar */
-@media (max-width: 600px) {
-  .search-icon {
-    font-size: 18px;
-    left: 10px;
-  }
-
-  .custom-tag-input ::ng-deep .ng2-tag-input__text-input {
-    font-size: 14px;
-    padding-left: 32px !important;
-  }
-}
-  ::ng-deep mat-chip-option {
-      padding: 18px 35px;
-    color: #000;
-    background: #f4f4f4;
-}
-    ::ng-deep mat-chip-option.mat-mdc-chip-selected {
-  background-color: #0082E6;
+  styles: [`::ng-deep .ngx-slider .ngx-slider-selection{background:#000!important}::ng-deep .ngx-slider .ngx-slider-pointer{background-color:#000!important}.card-style-five>img{width:50px;height:50px}.option-box{padding:20px;border:2px solid #ccc;border-radius:8px;cursor:pointer;text-align:center;user-select:none;transition:.2s}.card-style-four:hover,.option-box:hover{border-color:#000}.card-style-four.selected,.option-box.selected{border-color:#000;background-color:rgb(0 0 0 / .14)}.card-style-four{padding:4px 18px;background:#fff;border:1px solid #e1e1e1;border-radius:30px;margin-left:1%;min-width:10%}@media (max-width:768px){.img-gallery{aspect-ratio:4/3}}@media (min-width:769px){.img-gallery{aspect-ratio:16/9}}.icon-img{width:30px;height:30px}.tag-input{letter-spacing:-.16px;border:1px solid #e5e5e5;border-radius:8px}::ng-deep .ng2-tag-input{border:none}.tag-input-container{position:relative;width:100%;max-width:100%}.search-icon{position:absolute;top:50%;left:12px;transform:translateY(-50%);color:#888;font-size:20px;pointer-events:none;z-index:1}.custom-tag-input ::ng-deep .ng2-tag-input__text-input{padding-left:36px!important;width:100%;box-sizing:border-box;font-size:16px}@media (max-width:600px){.search-icon{font-size:18px;left:10px}.custom-tag-input ::ng-deep .ng2-tag-input__text-input{font-size:14px;padding-left:32px!important}}::ng-deep mat-chip-option{padding:18px 35px;color:#000;background:#f4f4f4}::ng-deep mat-chip-option.mat-mdc-chip-selected{background-color:#0082E6}.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-text-field__input {
+    caret-color: #0082E6
+#3f51b5
+;
 }
 `]
 })
@@ -69,6 +26,7 @@ export class FindHouseFormComponent implements OnInit {
   sliderMaxValue = 2000000;
   form!: FormGroup;
   formattedPhone = '';
+  maxSliderPriceStr = '$2,000,000+';
 
   sliderOptions: Options = {
     floor: 0,
@@ -76,13 +34,12 @@ export class FindHouseFormComponent implements OnInit {
     step: 1000,
     translate: (value: number): string => {
       if (value === this.sliderMaxValue) {
-        return '$2,000,000+';
+        return this.maxSliderPriceStr;
       }
       return `$${value.toLocaleString()}`;
     }
   };
-  selectedOptions: number[] = [];
-
+  
   mustHaveOptions = [
     { label: 'Garage', img: 'assets/images/find-house/FindHome-garage.png', value: '1' },
     { label: 'Pool', img: 'assets/images/find-house/FindHome-pool.png', value: '2' },
@@ -162,6 +119,7 @@ export class FindHouseFormComponent implements OnInit {
   ];
 
   constructor(private fb: FormBuilder,
+     private cdr: ChangeDetectorRef ,
     public alertService: AlertService,
     public dialog: Dialog
   ) {
@@ -206,10 +164,12 @@ export class FindHouseFormComponent implements OnInit {
         Bathrooms: [''],
       }),
       step6: this.fb.group({
-        MustToHaves: ['']
+        MustToHaves: [[]],
+        NewMustOptions: []
       }),
       step7: this.fb.group({
-        NiceToHaves: ['']
+        NiceToHaves: [[]],
+        NewNiceOptions: []
       }),
       step8: this.fb.group({
         Name: ['', Validators.required],
@@ -271,15 +231,41 @@ export class FindHouseFormComponent implements OnInit {
 
   getNiceToHaveOptions() {
     const selectedMusts = this.form.get('step6.MustToHaves')?.value || [];
-    return this.mustHaveOptions.filter(option => !selectedMusts.includes(option.label));
+    return this.mustHaveOptions.filter(option => !selectedMusts.includes(option.value));
   }
+
+  addHaveOption(formKey: string): void {
+    let newNiceOptions = 'step7.NewNiceOptions';
+    let newMustOptions = 'step6.NewMustOptions';
+    const inputValue = formKey == 'step6.MustToHaves' ? this.form.get(newMustOptions)?.value : this.form.get(newNiceOptions)?.value;
+
+    if (!inputValue) return;
+
+    const alreadyExists = this.mustHaveOptions.some(opt => opt.value === inputValue);
+    if (!alreadyExists) {
+      this.mustHaveOptions.push({ label: inputValue, img: "", value: inputValue });
+    }
+    const current = this.form.get(formKey)?.value || [];
+    if (!current.includes(inputValue)) {
+       setTimeout(() => {
+      this.form.get(formKey)?.setValue([...current, inputValue]);
+      this.cdr.detectChanges();
+    });
+    }
+    if (formKey == 'step6.MustToHaves') {
+      this.form.get(newMustOptions)?.setValue('');
+    } else {
+      this.form.get(newNiceOptions)?.setValue('');
+    }
+  }
+
 
   convertFormatToString(input: string | number): string {
     const numeric = typeof input === 'string' ? input.replace(/[^0-9]/g, '') : input.toString();
     const numValue = parseInt(numeric, 10);
 
     if (numValue >= this.sliderMaxValue) {
-      return '$2,000,000+';
+      return this.maxSliderPriceStr;
     }
 
     return `$${numValue.toLocaleString()}`;
@@ -295,46 +281,46 @@ export class FindHouseFormComponent implements OnInit {
   }
 
 
-// 1. Sadece rakam ve kontrol tuşlarına izin ver
-onMaxPriceKeyDown(event: KeyboardEvent): void {
-  const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
-  const isControlKey = allowedKeys.includes(event.key);
-  const isNumber = /^\d$/.test(event.key);
+  // 1. Sadece rakam ve kontrol tuşlarına izin ver
+  onMaxPriceKeyDown(event: KeyboardEvent): void {
+    const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
+    const isControlKey = allowedKeys.includes(event.key);
+    const isNumber = /^\d$/.test(event.key);
 
-  const input = event.target as HTMLInputElement;
+    const input = event.target as HTMLInputElement;
 
-  // '+' varsa ve imleç '+' işaretinden sonra ise: engelle
-  const plusIndex = input.value.indexOf('+');
-  if (plusIndex !== -1 && input.selectionStart !== null && input.selectionStart > plusIndex) {
-    event.preventDefault();
-    return;
+    // '+' varsa ve imleç '+' işaretinden sonra ise: engelle
+    const plusIndex = input.value.indexOf('+');
+    if (plusIndex !== -1 && input.selectionStart !== null && input.selectionStart > plusIndex) {
+      event.preventDefault();
+      return;
+    }
+
+    if (!isNumber && !isControlKey) {
+      event.preventDefault();
+    }
   }
 
-  if (!isNumber && !isControlKey) {
-    event.preventDefault();
+  // 2. Sadece sayı + max kontrolü + + sonrası yazım engeli
+  onMaxPriceInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    let raw = input.value;
+
+    // Sadece rakamları al
+    let numeric = Number(raw.replace(/[^0-9]/g, ''));
+
+    // Max sınır kontrolü
+    if (numeric >= this.sliderMaxValue) {
+      input.value = '$' + this.sliderMaxValue.toLocaleString() + '+';
+      this.form.get('step1.maxPrice')?.setValue(input.value, { emitEvent: false });
+      return;
+    }
+
+    // Normal format
+    if (!isNaN(numeric)) {
+      input.value = '$' + numeric.toLocaleString();
+      this.form.get('step1.maxPrice')?.setValue(input.value, { emitEvent: false });
+    }
   }
-}
-
-// 2. Sadece sayı + max kontrolü + + sonrası yazım engeli
-onMaxPriceInput(event: Event): void {
-  const input = event.target as HTMLInputElement;
-  let raw = input.value;
-
-  // Sadece rakamları al
-  let numeric = Number(raw.replace(/[^0-9]/g, ''));
-
-  // Max sınır kontrolü
-  if (numeric >= this.sliderMaxValue) {
-    input.value = '$' + this.sliderMaxValue.toLocaleString() + '+';
-    this.form.get('step1.maxPrice')?.setValue(input.value, { emitEvent: false });
-    return;
-  }
-
-  // Normal format
-  if (!isNaN(numeric)) {
-    input.value = '$' + numeric.toLocaleString();
-    this.form.get('step1.maxPrice')?.setValue(input.value, { emitEvent: false });
-  }
-}
 
 }
