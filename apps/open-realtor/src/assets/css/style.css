@@ -118,6 +118,7 @@ p {
   position: absolute;
   z-index: -1;
 }
+.border-color-dark{border-color:#000 !important}
 
 .color-dark {
   color: #000;
