@@ -18,9 +18,8 @@ import * as Aos from 'aos';
       border-radius: 20px;
       margin: 50px auto;
       max-width: 1000px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      }
-      
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);}.ai-try-title{    font-size: larger;color: #c7c6c6;}.p-15{padding:15px;}.fs-30{font-size:30px}
+      .fa-arrow-circle-up{color:#0082E6}
     `],
 })
 export class HomeComponent {
