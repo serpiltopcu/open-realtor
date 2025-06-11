@@ -70,21 +70,22 @@
             <label for="">Offer Validity Date
               <app-custom-tooltip [data]="findTooltipData('OfferExpirationDate')"></app-custom-tooltip>
             </label>
-            <div class="date-time-row">
-              <div class="form-field">
+            <div class="row g-2">
+              <div class="col-md-6 col-sm-12">
                 <mat-form-field>
-                  <input matInput (input)="onDateInput($event, 'step2.OfferExpirationDate')" [matDatepicker]="picker"
-                    (click)="picker.open()" [min]="minDate" formControlName="OfferExpirationDate"
-                    placeholder="MM/DD/YYYY">
+                  <input matInput id="expiration-date" (input)="onDateInput($event, 'step2.OfferExpirationDate')"
+                    [matDatepicker]="picker" [matDatepickerFilter]="isWeekday" (click)="picker.open()" [min]="minDate"
+                    formControlName="OfferExpirationDate" placeholder="MM/DD/YYYY">
                   <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                   <mat-datepicker #picker></mat-datepicker>
                 </mat-form-field>
               </div>
 
-              <div class="form-field time-section">
-                <div class="time-input-wrapper">
-                  <input type="text" placeholder="hh:mm" formControlName="OfferExpirationTime" mask="Hh:m0" />
-                  <select formControlName="OfferExpirationAmPm" class="nice-select w-100">
+              <div class="col-md-6 col-sm-12">
+                <div class="time-input-wrapper d-flex gap-2">
+                  <input type="text" placeholder="hh:mm" formControlName="OfferExpirationTime" class="form-control"
+                    mask="Hh:m0" />
+                  <select formControlName="OfferExpirationAmPm" class="form-select nice-select w-100">
                     <option value="AM">AM</option>
                     <option value="PM">PM</option>
                   </select>
@@ -178,35 +179,37 @@
                 placeholder="Choose a date" [min]="minDate" [max]="maxDate">
               <mat-datepicker-toggle matSuffix [for]="pickerPSSignDate"></mat-datepicker-toggle>
               <mat-datepicker #pickerPSSignDate></mat-datepicker>
-              <mat-hint align="start" class="text-muted d-block">
-                Pre-populated Sales Agreement Date is based on 30 days after offer acceptance date but if you have
-                specific closing date in your mind please revise the date.
-              </mat-hint>
+
             </mat-form-field>
+            <small class="text-muted d-block footnote">
+              Pre-populated Sales Agreement Date is based on 30 days after offer acceptance date but if you have
+              specific closing date in your mind please revise the date.
+            </small>
           </div>
         </div>
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
-            <label for="">Closing Date
+            <label for="closing-date">Closing Date
               <app-custom-tooltip [data]="findTooltipData('ClosingDate')"></app-custom-tooltip>
             </label>
 
-            <div class="date-time-row">
-              <div class="form-field">
+            <div class="row g-2">
+              <div class="col-md-6 col-sm-12">
                 <mat-form-field>
-                  <input matInput (input)="onDateInput($event, 'step4.ClosingDate')" [matDatepicker]="pickerClosingDate"
-                    [matDatepickerFilter]="isWeekday" (click)="pickerClosingDate.open()" [min]="minDate"
-                    formControlName="ClosingDate" placeholder="MM/DD/YYYY">
-
+                  <input matInput id="closing-date" (input)="onDateInput($event, 'step4.ClosingDate')"
+                    [matDatepicker]="pickerClosingDate" [matDatepickerFilter]="isWeekday"
+                    (click)="pickerClosingDate.open()" [min]="minDate" formControlName="ClosingDate"
+                    placeholder="MM/DD/YYYY">
                   <mat-datepicker-toggle matSuffix [for]="pickerClosingDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerClosingDate></mat-datepicker>
                 </mat-form-field>
               </div>
 
-              <div class="form-field time-section">
-                <div class="time-input-wrapper">
-                  <input type="text" placeholder="hh:mm" formControlName="ClosingTime" mask="Hh:m0" />
-                  <select formControlName="ClosingAmPm" class="nice-select w-100">
+              <div class="col-md-6 col-sm-12">
+                <div class="time-input-wrapper d-flex gap-2">
+                  <input type="text" placeholder="hh:mm" formControlName="ClosingTime" class="form-control"
+                    mask="Hh:m0" />
+                  <select formControlName="ClosingAmPm" class="form-select nice-select w-100">
                     <option value="AM">AM</option>
                     <option value="PM">PM</option>
                   </select>
@@ -214,6 +217,7 @@
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </div>
@@ -321,12 +325,12 @@
                     (click)="pickerMortgageToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerMortgageToDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerMortgageToDate></mat-datepicker>
-                  <mat-hint align="start" class="text-muted d-block">
-                    Pre-populted Mortgage Date is based on 21 days after offer
-                    acceptance date but if you have specific losing date in your mind
-                    please revise the date.
-                  </mat-hint>
                 </mat-form-field>
+                <small class="text-muted d-block">
+                  Pre-populted Mortgage Date is based on 21 days after offer
+                  acceptance date but if you have specific losing date in your mind
+                  please revise the date.
+                </small>
               </div>
             </div>
 
@@ -362,12 +366,12 @@
                     [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerInspectionFromDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerInspectionFromDate></mat-datepicker>
-
-                  <mat-hint align="start" class="text-muted d-block">
-                    Pre-populted Inspection Date is based on 21 days after offer
-                    acceptance date but if you have specific losing date in your mind
-                    please revise the date
-                  </mat-hint> </mat-form-field>
+                </mat-form-field>
+                <small class="text-muted d-block">
+                  Pre-populted Inspection Date is based on 21 days after offer
+                  acceptance date but if you have specific losing date in your mind
+                  please revise the date
+                </small>
               </div>
             </div>
             <div class="col-md-6">
@@ -445,12 +449,12 @@
                     placeholder="Choose a date" [min]="minDate" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerPestFromDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerPestFromDate></mat-datepicker>
-                  <mat-hint align="start" class="text-muted d-block">
-                    Pre-populted Inspection Date is based on 21 days after offer
-                    acceptance date but if you have specific losing date in your mind
-                    please revise the date.
-                  </mat-hint>
                 </mat-form-field>
+                <small class="text-muted d-block">
+                  Pre-populted Inspection Date is based on 21 days after offer
+                  acceptance date but if you have specific losing date in your mind
+                  please revise the date.
+                </small>
               </div>
             </div>
             <div class="col-md-6">
@@ -498,12 +502,12 @@
                     (click)="pickerRadonFromDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerRadonFromDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerRadonFromDate></mat-datepicker>
-                  <mat-hint align="start" class="text-muted d-block">
-                    Pre-populted Inspection Date is based on 21 days after offer
-                    acceptance date but if you have specific losing date in your mind
-                    please revise the date.
-                  </mat-hint>
                 </mat-form-field>
+                <small class="text-muted d-block">
+                  Pre-populted Inspection Date is based on 21 days after offer
+                  acceptance date but if you have specific losing date in your mind
+                  please revise the date.
+                </small>
               </div>
             </div>
             <div class="col-md-6">
