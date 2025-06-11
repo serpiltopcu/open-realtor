@@ -1,7 +1,8 @@
-<div class="inner-banner-one inner-banner bg-pink text-center z-1 pt-160 lg-pt-130 pb-160 xl-pb-120 md-pb-80 position-relative">
+<div
+    class="inner-banner-one inner-banner bg-pink text-center z-1 pt-160 lg-pt-130 pb-160 xl-pb-120 md-pb-80 position-relative">
     <div class="container">
         <h3 class="mb-35 xl-mb-20 pt-15">Pricing Plan</h3>
-        
+
     </div>
     <img src="assets/images/assets/ils_07.svg" alt="" class="lazy-img shapes w-100 illustration">
 </div>
@@ -10,8 +11,11 @@
         <div class="row">
             <div class="col-lg-10 m-auto">
                 <div class="title-one text-center mb-40 lg-mb-30 fadeInUp" data-aos="fade-up">
-                    <h3>Unbeatable prices, no contracts, simple & easy</h3>
-                    <p class="fs-24">Try Team plan features for 14 days · No credit card required</p>
+                    <h3>Unbeatable prices, simple & easy $1,500
+                    </h3>
+                    <p class="fs-24">Flat Fee paid at closing.Work with our expert online agents, get guided by
+                        AI-powered tools, and save thousands compared to the traditional 3% commission model.
+                    </p>
                 </div>
             </div>
         </div>
@@ -19,82 +23,43 @@
         <div class="pr-table-one">
             <nav class="pricing-nav-one d-flex justify-content-center">
                 <div class="nav nav-tabs" role="tablist">
-                    <button class="nav-link active" id="monthly-tab" data-bs-toggle="tab" data-bs-target="#monthly" type="button" role="tab" aria-controls="monthly" aria-selected="true">Monthly</button>
-                    <button class="nav-link" id="yearly-tab" data-bs-toggle="tab" data-bs-target="#yearly" type="button" role="tab" aria-controls="yearly" aria-selected="false">Yearly</button>
+                    <button class="nav-link active" id="monthly-tab" type="button" role="tab" aria-controls="monthly"
+                        aria-selected="true">Get Started</button>
                 </div>
             </nav>
-            <div class="discount-text mt-15 text-center">Save 30% on Annual plan</div>
-            <div class="dot-bg-wrapper mt-60 lg-mt-40">
-                <div class="tab-content">
-                    <div class="tab-pane show active" id="monthly" role="tabpanel" aria-labelledby="buy-tab" tabindex="0">
-                        <div class="main-bg d-flex flex-wrap justify-content-end position-relative">
-                            <div class="left-panel d-none d-lg-block">
-                                <ul class="style-none">
-                                    <li *ngFor="let feature of features">{{ feature }}</li>
-                                </ul>
-
-                            </div>
-                            <div *ngFor="let plan of plansMonthly" class="pr-column-wrapper" [ngClass]="{'active': plan.name === 'FREE PLAN'}">
-                                <div class="pr-header text-center">
-                                    <div class="plan text-uppercase">{{ plan.name }}</div>
-                                    <strong class="price fw-500">{{ plan.price }}</strong>
-                                    <p class="fs-16">{{ plan.description }}</p>
-                                </div>
-                                <ul class="style-none text-center">
-                                    <li *ngFor="let isAvailable of plan.availableFeatures">
-                                        <span class="fw-500 color-dark">All Operating Supported</span>
-                                        <div class="icon d-flex align-items-center justify-content-center rounded-circle" [ngClass]="{ 'available': isAvailable }">
-                                            <i [ngClass]="isAvailable ? 'fa-sharp fa-regular fa-check' : 'fa-sharp fa-regular fa-xmark'"></i>
-                                        </div>
-                                    </li>
-                                </ul>
-                                <div class="pr-footer text-center">
-                                    <a href="javascript:void(0);" class="btn-twelve sm">{{ plan.buttonLabel }}</a>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                    <div class="tab-pane" id="yearly" role="tabpanel" aria-labelledby="rent-tab" tabindex="0">
-                        <div class="main-bg d-flex flex-wrap justify-content-end position-relative">
-                            <div class="left-panel d-none d-lg-block">
-                                <ul class="style-none">
-                                    <li *ngFor="let feature of features">{{ feature }}</li>
-                                </ul>
-
-                            </div>
-                            <div *ngFor="let plan of plansYearly" class="pr-column-wrapper" [ngClass]="{'active': plan.name === 'FREE PLAN'}">
-                                <div class="pr-header text-center">
-                                    <div class="plan text-uppercase">{{ plan.name }}</div>
-                                    <strong class="price fw-500">{{ plan.price }}</strong>
-                                    <p class="fs-16">{{ plan.description }}</p>
-                                </div>
-                                <ul class="style-none text-center">
-                                    <li *ngFor="let isAvailable of plan.availableFeatures">
-                                        <span class="fw-500 color-dark">All Operating Supported</span>
-                                        <div class="icon d-flex align-items-center justify-content-center rounded-circle" [ngClass]="{ 'available': isAvailable }">
-                                            <i [ngClass]="isAvailable ? 'fa-sharp fa-regular fa-check' : 'fa-sharp fa-regular fa-xmark'"></i>
-                                        </div>
-                                    </li>
-                                </ul>
-                                <div class="pr-footer text-center">
-                                    <a href="javascript:void(0);" class="btn-twelve sm">{{ plan.buttonLabel }}</a>
-                                </div>
-                            </div>
-
+            <div class="fw-600 mt-3p fs-30 text-center color-dark">What’s Included</div>
+            <div class="mt-60 lg-mt-40">
+                <div id="monthly">
+                    <div class="d-flex flex-wrap position-relative offset-md-1">
+                        <div *ngFor="let plan of plansMonthly">
+                            <i class="fa-sharp fa-regular fa-check main-blue-color fw-600"></i>
+                            <b class="ml-1 color-dark">{{ plan.name }}</b>
+                            <p>{{ plan.description }}</p>
                         </div>
                     </div>
                 </div>
             </div>
+            <div>
+                <div class="d-flex justify-content-center align-items-center flex-wrap text-center fw-600 mt-3p fs-30">
+                    <i class="fa fa-bullhorn me-2"  aria-hidden="true"></i>
+                    <label class="color-dark mb-0">Why Flat Pricing?</label>
+                </div>
+                <div  class="offset-md-1"><p class="mb-0">Traditional agents charge a percentage of your home price — which can mean $15,000+ on a $500K home. We think that’s broken.</p>
+                <p>At Opentrue, you get better tools and real support, all for one clear, low fee.</p>
+
+                </div>
+                
+            </div>
         </div>
     </div>
 </div>
-<div class="fancy-banner-three position-relative text-center z-1 pt-140 xl-pt-100 md-pt-80 pb-150 xl-pb-100">
+<div class="fancy-banner-three position-relative text-center z-1 pt-100 xl-pt-100 md-pt-80 pb-150 xl-pb-100">
     <div class="container">
         <div class="row">
             <div class="col-xl-7 col-md-8 m-auto">
                 <div class="title-one mb-45 md-mb-30">
-                    <h2>Any Inquiry? <span>Feel free<img src="assets/images/shape/title_shape_08.svg" alt="" class="lazy-img"></span> To contact Us.</h2>
+                    <h4>Any Inquiry? <span>Feel free<img src="assets/images/shape/title_shape_08.svg" alt=""
+                                class="lazy-img"></span> To contact Us.</h4>
                 </div>
                 <a routerLink="/contact" class="btn-five text-uppercase">SEND MESSAGE</a>
             </div>
