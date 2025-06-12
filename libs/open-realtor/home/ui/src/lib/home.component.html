@@ -12,7 +12,7 @@
                         Buying.</span> <br> Real Savings.
                 </h1>
                 <p class="fs-24 text-white text-center pt-35 md-pt-20 pb-55 lg-pb-40 fadeInUp" data-aos="fade-up"
-                    data-aos-delay="100">AI guidance, licensed help, and no 3% commission..
+                    data-aos-delay="100">AI guidance, licensed help, and no 3% commission.
                 </p>
             </div>
         </div>
@@ -59,19 +59,51 @@
     <img src="assets/images/shape/shape_35.svg" alt="" class="lazy-img shapes shape_01">
     <img src="assets/images/shape/shape_36.svg" alt="" class="lazy-img shapes shape_02">
 </div>
-<div class="category-section-one mt-65">
+<div class="block-feature-seven position-relative z-1 mt-120 xl-mt-100 mb-120 xl-mb-100">
     <div class="container container-large">
-        <div class="position-relative border-bottom pb-65 xl-pb-40 z-1">
-            <h4 class="mb-50 xl-mb-30 text-center text-md-start">Categories</h4>
-            <div class="wrapper">
-                <ul class="d-flex flex-wrap justify-content-center justify-content-xxl-between style-none">
-                    <li *ngFor="let category of categories">
-                        <a [routerLink]="category.link" class="d-flex align-items-center fw-500 tran3s">
-                            <img [src]="category.icon" alt="" class="lazy-img invert">
-                            <span>{{ category.label }}</span>
-                        </a>
-                    </li>
-                </ul>
+        <div class="position-relative">
+            <div class="text-center mb-30 fadeInUp" data-aos="fade-up">
+                <div class="title-one mb-30 lg-mb-20">
+                    <p class="fs-24 mt-xs">Opentrue charges a simple <b>$1,500 flat fee</b>, paid only at closing — not
+                        3% commission. Most buyers save <b>thousands</b>, and when sellers cover agent fees, we refund
+                        the difference back to you.
+                    </p>
+                    <p><b>Adjust the slider below to see how much you could get back!</b></p>
+                </div>
+            </div>
+
+            <div class="card card-custom p-4 d-flex fadeInUp" data-aos="fade-up" data-aos-delay="100">
+                <div class="row align-items-center">
+
+                    <!-- Left: Total Savings -->
+                    <div class="col-md-6 mb-4 mb-md-0">
+                        <h6 class="color-dark-blue">Total Savings:</h6>
+                        <h3 class="color-dark-blue">${{rebate | number}}</h3>
+                        <p class="label-muted mt-2">
+                            Adjust slider to see your rebate amount! Based on a 3% commission
+                        </p>
+                    </div>
+
+                    <!-- Right: Slider & Home Price -->
+                    <div class="col-md-6 text-start">
+                        <h5 class="fw-semibold">How much can Opentrue save you?</h5>
+                        <div class="d-flex range-slider mt-2 mb-3">
+                            <p class="label-muted">Estimated home price?</p>
+                            <p><b id="price-label text-md-end " class="price-label">${{homePrice |number}}</b></p>
+                        </div>
+                               <input
+        type="range"
+        class="w-100"
+        min="150000"
+        max="3000000"
+        step="10000"
+        [(ngModel)]="homePrice"
+        (input)="calculateRebate($event)"
+        #slider
+      >
+                    </div>
+
+                </div>
             </div>
         </div>
     </div>
@@ -220,6 +252,12 @@
                     <ul class="style-none" [ngClass]="{ 'd-flex flex-wrap': list.countries.length >= 3 }">
                         <li *ngFor="let country of list.countries">{{ country }}</li>
                     </ul>
+                </div>
+            </div>
+            <div class="text-slide-wrapper">
+                <div class="marquee">
+                    <p>{{ marqueeText }}</p>
+                    <p>{{ marqueeText }}</p>
                 </div>
             </div>
         </div>

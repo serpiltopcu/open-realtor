@@ -1,9 +1,10 @@
 import { AuthService } from '@open-realtor/login/data-access';
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Inject, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { SwiperService } from '@open-realtor/shared/services/swiper';
 import { Lightbox } from 'ngx-lightbox';
 import * as Aos from 'aos';
+import { Options } from '@angular-slider/ngx-slider';
 
 @Component({
   selector: 'app-home',
@@ -19,10 +20,11 @@ import * as Aos from 'aos';
       margin: 50px auto;
       max-width: 1000px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);}.ai-try-title{    font-size: larger;color: #c7c6c6;}.p-15{padding:15px;}.fs-30{font-size:30px}
-      .fa-arrow-circle-up{color:#0082E6}
+      .fa-arrow-circle-up{color:#0082E6}.range-slider{justify-content: space-between;}
+  
     `],
 })
-export class HomeComponent {
+export class HomeComponent implements AfterViewInit, OnInit {
 
   albums = [
     { src: 'assets/images/listing/img_large_01.jpg', caption: 'Blueberry villa', thumb: '' },
@@ -52,25 +54,9 @@ export class HomeComponent {
 
   countryLists = [
     { title: 'Operational', countries: ['Massachusetts'] },
-    { title: 'Underway', countries: ['Connecticut', 'New Jersey'] },
-    {
-      title: 'Massachusetts', countries: ['Amherst', 'Barnstable', 'Beverly', 'Boston', 'Braintree', 'Brookline', 'Cambridge', 'Chicopee', 'Everett', 'Falmouth', 'Haverhill', 'Holyoke', 'Lawrence', 'Lowell',]
-    },
-    {
-      title: 'Massachusetts', countries: ['Lynn', 'Malden', 'Medford', 'Newton', 'Northampton', 'Peabody', 'Plymouth', 'Quincy', 'Salem', 'Somerville', 'Springfield', 'Waltham', 'Weymouth', 'Worcester']
-    },
+    { title: 'Underway', countries: ['Connecticut', 'New Jersey'] }
   ];
 
-  categories = [
-    { link: '/listing_01', icon: 'assets/images/icon/icon_15.svg', label: 'Shopping Mall' },
-    { link: '/listing_01', icon: 'assets/images/icon/icon_16.svg', label: 'Apartments' },
-    { link: '/listing_01', icon: 'assets/images/icon/icon_17.svg', label: 'Villa' },
-    { link: '/listing_01', icon: 'assets/images/icon/icon_18.svg', label: 'Industry' },
-    { link: '/listing_01', icon: 'assets/images/icon/icon_19.svg', label: 'Office' },
-    { link: '/listing_01', icon: 'assets/images/icon/icon_20.svg', label: 'Medical' },
-    { link: '/listing_01', icon: 'assets/images/icon/icon_21.svg', label: 'House' },
-    { link: '/listing_01', icon: 'assets/images/icon/icon_22.svg', label: 'Loft' },
-  ];
 
   logoImages = [
     'assets/images/logo/p_logo_07.png', 'assets/images/logo/p_logo_08.png', 'assets/images/logo/p_logo_09.png',
@@ -87,7 +73,7 @@ export class HomeComponent {
     { icon: 'assets/images/icon/icon_26.svg', title: 'Pre-populate', description: "Based on your offer details, Opentrue pre-fills key dates and terms to help you move faster — but you're always in control and can edit as needed." },
     { icon: 'assets/images/icon/icon_27.svg', title: 'Smart Calculation', description: 'Automatically calculate deposit, mortgage, and financing numbers based on your purchase price. Everything is editable, but we help you start smart.' },
     { icon: 'assets/images/icon/icon_28.svg', title: 'Expert Review', description: 'Before your offer is submitted, a licensed real estate expert can review it and provide feedback — for extra confidence.' },
-       { icon: 'assets/images/icon/icon_26.svg', title: 'Knowledge & Best Practices', description: "We provide clear, up-to-date guidance on every part of the home buying process — so you always know what’s next." },
+    { icon: 'assets/images/icon/icon_26.svg', title: 'Knowledge & Best Practices', description: "We provide clear, up-to-date guidance on every part of the home buying process — so you always know what’s next." },
     { icon: 'assets/images/icon/icon_27.svg', title: 'Task List & Process Tracker', description: 'Never miss a step. We assign tasks, track progress, and send follow-up alerts to guide you all the way to closing.' },
     { icon: 'assets/images/icon/icon_28.svg', title: 'Technical Support', description: 'Have questions or need help? Our support team is available to make sure your experience is smooth from offer to close.' },
   ];
@@ -104,6 +90,21 @@ export class HomeComponent {
     { value: '1', label: '$10,000 - $200,000' }, { value: '2', label: '$200,000 - $300,000' }, { value: '3', label: '$300,000 - $400,000' },
   ];
 
+  marqueeText = 'Abington . Acton . Acushnet . Adams . Agawam . Alford . Amesbury . Amherst . Andover . Arlington . Ashburnham . Ashby . Ashfield . Ashland . Athol . Attleboro . Auburn . Avon . Ayer . Barnstable . Barre . Becket . Bedford . Belchertown . Bellingham . Belmont . Berkley . Berlin . Bernardston . Beverly . Billerica . Blackstone . Blandford . Bolton . Boston . Bourne . Boxborough . Boxford . Boylston . Braintree . Brewster . Bridgewater . Brimfield . Brockton . Brookfield . Brookline . Buckland . Burlington . Cambridge . Canton . Carlisle . Carver . Charlemont . Charlton . Chatham . Chelmsford . Chelsea . Cheshire . Chester . Chesterfield . Chicopee . Chilmark . Clarksburg . Clinton . Cohasset . Colrain . Concord . Conway . Cummington . Dalton . Danvers . Dartmouth . Dedham . Deerfield . Dennis . Dighton . Douglas . Dover . Dracut . Dudley . Dunstable . Duxbury . East Bridgewater . East Brookfield . East Longmeadow . Eastham . Easthampton . Easton . Edgartown . Egremont . Erving . Essex . Everett . Fairhaven . Fall River . Falmouth . Fitchburg . Florida . Foxborough . Framingham . Franklin . Freetown . Gardner . Georgetown . Gill . Gloucester . Goshen . Gosnold . Grafton . Granby . Granville . Great Barrington . Greenfield . Groton . Groveland . Hadley . Halifax . Hamilton . Hampden . Hancock . Hanover . Hanson . Hardwick . Harvard . Harwich . Hatfield . Haverhill . Hawley . Heath . Hingham . Hinsdale . Holbrook . Holden . Holland . Holliston . Holyoke . Hopedale . Hopkinton . Hubbardston . Hudson . Hull . Huntington . Ipswich . Kingston . Lakeville . Lancaster . Lanesborough . Lawrence . Lee . Leicester . Lenox . Leominster . Leverett . Lexington . Leyden . Lincoln . Littleton . Longmeadow . Lowell . Ludlow . Lunenburg . Lynn . Lynnfield . Malden . Manchester-by-the-Sea . Mansfield . Marblehead . Marion . Marlborough . Marshfield . Mashpee . Mattapoisett . Maynard . Medfield . Medford . Medway . Melrose . Mendon . Merrimac . Methuen .';
+  @ViewChild('slider') sliderRef!: ElementRef<HTMLInputElement>;
+  homePrice: number = 500000;
+  rebate: number = 15900;
+  sliderOptions: Options = {
+    floor: 100000,
+    ceil: 2000000,
+    step: 10000,
+    showTicks: false,
+    animate: true,
+    translate: (value: number): string => `$${value.toLocaleString()}`,
+    getSelectionBarColor: () => '#0d6efd',
+    getPointerColor: () => '#0d6efd',
+  };
+
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private lightbox: Lightbox,
@@ -112,10 +113,16 @@ export class HomeComponent {
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) Aos.init({ duration: 800, easing: 'ease', once: true });
+
+  }
+  ngAfterViewInit() {
+    this.swiperService.initSwiper('.swiper-container', 1, 20, 3000, 1, 2, 3);
   }
 
-  ngAfterViewInit(): void {
-    this.swiperService.initSwiper('.swiper-container', 1, 20, 3000, 1, 2, 3);
+  calculateRebate(e) {
+    debugger
+    this.homePrice = e.target.value;
+    this.rebate = (e.target.value * 3 / 100) - 1500;
   }
 
   openLightbox(): void { this.lightbox.open(this.albums); }

@@ -124,6 +124,14 @@ p {
   color: #000;
 }
 
+.color-blue {
+  color:  #0082E6;
+}
+
+.color-dark-blue {
+  color:  #015598;
+}
+
 .bg-pink {
   background: #FFF8F4;
 }
@@ -3944,7 +3952,7 @@ iframe {
   white-space: nowrap;
   overflow: hidden;
   display: inline-block;
-  animation: marquee 130s linear infinite;
+  animation: marquee 1300s linear infinite;
 }
 
 .fancy-banner-six .text-slide-wrapper .marquee p {
