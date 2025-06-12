@@ -62,7 +62,7 @@
 <div class="category-section-one mt-65">
     <div class="container container-large">
         <div class="position-relative border-bottom pb-65 xl-pb-40 z-1">
-            <h4 class="mb-50 xl-mb-30 text-center text-md-start">Popular Categories.</h4>
+            <h4 class="mb-50 xl-mb-30 text-center text-md-start">Categories</h4>
             <div class="wrapper">
                 <ul class="d-flex flex-wrap justify-content-center justify-content-xxl-between style-none">
                     <li *ngFor="let category of categories">
@@ -73,31 +73,17 @@
                     </li>
                 </ul>
             </div>
-            <div class="section-btn text-center sm-mt-40">
-                <a routerLink="/listing_08" class="btn-eleven"><span>See all categories</span> <i
-                        class="bi bi-chevron-right"></i></a>
-            </div>
         </div>
     </div>
 </div>
-<div class="block-feature-seven position-relative z-1 mt-120 xl-mt-100">
-    <div class="container container-large">
-        <div class="position-relative">
+<div class="block-feature-sixteen">
+    <div class="bg-pink-two position-relative z-1 pt-140 xl-pt-100 lg-pt-80 pb-80 xl-pb-120 lg-pb-100">
+        <div class="container">
             <div class="text-center mb-30 fadeInUp" data-aos="fade-up">
                 <div class="title-one mb-30 lg-mb-20">
-                    <h2 class="font-garamond star-shape">How our clients get <em>benefited</em> by us <span
-                            class="star-shape"><img src="assets/images/shape/shape_37.svg" alt=""
-                                class="lazy-img"></span></h2>
-                    <p class="fs-24 mt-xs">“Outstanding service, bought my dream home quickly!”</p>
+                    <h2 class="font-garamond star-shape"> <span class="star-shape"><img
+                                src="assets/images/shape/shape_37.svg" alt="" class="lazy-img"></span>How it works</h2>
                 </div>
-                <ul class="rating style-none d-flex justify-content-center">
-                    <li><i class="fa-sharp fa-solid fa-star"></i></li>
-                    <li><i class="fa-sharp fa-solid fa-star"></i></li>
-                    <li><i class="fa-sharp fa-solid fa-star"></i></li>
-                    <li><i class="fa-sharp fa-solid fa-star"></i></li>
-                    <li><i class="fa-sharp fa-solid fa-star"></i></li>
-                    <li><span class="color-dark fw-500">4.7</span> (18k Reviews)</li>
-                </ul>
             </div>
             <div class="row justify-content-center gx-xxl-5">
                 <div class="col-lg-4 col-md-6 mt-30 d-flex fadeInUp" *ngFor="let card of cards"
@@ -107,186 +93,19 @@
                         <img [src]="card.icon" alt="" class="lazy-img icon">
                         <h5 class="mt-35 mb-20">{{ card.title }}</h5>
                         <p class="fs-22 mb-50">{{ card.description }}</p>
-                        <a [routerLink]="card.link" class="btn-twelve mt-auto">{{ card.buttonText }}</a>
                     </div>
                 </div>
+
             </div>
 
         </div>
-    </div>
-</div>
-<div class="property-listing-three position-relative z-1 mt-170 xl-mt-140 lg-mt-120">
-    <div class="container container-large">
-        <div class="position-relative">
-            <div class="title-one mb-60 lg-mb-40 fadeInUp" data-aos="fade-up">
-                <h2 class="font-garamond star-shape">Featured <em>Listing</em> <span class="star-shape"><img
-                            src="assets/images/shape/shape_37.svg" alt="" class="lazy-img"></span></h2>
-                <p class="fs-22 m0">Explore featured properties for sale.</p>
-            </div>
-            <div class="row gx-xxl-5">
-                <div class="col-lg-8 d-flex">
-                    <div class="listing-card-three w-100 h-100 position-relative z-1 fadeInUp" data-aos="fade-up"
-                        style="background-image: url(assets/images/listing/img_12.jpg);">
-                        <div class="w-100 h-100 d-flex flex-column">
-                            <div class="tag fw-500 text-uppercase">FOR SELL</div>
-                            <div
-                                class="mt-100 mt-sm-auto wrapper d-flex flex-wrap justify-content-between align-items-center">
-                                <div class="property-name h-100">
-                                    <h5 class="text-white mb-15">Super luxury duplex orkit villa.</h5>
-                                    <p class="m0 text-white">Mirpur 10, Stadium dhaka 1210</p>
-                                </div>
-                                <div class="property-info h-100">
-                                    <ul
-                                        class="style-none feature d-flex flex-wrap align-items-center justify-content-between pb-5">
-                                        <li class="d-flex align-items-center">
-                                            <div class="fs-16"><span>2137</span> sqft</div>
-                                        </li>
-                                        <li class="d-flex align-items-center">
-                                            <div class="fs-16"><span>03</span> beds</div>
-                                        </li>
-                                        <li class="d-flex align-items-center">
-                                            <div class="fs-16"><span>01</span> kitchen</div>
-                                        </li>
-                                        <li class="d-flex align-items-center">
-                                            <div class="fs-16"><span>02</span> baths</div>
-                                        </li>
-                                    </ul>
-                                    <div class="d-sm-flex justify-content-between align-items-center mt-10">
-                                        <ul class="style-none d-flex action-icons">
-                                            <li><a href="javascript:void(0);"><i class="fa-light fa-heart"></i></a></li>
-                                            <li><a href="javascript:void(0);"><i class="fa-light fa-bookmark"></i></a>
-                                            </li>
-                                            <li><a href="javascript:void(0);"><i
-                                                        class="fa-light fa-circle-plus"></i></a></li>
-                                        </ul>
-                                        <a routerLink="/listing_details_05" class="btn-ten xs-mt-20"><span>Full
-                                                Details</span> <i class="bi bi-arrow-up-right"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 d-flex">
-                    <div class="w-100 h-100">
-                        <div class="row h-100">
-                            <div class="col-lg-12 col-md-6">
-                                <div class="listing-card-two w-100 position-relative z-1 md-mt-40 fadeInUp"
-                                    data-aos="fade-up" style="background-image: url(assets/images/listing/img_10.jpg);">
-                                    <div class="w-100 h-100 d-flex flex-column">
-                                        <div class="tag fw-500 text-uppercase">FOR SELL</div>
-                                        <div class="mt-auto d-lg-flex justify-content-between align-items-center">
-                                            <div class="md-mb-20">
-                                                <h5 class="text-white">Swimming Pool Villa</h5>
-                                                <p class="m0 text-white">127 green road, California, USA</p>
-                                            </div>
-                                            <a routerLink="/listing_details_05"
-                                                class="btn-four rounded-circle inverse stretched-link"><i
-                                                    class="bi bi-arrow-up-right"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-12 col-md-6">
-                                <div class="listing-card-two w-100 position-relative z-1 mt-40 fadeInUp"
-                                    data-aos="fade-up" style="background-image: url(assets/images/listing/img_11.jpg);">
-                                    <div class="w-100 h-100 d-flex flex-column">
-                                        <div class="tag fw-500 text-uppercase">FOR RENT</div>
-                                        <div class="mt-auto d-lg-flex justify-content-between align-items-center">
-                                            <div class="md-mb-20">
-                                                <h5 class="text-white">Modern Duplex</h5>
-                                                <p class="m0 text-white">Twin tower, 32 street, Florida</p>
-                                            </div>
-                                            <a routerLink="/listing_details_05"
-                                                class="btn-four rounded-circle inverse stretched-link"><i
-                                                    class="bi bi-arrow-up-right"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="section-btn text-center md-mt-60">
-                <a routerLink="/listing_04" class="btn-five md"><span>Explore All</span> <i
-                        class="bi bi-arrow-up-right"></i></a>
-            </div>
+        <div class="col-xl-7 col-lg-8 col-md-10 m-auto text-center">
+            <a href="#" class="btn-two mt-20">Get Started</a>
         </div>
+        <img src="assets/images/shape/shape_71.svg" alt="" class="lazy-img shapes shape_01 fadeInDown"
+            data-aos="fade-down">
+        <img src="assets/images/shape/shape_39.svg" alt="" class="lazy-img shapes shape_02 fadeInUp" data-aos="fade-up">
     </div>
-</div>
-<div
-    class="property-listing-four bg-pink-three position-relative z-1 overflow-hidden pt-120 xl-pt-80 pb-110 xl-pb-60 mt-170 xl-mt-140 lg-mt-120">
-    <div class="container container-large">
-        <div class="position-relative z-1">
-            <div class="title-one mb-60 lg-mb-40 fadeInUp" data-aos="fade-up">
-                <h2 class="font-garamond">New <em>Listings</em> <span class="star-shape"><img
-                            src="assets/images/shape/shape_37.svg" alt="" class="lazy-img"></span></h2>
-                <p class="fs-22 m0">Explore latest & featured properties for sale.</p>
-            </div>
-            <div class="swiper-container swiper">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide" *ngFor="let property of properties">
-                        <div class="listing-card-one style-three border-30 mb-50">
-                            <div class="img-gallery p-15">
-                                <div class="position-relative border-20 overflow-hidden">
-                                    <div class="tag bg-white text-dark fw-500 border-20">{{property.position}}</div>
-                                    <img [src]="property.image" class="w-100 border-20" alt="...">
-                                    <a routerLink="/listing_details_04"
-                                        class="btn-four inverse rounded-circle position-absolute"><i
-                                            class="bi bi-arrow-up-right"></i></a>
-                                    <div class="img-slider-btn" (click)="openLightbox()">
-                                        03 <i class="fa-regular fa-image"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="property-info pe-4 ps-4">
-                                <a [routerLink]="property.link" class="title tran3s">{{ property.title }}</a>
-                                <div class="address">{{ property.address }}</div>
-                                <ul
-                                    class="style-none feature d-flex flex-wrap align-items-center justify-content-between">
-                                    <li class="d-flex align-items-center">
-                                        <span class="fs-16">
-                                            <strong class="fw-500 color-dark">{{ property.sqft }}</strong> sqft
-                                        </span>
-                                    </li>
-                                    <li class="d-flex align-items-center">
-                                        <span class="fs-16">
-                                            <strong class="fw-500 color-dark">{{ property.beds }}</strong> bed
-                                        </span>
-                                    </li>
-                                    <li class="d-flex align-items-center">
-                                        <span class="fs-16">
-                                            <strong class="fw-500 color-dark">{{ property.baths }}</strong> bath
-                                        </span>
-                                    </li>
-                                </ul>
-                                <div class="pl-footer top-border d-flex align-items-center justify-content-between">
-                                    <strong class="price fw-500 color-dark">{{ property.price | currency:'USD'
-                                        }}</strong>
-                                    <ul class="style-none d-flex action-icons">
-                                        <li><a href="javascript:void(0);"><i class="fa-light fa-heart"></i></a></li>
-                                        <li><a href="javascript:void(0);"><i class="fa-light fa-bookmark"></i></a></li>
-                                        <li><a href="javascript:void(0);"><i class="fa-light fa-circle-plus"></i></a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="section-btn text-center">
-                <a routerLink="/listing_04" class="btn-eleven fst-italic"><span>See all properties</span></a>
-            </div>
-            <ul class="slider-arrows slick-arrow-two d-flex justify-content-center style-none md-mt-30">
-                <li class="prev_b slick-arrow"><i class="bi bi-arrow-left"></i></li>
-                <li class="next_b slick-arrow"><i class="bi bi-arrow-right"></i></li>
-            </ul>
-        </div>
-    </div>
-    <img src="assets/images/shape/shape_38.svg" alt="" class="lazy-img shapes shape_01 fadeInDown" data-aos="fade-down">
-    <img src="assets/images/shape/shape_39.svg" alt="" class="lazy-img shapes shape_02 fadeInUp" data-aos="fade-up">
 </div>
 <div class="block-feature-eight position-relative z-1 mt-170 xl-mt-140 lg-mt-120">
     <div class="container container-large">
@@ -320,7 +139,8 @@
                 <div class="col-xl-5 col-lg-6">
                     <div class="block-two ps-xxl-5 md-mt-100">
                         <div class="bg-wrapper fadeInRight" data-aos="fade-right">
-                            <p class="fs-24 fst-italic pe-xl-5 mb-25">“We replace outdated commissions with modern technology.
+                            <p class="fs-24 fst-italic pe-xl-5 mb-25">“We replace outdated commissions with modern
+                                technology.
                                 Keep more of your money where it belongs — in your pocket.
                                 ”</p>
                             <h5>Key Benefits</h5>
@@ -328,11 +148,12 @@
                                 <li><b>Save Thousands with Transparent Pricing</b>
                                     <label>Just a flat $1,500 — no 3% commission.</label>
                                 </li>
-                               <li><b>AI-Powered Insights, Instantly</b>
+                                <li><b>AI-Powered Insights, Instantly</b>
                                     <label>Smarter decisions from day one, tailored to your needs.</label>
                                 </li>
                                 <li><b>Step-by-Step Guidance with Smart Alerts</b>
-                                    <label>We assign tasks, guide each step, and send follow-ups so you never miss a beat.</label>
+                                    <label>We assign tasks, guide each step, and send follow-ups so you never miss a
+                                        beat.</label>
                                 </li>
                                 <li><b>Licensed Expert Support</b>
                                     <label>Help is always available, but never pushed.</label>

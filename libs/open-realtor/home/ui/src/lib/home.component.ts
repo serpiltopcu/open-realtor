@@ -78,9 +78,9 @@ export class HomeComponent {
   ];
 
   cards = [
-    { icon: 'assets/images/icon/icon_23.svg', title: 'Buy a home', description: 'Explore homy’s 2 million+ homes...', link: '/listing_10', buttonText: 'Find Home', aosDelay: 0 },
-    { icon: 'assets/images/icon/icon_24.svg', title: 'Rent a home', description: 'Discover a rental you\'ll love...', link: '/listing_10', buttonText: 'Rent Home', aosDelay: 100 },
-    { icon: 'assets/images/icon/icon_25.svg', title: 'Sell property', description: 'List, sell, thrive – with our top-notch...', link: '/listing_10', buttonText: 'Sell Property', aosDelay: 200 },
+    { icon: 'assets/images/icon/icon_23.svg', title: 'Tell Us your dream house', description: 'Answer a few simple questions. Our AI matches you with homes that fit your lifestyle, budget, and goals.', aosDelay: 0 },
+    { icon: 'assets/images/icon/icon_24.svg', title: 'Make a Smarter Offer', description: 'Our system guides you through making an AI-optimized offer. Need help? Licensed support is just a tap away.', aosDelay: 100 },
+    { icon: 'assets/images/icon/icon_25.svg', title: 'Close With Confidence', description: 'Step-by-step guidance and follow-up for the entire process to close the deal.', aosDelay: 200 },
   ];
 
   features = [
