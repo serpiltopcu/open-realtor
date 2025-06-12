@@ -44,23 +44,21 @@ export class HomeComponent {
     { title: 'South Sun House', position: 'FOR SELL', address: 'Mirpur 10, Stadium', sqft: 2340, beds: 4, baths: 3, price: 55500, link: '/listing_details_04', image: 'assets/images/listing/img_14.jpg' },
   ];
 
-  feedbacks = [
-    { name: 'Rashed Kabir', location: 'Milan, Italy', image: 'assets/images/media/img_01.jpg', message: '"Efficient and friendly service, guided us perfectly. Satisfied with our new home. Thank you!"', stars: [1, 1, 1, 1, 1], icon: 'assets/images/icon/icon_29.svg' },
-    { name: 'Jannat Ferdu', location: 'London, UK', image: 'assets/images/media/img_02.jpg', message: '"Found our dream home. Great Business with them. Thank you for excellent service."', stars: [1, 1, 1, 1, 1], icon: 'assets/images/icon/icon_29.svg' },
-    { name: 'Jubayer Hasan', location: 'Miami, USA', image: 'assets/images/media/img_03.jpg', message: '"Efficient and friendly service, guided us perfectly. Satisfied with our new home. Thank you!"', stars: [1, 1, 1, 1, 1], icon: 'assets/images/icon/icon_29.svg' },
-    { name: 'Jubayer Hasan', location: 'Miami, USA', image: 'assets/images/media/img_02.jpg', message: '"Found our dream home. Great Business with them. Thank you for excellent service."', stars: [1, 1, 1, 1, 1], icon: 'assets/images/icon/icon_29.svg' },
-  ];
+
 
   mapPins = [
-    { country: 'United States', address: '32 link road, Mega Mall. California, USA', flag: 'assets/images/logo/flag_01.png' },
-    { country: 'Brazil', address: '32 link road, Mega Mall. California, USA', flag: 'assets/images/logo/flag_02.png' },
-    { country: 'Russia', address: '32 link road, Mega Mall. California, USA', flag: 'assets/images/logo/flag_03.png' },
+    { country: 'Massachusetts', address: 'USA', flag: 'assets/images/logo/flag_01.png' }
   ];
 
   countryLists = [
-    { title: 'Asia Pacific', countries: ['Australia', 'Dubai', 'India', 'Singapore', 'Hong Kong'] },
-    { title: 'South America', countries: ['United States', 'Canada', 'Argentina'] },
-    { title: 'European', countries: ['Germany', 'France', 'Italy', 'Netherlands', 'Switzerland', 'Spain'] },
+    { title: 'Operational', countries: ['Massachusetts'] },
+    { title: 'Underway', countries: ['Connecticut', 'New Jersey'] },
+    {
+      title: 'Massachusetts', countries: ['Amherst', 'Barnstable', 'Beverly', 'Boston', 'Braintree', 'Brookline', 'Cambridge', 'Chicopee', 'Everett', 'Falmouth', 'Haverhill', 'Holyoke', 'Lawrence', 'Lowell',]
+    },
+    {
+      title: 'Massachusetts', countries: ['Lynn', 'Malden', 'Medford', 'Newton', 'Northampton', 'Peabody', 'Plymouth', 'Quincy', 'Salem', 'Somerville', 'Springfield', 'Waltham', 'Weymouth', 'Worcester']
+    },
   ];
 
   categories = [
@@ -86,12 +84,13 @@ export class HomeComponent {
   ];
 
   features = [
-    { icon: 'assets/images/icon/icon_26.svg', title: 'Property Insurance', description: 'Elit esse cillum dolo fugiat...' },
-    { icon: 'assets/images/icon/icon_27.svg', title: 'Easy Payments', description: 'Quis nostrud exerct ullamo...' },
-    { icon: 'assets/images/icon/icon_28.svg', title: 'Quick Process', description: 'Duis aute irure dolor...' },
+    { icon: 'assets/images/icon/icon_26.svg', title: 'Pre-populate', description: "Based on your offer details, Opentrue pre-fills key dates and terms to help you move faster — but you're always in control and can edit as needed." },
+    { icon: 'assets/images/icon/icon_27.svg', title: 'Smart Calculation', description: 'Automatically calculate deposit, mortgage, and financing numbers based on your purchase price. Everything is editable, but we help you start smart.' },
+    { icon: 'assets/images/icon/icon_28.svg', title: 'Expert Review', description: 'Before your offer is submitted, a licensed real estate expert can review it and provide feedback — for extra confidence.' },
+       { icon: 'assets/images/icon/icon_26.svg', title: 'Knowledge & Best Practices', description: "We provide clear, up-to-date guidance on every part of the home buying process — so you always know what’s next." },
+    { icon: 'assets/images/icon/icon_27.svg', title: 'Task List & Process Tracker', description: 'Never miss a step. We assign tasks, track progress, and send follow-up alerts to guide you all the way to closing.' },
+    { icon: 'assets/images/icon/icon_28.svg', title: 'Technical Support', description: 'Have questions or need help? Our support team is available to make sure your experience is smooth from offer to close.' },
   ];
-
-  marqueeText = 'Dubai . America . Canada .';
 
   options = [
     { value: '1', label: 'Buy Apartments' }, { value: '2', label: 'Rent Condos' }, { value: '3', label: 'Sell Houses' },

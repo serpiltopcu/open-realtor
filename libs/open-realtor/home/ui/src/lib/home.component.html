@@ -295,16 +295,15 @@
                 <div class="col-xl-7 col-lg-6">
                     <div class="pe-xl-5 me-xxl-3 fadeInLeft" data-aos="fade-left">
                         <div class="title-one pe-xl-5">
-                            <h2 class="font-garamond">Explore & Find your <em>Dream</em> home <span
-                                    class="star-shape"><img src="assets/images/shape/shape_37.svg" alt=""
-                                        class="lazy-img"></span></h2>
+                            <h3 class="font-garamond">Why Opentrue? </h3>
+                            <h5><em>No Traditional Agents.</em></h5>
+                            <h5><em>No Pressure.</em></h5>
+                            <h5><em>No Hidden Fees.</em></h5>
                         </div>
                         <div class="row gx-xl-4 align-items-end">
                             <div class="col-7">
                                 <div class="media-block position-relative z-1">
                                     <img src="assets/images/media/img_29.jpg" alt="" class="lazy-img main-img w-100">
-                                    <img src="assets/images/assets/screen_03.jpg" alt=""
-                                        class="lazy-img shapes screen_01">
                                     <img src="assets/images/shape/shape_40.svg" alt="" class="lazy-img shapes shape_01">
                                 </div>
                             </div>
@@ -321,35 +320,24 @@
                 <div class="col-xl-5 col-lg-6">
                     <div class="block-two ps-xxl-5 md-mt-100">
                         <div class="bg-wrapper fadeInRight" data-aos="fade-right">
-                            <p class="fs-24 fst-italic pe-xl-5">“Your premier partner in real estate. Transforming
-                                properties into dreams. Let us guide you home with expertise.”</p>
-                            <div class="counter-wrapper pb-40 mt-45 lg-mt-20 mb-60 lg-mb-20">
-                                <div class="row">
-                                    <div class="col-6">
-                                        <div class="counter-block-one mt-20">
-                                            <div class="main-count fw-500 color-dark">$<span
-                                                    class="counter">7</span>bil+</div>
-                                            <span>Project Handover</span>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="counter-block-one mt-20">
-                                            <div class="main-count fw-500 color-dark"><span
-                                                    class="counter">1.9</span>mil+</div>
-                                            <span>Happy Customers</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <p class="fs-24 fst-italic pe-xl-5 mb-25">“We replace outdated commissions with modern technology.
+                                Keep more of your money where it belongs — in your pocket.
+                                ”</p>
+                            <h5>Key Benefits</h5>
                             <ul class="list-style-one fs-22 color-dark style-none">
-                                <li>Loan &amp; low Interest facility</li>
-                                <li>100k+ Property Listing added & updated</li>
-                                <li>Expert agent consultation</li>
+                                <li><b>Save Thousands with Transparent Pricing</b>
+                                    <label>Just a flat $1,500 — no 3% commission.</label>
+                                </li>
+                               <li><b>AI-Powered Insights, Instantly</b>
+                                    <label>Smarter decisions from day one, tailored to your needs.</label>
+                                </li>
+                                <li><b>Step-by-Step Guidance with Smart Alerts</b>
+                                    <label>We assign tasks, guide each step, and send follow-ups so you never miss a beat.</label>
+                                </li>
+                                <li><b>Licensed Expert Support</b>
+                                    <label>Help is always available, but never pushed.</label>
+                                </li>
                             </ul>
-                            <div class="mt-70 lg-mt-50">
-                                <a routerLink="/about-us" class="btn-five md"><span>Learn More</span> <i
-                                        class="bi bi-arrow-up-right"></i></a>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -358,8 +346,7 @@
                 <div class="col-lg-3">
                     <div class="card-style-three border-20 mt-40 fadeInUp" data-aos="fade-up">
                         <div class="bg-wrapper text-center">
-                            <h3>07+</h3>
-                            <p>Years Experience <br>with proud.</p>
+                            <h4>PLATFORM OVERVIEW</h4>
                         </div>
                     </div>
                 </div>
@@ -383,12 +370,12 @@
 </div>
 <div class="fancy-banner-six fadeInUp mt-160 xl-mt-140 lg-mt-100" data-aos="fade-up">
     <div class="container container-large">
-        <div class="bg-wrapper position-relative z-1 pt-85 md-pt-50 pb-140 md-pb-100 ps-4 pe-4">
+        <div class="bg-wrapper position-relative z-1 pt-85 md-pt-50 ps-4 pe-4">
             <div class="row">
                 <div class="col-xl-7 col-lg-8 m-auto">
                     <div class="title-one text-center pe-xxl-2 ps-xxl-2">
-                        <h2 class="font-garamond text-white">Where you are, You will find us every <em>where
-                                <span>easily</span></em> <span class="star-shape"><img
+                        <h2 class="font-garamond text-white">Starting in Massachusetts. Growing <em>
+                                <span>nationwide</span></em> <span class="star-shape"><img
                                     src="assets/images/shape/shape_37.svg" alt="" class="lazy-img"></span></h2>
                     </div>
                 </div>
@@ -409,86 +396,23 @@
             <div class="country-list d-flex flex-wrap">
                 <div *ngFor="let list of countryLists" class="list-block">
                     <div class="title">{{ list.title }}</div>
-                    <ul class="style-none d-flex flex-wrap">
+                    <ul class="style-none" [ngClass]="{ 'd-flex flex-wrap': list.countries.length >= 3 }">
                         <li *ngFor="let country of list.countries">{{ country }}</li>
                     </ul>
                 </div>
             </div>
-            <div class="text-slide-wrapper">
-                <div class="marquee">
-                    <p>{{ marqueeText }}</p>
-                    <p>{{ marqueeText }}</p>
-                </div>
-            </div>
         </div>
     </div>
 </div>
-<div class="feedback-section-four position-relative overflow-hidden z-1 pt-150 lg-pt-120 pb-110 lg-pb-80">
-    <div class="container container-large">
-        <div class="position-relative z-1">
-            <div class="row">
-                <div class="col-xl-6 col-lg-8">
-                    <div class="title-one pe-xxl-5 mb-75 xl-mb-50 fadeInUp" data-aos="fade-up">
-                        <h2 class="font-garamond">Don’t Trust Us, Trust <em>our clients</em> <span
-                                class="star-shape"><img src="assets/images/shape/shape_37.svg" alt=""
-                                    class="lazy-img"></span></h2>
-                        <p class="fs-20 m0">Client satisfaction speaks louder than our words. Hear from them.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="swiper-container swiper">
-                <div class="swiper-wrapper">
-                    <div *ngFor="let feedback of feedbacks" class="swiper-slide">
-                        <div class="feedback-block-four">
-                            <div class="d-flex align-items-center">
-                                <img [src]="feedback.image" alt="" class="rounded-circle avatar">
-                                <div class="ps-3">
-                                    <h6 class="fs-20 m0">{{ feedback.name }}</h6>
-                                    <span class="fs-16">{{ feedback.location }}</span>
-                                </div>
-                            </div>
-                            <blockquote>{{ feedback.message }}</blockquote>
-                            <ul class="rating style-none d-flex">
-                                <li *ngFor="let star of feedback.stars"><i class="fa-sharp fa-solid fa-star"></i></li>
-                            </ul>
-                            <img [src]="feedback.icon" alt="" class="icon">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <ul class="slider-arrows slick-arrow-two d-flex justify-content-center style-none md-mt-30">
-                <li class="prev_c slick-arrow"><i class="bi bi-arrow-left"></i></li>
-                <li class="next_c slick-arrow"><i class="bi bi-arrow-right"></i></li>
-            </ul>
-            <div class="section-btn text-center md-mt-30">
-                <a href="javascript:void(0);" class="btn-eleven fst-italic"><span>See all Feedback</span></a>
-            </div>
-        </div>
-    </div>
-    <img src="assets/images/shape/shape_42.svg" alt="" class="lazy-img shapes shape_01 fadeInDown" data-aos="fade-down"
-        data-aos-delay="200">
-    <img src="assets/images/shape/shape_43.svg" alt="" class="lazy-img shapes shape_02 fadeInUp" data-aos="fade-up">
-</div>
-<!-- <div class="partner-section-one mt-45">
-    <div class="container">
-        <h6 class="text-center fs-20 mb-50 lg-mb-30">100+ Company trusted by us.</h6>
-    </div>
-    <div class="swiper-container swiper" id="carousel1">
-        <div class="swiper-wrapper">
-            <div class="swiper-slide" *ngFor="let image of logoImages">
-                <img [src]="image" alt="">
-            </div>
-        </div>
-    </div>
-</div> -->
 <div class="fancy-banner-seven mt-110 xl-mt-80 mb-130 xl-mb-100 lg-mb-80">
     <div class="container container-large">
         <div class="bg-wrapper position-relative z-1 pt-85 lg-pt-70 pb-100 xl-pb-80 lg-pb-70">
             <div class="row">
                 <div class="col-xl-7 col-lg-8 col-md-10 m-auto text-center">
-                    <h2 class="font-garamond text-white">Find the right home for your family</h2>
-                    <p class="fs-24 text-white mt-30 mb-45 lg-mb-30">We’ve more than 745,000 apartments, place & plot.
-                    </p>
+                    <h2 class="font-garamond text-white">Ready to buy smarter?
+                    </h2>
+                    <p class="fs-24 text-white mt-30 mb-45 lg-mb-30">
+                        Join the thousands of buyers who are saying goodbye to the old way. </p>
                     <a routerLink="/about-us" class="btn-two"><span>Get Started</span></a>
                 </div>
             </div>
