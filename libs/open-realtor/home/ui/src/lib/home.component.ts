@@ -63,12 +63,17 @@ export class HomeComponent implements AfterViewInit, OnInit {
     'assets/images/logo/p_logo_07.png', 'assets/images/logo/p_logo_08.png', 'assets/images/logo/p_logo_09.png',
     'assets/images/logo/p_logo_10.png', 'assets/images/logo/p_logo_11.png', 'assets/images/logo/p_logo_12.png',
   ];
- accordionItems = [
-    { id: 'OneA', title: 'What is Opentrue?', content: "Opentrue is not a traditional real estate agency. We're an AI-powered platform built to help home buyers save thousands by eliminating high commissions, sales pressure, and outdated practices. For a flat $1,500 fee, we simplify the entire home buying process — from search to close — using smart tools, transparent pricing, and optional licensed support. Opentrue is urrently available to buyers in Massachusetts." },
+
+  accordionItems = [
+    { id: 'OneA', title: '', content: "Opentrue is not a traditional real estate agency. We're an AI-powered platform built to help home buyers save thousands by eliminating high commissions, sales pressure, and outdated practices. For a flat $1,500 fee, we simplify the entire home buying process — from search to close — using smart tools, transparent pricing, and optional licensed support. Opentrue is urrently available to buyers in Massachusetts." },
     { id: 'TwoA', title: 'Who is Opentrue for?', content: "<p>Opentrue is made for home buyers who want more control, clarity, and cost savings. If you're frustrated with vague advice, hidden fees, or aggressive agents — we’re for you.</p><p> First-time buyers especially benefit from our guided experience and easy-to-use tools.</p>" },
     { id: 'ThreeA', title: 'What does it cost? How do buyers save money?', content: '<p>We charge a <b>flat $1,500</b> — only after you close.</p><p>This is a fraction of the typical 3% buyer-agent commission (which could cost $15,000 on a $500K home). In most cases, sellers still cover the buyer-side fee — we keep $1,500, and the rest is <b>returned to you as a rebate.</b></p>' },
     { id: 'FourA', title: 'What if I already have a real estate agent?', content: '<p>If you’ve signed an exclusive agreement with an agent, we recommend continuing with them.</p><p>If not, Opentrue offers a more affordable, transparent, and flexible alternative — built to empower you.</p>' }
   ];
+
+
+
+
 
   cards = [
     { icon: 'assets/images/icon/icon_23.svg', title: 'Tell Us your dream house', description: 'Answer a few simple questions. Our AI matches you with homes that fit your lifestyle, budget, and goals.', aosDelay: 0 },
@@ -124,9 +129,8 @@ export class HomeComponent implements AfterViewInit, OnInit {
     if (isPlatformBrowser(this.platformId)) Aos.init({ duration: 800, easing: 'ease', once: true });
 
   }
-  sanitize(html: string): SafeHtml {
-  return this.sanitizer.bypassSecurityTrustHtml(html);
-}
+
+
 
   ngAfterViewInit() {
     this.swiperService.initSwiper('.swiper-container', 1, 20, 3000, 1, 2, 3);
@@ -143,4 +147,8 @@ export class HomeComponent implements AfterViewInit, OnInit {
 
   openLightbox(): void { this.lightbox.open(this.albums); }
   closeLightbox(): void { this.lightbox.close(); }
+
+  sanitize(html: string): SafeHtml {
+  return this.sanitizer.bypassSecurityTrustHtml(html);
+}
 }
