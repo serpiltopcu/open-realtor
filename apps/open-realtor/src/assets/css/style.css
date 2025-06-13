@@ -4796,7 +4796,7 @@ iframe {
 .partner-section-one .slick-track {
   display: flex;
   align-items: center;
-  justify-content: end;
+  justify-content: flex-end;
 }
 
 .partner-section-one .slick-track .slick-slide {
@@ -4822,7 +4822,7 @@ iframe {
 .partner-section-two .slick-track {
   display: flex;
   align-items: center;
-  justify-content: end;
+  justify-content: flex-end;
 }
 
 .partner-section-two .slick-track .slick-slide {

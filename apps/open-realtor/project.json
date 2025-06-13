@@ -10,6 +10,12 @@
         "{options.outputPath}"
       ],
       "options": {
+         "allowedCommonJsDependencies": [
+          "aos",
+          "moment",
+          "file-saver",
+          "pako"
+        ],
         "outputPath": "dist/apps/open-realtor",
         "index": "apps/open-realtor/src/index.html",
         "main": "apps/open-realtor/src/main.ts",
@@ -32,7 +38,6 @@
           "apps/open-realtor/src/assets/css/alert.css",
           "apps/open-realtor/src/assets/css/responsive.css",
           "apps/open-realtor/src/assets/fonts/bootstrap-icons-1.11.1/font/bootstrap-icons.css"
-          // "node_modules/@angular/material/icon/_icon-theme.scss"
         ],
         "scripts": [
           "apps/open-realtor/src/assets/js/jquery.min.js",
