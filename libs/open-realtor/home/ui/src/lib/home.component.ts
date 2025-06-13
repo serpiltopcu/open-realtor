@@ -112,6 +112,7 @@ export class HomeComponent implements AfterViewInit, OnInit {
     public authService: AuthService) { }
 
   ngOnInit() {
+    this.calculate();
     if (isPlatformBrowser(this.platformId)) Aos.init({ duration: 800, easing: 'ease', once: true });
 
   }
@@ -120,9 +121,12 @@ export class HomeComponent implements AfterViewInit, OnInit {
   }
 
   calculateRebate(e) {
-    debugger
     this.homePrice = e.target.value;
-    this.rebate = (e.target.value * 3 / 100) - 1500;
+    this.calculate();
+  }
+
+  calculate() {
+    this.rebate = (this.homePrice * 3 / 100) - 1500;
   }
 
   openLightbox(): void { this.lightbox.open(this.albums); }
