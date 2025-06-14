@@ -4,6 +4,7 @@ import { FaqComponent } from './faq.component';
 import { RouterLink, RouterModule, Routes } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 const routes: Routes = [
   {
@@ -16,6 +17,7 @@ const routes: Routes = [
 @NgModule({
   imports: [CommonModule,
     RouterLink,
+    FormsModule,
     RouterModule.forChild(routes),
   ],  
   declarations: [FaqComponent],
