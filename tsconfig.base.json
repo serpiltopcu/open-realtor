@@ -66,6 +66,7 @@
         "libs/open-realtor/profile/data-access/src/index.ts"
       ],
       "@open-realtor/profile/ui": ["libs/open-realtor/profile/ui/src/index.ts"],
+      "@open-realtor/services/ai": ["libs/shared/services/ai/src/index.ts"],
       "@open-realtor/shared/directives/currency-format": [
         "libs/shared/directives/currency-format/src/index.ts"
       ],
@@ -106,7 +107,12 @@
         "libs/shared/utils/check/src/index.ts"
       ],
       "@open-realtor/shell": ["libs/open-realtor/shell/src/index.ts"],
-      "@open-realtor/services/ai": ["libs/shared/services/ai/src/index.ts"]
+      "@open-realtor/purchase-step/ui": [
+        "libs/open-realtor/purchase-step/ui/src/index.ts"
+      ],
+      "@open-realtor/service-provider/ui": [
+        "libs/open-realtor/service-provider/ui/src/index.ts"
+      ]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,

@@ -74,6 +74,13 @@ const routes: Routes = [
           import('@open-realtor/calculator/ui').then(
             (m) => m.CalculatorModule
           ),
+      },
+      {
+        path: 'service-provider',
+        loadChildren: () =>
+          import('@open-realtor/service-provider/ui').then(
+            (m) => m.ServiceProviderModule
+          ),
       }
     ],
   }

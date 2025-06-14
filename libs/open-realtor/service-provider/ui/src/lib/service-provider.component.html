@@ -1,0 +1,47 @@
+<div class="inner-banner-three inner-banner text-center z-1 position-relative">
+    <div class="bg-wrapper overflow-hidden position-relative z-1"
+        style="background-image: url(assets/images/media/img_51.jpg);">
+        <div class="container position-relative z-2">
+            <h2 class="mb-35 xl-mb-20 md-mb-10 pt-15 font-garamond text-white">Massachusetts Service Providers</h2>
+            <ul
+                class="theme-breadcrumb style-none d-inline-flex align-items-center justify-content-center position-relative z-1 bottom-line">
+            </ul>
+        </div>
+        <img src="assets/images/shape/shape_35.svg" alt="" class="lazy-img shapes shape_01">
+        <img src="assets/images/shape/shape_36.svg" alt="" class="lazy-img shapes shape_02">
+    </div>
+</div>
+
+<div class="agency-section mt-130 xl-mt-100 mb-150 xl-mb-100">
+    <div class="container">
+        <div class="row gx-xxl-5">
+            <h5 class="text-center">MORTGAGE</h5>
+            <p class="mt-30 text-center">Choosing the right lender is crucial for long-term financing. They provide loans and
+                valuable guidance to help you make informed decisions. We survey all applicants, regardless of loan
+                status, for the lenders listed below.</p>
+            <div class="col-lg-4 col-sm-6 mt-15" *ngFor="let provider of providerList">
+                <div class="card-style-nine position-relative fadeInUp">
+
+                    <div >
+                        <h6 class="agency-name">{{provider.name}}</h6>
+
+                        <label>{{provider.company}}</label>
+                        <label class="mt-20">{{provider.mail}}</label>
+                        <label>{{provider.phone}}</label>
+                        <div class="social-icons mt-10" *ngIf="provider.facebook || provider.x || provider.linkedin">
+                            <a *ngIf="provider.facebook" [href]="provider.facebook" target="_blank" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a *ngIf="provider.x" [href]="provider.x" target="_blank" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a *ngIf="provider.linkedin" [href]="provider.linkedin" target="_blank" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
