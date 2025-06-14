@@ -19,7 +19,7 @@ import { Dialog } from '@angular/cdk/dialog';
 `]
 })
 export class FindHouseFormComponent implements OnInit {
-  currentStep = 1;
+  currentStep = 8;
   totalSteps = 8;
   minValue = 0;
   maxValue = 500000;

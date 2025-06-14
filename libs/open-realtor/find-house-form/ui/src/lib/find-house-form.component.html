@@ -1,10 +1,10 @@
 <div class="dashboard-body margin-0 pos-rel">
   <div class="title-one mb-30 md-mb-20">
-    <h3>
+    <h4>
       Find Your
       <span>House
         <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" /></span>
-    </h3>
+    </h4>
   </div>
   <div class="progress-bar-container mt-40 mb-100">
     <div class="progress-bar" [style.width.%]="progress"></div>
@@ -103,6 +103,7 @@
         </div>
       </div>
     </div>
+
     <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 4 || currentStep === 10"
       formGroupName="step4">
       <div class="row">
@@ -127,6 +128,7 @@
         </div>
       </div>
     </div>
+
     <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 5 || currentStep === 10"
       formGroupName="step5">
       <div class="row">
@@ -164,6 +166,7 @@
         </div>
       </div>
     </div>
+
     <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 6 || currentStep === 10"
       formGroupName="step6">
       <div class="row">
@@ -173,15 +176,15 @@
           </div>
         </div>
         <div class="col-12 col-md-6 d-flex flex-column justify-content-between">
-            <h4 class="dash-title-three">Select the amenities and features you <u>must have</u> in your home.</h4>
-            <div class="row justify-content-center gx-xxl-5 dash-input-wrapper">
-              <mat-chip-listbox #chipList hideSingleSelectionIndicator multiple="true" formControlName="MustToHaves">
-                <mat-chip-option *ngFor="let item of mustHaveOptions" [value]="item.value">
-                  <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
-                  {{item.label}}
-                </mat-chip-option>
-              </mat-chip-listbox>
-            </div>
+          <h4 class="dash-title-three">Select the amenities and features you <u>must have</u> in your home.</h4>
+          <div class="row justify-content-center gx-xxl-5 dash-input-wrapper">
+            <mat-chip-listbox #chipList hideSingleSelectionIndicator multiple="true" formControlName="MustToHaves">
+              <mat-chip-option *ngFor="let item of mustHaveOptions" [value]="item.value">
+                <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
+                {{item.label}}
+              </mat-chip-option>
+            </mat-chip-listbox>
+          </div>
           <div class="d-flex justify-content-end mt-4">
             <mat-form-field>
               <input matInput placeholder="Add option" formControlName="NewMustOptions" />
@@ -223,6 +226,7 @@
         </div>
       </div>
     </div>
+
     <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 8 || currentStep === 10"
       formGroupName="step8">
       <div class="row">
@@ -260,10 +264,14 @@
                 placeholder="Please specify..."></textarea>
             </div>
           </div>
+          <div class=" mb-30">
+            <input type="checkbox" value="0" id="providedRegister" />
+            <label for="providedRegister" class="ml-10">I agree to register using the information I have
+              provided.</label>
+          </div>
         </div>
       </div>
     </div>
-
 
     <div class="form-navigation button-group align-items-center mt-30">
       <button type="button" (click)="prevStep()" [disabled]="currentStep === 1" class="dash-btn-one tran3s left btn"

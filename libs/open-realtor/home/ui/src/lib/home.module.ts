@@ -7,6 +7,7 @@ import { ServicesSwiperModule } from '@open-realtor/shared/services/swiper';
 import { LightboxModule } from 'ngx-lightbox';
 import { HttpClientModule } from '@angular/common/http';
 import { DialogModule } from '@angular/cdk/dialog';
+import { OfferInfoDialogComponent } from './offer-info-popup/offer-info-popup';
 
 
 const routes: Routes = [
@@ -25,11 +26,11 @@ const routes: Routes = [
     RouterModule.forChild(routes),
     ReactiveFormsModule,
     DialogModule,
-    RouterLink,
-    HttpClientModule
+    HttpClientModule,
+    RouterModule
   ],
-  exports: [HomeComponent],
-  declarations: [HomeComponent],
+  exports: [HomeComponent,OfferInfoDialogComponent,RouterModule],
+  declarations: [HomeComponent,OfferInfoDialogComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class HomeModule {}

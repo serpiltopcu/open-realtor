@@ -12,8 +12,7 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
         </div>
         <div class="row">
             <div class="col-lg-10 m-auto">
-                <div class="dash-input-wrapper mb-30 ">
-                   {{data}}
+                <div class="dash-input-wrapper mb-30 " [innerHTML]="data">
                 </div>
             </div>
         </div>
