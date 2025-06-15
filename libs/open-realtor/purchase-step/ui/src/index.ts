@@ -1,1 +1,1 @@
-export * from './lib/open-realtor\purchase-step\ui.module';
+export * from './lib/purchase-step.module';

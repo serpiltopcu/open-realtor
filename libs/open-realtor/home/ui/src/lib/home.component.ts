@@ -141,8 +141,8 @@ export class HomeComponent implements AfterViewInit, OnInit {
   openLightbox(): void { this.lightbox.open(this.albums); }
   closeLightbox(): void { this.lightbox.close(); }
 
-   openOfferInfo(): void {
-     this.dialog.open(OfferInfoDialogComponent, {
+  openOfferInfo(): void {
+    this.dialog.open(OfferInfoDialogComponent, {
       width: '80%',
       disableClose: false
     });

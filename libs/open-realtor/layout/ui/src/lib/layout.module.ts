@@ -81,6 +81,13 @@ const routes: Routes = [
           import('@open-realtor/service-provider/ui').then(
             (m) => m.ServiceProviderModule
           ),
+      },
+      {
+        path: 'purchase-steps',
+        loadChildren: () =>
+          import('@open-realtor/purchase-step/ui').then(
+            (m) => m.PurchaseStepModule
+          ),
       }
     ],
   }
