@@ -19,7 +19,7 @@ import { Dialog } from '@angular/cdk/dialog';
 `]
 })
 export class FindHouseFormComponent implements OnInit {
-  currentStep = 8;
+  currentStep = 1;
   totalSteps = 8;
   minValue = 0;
   maxValue = 500000;
@@ -39,7 +39,7 @@ export class FindHouseFormComponent implements OnInit {
       return `$${value.toLocaleString()}`;
     }
   };
-  
+
   mustHaveOptions = [
     { label: 'Garage', img: 'assets/images/find-house/FindHome-garage.png', value: '1' },
     { label: 'Pool', img: 'assets/images/find-house/FindHome-pool.png', value: '2' },
@@ -119,7 +119,7 @@ export class FindHouseFormComponent implements OnInit {
   ];
 
   constructor(private fb: FormBuilder,
-     private cdr: ChangeDetectorRef ,
+    private cdr: ChangeDetectorRef,
     public alertService: AlertService,
     public dialog: Dialog
   ) {
@@ -247,10 +247,10 @@ export class FindHouseFormComponent implements OnInit {
     }
     const current = this.form.get(formKey)?.value || [];
     if (!current.includes(inputValue)) {
-       setTimeout(() => {
-      this.form.get(formKey)?.setValue([...current, inputValue]);
-      this.cdr.detectChanges();
-    });
+      setTimeout(() => {
+        this.form.get(formKey)?.setValue([...current, inputValue]);
+        this.cdr.detectChanges();
+      });
     }
     if (formKey == 'step6.MustToHaves') {
       this.form.get(newMustOptions)?.setValue('');

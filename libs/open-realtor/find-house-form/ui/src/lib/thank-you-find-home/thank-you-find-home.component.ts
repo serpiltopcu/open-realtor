@@ -7,5 +7,8 @@ import { DialogRef } from '@angular/cdk/dialog';
   templateUrl: './thank-you-find-home.component.html',
 })
 export class ThankYouFindHomeComponent {
-
+  constructor(private dialogRef: DialogRef<ThankYouFindHomeComponent>) { }
+  closeDialog(): void {
+    this.dialogRef.close();
+  }
 }

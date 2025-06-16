@@ -14,6 +14,11 @@ export class ThankYouFormComponent {
   hoverRating = 0;
   comment = '';
 
+  constructor(private dialogRef: DialogRef<ThankYouFormComponent>) { }
+  closeDialog(): void {
+    this.dialogRef.close();
+  }
+
   setRating(star: number) {
     this.rating = star;
   }
@@ -23,12 +28,7 @@ export class ThankYouFormComponent {
       rating: this.rating,
       comment: this.comment
     };
-    console.log('Feedback gönderildi:', feedback);
 
-    // Buraya API çağrısı eklenebilir
-    // örn: this.feedbackService.sendFeedback(feedback).subscribe(...)
-
-    // Reset optional
     this.rating = 0;
     this.comment = '';
   }
