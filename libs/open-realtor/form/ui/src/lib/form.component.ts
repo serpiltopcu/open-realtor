@@ -1,8 +1,11 @@
 import {
   AfterViewInit,
   Component,
+  ElementRef,
   OnInit,
-  ViewChild
+  QueryList,
+  ViewChild,
+  ViewChildren
 } from '@angular/core';
 import {
   FormBuilder,
@@ -44,6 +47,8 @@ export class FormComponent implements OnInit, AfterViewInit {
   formattedDownPayment = '%';
 
   tooltipFields: any[] = [];
+  addressFields = ['', '', ''];
+  @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
 
   constructor(private fb: FormBuilder, public dialog: Dialog) {
     this.getTooltipField();
@@ -56,19 +61,25 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    const inputs = document.getElementsByClassName('address-autocomplete') as HTMLCollectionOf<HTMLInputElement>;
-    if (inputs.length > 0) {
-      const autocomplete = new google.maps.places.Autocomplete(inputs[0], {
+    this.autoCompleteAddress();
+    this.inputs.changes.subscribe(() => {
+      this.autoCompleteAddress();
+    });
+  }
+
+  autoCompleteAddress(): void {
+    this.inputs.forEach((inputRef, index) => {
+      const autocomplete = new google.maps.places.Autocomplete(inputRef.nativeElement, {
         types: ['address'],
-        componentRestrictions: { country: 'us' }
+        componentRestrictions: { country: 'us' },
       });
 
       autocomplete.addListener('place_changed', () => {
         const place = autocomplete.getPlace();
-        console.log('Formatted Address:', place.formatted_address);
-        console.log('Address Components:', place.address_components);
+        console.log(`Input ${index} - Formatted Address:`, place.formatted_address);
+        console.log(`Input ${index} - Address Components:`, place.address_components);
       });
-    }
+    });
   }
 
 
@@ -250,6 +261,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.openPdfForm();
       } else {
         this.currentStep++;
+
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } else {

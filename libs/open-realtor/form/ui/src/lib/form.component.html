@@ -30,7 +30,7 @@
         <label for="">Address
            <app-custom-tooltip [data]="findTooltipData('PropertyAddress')"></app-custom-tooltip>
         </label>
-        <input type="text" class="address-autocomplete" formControlName="PropertyAddress"
+        <input type="text" #autoInput class="address-autocomplete" formControlName="PropertyAddress"
           placeholder="e.g. 16 River Road, Newton, MA 01778" />
       </div>
 
@@ -657,7 +657,7 @@ Pre-filled as 7 days after the Sales Agreement Date to align with typical lender
         <label for="">Address
                   <app-custom-tooltip [data]="findTooltipData('Address')"></app-custom-tooltip>
         </label>
-        <input type="text" class="address-autocomplete" formControlName="Address"
+        <input type="text" #autoInput class="address-autocomplete" formControlName="Address"
           placeholder="e.g. 16 River Road, Newton, MA 01778" />
       </div>
 
@@ -729,7 +729,7 @@ Pre-filled as 7 days after the Sales Agreement Date to align with typical lender
           <label for="">Address
                <app-custom-tooltip [data]="findTooltipData('Co-buyerAddress')"></app-custom-tooltip>
           </label>
-          <input type="text" class="address-autocomplete" formControlName="Address"
+          <input type="text" #autoInput class="address-autocomplete" formControlName="Address"
             placeholder="e.g. 16 River Road, Newton, MA 01778" />
         </div>
       </div>
