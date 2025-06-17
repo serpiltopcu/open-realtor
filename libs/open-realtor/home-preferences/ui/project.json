@@ -1,0 +1,9 @@
+{
+  "name": "open-realtor-home-preferences-ui",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/open-realtor/home-preferences/ui/src",
+  "prefix": "lib",
+  "tags": [],
+  "projectType": "library",
+  "targets": {}
+}

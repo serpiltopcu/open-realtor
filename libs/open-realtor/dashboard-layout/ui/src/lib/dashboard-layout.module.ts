@@ -35,6 +35,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'home-preferences',
+        loadChildren: () =>
+          import('@open-realtor/home-preferences/ui').then(
+            (m) => m.DashboardHomePreferencesModule
+          ),
+      },
+      {
         path: 'documents',
         loadChildren: () =>
           import('@open-realtor/documents/ui').then(

@@ -31,6 +31,12 @@
                     </a>
                 </li> -->
                 <li class="plr">
+                    <a routerLink="/dashboard/home-preferences" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/home-preferences' ? 'assets/dashboard-images/icon/icon_5_active.svg' : 'assets/dashboard-images/icon/icon_5.svg'" alt="">
+                        <span>My Home Preferences</span>
+                    </a>
+                </li>
+                <li class="plr">
                     <a routerLink="/dashboard/offers" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/offers' ? 'assets/dashboard-images/icon/icon_6_active.svg' : 'assets/dashboard-images/icon/icon_6.svg'" alt="">
                         <span>My Offers</span>
