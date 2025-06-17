@@ -10,7 +10,7 @@
         "{options.outputPath}"
       ],
       "options": {
-         "allowedCommonJsDependencies": [
+        "allowedCommonJsDependencies": [
           "aos",
           "moment",
           "file-saver",
@@ -30,29 +30,9 @@
           "node_modules/bootstrap/dist/css/bootstrap.min.css",
           "node_modules/aos/dist/aos.css",
           "node_modules/@ng-select/ng-select/themes/default.theme.css",
-          "node_modules/@fancyapps/ui/dist/fancybox/fancybox.css",
-          "node_modules/swiper/swiper.scss",
-          "node_modules/swiper/swiper-bundle.min.css",
-          "node_modules/ngx-lightbox/lightbox.css",
           "apps/open-realtor/src/assets/css/style.min.css",
           "apps/open-realtor/src/assets/css/alert.css",
-          "apps/open-realtor/src/assets/css/responsive.css",
-          "apps/open-realtor/src/assets/fonts/bootstrap-icons-1.11.1/font/bootstrap-icons.css"
-        ],
-        "scripts": [
-          "apps/open-realtor/src/assets/js/jquery.min.js",
-          "apps/open-realtor/src/assets/js/jquery.counterup.min.js",
-          "apps/open-realtor/src/assets/js/jquery.waypoints.min.js",
-          "apps/open-realtor/src/assets/js/jquery.lazy.min.js",
-          "apps/open-realtor/src/assets/js/jquery.nice-select.min.js",
-          "apps/open-realtor/src/assets/js/theme.js",
-          "apps/open-realtor/src/assets/js/wow.min.js",
-          "apps/open-realtor/src/assets/js/validator.js",
-          "apps/open-realtor/src/assets/js/slick.min.js",
-          "node_modules/@fancyapps/ui/dist/fancybox/fancybox.umd.js",
-          "node_modules/@popperjs/core/dist/umd/popper.min.js",
-          "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js",
-          "node_modules/aos/dist/aos.js"
+          "apps/open-realtor/src/assets/css/responsive.css"
         ]
       },
       "configurations": {

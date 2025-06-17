@@ -1,40 +1,38 @@
 <header [ngClass]="headerClass">
     <div class="inner-content gap-one">
-        <div class="top-header position-relative">
-            <div class="d-flex align-items-center">
+        <div class="top-header position-relative flex-wrap">
+            <div class="d-flex ">
                 <div class="logo">
                     <a routerLink="/" class="d-flex align-items-center">
                         <img src="assets/images/logo/opentrue.png" alt="Opentrue Logo" class="img-fluid logo-img">
                     </a>
                 </div>
-                <div class="right-widget ms-auto me-3 me-lg-0 order-lg-3">
-                    <ul class="d-flex align-items-center style-none">
+                <div class="navbar navbar-expand-lg right-widget ms-auto me-3 me-lg-0 order-lg-3">
+                    <ul class="d-flex align-items-center style-none navbar-nav">
                         <li class="d-flex align-items-center login-btn-one ms-3" *ngIf="!authService.isAuthenticated()">
                             <i class="fa-regular fa-lock"></i>
                             <a href="javascript:void(0);" (click)="openLogin()" class="fw-500 tran3s">Login <span
                                     class="d-none d-sm-inline-block">/ Sign up</span></a>
                         </li>
-                        <li class="d-none d-md-inline-block user-data position-relative"
+
+                        <li class="nav-item dropdown d-none d-md-inline-block user-data position-relative"
                             *ngIf="authService.isAuthenticated()">
-                            <button class="position-relative label-text dropdown-toggle" type="button"
-                                id="profile-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside"
-                                aria-expanded="false">
-                                Hello {{ this.authService.getUserName() }}
-                            </button>
-                            <div class="user-name-data">
-                                <ul class="dropdown-menu" aria-labelledby="profile-dropdown">
-                                    <li>
-                                        <a class="dropdown-item d-flex align-items-center"
-                                            routerLink="/dashboard/profile"><span class="ms-2 ps-1">Dashboard</span></a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item d-flex align-items-center" href="javascript:void(0);"
-                                            (click)="logout()">
-                                            <span class="ms-2 ps-1">Log out</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
+                            <a class="nav-link dropdown-toggle" href="javascript:void(0);" role="button"
+                                data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"> Hello {{
+                                this.authService.getUserName() }}
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="profile-dropdown">
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center"
+                                        routerLink="/dashboard/profile"><span class="ms-2 ps-1">Dashboard</span></a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center" href="javascript:void(0);"
+                                        (click)="logout()">
+                                        <span class="ms-2 ps-1">Log out</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
                         <li class="d-none d-md-inline-block ms-3" *ngIf="!isHomePage()">
                             <a routerLink="/form" class="btn-two"><span>Add Offer</span> <i
@@ -52,7 +50,6 @@
                         <span></span>
                     </button>
                     <div [ngClass]="{'collapse show': isNavbarCollapsed, 'navbar-collapse ': true}" id="navbarNav">
-
                         <ul class="navbar-nav align-items-lg-center">
                             <li class="d-block d-lg-none">
                                 <div class="logo"><a routerLink="/home" class="d-block"><img
@@ -74,20 +71,20 @@
                                 <a class="nav-link" routerLink="/contact-us">Contact Us
                                 </a>
                             </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="javascript:void(0);" role="button"
-                                    data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Resources
+                            <li class="nav-item dropdown" [class.show]="isResourcesOpen"
+                                (mouseenter)="handleDropdown(true)" (mouseleave)="handleDropdown(false)">
+
+                                <a class="nav-link dropdown-toggle" href="javascript:void(0);"
+                                    (click)="toggleDropdown()">
+                                    Resources
                                 </a>
-                                <ul class="dropdown-menu">
-                                    <li><a routerLink="/purchase-steps" class="dropdown-item" routerLinkActive="active"
-                                            [routerLinkActiveOptions]="{ exact: true }"><span>Home Purchasing Steps</span></a></li>
-                                    <li><a routerLink="/calculator" class="dropdown-item" routerLinkActive="active"
-                                            [routerLinkActiveOptions]="{ exact: true }"><span>Calculators</span></a></li>
-                                    <li><a  routerLink="/faq" class="dropdown-item" routerLinkActive="active"
-                                            [routerLinkActiveOptions]="{ exact: true }"><span>Questions & Answers</span></a>
+
+                                <ul class="dropdown-menu" [class.show]="isResourcesOpen">
+                                    <li><a routerLink="/purchase-steps" class="dropdown-item">Home Purchasing Steps</a>
                                     </li>
-                                    <li><a routerLink="/service-provider" class="dropdown-item" routerLinkActive="active"
-                                            [routerLinkActiveOptions]="{ exact: true }"><span>Service Providers</span></a>
+                                    <li><a routerLink="/calculator" class="dropdown-item">Calculators</a></li>
+                                    <li><a routerLink="/faq" class="dropdown-item">Questions & Answers</a></li>
+                                    <li><a routerLink="/service-provider" class="dropdown-item">Service Providers</a>
                                     </li>
                                 </ul>
                             </li>

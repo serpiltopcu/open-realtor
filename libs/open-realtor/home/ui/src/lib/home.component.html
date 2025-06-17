@@ -262,67 +262,16 @@
                     </div>
                     <div class="accordion-style-three">
                         <div class="accordion" id="accordionThree">
-                            <div class="accordion-item">
+                            <div class="accordion-item" *ngFor="let item of  accordionItems; let i = index" >
                                 <h2 class="accordion-header">
-                                    <button class="accordion-button" type="button" data-bs-toggle='collapse'
-                                        data-bs-target='#collapse1' aria-expanded='true' aria-controls='collapse1'>
-                                        What is Opentrue?
+                                    <button class="accordion-button" [ngClass]="{ 'collapsed': openIndex !== i }"
+                                        type="button" (click)="toggle(i)">
+                                        {{ item.title }}
                                     </button>
                                 </h2>
-                                <div id='collapse1' class="accordion-collapse collapse show"
-                                    data-bs-parent="#accordionThree">
-                                    <div class="accordion-body">
-                                        <p class="fs-22">
-                                            Opentrue is not a traditional real estate agency. We're an AI-powered
-                                            platform built to help home buyers save thousands by eliminating high
-                                            commissions, sales pressure, and outdated practices. For a flat $1,500 fee,
-                                            we simplify the entire home buying process — from search to close — using
-                                            smart tools, transparent pricing, and optional licensed support. Opentrue is
-                                            urrently available to buyers in Massachusetts.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle='collapse'
-                                        data-bs-target='#collapse2' aria-expanded='false' aria-controls='collapse2'>
-                                       Who is Opentrue for?
-                                    </button>
-                                </h2>
-                                <div id='collapse2' class="accordion-collapse collapse"
-                                    data-bs-parent="#accordionThree">
-                                    <div class="accordion-body fs-22">
-                                        <p>Opentrue is made for home buyers who want more control, clarity, and cost savings. If you're frustrated with vague advice, hidden fees, or aggressive agents — we’re for you.</p>
-                                        <p> First-time buyers especially benefit from our guided experience and easy-to-use tools.</p>
-                                    </div>
-                                </div>
-                            </div>
- <div class="accordion-item">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle='collapse'
-                                        data-bs-target='#collapse3' aria-expanded='false' aria-controls='collapse3'>
-                                    What does it cost? How do buyers save money?
-                                    </button>
-                                </h2>
-                                <div id='collapse3' class="accordion-collapse collapse"
-                                    data-bs-parent="#accordionThree">
-                                    <div class="accordion-body fs-22">
-                                       <p>We charge a <b>flat $1,500</b> — only after you close.</p><p>This is a fraction of the typical 3% buyer-agent commission (which could cost $15,000 on a $500K home). In most cases, sellers still cover the buyer-side fee — we keep $1,500, and the rest is <b>returned to you as a rebate.</b></p>
-                                    </div>
-                                </div>
-                            </div>
-                             <div class="accordion-item">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle='collapse'
-                                        data-bs-target='#collapse4' aria-expanded='false' aria-controls='collapse4'>
-                                   What if I already have a real estate agent?
-                                    </button>
-                                </h2>
-                                <div id='collapse4' class="accordion-collapse collapse"
-                                    data-bs-parent="#accordionThree">
-                                    <div class="accordion-body fs-22">
-                                      <p>If you’ve signed an exclusive agreement with an agent, we recommend continuing with them.</p><p>If not, Opentrue offers a more affordable, transparent, and flexible alternative — built to empower you.</p>
+                                <div class="accordion-collapse" 
+                                    [ngClass]="{ 'collapse': true, 'show': openIndex === i }">
+                                    <div class="accordion-body"  [innerHTML]="item.description">
                                     </div>
                                 </div>
                             </div>

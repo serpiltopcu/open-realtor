@@ -285,9 +285,9 @@ export class FaqComponent implements AfterViewInit {
       ]
     },
   ];
-searchTerm: string = '';
-filteredAccordionItems = [...this.accordionItems]; 
-
+  searchTerm: string = '';
+  filteredAccordionItems = [...this.accordionItems];
+  openIndex: number | null = null;
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) AOS.init({ duration: 800, easing: 'ease', once: true, mirror: false });
   }
@@ -297,7 +297,7 @@ filteredAccordionItems = [...this.accordionItems];
   @ViewChild('AfterClosing') afterClosingElement!: ElementRef;
   @ViewChildren('sectionRefs') sectionRefs!: QueryList<ElementRef>;
 
-sectionElementMap: { [key: string]: ElementRef } = {};
+  sectionElementMap: { [key: string]: ElementRef } = {};
 
 
   scrollToSection(sectionId: string): void {
@@ -305,6 +305,10 @@ sectionElementMap: { [key: string]: ElementRef } = {};
     if (el) {
       el.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }
+
+  toggle(index: number) {
+    this.openIndex = this.openIndex === index ? null : index;
   }
 
   ngAfterViewInit(): void {
@@ -318,33 +322,33 @@ sectionElementMap: { [key: string]: ElementRef } = {};
   }
 
   filterAccordion() {
-  const term = this.searchTerm.trim().toLowerCase();
+    const term = this.searchTerm.trim().toLowerCase();
 
-  if (!term) {
-    // Arama boşsa tüm öğeleri göster
-    this.filteredAccordionItems = [...this.accordionItems];
-    return;
+    if (!term) {
+      // Arama boşsa tüm öğeleri göster
+      this.filteredAccordionItems = [...this.accordionItems];
+      return;
+    }
+
+    // Filtreleme işlemi
+    this.filteredAccordionItems = this.accordionItems
+      .map(section => {
+        // Section içindeki listeden arama terimini içerenleri filtrele
+        const filteredList = section.list.filter(item =>
+          item.title.toLowerCase().includes(term) ||
+          item.content.toLowerCase().includes(term)
+        );
+
+        // Eğer listede eleman kalmışsa, o section'u ve filtrelenmiş listeyi döndür
+        if (filteredList.length > 0) {
+          return {
+            ...section,
+            list: filteredList
+          };
+        }
+        return null; // Hiçbir eşleşme yoksa bu section'u çıkar
+      })
+      .filter(Boolean) as typeof this.accordionItems;
   }
-
-  // Filtreleme işlemi
-  this.filteredAccordionItems = this.accordionItems
-    .map(section => {
-      // Section içindeki listeden arama terimini içerenleri filtrele
-      const filteredList = section.list.filter(item =>
-        item.title.toLowerCase().includes(term) ||
-        item.content.toLowerCase().includes(term)
-      );
-
-      // Eğer listede eleman kalmışsa, o section'u ve filtrelenmiş listeyi döndür
-      if (filteredList.length > 0) {
-        return {
-          ...section,
-          list: filteredList
-        };
-      }
-      return null; // Hiçbir eşleşme yoksa bu section'u çıkar
-    })
-    .filter(Boolean) as typeof this.accordionItems;
-}
 
 }

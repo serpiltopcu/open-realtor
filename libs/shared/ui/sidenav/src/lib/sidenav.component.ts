@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-declare const Fancybox: any;
 
 @Component({
     selector: 'app-sidenav',
@@ -54,5 +53,4 @@ export class SidenavComponent {
       ]
     }
   ];
-  ngAfterViewInit() { Fancybox.bind('[data-fancybox]'); }
 }

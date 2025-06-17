@@ -21,7 +21,7 @@ export class HeaderComponent {
         'theme-main-menu menu-overlay menu-style-three sticky-menu';
     }
   }
-
+isResourcesOpen = false;
   constructor(
     private dialog: Dialog,
     public authService: AuthService,
@@ -53,4 +53,15 @@ export class HeaderComponent {
   toggleNavbar() {
     this.isNavbarCollapsed = !this.isNavbarCollapsed;
   }
+
+toggleDropdown() {
+  this.isResourcesOpen = !this.isResourcesOpen;
+}
+
+handleDropdown(isOpen: boolean) {
+  // Sadece masaüstünde hover aktif olsun
+  if (window.innerWidth > 768) {
+    this.isResourcesOpen = isOpen;
+  }
+}
 }

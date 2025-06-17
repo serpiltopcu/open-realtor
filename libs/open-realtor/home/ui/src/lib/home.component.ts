@@ -29,13 +29,12 @@ import { OfferInfoDialogComponent } from './offer-info-popup/offer-info-popup';
 })
 export class HomeComponent implements AfterViewInit, OnInit {
 
-  albums = [
-    { src: 'assets/images/listing/img_large_01.jpg', caption: 'Blueberry villa', thumb: '' },
-    { src: 'assets/images/listing/img_large_02.jpg', caption: 'Blueberry villa', thumb: '' },
-    { src: 'assets/images/listing/img_large_03.jpg', caption: 'Blueberry villa', thumb: '' },
-    { src: 'assets/images/listing/img_large_04.jpg', caption: 'Blueberry villa', thumb: '' },
-    { src: 'assets/images/listing/img_large_05.jpg', caption: 'Blueberry villa', thumb: '' },
-    { src: 'assets/images/listing/img_large_06.jpg', caption: 'Blueberry villa', thumb: '' },
+  accordionItems = [
+    { title: 'What is Opentrue?', description: `<p class="fs-22">Opentrue is not a traditional real estate agency. We're an AI-powered platform built to help home buyers save thousands by eliminating high commissions, sales pressure, and outdated practices. For a flat $1,500 fee, we simplify the entire home buying process — from search to close — using smart tools, transparent pricing, and optional licensed support. Opentrue is urrently available to buyers in Massachusetts.</p>` },
+    { title: ' Who is Opentrue for?', description: `<p>Opentrue is made for home buyers who want more control, clarity, and cost savings. If you're frustrated with vague advice, hidden fees, or aggressive agents — we’re for you.</p><p>First-time buyers especially benefit from our guided experience and easy-to-use tools.</p>` },
+    { title: 'What does it cost? How do buyers save money?', description: `<p>We charge a<b>flat $1,500</b>— only after you close.</p><p>This is a fraction of the typical 3% buyer-agent commission (which could cost $15,000 on a $500K home). In most cases, sellers still cover the buyer-side fee — we keep $1,500, and the rest is<b>returned to you as a rebate.</b></p>` },
+    { title: '   What if I already have a real estate agent?', description: `<p>If you’ve signed an exclusive agreement with an agent, we recommend continuing with them.</p><p>If not, Opentrue offers a more affordable, transparent, and flexible alternative — built to empower you.</p>` },
+
   ];
 
   properties = [
@@ -94,9 +93,12 @@ export class HomeComponent implements AfterViewInit, OnInit {
   ];
 
   marqueeText = 'Abington . Acton . Acushnet . Adams . Agawam . Alford . Amesbury . Amherst . Andover . Arlington . Ashburnham . Ashby . Ashfield . Ashland . Athol . Attleboro . Auburn . Avon . Ayer . Barnstable . Barre . Becket . Bedford . Belchertown . Bellingham . Belmont . Berkley . Berlin . Bernardston . Beverly . Billerica . Blackstone . Blandford . Bolton . Boston . Bourne . Boxborough . Boxford . Boylston . Braintree . Brewster . Bridgewater . Brimfield . Brockton . Brookfield . Brookline . Buckland . Burlington . Cambridge . Canton . Carlisle . Carver . Charlemont . Charlton . Chatham . Chelmsford . Chelsea . Cheshire . Chester . Chesterfield . Chicopee . Chilmark . Clarksburg . Clinton . Cohasset . Colrain . Concord . Conway . Cummington . Dalton . Danvers . Dartmouth . Dedham . Deerfield . Dennis . Dighton . Douglas . Dover . Dracut . Dudley . Dunstable . Duxbury . East Bridgewater . East Brookfield . East Longmeadow . Eastham . Easthampton . Easton . Edgartown . Egremont . Erving . Essex . Everett . Fairhaven . Fall River . Falmouth . Fitchburg . Florida . Foxborough . Framingham . Franklin . Freetown . Gardner . Georgetown . Gill . Gloucester . Goshen . Gosnold . Grafton . Granby . Granville . Great Barrington . Greenfield . Groton . Groveland . Hadley . Halifax . Hamilton . Hampden . Hancock . Hanover . Hanson . Hardwick . Harvard . Harwich . Hatfield . Haverhill . Hawley . Heath . Hingham . Hinsdale . Holbrook . Holden . Holland . Holliston . Holyoke . Hopedale . Hopkinton . Hubbardston . Hudson . Hull . Huntington . Ipswich . Kingston . Lakeville . Lancaster . Lanesborough . Lawrence . Lee . Leicester . Lenox . Leominster . Leverett . Lexington . Leyden . Lincoln . Littleton . Longmeadow . Lowell . Ludlow . Lunenburg . Lynn . Lynnfield . Malden . Manchester-by-the-Sea . Mansfield . Marblehead . Marion . Marlborough . Marshfield . Mashpee . Mattapoisett . Maynard . Medfield . Medford . Medway . Melrose . Mendon . Merrimac . Methuen .';
+
   @ViewChild('slider') sliderRef!: ElementRef<HTMLInputElement>;
   homePrice: number = 500000;
   rebate: number = 15900;
+  openIndex: number | null = 0;
+
   sliderOptions: Options = {
     floor: 100000,
     ceil: 2000000,
@@ -121,9 +123,11 @@ export class HomeComponent implements AfterViewInit, OnInit {
     if (isPlatformBrowser(this.platformId)) Aos.init({ duration: 800, easing: 'ease', once: true });
 
   }
-  sanitize(html: string | null | undefined): SafeHtml {
-    return html ? this.sanitizer.bypassSecurityTrustHtml(html) : '';
+
+  toggle(index: number) {
+    this.openIndex = this.openIndex === index ? null : index;
   }
+
 
   ngAfterViewInit() {
     this.swiperService.initSwiper('.swiper-container', 1, 20, 3000, 1, 2, 3);
@@ -137,9 +141,6 @@ export class HomeComponent implements AfterViewInit, OnInit {
   calculate() {
     this.rebate = (this.homePrice * 3 / 100) - 1500;
   }
-
-  openLightbox(): void { this.lightbox.open(this.albums); }
-  closeLightbox(): void { this.lightbox.close(); }
 
   openOfferInfo(): void {
     this.dialog.open(OfferInfoDialogComponent, {
