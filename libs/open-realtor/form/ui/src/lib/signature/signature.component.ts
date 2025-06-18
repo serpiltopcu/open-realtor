@@ -10,13 +10,14 @@ import { DialogRef } from '@angular/cdk/dialog';
   width: 100%;
   max-width: 500px;
   height: auto;
-  aspect-ratio: 500 / 114; /* 4.39:1 oranı */
+  aspect-ratio: 300 / 114; /* 4.39:1 oranı */
 }
 .canvas-container canvas {
   position: absolute;
   top: 0; left: 0;
   width: 100%;
   height: 100%;
+  padding:5px
 }
 .canvas-container .btn-clear {
   position: absolute;

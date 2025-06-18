@@ -106,9 +106,9 @@ export class FormViewComponent implements OnInit {
     }
 
     if (this.data.Buyer.SignatureImage.length > 0) {
-      page1.drawText('Signed at:', { x: 150, y: 218, size: 8, font, color: rgb(0, 0, 1) });
-      page1.drawText(this.getDateString(this.data.Buyer.SignedAt), { x: 150, y: 208, size: 8, font, color: rgb(0, 0, 1) });
-      await addImage(this.data.Buyer.SignatureImage, 80, 208, page1);
+      page1.drawText('Signed at:', { x: 180, y: 218, size: 8, font, color: rgb(0, 0, 1) });
+      page1.drawText(this.getDateString(this.data.Buyer.SignedAt), { x: 180, y: 208, size: 8, font, color: rgb(0, 0, 1) });
+      await addImage(this.data.Buyer.SignatureImage, 80, 188, page1);
     }
 
     if (this.data.CoBuyer.SignatureImage.length > 0) {
@@ -139,9 +139,9 @@ export class FormViewComponent implements OnInit {
 
     if (this.data.Buyer.SignatureImage.length > 0) {
 
-      page2.drawText('Signed at:', { x: 180, y: 185, size: 8, font, color: rgb(0, 0, 1) });
-      page2.drawText(this.getDateString(this.data.Buyer.SignedAt), { x: 180, y: 175, size: 8, font, color: rgb(0, 0, 1) });
-      await addImage(this.data.Buyer.SignatureImage, 140, 175, page2);
+      page2.drawText('Signed at:', { x: 190, y: 185, size: 8, font, color: rgb(0, 0, 1) });
+      page2.drawText(this.getDateString(this.data.Buyer.SignedAt), { x: 190, y: 175, size: 8, font, color: rgb(0, 0, 1) });
+      await addImage(this.data.Buyer.SignatureImage, 140, 155, page2);
     }
     if (this.data.CoBuyer.SignatureImage.length > 0) {
       page2.drawText('Signed at:', { x: 500, y: 185, size: 8, font, color: rgb(0, 0, 1) });
