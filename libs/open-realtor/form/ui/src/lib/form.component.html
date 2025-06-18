@@ -312,7 +312,7 @@
             </li>
           </ul>
           <div class="row mt-10" *ngIf="
-              offerForm.get('step6.Contingency.Mortgage.IsSelect')?.value ===
+              offerForm.get('step6.Mortgage.IsSelect')?.value ===
               true
             ">
             <div class="col-md-6">
@@ -321,7 +321,7 @@
                   <app-custom-tooltip [data]="findTooltipData('MortgageFromDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput (input)="onDateInput($event, 'step6.Contingency.Mortgage.MortgageFromDate')"
+                  <input matInput (input)="onDateInput($event, 'step6.Mortgage.MortgageFromDate')"
                     [matDatepicker]="pickerMortgageFromDate" formControlName="FromDate"
                     (click)="pickerMortgageFromDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerMortgageFromDate"></mat-datepicker-toggle>
@@ -338,7 +338,7 @@
                   <app-custom-tooltip [data]="findTooltipData('MortgageToDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput (input)="onDateInput($event, 'step6.Contingency.Mortgage.MortgageToDate')"
+                  <input matInput (input)="onDateInput($event, 'step6.Mortgage.MortgageToDate')"
                     [matDatepicker]="pickerMortgageToDate" formControlName="ToDate"
                     (click)="pickerMortgageToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerMortgageToDate"></mat-datepicker-toggle>
@@ -368,7 +368,7 @@
             </li>
           </ul>
           <div class="row mt-10" *ngIf="
-              offerForm.get('step6.Contingency.Inspection.IsSelect')?.value ===
+              offerForm.get('step6.Inspection.IsSelect')?.value ===
               true
             ">
             <div class="col-md-6">
@@ -377,7 +377,7 @@
                   <app-custom-tooltip [data]="findTooltipData('InspectionFromDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput (input)="onDateInput($event, 'step6.Contingency.Inspection.InspectionFromDate')"
+                  <input matInput (input)="onDateInput($event, 'step6.Inspection.InspectionFromDate')"
                     [matDatepicker]="pickerInspectionFromDate" formControlName="FromDate"
                     (click)="pickerInspectionFromDate.open()" placeholder="Choose a date" [min]="minDate"
                     [max]="maxDate">
@@ -396,7 +396,7 @@
                   <app-custom-tooltip [data]="findTooltipData('InspectionToDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput (input)="onDateInput($event, 'step6.Contingency.Inspection.InspectionToDate')"
+                  <input matInput (input)="onDateInput($event, 'step6.Inspection.InspectionToDate')"
                     [matDatepicker]="pickerInspectionToDate" formControlName="ToDate"
                     (click)="pickerInspectionToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerInspectionToDate"></mat-datepicker-toggle>
@@ -424,7 +424,7 @@
               </ul>
               <div class="row mt-10" *ngIf="
                   offerForm.get(
-                    'step6.Contingency.Inspection.IsDefectAllowance'
+                    'step6.Inspection.IsDefectAllowance'
                   )?.value === true
                 ">
                 <div class="col-md-6">
@@ -456,7 +456,7 @@
           </ul>
 
           <div class="row mt-10" *ngIf="
-              offerForm.get('step6.Contingency.Pest.IsSelect')?.value === true
+              offerForm.get('step6.Pest.IsSelect')?.value === true
             ">
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
@@ -464,7 +464,7 @@
                   <app-custom-tooltip [data]="findTooltipData('PestFromDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput (input)="onDateInput($event, 'step6.Contingency.Pest.PestFromDate')"
+                  <input matInput (input)="onDateInput($event, 'step6.Pest.PestFromDate')"
                     [matDatepicker]="pickerPestFromDate" formControlName="FromDate" (click)="pickerPestFromDate.open()"
                     placeholder="Choose a date" [min]="minDate" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerPestFromDate"></mat-datepicker-toggle>
@@ -482,7 +482,7 @@
                   <app-custom-tooltip [data]="findTooltipData('PestToDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput (input)="onDateInput($event, 'step6.Contingency.Pest.PestToDate')"
+                  <input matInput (input)="onDateInput($event, 'step6.Pest.PestToDate')"
                     [matDatepicker]="pickerPestToDate" formControlName="ToDate" (click)="pickerPestToDate.open()"
                     placeholder="Choose a date" [min]="minDate" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerPestToDate"></mat-datepicker-toggle>
@@ -510,7 +510,7 @@
           </ul>
 
           <div class="row mt-10" *ngIf="
-              offerForm.get('step6.Contingency.Radon.IsSelect')?.value === true
+              offerForm.get('step6.Radon.IsSelect')?.value === true
             ">
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
@@ -518,7 +518,7 @@
                   <app-custom-tooltip [data]="findTooltipData('RadonFromDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput (input)="onDateInput($event, 'step6.Contingency.Radon.RadonFromDate')"
+                  <input matInput (input)="onDateInput($event, 'step6.Radon.RadonFromDate')"
                     [matDatepicker]="pickerRadonFromDate" formControlName="FromDate"
                     (click)="pickerRadonFromDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerRadonFromDate"></mat-datepicker-toggle>
@@ -536,7 +536,7 @@
                   <app-custom-tooltip [data]="findTooltipData('RadonToDate')"></app-custom-tooltip>
                 </label>
                 <mat-form-field>
-                  <input matInput (input)="onDateInput($event, 'step6.Contingency.Radon.RadonToDate')"
+                  <input matInput (input)="onDateInput($event, 'step6.Radon.RadonToDate')"
                     [matDatepicker]="pickerRadonToDate" formControlName="ToDate" (click)="pickerRadonToDate.open()"
                     placeholder="Choose a date" [min]="minDate" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerRadonToDate"></mat-datepicker-toggle>
