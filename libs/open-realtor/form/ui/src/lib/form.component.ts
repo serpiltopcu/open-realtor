@@ -48,6 +48,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   tooltipFields: any[] = [];
   addressFields = ['', '', ''];
+  addressControls = ['step1.PropertyAddress', 'step8.Buyer.Address', 'step8.CoBuyer.Address'];
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
 
   constructor(private fb: FormBuilder, public dialog: Dialog) {
@@ -67,6 +68,16 @@ export class FormComponent implements OnInit, AfterViewInit {
     });
   }
 
+  onBuyerSignatureChanged(signatureBase64: string | null) {
+    this.offerForm.get('step8.SignatureImage')?.setValue(signatureBase64);
+    this.offerForm.get('step8.SignedAt')?.setValue(new Date());
+  }
+
+  onCoBuyerSignatureChanged(signatureBase64: string | null) {
+    this.offerForm.get('step8.CoBuyer.SignatureImage')?.setValue(signatureBase64);
+    this.offerForm.get('step8.CoBuyer.SignedAt')?.setValue(new Date());
+  }
+
   autoCompleteAddress(): void {
     this.inputs.forEach((inputRef, index) => {
       const autocomplete = new google.maps.places.Autocomplete(inputRef.nativeElement, {
@@ -76,12 +87,15 @@ export class FormComponent implements OnInit, AfterViewInit {
 
       autocomplete.addListener('place_changed', () => {
         const place = autocomplete.getPlace();
-        console.log(`Input ${index} - Formatted Address:`, place.formatted_address);
-        console.log(`Input ${index} - Address Components:`, place.address_components);
+        if (!place || !place.formatted_address) {
+          return;
+        }
+
+        const controlName = this.addressControls[index];
+        this.offerForm.get(controlName)?.setValue(place.formatted_address);
       });
     });
   }
-
 
   // -------------------- Form Initialization --------------------
 
@@ -93,9 +107,9 @@ export class FormComponent implements OnInit, AfterViewInit {
       }),
       step2: this.fb.group({
         PurchasePrice: [''],
-        OfferExpirationDate: [''],
-        OfferExpirationTime: ['05:00', [Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
-        OfferExpirationAmPm: ['PM'],
+        OfferValidityDate: [''],
+        OfferValidityTime: ['05:00', [Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
+        OfferValidityAmPm: ['PM'],
         PayOptionType: [''],
         DownPayment: [''],
       }),
@@ -114,32 +128,30 @@ export class FormComponent implements OnInit, AfterViewInit {
         InitialDepositDocuments: this.fb.array([]),
       }),
       step6: this.fb.group({
-        Contingency: this.fb.group({
-          Inspection: this.fb.group({
-            IsSelect: [null],
-            FromDate: [null],
-            ToDate: [null],
-            IsDefectAllowance: [false],
-            DefectAllowance: [null],
-          }),
-          Mortgage: this.fb.group({
-            IsSelect: [null],
-            FromDate: [null],
-            ToDate: [null],
-          }),
-          Pest: this.fb.group({
-            IsSelect: [null],
-            FromDate: [null],
-            ToDate: [null],
-          }),
-          Radon: this.fb.group({
-            IsSelect: [null],
-            FromDate: [null],
-            ToDate: [null],
-          }),
-          LeadPaint: this.fb.group({
-            IsSelect: [null],
-          }),
+        Inspection: this.fb.group({
+          IsSelect: [null],
+          FromDate: [null],
+          ToDate: [null],
+          IsDefectAllowance: [false],
+          DefectAllowance: [null],
+        }),
+        Mortgage: this.fb.group({
+          IsSelect: [null],
+          FromDate: [null],
+          ToDate: [null],
+        }),
+        Pest: this.fb.group({
+          IsSelect: [null],
+          FromDate: [null],
+          ToDate: [null],
+        }),
+        Radon: this.fb.group({
+          IsSelect: [null],
+          FromDate: [null],
+          ToDate: [null],
+        }),
+        LeadPaint: this.fb.group({
+          IsSelect: [null],
         }),
       }),
       step7: this.fb.group({
@@ -160,6 +172,8 @@ export class FormComponent implements OnInit, AfterViewInit {
         PhoneNumber: [''],
         WillBuyWithSomeoneElse: [''],
         Address: [''],
+        SignatureImage: [''],
+        SignedAt: [null],
         CoBuyer: this.fb.group({
           FirstName: [''],
           LastName: [''],
@@ -167,6 +181,8 @@ export class FormComponent implements OnInit, AfterViewInit {
           PhoneNumber: [''],
           IsSameAddressWithBuyer: [true],
           Address: [''],
+          SignatureImage: [''],
+          SignedAt: [null]
         }),
       }),
       step9: this.fb.group({
@@ -175,7 +191,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       }),
     });
 
-    this.offerForm.get('step2.OfferExpirationDate')?.valueChanges.subscribe((offerDate: Date) => {
+    this.offerForm.get('step2.OfferValidityDate')?.valueChanges.subscribe((offerDate: Date) => {
       if (offerDate && offerDate.getFullYear() >= (new Date()).getFullYear()) {
         this.offerForm.get('step4.PSSignDate')?.setValue(this.addBusinessDays(offerDate, 15));
         var psDate = new Date(this.offerForm.get('step4.PSSignDate')?.value);
@@ -192,7 +208,96 @@ export class FormComponent implements OnInit, AfterViewInit {
     });
 
   }
-
+  convertToModel(): OfferRequestModel {
+    const formValue = this.offerForm.value;
+    return {
+      PropertyUsingType: formValue.step1.PropertyUsingType,
+      PropertyAddress: formValue.step1.PropertyAddress,
+      PurchasePrice: formValue.step2.PurchasePrice,
+      OfferValidityDate: formValue.step2.OfferValidityDate.toLocaleDateString('en-US'),
+      OfferValidityTime: formValue.step2.OfferValidityTime + formValue.step2.OfferValidityAmPm,
+      UseLoan: formValue.step2.PayOptionType === 'Loan',
+      DownPayment: this.formattedDownPayment.replace('%', ''),
+      InitialDeposit: formValue.step3.InitialDeposit,
+      AdditionalDeposit: formValue.step3.AdditionalDeposit,
+      PSSignDate: formValue.step4.PSSignDate.toLocaleDateString('en-US'),
+      ClosingDate: formValue.step4.ClosingDate.toLocaleDateString('en-US'),
+      ClosingTime: formValue.step4.ClosingTime,
+      PreApprovalDocuments: formValue.step5.PreApprovalDocuments.map((file: any) => ({
+        File: file.File,
+        ContentType: file.ContentType,
+        FileName: file.FileName
+      })),
+      InitialDepositDocuments: formValue.step5.InitialDepositDocuments.map((file: any) => ({
+        File: file.File,
+        ContentType: file.ContentType,
+        FileName: file.FileName
+      })),
+      ContingencyList: {
+        Mortgage: {
+          IsSelect: formValue.step6.Mortgage.IsSelect || false,
+          FromDate: formValue.step6.Mortgage.FromDate,
+          ToDate: formValue.step6.Mortgage.ToDate,
+        },
+        Inspection: {
+          IsSelect: formValue.step6.Inspection.IsSelect || false,
+          FromDate: formValue.step6.Inspection.FromDate,
+          ToDate: formValue.step6.Inspection.ToDate,
+          IsDefectAllowance: formValue.step6.Inspection.IsDefectAllowance,
+          DefectAllowance: formValue.step6.Inspection.DefectAllowance,
+        },
+        Pest: {
+          IsSelect: formValue.step6.Pest.IsSelect || false,
+          FromDate: formValue.step6.Pest.FromDate,
+          ToDate: formValue.step6.Pest.ToDate,
+        },
+        Radon: {
+          IsSelect: formValue.step6.Radon.IsSelect || false,
+          FromDate: formValue.step6.Radon.FromDate,
+          ToDate: formValue.step6.Radon.ToDate,
+        },
+        LeadPaint: {
+          IsSelect: formValue.step6.LeadPaint.IsSelect || false,
+        }
+      },
+      CustomandEscalationClause:
+      {
+        EscalationClause: {
+          IsSelect: formValue.step7.EscalationClause.IsSelect,
+          MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
+          IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
+        },
+        CustomContingency: {
+          IsSelect: formValue.step7.CustomContingency.IsSelect,
+          Address: formValue.step7.CustomContingency.Address,
+        }
+      },
+      Buyer: {
+        WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
+        FirstName: formValue.step8.FirstName,
+        LastName: formValue.step8.LastName,
+        Email: formValue.step8.Email,
+        PhoneNumber: formValue.step8.PhoneNumber,
+        Address: formValue.step8.Address,
+        FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`,
+        SignatureImage: formValue.step8.SignatureImage,
+        SignedAt: formValue.step8.SignedAt
+      },
+      CoBuyer: {
+        FirstName: formValue.step8.CoBuyer.FirstName,
+        LastName: formValue.step8.CoBuyer.LastName,
+        Email: formValue.step8.CoBuyer.Email,
+        PhoneNumber: formValue.step8.CoBuyer.PhoneNumber,
+        IsSameAddressWithBuyer: formValue.step8.CoBuyer.IsSameAddressWithBuyer,
+        Address: formValue.step8.CoBuyer.Address,
+        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`,
+        SignatureImage: formValue.step8.CoBuyer.SignatureImage || '',
+        SignedAt: formValue.step8.CoBuyer.SignedAt
+      },
+      ReferralSource: formValue.step9.ReferralSource,
+      ReferralSourceOther: formValue.step9.ReferralSourceOther
+    };
+  }
   // -------------------- Helpers --------------------
   onDateInput(event: Event, formPath: string): void {
     const input = event.target as HTMLInputElement;
@@ -245,7 +350,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   updatePSSignDate(): void {
-    const start = this.offerForm.get('step2.OfferExpirationDate')?.value;
+    const start = this.offerForm.get('step2.OfferValidityDate')?.value;
     if (start) {
       const startDate = new Date(start);
       const endDate = this.addBusinessDays(startDate, 30);
@@ -258,6 +363,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   nextStep(): void {
     if (this.offerForm.valid) {
       if (this.currentStep === this.totalSteps || this.currentStep === 10) {
+        this.model = this.convertToModel();
         this.openPdfForm();
       } else {
         this.currentStep++;
@@ -323,8 +429,6 @@ export class FormComponent implements OnInit, AfterViewInit {
     });
   }
 
-
-
   // -------------------- Tooltip --------------------
 
   getTooltipField(): void {
@@ -382,11 +486,11 @@ export class FormComponent implements OnInit, AfterViewInit {
         }
       },
       {
-        name: 'OfferExpirationDate',
+        name: 'OfferValidityDate',
         tooltip: {
           text: `The deadline for the seller to accept, reject, or counter your offer. After this time, the offer expires.
 Typically within 24 to 48 hours`,
-          more: ` <p><strong>Offer Validity Date</strong> (sometimes called <em>Offer Expiration Date</em>) tells the seller how long your offer is valid. If the seller hasn’t responded by this date and time, the offer is no longer legally binding.</p>
+          more: ` <p><strong>Offer Validity Date</strong> (sometimes called <em>Offer Validity Date</em>) tells the seller how long your offer is valid. If the seller hasn’t responded by this date and time, the offer is no longer legally binding.</p>
 
   <ul>
     <li>Setting a clear deadline helps move negotiations along and can prevent delays in competitive markets.</li>
@@ -867,7 +971,7 @@ Typically within 24 to 48 hours`,
       width: '80%',
       height: '90%',
       disableClose: false,
-      data: this.offerForm.value,
+      data: this.model,
     });
 
     dialogRef.closed.subscribe(result => {
@@ -876,6 +980,8 @@ Typically within 24 to 48 hours`,
       }
     });
   }
+
+
 
   submit(): void {
     this.dialog.open(ThankYouFormComponent, {

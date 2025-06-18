@@ -20,6 +20,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { MatIconModule } from '@angular/material/icon';
+import { SignatureComponent } from './signature/signature.component';
 
 const routes: Routes = [
   {
@@ -54,8 +55,8 @@ const routes: Routes = [
     AlertService,
     provideNgxMask()
   ],
-  exports: [FormComponent, FormViewComponent, ThankYouFormComponent],
-  declarations: [FormComponent, FormViewComponent, ThankYouFormComponent],
+  exports: [FormComponent, FormViewComponent, ThankYouFormComponent,SignatureComponent],
+  declarations: [FormComponent, FormViewComponent, ThankYouFormComponent,SignatureComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FormModule { }

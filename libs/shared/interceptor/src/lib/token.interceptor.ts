@@ -85,7 +85,7 @@ export class TokenInterceptor implements HttpInterceptor {
           this.completeSession = false;
         } else {
           if (!this.completeSession) {
-            const url =              '/gateway.api/api/account/logout';
+            const url =              '/api/account/logout';
             fetch(url, {
               method: 'GET',
               headers: {
@@ -167,7 +167,7 @@ export class TokenInterceptor implements HttpInterceptor {
         filter((refreshToken) => refreshToken !== ''),
         distinctUntilChanged(),
         switchMap((refreshToken: string) => {
-          const url =             '/gateway.api/api/account/RefreshToken';
+          const url =             '/api/account/RefreshToken';
           return fetch(url, {
             method: 'POST',
             headers: {

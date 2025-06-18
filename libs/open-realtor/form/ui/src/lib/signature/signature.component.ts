@@ -1,71 +1,84 @@
-import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, HostListener, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DialogRef } from '@angular/cdk/dialog';
 
 @Component({
   selector: 'app-signature',
   templateUrl: './signature.component.html',
+  styles: [`.canvas-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  aspect-ratio: 500 / 114; /* 4.39:1 oranı */
+}
+.canvas-container canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+}
+.canvas-container .btn-clear {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 10;
+}
+`],
 })
-export class SignatureComponent implements AfterViewInit {
+export class SignatureComponent implements OnInit {
   @ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
+  @Output() signatureImage = new EventEmitter<string | null>();
 
-  signatureImage: string | null = null;
-  private context: CanvasRenderingContext2D | null = null;
-  private drawing: boolean = false;
+  context!: CanvasRenderingContext2D;
+  isDrawing: boolean = false;
+sigPadElement:any;
+  ctx!: CanvasRenderingContext2D;
 
-  private ctx!: CanvasRenderingContext2D;
-
-  constructor(
-    public dialogRef: DialogRef,
-  ) {}
-
-  ngAfterViewInit() {
-    const canvas = this.canvasRef.nativeElement;
-    this.ctx = canvas.getContext('2d')!;
-    this.ctx.lineWidth = 2;
-    this.ctx.lineCap = 'round';
-    this.ctx.strokeStyle = '#000';
-
-    canvas.addEventListener('mousedown', this.startDrawing);
-    canvas.addEventListener('mouseup', this.stopDrawing);
-    canvas.addEventListener('mouseout', this.stopDrawing);
-    canvas.addEventListener('mousemove', this.draw);
-
-    const canvas2 = document.getElementById('signature') as HTMLCanvasElement;
-    this.context = canvas2.getContext('2d');
+ 
+ ngOnInit() {
+    this.sigPadElement = this.canvasRef.nativeElement;
+    this.context = this.sigPadElement.getContext('2d');
+    this.context.strokeStyle = '#3742fa';
   }
 
+  @HostListener('document:mouseup', ['$event'])
+  onMouseUp(e:any) {
+      if (this.isDrawing) {
+      this.isDrawing = false;
+      this.emitSignature();
+    }
+  }
 
-  startDrawing = (event: MouseEvent) => {
-    this.drawing = true;
-    this.ctx.beginPath();
-    this.ctx.moveTo(event.offsetX, event.offsetY);
-  };
+  onMouseDown(e: any) {
+    this.isDrawing = true;
+    const coords = this.relativeCoords(e);
+    this.context.moveTo(coords.x, coords.y);
+  }
 
-  stopDrawing = () => {
-    this.drawing = false;
-    this.ctx.closePath();
-  };
+  onMouseMove(e:any) {
+    if (this.isDrawing) {
+      const coords = this.relativeCoords(e);
+      this.context.lineTo(coords.x, coords.y);
+      this.context.stroke();
+    }
+  }
 
-  draw = (event: MouseEvent) => {
-    if (!this.drawing) return;
-    this.ctx.lineTo(event.offsetX, event.offsetY);
-    this.ctx.stroke();
-  };
+   relativeCoords(event:any) {
+    const bounds = event.target.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    return { x: x, y: y };
+  }
 
   clear() {
-    const canvas = this.canvasRef.nativeElement;
-    this.ctx.clearRect(0, 0, canvas.width, canvas.height);
-    this.signatureImage = null;
+    this.context.clearRect(0, 0, this.sigPadElement.width, this.sigPadElement.height);
+    this.context.beginPath();
+        this.signatureImage.emit(null);
   }
 
-  save() {
-    const canvas = this.canvasRef.nativeElement;
-    this.signatureImage = canvas.toDataURL('image/png');
-    this.onClose();
-  }
-
-  onClose() {
-    this.dialogRef.close(this.signatureImage); 
+  private emitSignature() {
+    const dataUrl = this.sigPadElement.toDataURL('image/png');
+    this.signatureImage.emit(dataUrl); // çizim bittiğinde otomatik emit et
   }
 }

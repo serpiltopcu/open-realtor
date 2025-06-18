@@ -1,13 +1,8 @@
-
-<div style="border: 1px solid #ccc; padding: 1rem; text-align:center;">
-    <canvas #canvas
-            width="500"
-            height="200"
-            style="border: 1px solid black; touch-action: none;">
-    </canvas>
-  
-    <div style="margin-top: 10px; display: grid;">
-      <button (click)="clear()">Clear</button>
-      <button (click)="save()">Save</button>
-    </div>
-  </div>
+<div class="mb-5 canvas-container border">
+  <canvas #canvas  width="300" height="150" (mousedown)="onMouseDown($event)"
+  (mousemove)="onMouseMove($event)"></canvas>
+  <button type="button"
+          class="btn btn-sm btn-primary btn-clear" (click)="clear()">
+    Clear
+  </button>
+</div>

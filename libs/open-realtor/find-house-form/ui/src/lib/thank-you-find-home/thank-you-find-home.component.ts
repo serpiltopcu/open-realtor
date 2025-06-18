@@ -9,6 +9,6 @@ import { DialogRef } from '@angular/cdk/dialog';
 export class ThankYouFindHomeComponent {
   constructor(private dialogRef: DialogRef<ThankYouFindHomeComponent>) { }
   closeDialog(): void {
-    this.dialogRef.close();
+    window.location.href = window.location.origin;
   }
 }

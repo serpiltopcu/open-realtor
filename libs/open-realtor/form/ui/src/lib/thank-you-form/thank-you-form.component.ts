@@ -16,7 +16,7 @@ export class ThankYouFormComponent {
 
   constructor(private dialogRef: DialogRef<ThankYouFormComponent>) { }
   closeDialog(): void {
-    this.dialogRef.close();
+    window.location.href = window.location.origin;
   }
 
   setRating(star: number) {
