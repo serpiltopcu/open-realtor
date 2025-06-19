@@ -11,7 +11,7 @@ export class OfferInfoDialogComponent {
 
     cards = [
         { icon: 'assets/images/icon/icon_23.svg', title: 'Find the best home', description: 'Receive personalized home recommendations based on your search preferences, budget, and goals — powered by AI.', link: '/find-house', buttonText: 'Find Home'},
-        { icon: 'assets/images/icon/icon_24.svg', title: 'Rent a home', description: 'Start your offer with confidence. A licensed real estate agent will review it to ensure it’s competitive. If your offer is accepted, we’ll guide you through closing.', link: '/form', buttonText: 'Create an Offer' }
+        { icon: 'assets/images/icon/icon_24.svg', title: 'Ready to make an offer', description: 'Start your offer with confidence. A licensed real estate agent will review it to ensure it’s competitive. If your offer is accepted, we’ll guide you through closing.', link: '/form', buttonText: 'Create an Offer' }
     ];
       constructor(
       private router: Router,

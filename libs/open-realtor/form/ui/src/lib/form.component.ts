@@ -196,14 +196,14 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.offerForm.get('step4.PSSignDate')?.setValue(this.addBusinessDays(offerDate, 15));
         var psDate = new Date(this.offerForm.get('step4.PSSignDate')?.value);
         this.offerForm.get('step4.ClosingDate')?.setValue(this.addBusinessDays(psDate, 30));
-        this.offerForm.get('step6.Contingency.Mortgage.FromDate')?.setValue(this.addDays(psDate, 7));
-        this.offerForm.get('step6.Contingency.Mortgage.ToDate')?.setValue(this.addDays(psDate, 21));
-        this.offerForm.get('step6.Contingency.Inspection.FromDate')?.setValue(this.addDays(offerDate, 7));
-        this.offerForm.get('step6.Contingency.Inspection.ToDate')?.setValue(this.addDays(offerDate, 13));
-        this.offerForm.get('step6.Contingency.Pest.FromDate')?.setValue(this.addDays(offerDate, 7));
-        this.offerForm.get('step6.Contingency.Pest.ToDate')?.setValue(this.addDays(offerDate, 13));
-        this.offerForm.get('step6.Contingency.Radon.FromDate')?.setValue(this.addDays(offerDate, 7));
-        this.offerForm.get('step6.Contingency.Radon.ToDate')?.setValue(this.addDays(offerDate, 14));
+        this.offerForm.get('step6.Mortgage.FromDate')?.setValue(this.addDays(psDate, 7));
+        this.offerForm.get('step6.Mortgage.ToDate')?.setValue(this.addDays(psDate, 21));
+        this.offerForm.get('step6.Inspection.FromDate')?.setValue(this.addDays(offerDate, 7));
+        this.offerForm.get('step6.Inspection.ToDate')?.setValue(this.addDays(offerDate, 13));
+        this.offerForm.get('step6.Pest.FromDate')?.setValue(this.addDays(offerDate, 7));
+        this.offerForm.get('step6.Pest.ToDate')?.setValue(this.addDays(offerDate, 13));
+        this.offerForm.get('step6.Radon.FromDate')?.setValue(this.addDays(offerDate, 7));
+        this.offerForm.get('step6.Radon.ToDate')?.setValue(this.addDays(offerDate, 14));
       }
     });
 

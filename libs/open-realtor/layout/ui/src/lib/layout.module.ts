@@ -7,6 +7,7 @@ import { FooterModule } from '@open-realtor/shared/ui/footer';
 import { RouterModule, Routes } from '@angular/router';
 import { SidenavModule } from '@open-realtor/shared/ui/sidenav';
 import { InterceptorModule } from '@open-realtor/shared/interceptor';
+import { AiModule } from '@open-realtor/services/ai';
 
 
 const routes: Routes = [
@@ -101,7 +102,8 @@ const routes: Routes = [
     HeaderModule,
     FooterModule,
     SidenavModule,
-    RouterModule.forChild(routes)
+    RouterModule.forChild(routes),    
+    AiModule
   ],
   exports: [RouterModule],
   declarations: [LayoutComponent],

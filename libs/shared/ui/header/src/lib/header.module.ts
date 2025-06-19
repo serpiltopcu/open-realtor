@@ -4,7 +4,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HeaderComponent } from './header.component';
 import { RouterModule } from '@angular/router';
 import {  LoginModule } from '@open-realtor/open-realtor/login/ui/src';
-import { AiModule } from '@open-realtor/services/ai';
 
 @NgModule({
   imports: [
@@ -12,8 +11,7 @@ import { AiModule } from '@open-realtor/services/ai';
     FormsModule,
     RouterModule,
     ReactiveFormsModule,
-    LoginModule,
-    AiModule
+    LoginModule
   ],
   exports: [HeaderComponent],
   declarations: [HeaderComponent],

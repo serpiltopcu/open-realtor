@@ -11,16 +11,7 @@ export class HeaderComponent {
   isNavbarCollapsed = false;
   headerClass = 'theme-main-menu menu-overlay menu-style-three sticky-menu';
   isChatOpen = false;
-  @HostListener('window:scroll', ['$event'])
-  onWindowScroll() {
-    if (window.pageYOffset > 100) {
-      this.headerClass =
-        'theme-main-menu menu-overlay menu-style-three sticky-menu fixed';
-    } else {
-      this.headerClass =
-        'theme-main-menu menu-overlay menu-style-three sticky-menu';
-    }
-  }
+
 isResourcesOpen = false;
   constructor(
     private dialog: Dialog,
@@ -42,9 +33,6 @@ isResourcesOpen = false;
     });
   }
 
-  toggleChat() {
-    this.isChatOpen = !this.isChatOpen;
-  }
 
   logout() {
     this.authService.logout();

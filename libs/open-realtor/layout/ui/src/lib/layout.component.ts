@@ -10,20 +10,10 @@ import * as Aos from 'aos';
   templateUrl: './layout.component.html'
 })
 export class LayoutComponent {
-  scrollVisible: boolean = false;
   isVisible = false;
   isBackdropVisible = false; 
   modalSubscription!: Subscription;
-  
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    if (window.scrollY > 100) {
-      this.scrollVisible = true;
-    } else {
-      this.scrollVisible = false;
-    }
-  }
-
+    isChatOpen = false;
   constructor(
     private modalService: ModalService,
     private authService: AuthService,
@@ -34,9 +24,6 @@ export class LayoutComponent {
     }
   }
 
-  scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
 
   ngOnInit() {
     this.modalSubscription = this.modalService.modalState$.subscribe(
@@ -47,5 +34,10 @@ export class LayoutComponent {
 
     Aos.init();
   }
+
+    toggleChat() {
+    this.isChatOpen = !this.isChatOpen;
+  }
+
 }
 
