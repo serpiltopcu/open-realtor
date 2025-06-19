@@ -183,16 +183,21 @@
                 <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
                 {{item.label}}
               </mat-chip-option>
+              <mat-chip-option value="00" >
+                Others <i class="fa fa-plus"></i>
+              </mat-chip-option>
             </mat-chip-listbox>
           </div>
-          <div class="d-flex justify-content-end mt-4">
+          <div class="d-flex justify-content-end mt-4" *ngIf="showMustOtherInput">
             <mat-form-field>
               <input matInput placeholder="Add option" formControlName="NewMustOptions" />
               <button mat-icon-button matSuffix color="primary" (click)="addHaveOption('step6.MustToHaves')">
                 <mat-icon>add</mat-icon>
               </button>
             </mat-form-field>
-          </div>
+          </div> 
+          <small  class="required-star" *ngIf="hasSameOption && showMustOtherInput">This option is already in the list.</small>
+
         </div>
       </div>
     </div>
@@ -213,9 +218,12 @@
               <mat-chip-option *ngFor="let item of getNiceToHaveOptions()" [value]="item.value"> <img matChipAvatar
                   src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
                 {{item.label}}</mat-chip-option>
+                <mat-chip-option value="00">
+                Others <i class="fa fa-plus"></i>
+              </mat-chip-option>
             </mat-chip-listbox>
           </div>
-          <div class="d-flex justify-content-end mt-4">
+          <div class="d-flex justify-content-end mt-4" *ngIf="showNiceOtherInput">
             <mat-form-field>
               <input matInput placeholder="Add option" formControlName="NewNiceOptions" />
               <button mat-icon-button matSuffix color="primary" (click)="addHaveOption('step7.NiceToHaves')">

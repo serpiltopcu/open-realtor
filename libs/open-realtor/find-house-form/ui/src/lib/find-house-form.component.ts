@@ -11,7 +11,7 @@ import { Dialog } from '@angular/cdk/dialog';
     caret-color: #0082E6 #3f51b5;}::ng-deep mat-chip-option * {pointer-events: auto !important;}`]
 })
 export class FindHouseFormComponent implements OnInit {
-  currentStep = 1;
+  currentStep = 6;
   totalSteps = 8;
   minValue = 0;
   maxValue = 500000;
@@ -19,7 +19,9 @@ export class FindHouseFormComponent implements OnInit {
   form!: FormGroup;
   formattedPhone = '';
   maxSliderPriceStr = '$2,000,000+';
-
+  showMustOtherInput = false;
+  showNiceOtherInput = false;
+  hasSameOption = false;
   sliderOptions: Options = {
     floor: 0,
     ceil: this.sliderMaxValue,
@@ -32,24 +34,28 @@ export class FindHouseFormComponent implements OnInit {
     }
   };
 
-  mustHaveOptions = [
-    { label: 'Garage', img: 'assets/images/find-house/FindHome-garage.png', value: '1' },
-    { label: 'Pool', img: 'assets/images/find-house/FindHome-pool.png', value: '2' },
-    { label: 'Outdoor Space', img: 'assets/images/find-house/FindHome-outdoor.png', value: '3' },
-    { label: 'View', img: 'assets/images/find-house/FindHome-View.png', value: '4' },
-    { label: 'Central Air', img: 'assets/images/find-house/FindHome-AC.png', value: '5' },
-    { label: 'Finished Basement', img: 'assets/images/find-house/FindHome-basement.png', value: '6' },
-    { label: 'Open Floor Plan', img: 'assets/images/find-house/FindHome-open-floor.png', value: '7' },
-    { label: 'Patio/Porch', img: 'assets/images/find-house/FindHome-porch.png', value: '8' },
-    { label: 'Large Kitchen', img: 'assets/images/find-house/FindHome-kitchen.png', value: '9' },
-    { label: 'Hardwood Floor', img: 'assets/images/find-house/FindHome-hardwood.png', value: '10' },
-    { label: 'Good School District', img: 'assets/images/find-house/FindHome-School.png', value: '11' },
-    { label: 'Home Office', img: 'assets/images/find-house/FindHome-home-office.png', value: '12' },
-    { label: 'Fenced Backyard', img: 'assets/images/find-house/FindHome-backyard.png', value: '13' },
-    { label: 'Fireplace', img: 'assets/images/find-house/FindHome-fireplace.png', value: '14' },
-    { label: 'Recently Built', img: 'assets/images/find-house/Findhome-recent-built.png', value: '15' },
-    { label: 'No HOA', img: 'assets/images/find-house/FindHome-no-HOA.png', value: '16' },
+  mustNiceHaveOptions = [
+    { label: 'Garage', img: 'assets/images/find-house/FindHome-garage.png', value: '01' },
+    { label: 'Pool', img: 'assets/images/find-house/FindHome-pool.png', value: '02' },
+    { label: 'Outdoor Space', img: 'assets/images/find-house/FindHome-outdoor.png', value: '03' },
+    { label: 'View', img: 'assets/images/find-house/FindHome-View.png', value: '04' },
+    { label: 'Central Air', img: 'assets/images/find-house/FindHome-AC.png', value: '05' },
+    { label: 'Finished Basement', img: 'assets/images/find-house/FindHome-basement.png', value: '06' },
+    { label: 'Open Floor Plan', img: 'assets/images/find-house/FindHome-open-floor.png', value: '07' },
+    { label: 'Patio/Porch', img: 'assets/images/find-house/FindHome-porch.png', value: '08' },
+    { label: 'Large Kitchen', img: 'assets/images/find-house/FindHome-kitchen.png', value: '09' },
+    { label: 'Hardwood Floor', img: 'assets/images/find-house/FindHome-hardwood.png', value: '010' },
+    { label: 'Good School District', img: 'assets/images/find-house/FindHome-School.png', value: '011' },
+    { label: 'Home Office', img: 'assets/images/find-house/FindHome-home-office.png', value: '012' },
+    { label: 'Fenced Backyard', img: 'assets/images/find-house/FindHome-backyard.png', value: '013' },
+    { label: 'Fireplace', img: 'assets/images/find-house/FindHome-fireplace.png', value: '014' },
+    { label: 'Recently Built', img: 'assets/images/find-house/Findhome-recent-built.png', value: '015' },
+    { label: 'No HOA', img: 'assets/images/find-house/FindHome-no-HOA.png', value: '016' }
   ];
+
+  mustHaveOptions = [...this.mustNiceHaveOptions];
+  niceHaveOptions = [...this.mustNiceHaveOptions];
+
 
   homeTypeOptions = [
     { label: 'House', img: 'assets/images/find-house/house.png', value: '1' },
@@ -132,7 +138,21 @@ export class FindHouseFormComponent implements OnInit {
       }
     });
 
+    this.form.get('step6.MustToHaves')?.valueChanges.subscribe((values: string[]) => {
+      this.showMustOtherInput = values.includes('00'); // '00' = Others
+    });
 
+    this.form.get('step7.NiceToHaves')?.valueChanges.subscribe((values: string[]) => {
+      this.showNiceOtherInput = values.includes('00'); // '00' = Others
+    });
+
+    this.form.get('step6.NewMustOptions')?.valueChanges.subscribe((values: string[]) => {
+      this.hasSameOption = false;
+    });
+
+    this.form.get('step7.NewNiceOptions')?.valueChanges.subscribe((values: string[]) => {
+      this.hasSameOption = false;
+    });
 
   }
 
@@ -170,7 +190,7 @@ export class FindHouseFormComponent implements OnInit {
         ReferralSource: ['', Validators.required],
         ReferralSourceOther: [''],
       }),
-    })
+    });
   }
 
   onPhoneInput(event: any): void {
@@ -223,34 +243,34 @@ export class FindHouseFormComponent implements OnInit {
 
   getNiceToHaveOptions() {
     const selectedMusts = this.form.get('step6.MustToHaves')?.value || [];
-    return this.mustHaveOptions.filter(option => !selectedMusts.includes(option.value));
+    return this.niceHaveOptions.filter(option => !selectedMusts.includes(option.value));
   }
 
   addHaveOption(formKey: string): void {
-    let newNiceOptions = 'step7.NewNiceOptions';
-    let newMustOptions = 'step6.NewMustOptions';
-    const inputValue = formKey == 'step6.MustToHaves' ? this.form.get(newMustOptions)?.value : this.form.get(newNiceOptions)?.value;
+    const isMust = formKey === 'step6.MustToHaves';
+    const inputKey = isMust ? 'step6.NewMustOptions' : 'step7.NewNiceOptions';
+    const optionsList = isMust ? this.mustHaveOptions : this.niceHaveOptions;
 
+    const inputValue = this.form.get(inputKey)?.value?.trim().toLowerCase();
     if (!inputValue) return;
 
-    const alreadyExists = this.mustHaveOptions.some(opt => opt.value === inputValue);
+    const alreadyExists = optionsList.some(opt => opt.label.toLowerCase() === inputValue);
     if (!alreadyExists) {
-      this.mustHaveOptions.push({ label: inputValue, img: "", value: inputValue });
-    }
-    const current = this.form.get(formKey)?.value || [];
-    if (!current.includes(inputValue)) {
-      setTimeout(() => {
-        this.form.get(formKey)?.setValue([...current, inputValue]);
-        this.cdr.detectChanges();
-      });
-    }
-    if (formKey == 'step6.MustToHaves') {
-      this.form.get(newMustOptions)?.setValue('');
+      optionsList.push({ label: inputValue, img: "", value: inputValue });
+
+      const current = this.form.get(formKey)?.value || [];
+      if (!current.includes(inputValue)) {
+        setTimeout(() => {
+          this.form.get(formKey)?.setValue([...current, inputValue]);
+          this.cdr.detectChanges();
+        });
+      }
+
+      this.form.get(inputKey)?.setValue('');
     } else {
-      this.form.get(newNiceOptions)?.setValue('');
+      this.hasSameOption = true;
     }
   }
-
 
   convertFormatToString(input: string | number): string {
     const numeric = typeof input === 'string' ? input.replace(/[^0-9]/g, '') : input.toString();
@@ -271,6 +291,7 @@ export class FindHouseFormComponent implements OnInit {
       }
     }, { emitEvent: false });
   }
+
 
 
   // 1. Sadece rakam ve kontrol tuşlarına izin ver
