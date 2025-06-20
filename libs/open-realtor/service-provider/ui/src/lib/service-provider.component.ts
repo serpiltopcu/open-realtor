@@ -447,9 +447,8 @@ export class ServiceProviderComponent implements AfterViewInit {
         linkedin: 'https://www.linkedin.com/company/wix-com'
     }]
 
-    currentFilter: string = '*';
+    currentFilter: string = 'mortgage';
     categories = [
-        { label: 'All', value: '*' },
         { label: 'MORTGAGE', value: 'mortgage', description: 'Choosing the right lender is crucial for long-term financing. They provide loans and valuable guidance to help you make informed decisions. We survey all applicants, regardless of loan status, for the lenders listed below.' },
         { label: 'INSPECTION', value: 'inspection', description: `Acquire comprehensive knowledge about the home. An inspector provides an accurate assessment of the property's condition, empowering you to negotiate and finalize the deal with confidence.` },
         { label: 'ATTORNEY', value: 'attorney', description: 'Ensure a seamless and punctual completion of your transaction. A real estate attorney guarantees all necessary arrangements are in place prior to the transfer of ownership. In select states, they also oversee the finalization of home purchases.' },
@@ -461,35 +460,50 @@ export class ServiceProviderComponent implements AfterViewInit {
 
     ngAfterViewInit() {
         setTimeout(() => {
-          this.setCardHeight();
+            this.setCardHeight();
         });
     }
 
     setCardHeight() {
         const maxHeight = Math.max(...this.cards.map(c => c.nativeElement.offsetHeight));
-            this.cards.forEach(c => c.nativeElement.style.height = `${maxHeight}px`);
+        this.cards.forEach(c => c.nativeElement.style.height = `${maxHeight}px`);
+    }
+
+    getDescription(): string {
+        const category = this.categories.find(c => c.value === this.currentFilter);
+        return category?.description ?? '';
     }
 
     applyFilter(filter: string) {
         this.currentFilter = filter;
 
-        if (filter === '*') {
-            this.filteredItems = [...this.mortgageList, ...this.inspectorList, ...this.attorneyList, ...this.titleList, ...this.escrowList];
-        } else {
-            if (filter === 'mortgage') {
-                this.filteredItems = this.mortgageList;
-            } else if (filter === 'inspection') {
-                this.filteredItems = this.inspectorList;
-            }
-            else if (filter === 'attorney') {
-                this.filteredItems = this.attorneyList;
-            } else if (filter === 'title') {
+        const appendType = (list: any[], type: string) =>
+            list.map(item => ({ ...item, type }));
 
-                this.filteredItems = this.titleList;
-            } else if (filter === 'escrow') {
-                this.filteredItems = this.escrowList;
-            }
+
+        switch (filter) {
+            case 'mortgage':
+                this.filteredItems = appendType(this.mortgageList, 'mortgage');
+                break;
+            case 'inspection':
+                this.filteredItems = appendType(this.inspectorList, 'inspection');
+                break;
+            case 'attorney':
+                this.filteredItems = appendType(this.attorneyList, 'attorney');
+                break;
+            case 'title':
+                this.filteredItems = appendType(this.titleList, 'title');
+                break;
+            case 'escrow':
+                this.filteredItems = appendType(this.escrowList, 'escrow');
+                break;
+            default:
+                this.filteredItems = [];
+                break;
+
         }
-        this.setCardHeight();
+
+        setTimeout(() => this.setCardHeight(), 0);
     }
+
 }

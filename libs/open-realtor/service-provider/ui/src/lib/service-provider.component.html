@@ -22,14 +22,14 @@
                 </li>
             </ul>
         </div>
-
-        <div id="isotop-gallery-wrapper" class="row g-lg-5 pt-40 xl-pt-10">
+        <p class="text-center mt-40">{{getDescription()}}</p>
+        <div id="isotop-gallery-wrapper" class="row g-lg-5 ">
             <div class="grid-sizer"></div>
             <div class="isotop-item col-lg-4 col-sm-6 mt-15" *ngFor="let item of filteredItems">
                 <div class="project-block-one mt-50 lg-mt-30">
                     <div #cardRef class="card-style-nine position-relative fadeInUp">
-
                         <div>
+                    
                             <h6 class="agency-name">{{item.name}}</h6>
 
                             <p class="m-0">{{item.company}}</p>
@@ -39,13 +39,15 @@
                             </div>
 
                             <div class="social-icons mt-10" *ngIf="item.facebook || item.x || item.linkedin">
-                                <a *ngIf="item.facebook" [href]="item.facebook" target="_blank" aria-label="Facebook" class="p-1">
+                                <a *ngIf="item.facebook" [href]="item.facebook" target="_blank" aria-label="Facebook"
+                                    class="p-1">
                                     <i class="fab fa-facebook-f"></i>
                                 </a>
                                 <a *ngIf="item.x" [href]="item.x" target="_blank" aria-label="Twitter" class="p-1">
                                     <i class="fab fa-twitter"></i>
                                 </a>
-                                <a *ngIf="item.linkedin" [href]="item.linkedin" target="_blank" aria-label="LinkedIn" class="p-1">
+                                <a *ngIf="item.linkedin" [href]="item.linkedin" target="_blank" aria-label="LinkedIn"
+                                    class="p-1">
                                     <i class="fab fa-linkedin-in"></i>
                                 </a>
                             </div>
