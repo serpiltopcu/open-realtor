@@ -9,10 +9,10 @@
                 </div>
                 <div class="navbar navbar-expand-lg right-widget ms-auto me-3 me-lg-0 order-lg-3">
                     <ul class="d-flex align-items-center style-none navbar-nav">
-                           <li class="d-none d-md-inline-block ms-3" *ngIf="!isHomePage()">
+                        <!-- <li class="d-none d-md-inline-block ms-3" *ngIf="!isHomePage()">
                             <a routerLink="/form" class="btn-two"><span>Create an Offer</span> <i
                                     class="fa-thin fa-arrow-up-right"></i></a>
-                        </li>
+                        </li> -->
                         <li class="d-flex align-items-center login-btn-one ms-3" *ngIf="!authService.isAuthenticated()">
                             <i class="fa-regular fa-lock"></i>
                             <a href="javascript:void(0);" (click)="openLogin()" class="fw-500 tran3s">Login <span
@@ -38,7 +38,7 @@
                                 </li>
                             </ul>
                         </li>
-                     
+
                     </ul>
                 </div>
                 <nav class="navbar navbar-expand-lg p0 ms-lg-5 order-lg-2">
@@ -93,4 +93,3 @@
         </div>
     </div>
 </header>
-

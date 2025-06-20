@@ -29,12 +29,18 @@
                 <div class="project-block-one mt-50 lg-mt-30">
                     <div #cardRef class="card-style-nine position-relative fadeInUp">
                         <div>
-                    
+
                             <h6 class="agency-name">{{item.name}}</h6>
 
                             <p class="m-0">{{item.company}}</p>
                             <div class="mt-20">
-                                <p class="m-0">{{item.mail}}</p>
+                                <p class="m-0">
+                                    <a *ngIf="item.mail != '-'" [href]="'mailto:' + item.mail"
+                                        class="text-decoration-none" aria-label="Email">
+                                        {{item.mail}}
+                                    </a>
+                                    <label *ngIf="item.mail === '-'">{{item.mail}}</label>
+                                </p>
                                 <p class="m-0">{{item.phone}}</p>
                             </div>
 
