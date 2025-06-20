@@ -1,11 +1,9 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { DialogModule } from '@angular/cdk/dialog';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { AiComponent } from './ai/ai.component';
 import { FormsModule } from '@angular/forms';
 import { AiService } from './ai.service';
+import { ChatAiButtonComponent } from './ai/chat-button/chat-button.component';
 
 
 @NgModule({
@@ -14,7 +12,7 @@ import { AiService } from './ai.service';
     FormsModule
   ],
   providers: [AiService],
-  exports: [AiComponent],
-  declarations: [AiComponent],
+  exports: [AiComponent,ChatAiButtonComponent],
+  declarations: [AiComponent,ChatAiButtonComponent],
 })
 export class AiModule { }

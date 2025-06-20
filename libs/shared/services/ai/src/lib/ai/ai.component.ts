@@ -1,47 +1,99 @@
-// component.ts
-import { AfterViewChecked, Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AiService } from '../ai.service';
 
 @Component({
   selector: 'app-chat',
   templateUrl: './ai.component.html',
-  styles: ['.chat-messages .ai,.chat-messages .user{border-radius:10px;max-width:80%;padding:8px}.chat-container{  z-index: 9999;box-shadow: 0 4px 12px rgba(0,0,0,0.3);position:fixed;bottom:20px;right:20px;width:23%;max-height:500px;background:#fff;border-radius:10px;box-shadow:0 0 15px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden;font-family:sans-serif}.chat-header{background:#1976d2;color:#fff;padding:10px;font-weight:700;text-align:center}.chat-messages{flex:1;padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}.chat-messages .user{align-self:flex-end;background:#e0f7fa}.chat-messages .ai{align-self:flex-start;background:#f1f1f1}.chat-input{display:flex;border-top:1px solid #ccc}.chat-input input{flex:1;padding:8px;border:none}.chat-input button{background:#1976d2;color:#fff;border:none;padding:0 15px;cursor:pointer}'],
+  styles: [`.chat-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.bot-avatar {
+  width: 20px;
+  height: 20px;
+}
+
+.common-questions {
+  background-color: #f8f9fa;
+}
+
+.question-card {
+  cursor: pointer;
+  transition: background 0.2s ease;
+  
+  &:hover {
+    background-color: #f1f1f1;
+  }
+}
+
+.input-box {
+  background: #fff;
+}
+  .chat-dialog {
+  position: fixed;
+  bottom: 80px;
+  right: 30px;
+  width: 90%;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  z-index: 1050;
+}
+
+.chat-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+`]
 })
-export class AiComponent implements AfterViewChecked {
-  userMessage = '';
-  messages: { sender: 'user' | 'ai', text: string }[] = [];
-  notificationSound = new Audio('assets/sounds/relax-message-tone.mp3');
-  @ViewChild('scrollMe') private myScrollContainer!: ElementRef;
+export class AiComponent implements OnInit {
+  isDialogOpen = false;
+  showCommonQuestions = false;
+  userInput = '';
+chatMessages: { sender: 'user' | 'bot', text: string }[] = [];
 
-  constructor(private aiService: AiService) { }
+  commonQuestions = [
+    { title: 'Home value', description: 'How do I price the home so I know what to offer and be competitive?' },
+    { title: 'Inspection contingency', description: 'Should I include a home inspection contingency in my offer?' },
+    { title: 'Lender recommendations', description: 'Can you recommend me lenders I can use to get a mortgage?' },
+    { title: 'Home appraisal', description: 'What if the home I made an offer gets appraised much lower compared to what my offer is?' }
+  ];
+  constructor(private chatService: AiService) { }
 
-  ngAfterViewChecked() {
-    this.scrollToBottom();
+  ngOnInit() {
+    this.chatService.dialogOpen$.subscribe(status => {
+      this.isDialogOpen = status;
+    });
   }
 
-  scrollToBottom(): void {
-    try {
-      this.myScrollContainer.nativeElement.scrollTop = this.myScrollContainer.nativeElement.scrollHeight;
-    } catch (err) {
-      console.error('Scroll error:', err);
-    }
+  onQuestionSelect(question: string): void {
+  this.userInput = question;
+  this.sendMessage();
+  this.showCommonQuestions = false; 
+}
+
+  close() {
+    this.chatService.closeDialog();
   }
+
 
   sendMessage() {
-    const msg = this.userMessage.trim();
-    if (!msg) return;
+    const message = this.userInput.trim();
+  if (!message) return;
 
-    this.messages.push({ sender: 'user', text: msg });
-    this.userMessage = '';
+  // Kullanıcı mesajı olarak ekle
+  this.chatMessages.push({
+    sender: 'user',
+    text: message
+  });
 
-    this.aiService.sendMessage(msg).subscribe({
-      next: res => {
-        this.messages.push({ sender: 'ai', text: res.reply });
-        this.notificationSound.play();
-      },
-      error: err => {
-        this.messages.push({ sender: 'ai', text: '❗ Bir hata oluştu: ' + err.message });
-      }
-    });
+  this.chatMessages.push({
+    sender: 'bot',
+    text: "Processing your request..."
+  });
+  
+    this.userInput = '';
   }
 }
