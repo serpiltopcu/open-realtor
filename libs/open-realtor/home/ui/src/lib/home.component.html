@@ -263,12 +263,12 @@
                     <div class="accordion-style-three">
                         <div class="accordion" id="accordionThree">
                             <div class="accordion-item" *ngFor="let item of  accordionItems; let i = index" >
-                                <h2 class="accordion-header">
+                                <div class="accordion-header">
                                     <button class="accordion-button" [ngClass]="{ 'collapsed': openIndex !== i }"
                                         type="button" (click)="toggle(i)">
                                         {{ item.title }}
                                     </button>
-                                </h2>
+                                </div>
                                 <div class="accordion-collapse" 
                                     [ngClass]="{ 'collapse': true, 'show': openIndex === i }">
                                     <div class="accordion-body"  [innerHTML]="item.description">
@@ -282,7 +282,7 @@
                 </div>
             </div>
             <div class="col-xl-6 col-lg-5 d-lg-flex fadeInLeft" data-aos="fade-left">
-                <div class="media-block h-100 w-100 pe-xl-5">
+                <div class="d-none d-md-block media-block h-100 w-100 pe-xl-5">
                     <div class="bg-img position-relative"
                         style="background-image: url(assets/images/media/img_52.jpg);">
                     </div>
