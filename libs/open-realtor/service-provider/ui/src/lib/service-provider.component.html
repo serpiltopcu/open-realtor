@@ -12,32 +12,43 @@
     </div>
 </div>
 
-<div class="agency-section mt-130 xl-mt-100 mb-150 xl-mb-100">
+<div class="project-section-one mt-150 xl-mt-100 mb-60">
     <div class="container">
-        <div class="row gx-xxl-5">
-            <h5 class="text-center">MORTGAGE</h5>
-            <p class="mt-30 text-center">Choosing the right lender is crucial for long-term financing. They provide loans and
-                valuable guidance to help you make informed decisions. We survey all applicants, regardless of loan
-                status, for the lenders listed below.</p>
-            <div class="col-lg-4 col-sm-6 mt-15" *ngFor="let provider of providerList">
-                <div class="card-style-nine position-relative fadeInUp">
+        <div class="filter-nav-one">
+            <ul class="style-none d-flex justify-content-center flex-wrap isotop-menu-wrapper">
+                <li *ngFor="let category of categories" class="rounded-0"
+                    [ngClass]="{'is-checked': currentFilter === category.value}" (click)="applyFilter(category.value)">
+                    {{ category.label }}
+                </li>
+            </ul>
+        </div>
 
-                    <div >
-                        <h6 class="agency-name">{{provider.name}}</h6>
+        <div id="isotop-gallery-wrapper" class="row g-lg-5 pt-40 xl-pt-10">
+            <div class="grid-sizer"></div>
+            <div class="isotop-item col-lg-4 col-sm-6 mt-15" *ngFor="let item of filteredItems">
+                <div class="project-block-one mt-50 lg-mt-30">
+                    <div #cardRef class="card-style-nine position-relative fadeInUp">
 
-                        <label>{{provider.company}}</label>
-                        <label class="mt-20">{{provider.mail}}</label>
-                        <label>{{provider.phone}}</label>
-                        <div class="social-icons mt-10" *ngIf="provider.facebook || provider.x || provider.linkedin">
-                            <a *ngIf="provider.facebook" [href]="provider.facebook" target="_blank" aria-label="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a *ngIf="provider.x" [href]="provider.x" target="_blank" aria-label="Twitter">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                            <a *ngIf="provider.linkedin" [href]="provider.linkedin" target="_blank" aria-label="LinkedIn">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
+                        <div>
+                            <h6 class="agency-name">{{item.name}}</h6>
+
+                            <p class="m-0">{{item.company}}</p>
+                            <div class="mt-20">
+                                <p class="m-0">{{item.mail}}</p>
+                                <p class="m-0">{{item.phone}}</p>
+                            </div>
+
+                            <div class="social-icons mt-10" *ngIf="item.facebook || item.x || item.linkedin">
+                                <a *ngIf="item.facebook" [href]="item.facebook" target="_blank" aria-label="Facebook" class="p-1">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a *ngIf="item.x" [href]="item.x" target="_blank" aria-label="Twitter" class="p-1">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a *ngIf="item.linkedin" [href]="item.linkedin" target="_blank" aria-label="LinkedIn" class="p-1">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
