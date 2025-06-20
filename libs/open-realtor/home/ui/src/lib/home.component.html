@@ -24,13 +24,13 @@
                         <div class="row gx-0 align-items-center m-3">
                             <div class="col-sm-6">
                                 <label>Get personalized home matches powered by AI.</label>
-                                <div class="input-box-one mt-20">
+                                <div class="input-box-one mt-0 mt-sm-3">
                                     <a routerLink="/find-house" class="fw-500 w-100 tran3s btn-ten">Find Your House</a>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-6 mt-50 mt-sm-0">
                                 <label>Begin your offer with smart guidance and support.</label>
-                                <div class="input-box-one mt-20">
+                                <div class="input-box-one mt-0 mt-sm-3">
                                     <a routerLink="/form" class="fw-500 w-100 tran3s btn-six">Create an Offer</a>
                                 </div>
                             </div>
@@ -192,16 +192,17 @@
                 </div>
                 <div class="col-lg-9 ps-xl-5">
                     <div class="row gx-xl-5">
-                        <div class="col-md-4" *ngFor="let feature of features">
+                        <div class="col-md-4 text-md-start text-center" *ngFor="let feature of features">
                             <div class="card-style-four mt-40 fadeInUp" data-aos="fade-up">
                                 <div
-                                    class="icon style-two rounded-circle d-flex align-items-center justify-content-center position-relative">
+                                    class="icon style-two rounded-circle d-flex align-items-center justify-content-center position-relative mx-md-0 mx-auto">
                                     <img [src]="feature.icon" alt="" class="lazy-img">
                                 </div>
                                 <h5 class="mt-35 mb-15">{{ feature.title }}</h5>
                                 <p>{{ feature.description }}</p>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -262,16 +263,16 @@
                     </div>
                     <div class="accordion-style-three">
                         <div class="accordion" id="accordionThree">
-                            <div class="accordion-item" *ngFor="let item of  accordionItems; let i = index" >
+                            <div class="accordion-item" *ngFor="let item of  accordionItems; let i = index">
                                 <div class="accordion-header">
                                     <button class="accordion-button" [ngClass]="{ 'collapsed': openIndex !== i }"
                                         type="button" (click)="toggle(i)">
                                         {{ item.title }}
                                     </button>
                                 </div>
-                                <div class="accordion-collapse" 
+                                <div class="accordion-collapse"
                                     [ngClass]="{ 'collapse': true, 'show': openIndex === i }">
-                                    <div class="accordion-body"  [innerHTML]="item.description">
+                                    <div class="accordion-body" [innerHTML]="item.description">
                                     </div>
                                 </div>
                             </div>
