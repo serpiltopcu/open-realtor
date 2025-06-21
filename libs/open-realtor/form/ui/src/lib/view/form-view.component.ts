@@ -93,8 +93,8 @@ export class FormViewComponent implements OnInit {
     page1.drawText(this.data.PurchasePrice, { x: 99, y: 490, size: 12, font });
     page1.drawText(formatCurrency(this.calculateToBePaidAmount(), 'en-US', '$', 'USD', '1.0-0'), { x: 99, y: 530, size: 12, font });
 
-    page1.drawText(this.data.OfferValidityDate, { x: 185, y: 478, size: 10, font });
-    page1.drawText(this.data.OfferValidityTime, { x: 300, y: 478, size: 11, font });
+    page1.drawText(this.data.OfferValidityTime, { x: 185, y: 478, size: 10, font });
+    page1.drawText(this.data.OfferValidityDate, { x: 300, y: 478, size: 11, font });
     page1.drawText(this.data.PSSignDate, { x: 270, y: 438, size: 11, font });
     page1.drawText(this.data.ClosingDate, { x: 220, y: 400, size: 11, font });
     page1.drawText("Listing Brokerage", { x: 150, y: 345, size: 11, font });
@@ -109,13 +109,6 @@ export class FormViewComponent implements OnInit {
       page1.drawText('Signed at:', { x: 180, y: 218, size: 8, font, color: rgb(0, 0, 1) });
       page1.drawText(this.getDateString(this.data.Buyer.SignedAt), { x: 180, y: 208, size: 8, font, color: rgb(0, 0, 1) });
       await addImage(this.data.Buyer.SignatureImage, 80, 188, page1);
-    }
-
-    if (this.data.CoBuyer.SignatureImage.length > 0) {
-      page1.drawText('Signed at:', { x: 500, y: 218, size: 8, font, color: rgb(0, 0, 1) });
-      page1.drawText(this.getDateString(this.data.CoBuyer.SignedAt), { x: 500, y: 208, size: 8, font, color: rgb(0, 0, 1) });
-      await addImage(this.data.CoBuyer.SignatureImage, 420, 208, page1);
-
     }
 
     page1.drawText(this.data.Buyer.FullName, { x: 120, y: 193, size: 12, font });
@@ -142,11 +135,6 @@ export class FormViewComponent implements OnInit {
       page2.drawText('Signed at:', { x: 190, y: 185, size: 8, font, color: rgb(0, 0, 1) });
       page2.drawText(this.getDateString(this.data.Buyer.SignedAt), { x: 190, y: 175, size: 8, font, color: rgb(0, 0, 1) });
       await addImage(this.data.Buyer.SignatureImage, 140, 155, page2);
-    }
-    if (this.data.CoBuyer.SignatureImage.length > 0) {
-      page2.drawText('Signed at:', { x: 500, y: 185, size: 8, font, color: rgb(0, 0, 1) });
-      page2.drawText(this.getDateString(this.data.CoBuyer.SignedAt), { x: 500, y: 175, size: 8, font, color: rgb(0, 0, 1) });
-      await addImage(this.data.CoBuyer.SignatureImage, 140, 175, page2);
     }
 
     page2.drawText(this.data.Buyer.FullName, { x: 70, y: 175, size: 12, font });

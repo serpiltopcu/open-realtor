@@ -3976,6 +3976,12 @@ iframe {
   padding-right: 12px;
 }
 
+@media (max-width: 767px) {
+  .fancy-banner-seven .bg-wrapper {
+    background-attachment: scroll !important;
+  }
+}
+
 .fancy-banner-seven .bg-wrapper:before {
   content: "";
   position: absolute;

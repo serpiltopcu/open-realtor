@@ -19,6 +19,7 @@ import moment from 'moment';
 import { OfferRequestModel } from '@open-realtor/form/data-access';
 import { FormViewComponent } from './view/form-view.component';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
+import { AlertService } from '@open-realtor/shared/services/alert/src';
 
 declare const google: any;
 
@@ -38,7 +39,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   model: OfferRequestModel = {} as OfferRequestModel;
   offerForm!: FormGroup;
-  currentStep =1;
+  currentStep = 1;
   totalSteps = 9;
 
   selectedPreApprovalFileNames: string[] = [];
@@ -51,7 +52,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   addressControls = ['step1.PropertyAddress', 'step8.Buyer.Address', 'step8.CoBuyer.Address'];
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
 
-  constructor(private fb: FormBuilder, public dialog: Dialog) {
+  constructor(private fb: FormBuilder, public dialog: Dialog, public alertService: AlertService) {
     this.getTooltipField();
   }
 
@@ -71,11 +72,6 @@ export class FormComponent implements OnInit, AfterViewInit {
   onBuyerSignatureChanged(signatureBase64: string | null) {
     this.offerForm.get('step8.SignatureImage')?.setValue(signatureBase64);
     this.offerForm.get('step8.SignedAt')?.setValue(new Date());
-  }
-
-  onCoBuyerSignatureChanged(signatureBase64: string | null) {
-    this.offerForm.get('step8.CoBuyer.SignatureImage')?.setValue(signatureBase64);
-    this.offerForm.get('step8.CoBuyer.SignedAt')?.setValue(new Date());
   }
 
   autoCompleteAddress(): void {
@@ -208,6 +204,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     });
 
   }
+
   convertToModel(): OfferRequestModel {
     const formValue = this.offerForm.value;
     return {
@@ -290,14 +287,13 @@ export class FormComponent implements OnInit, AfterViewInit {
         PhoneNumber: formValue.step8.CoBuyer.PhoneNumber,
         IsSameAddressWithBuyer: formValue.step8.CoBuyer.IsSameAddressWithBuyer,
         Address: formValue.step8.CoBuyer.Address,
-        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`,
-        SignatureImage: formValue.step8.CoBuyer.SignatureImage || '',
-        SignedAt: formValue.step8.CoBuyer.SignedAt
+        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`
       },
       ReferralSource: formValue.step9.ReferralSource,
       ReferralSourceOther: formValue.step9.ReferralSourceOther
     };
   }
+
   // -------------------- Helpers --------------------
   onDateInput(event: Event, formPath: string): void {
     const input = event.target as HTMLInputElement;
@@ -315,7 +311,6 @@ export class FormComponent implements OnInit, AfterViewInit {
 
     this.offerForm.get(formPath)?.setValue(input.value, { emitEvent: false });
   }
-
 
   getDefaultDate(): Date {
     const now = new Date();
@@ -387,12 +382,28 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   onFilesSelected(event: Event, type: string): void {
     const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const fileNames = Array.from(input.files).map(file => file.name);
-      type === 'PreApprovalDocuments'
-        ? this.selectedPreApprovalFileNames = fileNames
-        : this.selectedFileNames = fileNames;
-    }
+    if (!input.files) return;
+
+    const allowedExtensions = ['pdf', 'jpg', 'jpeg'];
+    const validFiles: File[] = [];
+
+    Array.from(input.files).forEach(file => {
+      const extension = file.name.split('.').pop()?.toLowerCase() ?? '';
+      if (allowedExtensions.includes(extension)) {
+        validFiles.push(file);
+      } else {
+        this.alertService.open({
+          message: `You can only upload files in PDF or JPEG format: ${file.name}`,
+          type: 'warning',
+        });
+      }
+    });
+
+    const fileNames = Array.from(validFiles).map(file => file.name);
+    type === 'PreApprovalDocuments'
+      ? this.selectedPreApprovalFileNames = fileNames
+      : this.selectedFileNames = fileNames;
+
   }
 
   removeFile(index: number, type: 'PreApprovalDocuments' | 'CheckDocuments'): void {

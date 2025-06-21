@@ -45,7 +45,9 @@ export interface CoBuyerModel extends BuyerInfoModel {
 }
 
 export interface BuyerModel extends BuyerInfoModel {
-  WillBuyWithSomeoneElse: boolean;
+  WillBuyWithSomeoneElse: boolean;  
+  SignatureImage: string;
+  SignedAt: Date | null;
 }
 
 export interface BuyerInfoModel {
@@ -55,8 +57,6 @@ export interface BuyerInfoModel {
   PhoneNumber: string;
   Address: string;
   FullName: string;
-  SignatureImage: string;
-  SignedAt: Date | null;
 }
 
 export interface ContingencyInfoModel {
