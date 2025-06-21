@@ -5,14 +5,21 @@ import { LoginComponent } from '@open-realtor/login/ui';
 import { Router } from '@angular/router';
 @Component({
   selector: 'app-header',
-  templateUrl: './header.component.html'
+  templateUrl: './header.component.html',
+  styles: [
+    `.user-dropdown-menu{
+  width: 200px;
+    inset: 0px 0px auto auto;
+    margin: 0px;
+    transform: translate3d(0px, 67.3333px, 0px);top: 100%;
+}`]
 })
 export class HeaderComponent {
   isNavbarCollapsed = false;
   headerClass = 'theme-main-menu menu-overlay menu-style-three sticky-menu';
   isChatOpen = false;
-
-isResourcesOpen = false;
+  isProfileOpen = false;
+  isResourcesOpen = false;
   constructor(
     private dialog: Dialog,
     public authService: AuthService,
@@ -34,6 +41,10 @@ isResourcesOpen = false;
   }
 
 
+  closeDropdown(): void {
+    this.isProfileOpen = false;
+  }
+
   logout() {
     this.authService.logout();
   }
@@ -42,14 +53,16 @@ isResourcesOpen = false;
     this.isNavbarCollapsed = !this.isNavbarCollapsed;
   }
 
-toggleDropdown() {
-  this.isResourcesOpen = !this.isResourcesOpen;
-}
-
-handleDropdown(isOpen: boolean) {
-  // Sadece masaüstünde hover aktif olsun
-  if (window.innerWidth > 768) {
-    this.isResourcesOpen = isOpen;
+  toggleDropdown(type: string) {
+    if (type === 'P') this.isProfileOpen = !this.isProfileOpen;
+    if (type === 'R') this.isResourcesOpen = !this.isResourcesOpen;
   }
-}
+
+  handleDropdown(isOpen: boolean, type: string) {
+    // Sadece masaüstünde hover aktif olsun
+    if (window.innerWidth > 768) {
+      if (type === 'R') this.isResourcesOpen = isOpen;
+      if (type === 'P') this.isProfileOpen = isOpen;
+    }
+  }
 }

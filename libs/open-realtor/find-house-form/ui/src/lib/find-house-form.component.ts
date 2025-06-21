@@ -219,11 +219,11 @@ export class FindHouseFormComponent implements OnInit {
       this.saveForm();
     } else {
 
-      if(this.currentStep === 6 && this.form.get('step6.NewMustOptions')?.value.trim().length>0) {
+      if (this.currentStep === 6 && this.form.get('step6.NewMustOptions')?.value.trim().length > 0) {
         this.addHaveOption('step6.MustToHaves');
       }
 
-       if(this.currentStep === 7 && this.form.get('step7.NewNiceOptions')?.value.trim().length>0) {
+      if (this.currentStep === 7 && this.form.get('step7.NewNiceOptions')?.value.trim().length > 0) {
         this.addHaveOption('step7.NiceToHaves');
       }
 

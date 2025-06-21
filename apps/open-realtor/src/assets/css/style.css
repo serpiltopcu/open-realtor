@@ -2907,7 +2907,8 @@ iframe {
 }
 
 .theme-main-menu .navbar {
-  position: static;
+    position: relative;
+    display: block;
 }
 
 .navbar [class*=mega-dropdown] .dropdown-menu {
