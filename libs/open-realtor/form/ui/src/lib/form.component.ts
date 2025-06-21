@@ -36,12 +36,13 @@ export class FormComponent implements OnInit, AfterViewInit {
   public dateControl = new FormControl(null);
   public minDate = new Date();
   public maxDate = new Date(2030, 11, 31);
-
+  HasAnError: boolean = false;
+  errorMessage: string = '';
   model: OfferRequestModel = {} as OfferRequestModel;
   offerForm!: FormGroup;
-  currentStep = 1;
+  currentStep = 9;
   totalSteps = 9;
-
+isReviewPdf: boolean = false;
   selectedPreApprovalFileNames: string[] = [];
   selectedFileNames: string[] = [];
 
@@ -97,6 +98,10 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   private initForm(): void {
     this.offerForm = this.fb.group({
+      step0: this.fb.group({
+        IHaveEnoughFund: [false],
+        IHavePreApproval: [false],
+      }),
       step1: this.fb.group({
         PropertyAddress: [''],
         PropertyUsingType: [''],
@@ -357,16 +362,21 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   nextStep(): void {
     if (this.offerForm.valid) {
-      if (this.currentStep === this.totalSteps || this.currentStep === 10) {
+      if (this.currentStep === this.totalSteps || this.currentStep === 100) {
         this.model = this.convertToModel();
         this.openPdfForm();
       } else {
+        if (this.currentStep === 0 && (!this.offerForm.get('step0.IHaveEnoughFund')?.value || !this.offerForm.get('step0.IHavePreApproval')?.value)) {
+          this.HasAnError = true;
+          this.errorMessage = 'Please select both "I have enough fund" and "I have pre-approval" to proceed.';
+          return;
+        }
+
         this.currentStep++;
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
+
       }
-    } else {
-      console.log('Please fill all required fields.');
     }
   }
 
@@ -444,6 +454,20 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   getTooltipField(): void {
     this.tooltipFields = [
+      {
+        name: 'IHaveEnoughFund',
+        tooltip: {
+          text: 'I  have enough fund in my bank to    make initial deposit ($1k-$5k or more ) ',
+          more: ``,
+        }
+      },
+      {
+        name: 'IHavePreApproval',
+        tooltip: {
+          text: 'I have  pre-approval.',
+          more: ``,
+        }
+      },
       {
         name: 'PropertyAddress',
         tooltip: {
@@ -978,6 +1002,7 @@ Typically within 24 to 48 hours`,
   // -------------------- Dialog --------------------
 
   openPdfForm(): void {
+    this.isReviewPdf = true;
     var dialogRef = this.dialog.open(FormViewComponent, {
       width: '80%',
       height: '90%',
