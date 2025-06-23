@@ -46,7 +46,6 @@ export class TokenInterceptor implements HttpInterceptor {
     request: HttpRequest<unknown>,
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
-    debugger
     const accessToken = this.cookie.get('access_token');
     if (accessToken && !request.context.get(DISABLE_AUTHORIZATION)) {
       request = request.clone({

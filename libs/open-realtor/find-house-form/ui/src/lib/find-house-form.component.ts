@@ -13,7 +13,7 @@ import { FindFormHouseRequest, FindFormHouseService } from '@open-realtor/find-h
     caret-color: #0082E6 #3f51b5;}::ng-deep mat-chip-option * {pointer-events: auto !important;}`]
 })
 export class FindHouseFormComponent implements OnInit {
-  currentStep = 6;
+  currentStep = 1;
   totalSteps = 8;
   minValue = 0;
   maxValue = 500000;
@@ -341,16 +341,16 @@ export class FindHouseFormComponent implements OnInit {
     if (this.form.valid) {
       {
         let model: FindFormHouseRequest = {
-          PriceMin: this.getFormValue("step1.minPrice").slice(1),
-          PriceMax: this.getFormValue("step1.maxPrice").slice(1),
-          HomeTypes: this.getFormValue("step2.HomeTypes"),
-          WantToLiveIn: this.getFormValue("step4.WantToLiveIn"),
-          BuyingTimelineKey: this.getFormValue("step3.BuyingTimeframe"),
-          BedroomCount: this.getFormValue("step5.Bedrooms"),
-          BathroomCount: this.getFormValue("step5.Bathrooms"),
-          MustToHaves: this.getFormValue("step6.MustToHaves"),
+          MinPrice: this.getFormValue("step1.minPrice").slice(1).replace(",",''),
+          MaxPrice: this.getFormValue("step1.maxPrice").slice(1).replace(",",''),
+          HomeTypeKeys: this.getFormValue("step2.HomeTypes"),
+          BuyingTimeframeKey: this.getFormValue("step3.BuyingTimeframe"),
+          WantToLiveInKeys: this.getFormValue("step4.WantToLiveIn").map(x => x.value),
+          BedroomCountKey: this.getFormValue("step5.Bedrooms"),
+          BathroomCountKey: this.getFormValue("step5.Bathrooms"),
+          MustToHaveKeys: this.getFormValue("step6.MustToHaves"),
           NewMustOptions: this.getFormValue("step6.NewMustOptions"),
-          NiceToHaves: this.getFormValue("step7.NiceToHaves"),
+          NiceToHaveKeys: this.getFormValue("step7.NiceToHaves"),
           NewNiceOptions: this.getFormValue("step7.NewNiceOptions"),
           Name: this.getFormValue("step8.Name"),
           Email: this.getFormValue("step8.Email"),

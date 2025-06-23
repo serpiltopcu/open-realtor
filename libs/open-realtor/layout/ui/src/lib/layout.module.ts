@@ -6,7 +6,6 @@ import { HeaderModule } from '@open-realtor/shared/ui/header';
 import { FooterModule } from '@open-realtor/shared/ui/footer';
 import { RouterModule, Routes } from '@angular/router';
 import { SidenavModule } from '@open-realtor/shared/ui/sidenav';
-import { InterceptorModule } from '@open-realtor/shared/interceptor';
 import { AiModule } from '@open-realtor/services/ai';
 
 
@@ -98,7 +97,6 @@ const routes: Routes = [
   imports: [
     CommonModule,
     FormsModule,
-    InterceptorModule,
     HeaderModule,
     FooterModule,
     SidenavModule,

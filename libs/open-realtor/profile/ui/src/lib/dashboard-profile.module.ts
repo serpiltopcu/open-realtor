@@ -8,7 +8,6 @@ import { RouterModule, Routes } from '@angular/router';
 import {ProfileService} from '@open-realtor/profile/data-access'
 import { DashboardChangePasswordComponent } from './change-password/change-password.component';
 
-import { InterceptorModule } from '@open-realtor/shared/interceptor';
 const routes: Routes = [
   {
     path: '',
@@ -22,8 +21,7 @@ const routes: Routes = [
     DashboardNavbarModule,
     FormsModule,
     ReactiveFormsModule,    
-    RouterModule.forChild(routes),
-        InterceptorModule
+    RouterModule.forChild(routes)
   ],
   providers: [ProfileService],
   declarations: [DashboardProfileComponent, DashboardChangePasswordComponent],

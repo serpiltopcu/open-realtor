@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FindHouseFormComponent } from './find-house-form.component';
 import { RouterModule, Routes } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
-import { InterceptorModule } from '@open-realtor/shared/interceptor';
 import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-format';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
