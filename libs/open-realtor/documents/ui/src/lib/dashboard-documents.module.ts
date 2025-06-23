@@ -19,7 +19,6 @@ const routes: Routes = [
     DashboardNavbarModule,
     FormsModule,
     ReactiveFormsModule,
-    InterceptorModule,
     RouterModule.forChild(routes),
   ],
   declarations: [DashboardDocumentsComponent],

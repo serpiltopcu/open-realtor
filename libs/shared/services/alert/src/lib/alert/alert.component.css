@@ -1,183 +1,63 @@
-.cdk-overlay-container,
-.cdk-global-overlay-wrapper {
-  pointer-events: none;
-
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-}
-
-.cdk-overlay-container {
-  position: fixed;
-  z-index: 1000 !important;
-}
-
-.cdk-global-overlay-wrapper {
+.error-dialog{
   display: flex;
-  position: absolute;
-  z-index: 1000 !important;
+  width: 350px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.cdk-overlay-pane {
-  position: absolute;
-  pointer-events: auto;
-  box-sizing: border-box;
-  z-index: 1000 !important;
-  overflow: auto;
+.icon-section {
+  padding: 20px;
   display: flex;
-  max-width: 100%;
-  max-height: 100%;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0 0, 100% 0, 75% 100%, 0% 100%);
 }
 
-.cdk-overlay-backdrop {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-
-  z-index: 1000 !important;
-  pointer-events: auto;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity 400ms !important;
-  opacity: 0;
-
-  &.cdk-overlay-backdrop-showing {
-    opacity: 1;
-
-    .cdk-high-contrast-active & {
-      opacity: 0.6;
-    }
-  }
-}
-
-.cdk-overlay-dark-backdrop {
-  background: rgba(0, 0, 0, 0.32) !important;
-}
-
-.cdk-overlay-transparent-backdrop {
-  transition: visibility 1ms linear, opacity 1ms linear;
-  visibility: hidden;
-  opacity: 1;
-
-
-  &.cdk-overlay-backdrop-showing {
-    opacity: 0;
-    visibility: visible;
-  }
-}
-
-.cdk-overlay-backdrop-noop-animation {
-  transition: none;
-}
-
-.cdk-overlay-connected-position-bounding-box {
-  position: absolute;
-  z-index: 1000 !important;
+.icon-section-success {
+  padding: 20px;
   display: flex;
-  flex-direction: column;
-
-  min-width: 1px;
-  min-height: 1px;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0 0, 100% 0, 75% 100%, 0% 100%);
 }
 
-.cdk-global-scrollblock {
-  position: fixed;
-  width: 100%;
-  overflow-y: scroll;
+.error-icon {
+  color: #e11d48;
+  font-size: 32px;
+  font-weight: bold;
 }
 
-mat-dialog-container.mat-dialog-container {
-  background-color: transparent;
-  padding: 0;
-  --tw-shadow: 0 0 #0000;
-  --tw-shadow-colored: 0 0 #0000;
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
-  outline: 2px solid transparent;
-  outline-offset: 2px;
+.success-icon {
+  color: #06885f;
+  font-size: 32px;
+  font-weight: bold;
 }
 
-cdk-dialog-container.cdk-dialog-container{
-  background-color: white;
-  padding: 0;
-  --tw-shadow: 0 0 #0000;
-  --tw-shadow-colored: 0 0 #0000;
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
-  outline: 2px solid transparent;
-  outline-offset: 2px;
+.content-section {
+  padding: 20px;
+  flex: 1;
+  text-align: left;
 }
 
-cdk-dialog-container {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
-  max-height: inherit;
+.content-section h2 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 600;
 }
 
-.bg-red-100 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(254 226 226 / var(--tw-bg-opacity));
+.content-section p {
+  color: #6b7280;
+  margin-bottom: 16px;
 }
 
-.bg-red-300 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(252 165 165 / var(--tw-bg-opacity))
-}
-
-.bg-amber-300 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(252 211 77 / var(--tw-bg-opacity))
-}
-
-.bg-blue-300 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(147 197 253 / var(--tw-bg-opacity))
-}
-
-.bg-green-300 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(134 239 172 / var(--tw-bg-opacity))
-}
-
-.text-red-700 {
-  --tw-text-opacity: 1;
-  color: rgb(185 28 28 / var(--tw-text-opacity))
-}
-
-.text-amber-600 {
-  --tw-text-opacity: 1;
-  color: rgb(217 119 6 / var(--tw-text-opacity))
-}
-
-.text-green-600 {
-  --tw-text-opacity: 1;
-  color: rgb(22 163 74 / var(--tw-text-opacity))
-}
-
-.text-blue-700 {
-  --tw-text-opacity: 1;
-  color: rgb(29 78 216 / var(--tw-text-opacity))
-}
-
-.required-star {
-  color: red;
-}
-
-
-
-.ml-3 {
-  margin-left: 0.3rem !important;
-}
-
-[color='primary'] {
-  --tw-bg-opacity: 1;
-  background-color: rgb(37 99 235 / var(--tw-bg-opacity));
-  --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity));
-}
-
-.ate-icon-dismiss:before {
-  content: "\F62A";
+.ok-button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
 }

@@ -25,7 +25,8 @@ export interface MatSnackBarData extends MessageData {
   btnText?: string;
   horizontalPosition?: MatSnackBarHorizontalPosition;
   verticalPosition?: MatSnackBarVerticalPosition;
-  info?: string;
+  info?: string; 
+  isOpenDialog?: boolean;
 }
 
 export interface AlertDataModel extends MessageData {

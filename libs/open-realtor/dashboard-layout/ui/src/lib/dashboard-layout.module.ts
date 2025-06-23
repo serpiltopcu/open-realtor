@@ -9,6 +9,7 @@ import { DashboardHeaderModule } from '@open-realtor/shared/ui/dashboard-header'
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
 import { DashboardLayoutComponent } from './dashboard-layout.component';
 import { ConfirmComponent } from '@open-realtor/shared/services/confirm/src/lib/confirm/confirm.component';
+import { InterceptorModule } from '@open-realtor/shared/interceptor/src';
 
 const routes: Routes = [
   {
@@ -58,7 +59,8 @@ const routes: Routes = [
     FormsModule,
     DashboardHeaderModule,
     DashboardNavbarModule,
-    RouterModule.forChild(routes)
+    RouterModule.forChild(routes),
+    InterceptorModule
   ],
   exports: [RouterModule],
   declarations: [DashboardLayoutComponent,ConfirmComponent],

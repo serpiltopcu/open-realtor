@@ -25,7 +25,6 @@ const routes: Routes = [
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    InterceptorModule,
     RouterModule.forChild(routes),
     CurrencyFormatModule,
     MatInputModule,
