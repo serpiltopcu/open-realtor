@@ -31,15 +31,10 @@ export class HeaderComponent {
   }
 
   openLogin() {
-    let dialog = this.dialog.open(LoginComponent, {
+    this.dialog.open(LoginComponent, {
       width: '650px'
     });
-
-    dialog.closed.subscribe((result) => {
-      console.log(this.authService.getUser())
-    });
   }
-
 
   closeDropdown(): void {
     this.isProfileOpen = false;

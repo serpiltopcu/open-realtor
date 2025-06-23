@@ -13,6 +13,7 @@ import { NgxSliderModule } from '@angular-slider/ngx-slider';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { TagInputModule } from 'ngx-chips';
+import { FindFormHouseService } from '@open-realtor/open-realtor/find-house-form/data-access/src';
 const routes: Routes = [
   {
     path: '',
@@ -35,7 +36,8 @@ const routes: Routes = [
     MatChipsModule,
     MatAutocompleteModule,
     TagInputModule
-  ],
+  ], 
+   providers: [FindFormHouseService],
   declarations: [FindHouseFormComponent
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

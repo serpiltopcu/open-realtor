@@ -48,6 +48,12 @@
         "libs/open-realtor/form/data-access/src/index.ts"
       ],
       "@open-realtor/form/ui": ["libs/open-realtor/form/ui/src/index.ts"],
+      "@open-realtor/home-preferences/data-access": [
+        "libs/open-realtor/home-preferences/data-access/src/index.ts"
+      ],
+      "@open-realtor/home-preferences/ui": [
+        "libs/open-realtor/home-preferences/ui/src/index.ts"
+      ],
       "@open-realtor/home/ui": ["libs/open-realtor/home/ui/src/index.ts"],
       "@open-realtor/layout/ui": ["libs/open-realtor/layout/ui/src/index.ts"],
       "@open-realtor/login/data-access": [
@@ -113,12 +119,7 @@
         "libs/shared/utils/check/src/index.ts"
       ],
       "@open-realtor/shell": ["libs/open-realtor/shell/src/index.ts"],
-      "@open-realtor/home-preferences/data-access": [
-        "libs/open-realtor/home-preferences/data-access/src/index.ts"
-      ],
-      "@open-realtor/home-preferences/ui": [
-        "libs/open-realtor/home-preferences/ui/src/index.ts"
-      ]
+      "@open-realtor/shared/environments": ["libs/shared/environments/src/index.ts"]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,

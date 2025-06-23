@@ -4,6 +4,8 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { ThankYouFindHomeComponent } from './thank-you-find-home/thank-you-find-home.component';
 import { Dialog } from '@angular/cdk/dialog';
+import { FindFormHouseRequest, FindFormHouseService } from '@open-realtor/find-house-form/data-access';
+
 @Component({
   selector: 'app-find-house-form',
   templateUrl: './find-house-form.component.html',
@@ -118,6 +120,7 @@ export class FindHouseFormComponent implements OnInit {
 
   constructor(private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
+    private findFormHouseService: FindFormHouseService,
     public alertService: AlertService,
     public dialog: Dialog
   ) {
@@ -189,6 +192,7 @@ export class FindHouseFormComponent implements OnInit {
         Email: ['', [Validators.required, Validators.email]],
         ReferralSource: ['', Validators.required],
         ReferralSourceOther: [''],
+        ProvidedRegister: [Boolean]
       }),
     });
   }
@@ -218,12 +222,11 @@ export class FindHouseFormComponent implements OnInit {
 
       this.saveForm();
     } else {
-
-      if (this.currentStep === 6 && this.form.get('step6.NewMustOptions')?.value.trim().length > 0) {
+      if (this.currentStep === 6 && this.form.get('step6.NewMustOptions')?.value != null && this.form.get('step6.NewMustOptions')?.value.trim().length > 0) {
         this.addHaveOption('step6.MustToHaves');
       }
 
-      if (this.currentStep === 7 && this.form.get('step7.NewNiceOptions')?.value.trim().length > 0) {
+      if (this.currentStep === 7 && this.form.get('step7.NewNiceOptions')?.value != null && this.form.get('step7.NewNiceOptions')?.value.trim().length > 0) {
         this.addHaveOption('step7.NiceToHaves');
       }
 
@@ -231,15 +234,6 @@ export class FindHouseFormComponent implements OnInit {
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
     }
-  }
-
-  saveForm() {
-    const formData = this.form.value;
-    console.log('Form Data:', formData);
-    this.dialog.open(ThankYouFindHomeComponent, {
-      width: '80%',
-      disableClose: false
-    });
   }
 
   prevStep() {
@@ -301,9 +295,6 @@ export class FindHouseFormComponent implements OnInit {
     }, { emitEvent: false });
   }
 
-
-
-  // 1. Sadece rakam ve kontrol tuşlarına izin ver
   onMaxPriceKeyDown(event: KeyboardEvent): void {
     const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
     const isControlKey = allowedKeys.includes(event.key);
@@ -323,15 +314,12 @@ export class FindHouseFormComponent implements OnInit {
     }
   }
 
-  // 2. Sadece sayı + max kontrolü + + sonrası yazım engeli
   onMaxPriceInput(event: Event): void {
     const input = event.target as HTMLInputElement;
     let raw = input.value;
 
-    // Sadece rakamları al
     let numeric = Number(raw.replace(/[^0-9]/g, ''));
 
-    // Max sınır kontrolü
     if (numeric >= this.sliderMaxValue) {
       input.value = '$' + this.sliderMaxValue.toLocaleString() + '+';
       this.form.get('step1.maxPrice')?.setValue(input.value, { emitEvent: false });
@@ -345,4 +333,49 @@ export class FindHouseFormComponent implements OnInit {
     }
   }
 
+  getFormValue(key: string) {
+    return this.form.get(key)?.value;
+  }
+
+  saveForm() {
+    if (this.form.valid) {
+      {
+        let model: FindFormHouseRequest = {
+          PriceMin: this.getFormValue("step1.minPrice").slice(1),
+          PriceMax: this.getFormValue("step1.maxPrice").slice(1),
+          HomeTypes: this.getFormValue("step2.HomeTypes"),
+          WantToLiveIn: this.getFormValue("step4.WantToLiveIn"),
+          BuyingTimelineKey: this.getFormValue("step3.BuyingTimeframe"),
+          BedroomCount: this.getFormValue("step5.Bedrooms"),
+          BathroomCount: this.getFormValue("step5.Bathrooms"),
+          MustToHaves: this.getFormValue("step6.MustToHaves"),
+          NewMustOptions: this.getFormValue("step6.NewMustOptions"),
+          NiceToHaves: this.getFormValue("step7.NiceToHaves"),
+          NewNiceOptions: this.getFormValue("step7.NewNiceOptions"),
+          Name: this.getFormValue("step8.Name"),
+          Email: this.getFormValue("step8.Email"),
+          PhoneNumber: this.getFormValue("step8.PhoneNumber"),
+          ReferralSourceKey: this.getFormValue("step8.ReferralSource"),
+          ReferralSourceOther: this.getFormValue("step8.ReferralSourceOther"),
+          ProvidedRegister: this.getFormValue("step8.ProvidedRegister"),
+        };
+        this.findFormHouseService.addFindHouseForm(model).subscribe((res) => {
+
+          if (res.Success) {
+            this.dialog.open(ThankYouFindHomeComponent, {
+              width: '80%',
+              disableClose: true
+            });
+            this.form.reset();
+          } else {
+            this.alertService.open({
+              message: res.ResultText,
+              type: 'warning',
+            });
+          }
+
+        })
+      }
+    }
+  }
 }

@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { NgSelectModule } from '@ng-select/ng-select';
-import { FormBuilder, FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { Dialog } from '@angular/cdk/dialog';
+import { FormBuilder } from '@angular/forms';
 import { AlertService } from '@open-realtor/shared/services/alert';
+import { AuthService, UserModel } from '@open-realtor/login/data-access';
+import { ProfileService, UpdateProfileRequest } from '@open-realtor/open-realtor/profile/data-access/src';
 
 @Component({
   selector: 'app-profile',
@@ -15,39 +14,73 @@ export class DashboardProfileComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    public alertService: AlertService
-  ) {}
+    public alertService: AlertService,
+    private profileService: ProfileService,
+    private authService: AuthService,
+  ) { }
 
   ngOnInit(): void {
     this.form = this.fb.group({
-      firstName: '',
-      lastName: '',
-      email: '',
-      phoneNumber: ''
+      Name: '',
+      Email: '',
+      PhoneNumber: null
     });
     this.getProfile();
   }
 
   update() {
-    console.log(this.form.value);
-    
-    this.alertService.open({
-        message:'Profile loaded successfully',
-        type: 'success',
-      });
+    var model = {
+      Name: this.form.get('Name')?.value,
+      Email: this.form.get('Email')?.value,
+      PhoneNumber: this.form.get('PhoneNumber')?.value,
+    } as UpdateProfileRequest;
+
+    this.profileService.updateProfile(model).subscribe((res) => {
+      if (res.Success) {
+        let cookieModel = {
+          User: {
+            Name: model.Name,
+            Id: Number(this.authService.getUserId())
+          },
+          Token: this.authService.getAccessToken()
+        } as UserModel;
+
+        this.authService.setCookies(cookieModel);
+        this.alertService.open({
+          message: 'Profile loaded successfully',
+          type: 'success',
+        });
+      } else {
+        this.alertService.open({
+          message: res.ResultText,
+          type: 'warning',
+        });
+      }
+    }
+    );
+
   }
 
   getProfile() {
-    // Simulate an API call to get the profile data
-    const profileData = {
-      firstName: 'John',
-      lastName: 'Doe',
-      email: 'test@mail.com',
-      phoneNumber: '2342343243242'
+    this.profileService.getUserProfile().subscribe((res) => {
+      this.form.patchValue(res.Result);
     }
-    this.form.patchValue(profileData);
-
-     
+    );
   }
 
+  formatPhone(event: any): void {
+    let input = event.target.value;
+
+    input = input.replace(/[^0-9+]/g, '');
+
+    const plusIndex = input.indexOf('+');
+    if (plusIndex > 0) {
+      input = input.replace(/\+/g, '');
+      input = '+' + input;
+    } else if (plusIndex === -1) {
+      input = '+' + input;
+    }
+
+    this.form.get('PhoneNumber')?.setValue(input, { emitEvent: false });
+  }
 }

@@ -3,29 +3,27 @@ import { CommonModule } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { FormBuilder } from '@angular/forms';
-import { GetOfferListResponseModel } from '@open-realtor/offers/data-access';
+import { DeleteOfferRequest, GetOfferListRequest, GetOfferListResponseModel, OffersService } from '@open-realtor/offers/data-access';
+import { AlertService } from '@open-realtor/shared/services/alert';
 
 @Component({
   selector: 'app-offers',
   templateUrl: './offers.component.html',
 })
 export class DashboardOffersComponent implements OnInit, OnDestroy {
-  datas!: GetOfferListResponseModel[];
   dropdownIndex: number | null = null;
   expandedItemId: number | null = null;
   clickListener!: (event: MouseEvent) => void;
-
-  short = [
-    { value: '1', label: 'Price Low' }, { value: '2', label: 'Price High' }
-  ];
-
+  list: GetOfferListResponseModel[] = [];
 
   constructor(
-    private confirmService: ConfirmService
+    private confirmService: ConfirmService,
+    private offersService: OffersService,
+    private alertService: AlertService,
   ) { }
 
   ngOnInit(): void {
-    this.getOfferList();
+    this.getList();
     this.clickListener = this.handleOutsideClick.bind(this);
     document.addEventListener('click', this.clickListener);
   }
@@ -50,55 +48,24 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     }
   }
 
-  getOfferList() {
+  getList() {
+    const request = {
+      skip: 0,
+      take: 10,
+    } as GetOfferListRequest;
 
-    this.datas = [
-      {
-        Id: 1,
-        PropertyAddress: " 236 River Road, Wayland",
-        PurchasePrice: 910000,
-        OfferValidityDate: '13 Jan, 2023',
-        CreatedDate: '13 Jan, 2023',
-        Status: 'Pending',
-        List: [
-          {
-            Id: 1,
-            PurchasePrice: 910000,
-            OfferValidityDate: '13 Jan, 2023',
-            CreatedDate: '13 Jan, 2023',
-            Status: 'Pending'
-          },
-          {
-            Id: 2,
-            PurchasePrice: 900000,
-            OfferValidityDate: '10 Feb, 2023',
-            CreatedDate: '10 Feb, 2023',
-            Status: 'Processing'
-          }
-        ]
-      },
-      {
-        Id: 22,
-        PropertyAddress: " 2 Wall Road, Wayland",
-        PurchasePrice: 70000,
-        OfferValidityDate: '20 Marc, 2023',
-        CreatedDate: '13 Jan, 2023',
-        Status: 'Draft',
-        List: [
-          {
-            Id: 22,
-            PurchasePrice: 910000,
-            OfferValidityDate: '20 Marc, 2023',
-            CreatedDate: '13 Jan, 2023',
-            Status: 'Draft'
-          }
-        ]
+    this.offersService.getList(request).subscribe((res) => {
+      if (res.Success) {
+        this.list = res.Result;
+      } else {
+        this.alertService.open({
+          message: res.ResultText,
+          type: 'warning',
+        });
       }
-    ];
+    }
+    );
   }
-
-
-
 
   removeOffer(Id: number) {
     this.confirmService
@@ -106,25 +73,25 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
       .subscribe((response) => {
         if (response) {
           const data = {
-            Id: Id,
-          };
+            id: Id,
+          } as DeleteOfferRequest;
 
-          // this.adminLocationService
-          //   .removeLocationFromSpecialty(data)
-          //   .subscribe((res: any) => {
-          //     if (res.Success) {
-          //       this.alertService.open({
-          //         message: res.ResultText,
-          //         type: 'success',
-          //       });
-          //       this.getLocationSpecialty();
-          //     } else {
-          //       this.alertService.open({
-          //         message: res.ResultText,
-          //         type: 'danger',
-          //       });
-          //     }
-          //   });
+          this.offersService
+            .deleteOffer(data)
+            .subscribe((res: any) => {
+              if (res.Success) {
+                this.alertService.open({
+                  message: res.ResultText,
+                  type: 'success',
+                });
+                this.getList();
+              } else {
+                this.alertService.open({
+                  message: res.ResultText,
+                  type: 'danger',
+                });
+              }
+            });
         }
       });
   }

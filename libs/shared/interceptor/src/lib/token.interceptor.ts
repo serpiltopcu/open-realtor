@@ -15,13 +15,14 @@ import {
 import { CookieService } from 'ngx-cookie-service';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import moment from 'moment';
+import { JwtHelperService } from '@auth0/angular-jwt';
 import {
   DISABLE_AUTHORIZATION,
   DISABLE_INTERCEPTOR,
 } from '@open-realtor/shared/http-client';
+import { EnvironmentUrlService } from '@open-realtor/shared/environments';
 import { AuthService } from '@open-realtor/login/data-access';
-import { JwtHelperService } from '@auth0/angular-jwt';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
@@ -30,13 +31,13 @@ export class TokenInterceptor implements HttpInterceptor {
   completeSession = false;
   refreshToken$ = new BehaviorSubject<string>('');
   refreshTokenSubscription$ = this.refreshToken$.asObservable();
+  environmentUrlService = inject(EnvironmentUrlService);
 
   constructor(
     private cookie: CookieService,
     private alertService: AlertService,
     private authService: AuthService,
-    private snackBar: MatSnackBar
-
+    private router: Router
   ) {
     this.refreshToken();
   }
@@ -46,7 +47,6 @@ export class TokenInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
     const accessToken = this.cookie.get('access_token');
-
     if (accessToken && !request.context.get(DISABLE_AUTHORIZATION)) {
       request = request.clone({
         setHeaders: {
@@ -85,9 +85,11 @@ export class TokenInterceptor implements HttpInterceptor {
           this.completeSession = false;
         } else {
           if (!this.completeSession) {
-            const url =              '/api/account/logout';
+            const url = this.environmentUrlService.getEnvironmentURL(
+              '/api/user/logout'
+            );
             fetch(url, {
-              method: 'GET',
+              method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${this.cookie.get('access_token')}`,
@@ -167,7 +169,9 @@ export class TokenInterceptor implements HttpInterceptor {
         filter((refreshToken) => refreshToken !== ''),
         distinctUntilChanged(),
         switchMap((refreshToken: string) => {
-          const url =             '/api/account/RefreshToken';
+          const url = this.environmentUrlService.getEnvironmentURL(
+            '/api/user/RefreshToken'
+          );
           return fetch(url, {
             method: 'POST',
             headers: {
@@ -197,13 +201,12 @@ export class TokenInterceptor implements HttpInterceptor {
 
   private setToken(token: string, refreshToken: string) {
     this.cookie.set('access_token', token, 365, '/');
-    this.cookie.set('refresh_token', refreshToken, 365, '/');
   }
 
   private getToken(): void {
-    const refreshToken = this.cookie.get('refresh_token');
+    const refreshToken = this.cookie.get('access_token');
     if (refreshToken) {
-      this.refreshToken$.next(this.cookie.get('refresh_token'));
+      this.refreshToken$.next(this.cookie.get('access_token'));
     } else {
       this.logout();
     }
@@ -216,9 +219,6 @@ export class TokenInterceptor implements HttpInterceptor {
     });
     this.authService.clear();
 
-    window.location.href =
-      window.location.origin +
-      '/#/login?returnUrl=' +
-      encodeURIComponent(window.location.href);
+    this.router.navigate(['/']);
   }
 }

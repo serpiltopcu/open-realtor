@@ -40,7 +40,10 @@
             <div class="col-lg-5 col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label>Min Price</label>
-                <input type="text" appCurrencyFormat formControlName="minPrice" placeholder="Min Price">
+                <input type="text" required appCurrencyFormat formControlName="minPrice" placeholder="Min Price">
+                <div class="help-block with-errors" *ngIf=" form.get('step1.minPrice').errors?.required ">
+                  This field is required.
+                </div>
               </div>
             </div>
             <div class="col-lg-2 text-center d-none d-lg-block">
@@ -50,8 +53,16 @@
             <div class="col-lg-5 col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label>Max Price</label>
-                <input type="text" (keydown)="onMaxPriceKeyDown($event)" (input)="onMaxPriceInput($event)"
+                <input type="text" required (keydown)="onMaxPriceKeyDown($event)" (input)="onMaxPriceInput($event)"
                   autocomplete="off" formControlName="maxPrice" placeholder="Max Price">
+                  <div class="help-block with-errors"
+                  *ngIf=" form.get('step1.maxPrice').errors?.required && !form.get('step1.maxPrice')?.hasError('maxLessThanMin') ">
+                  This field is required.
+                </div>
+                <div class="help-block with-errors"
+                  *ngIf="form.get('step1.maxPrice')?.hasError('maxLessThanMin') && form.get('step1.maxPrice').touched">
+                  Maximum price must be greater than minimum price.
+                </div>
               </div>
             </div>
           </div>
@@ -273,7 +284,7 @@
             </div>
           </div>
           <div class=" mb-30">
-            <input type="checkbox" value="1" checked id="providedRegister" />
+            <input type="checkbox" formControlName="ProvidedRegister"  value="1" checked id="providedRegister" />
             <label for="providedRegister" class="ml-10">I agree to register using the information I have
               provided.</label>
           </div>

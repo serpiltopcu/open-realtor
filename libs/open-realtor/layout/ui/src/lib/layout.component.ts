@@ -1,7 +1,5 @@
 import { Component, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
-import { AuthService } from '@open-realtor/login/data-access';
 import { ModalService } from '@open-realtor/shared/services/modal';
 import * as Aos from 'aos';
 
@@ -15,13 +13,8 @@ export class LayoutComponent {
   modalSubscription!: Subscription;
     isChatOpen = false;
   constructor(
-    private modalService: ModalService,
-    private authService: AuthService,
-  ) { 
-    const userJson = localStorage.getItem('user');
-    if (userJson) {
-      this.authService.setUser(JSON.parse(userJson));
-    }
+    private modalService: ModalService
+  ) {  
   }
 
 

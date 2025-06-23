@@ -1,14 +1,10 @@
+
 <app-dashboard-navbar [Title]="'My Properties'"></app-dashboard-navbar>
 
 <h2 class="main-title d-block d-lg-none">My Offers</h2>
 <div class="d-sm-flex align-items-center justify-content-between mb-25">
     <div class="d-flex ms-auto xs-mt-30">
-        <div class="short-filter d-flex align-items-center ms-sm-auto">
-            <div class="fs-16 me-2">Short by:</div>
-            <ng-select [items]="short" bindLabel="label" bindValue="value" [placeholder]="'Newest'">
-                <ng-option *ngFor="let range of short" [value]="range.value">{{ range.label }}</ng-option>
-            </ng-select>
-        </div>
+       
     </div>
 </div>
 
@@ -26,8 +22,8 @@
                 </tr>
             </thead>
             <tbody class="border-0">
-                <ng-container *ngFor="let property of datas; let i = index">
-                    <tr (click)="toggleAccordion(property.Id)" class="accordion-style-three" style="cursor: pointer;">
+                <ng-container *ngFor="let property of list; let i = index">
+                    <tr (click)="toggleAccordion(property.List[0].Id)" class="accordion-style-three" style="cursor: pointer;">
                         <td>
                             <b>#</b>
                         </td>
@@ -39,24 +35,24 @@
                                         {{ property.PropertyAddress }}
                                     </a>
                                     <div class="address"></div>
-                                    <strong>${{ property.PurchasePrice | number:'1.0-0'}}</strong>
+                                    <strong>${{ property.List[0].PurchasePrice | number:'1.0-0'}}</strong>
                                 </div>
                             </div>
                         </td>
-                        <td>{{ property.OfferValidityDate }}</td>
-                        <td>{{ property.CreatedDate }}</td>
+                        <td>{{ property.List[0].OfferValidityDate }}</td>
+                        <td>{{ property.List[0].CreatedDate }}</td>
                         <td>
                             <div
-                                [ngClass]="{'property-status': true, 'pending': property.Status === 'Pending', 'processing': property.Status === 'Processing'}">
-                                {{ property.Status }}
+                                [ngClass]="{'property-status': true, 'pending': property.List[0].Status === 'Pending', 'processing': property.List[0].Status === 'Processing'}">
+                                {{ property.List[0].Status }}
                             </div>
                         </td>
                         <td class="accordion-item ">
-                            <i class="accordion-button collapsed" data-id={{property.Id}}></i>
+                            <i class="accordion-button collapsed" data-id={{property.List[0].Id}}></i>
                         </td>
                     </tr>
                     <ng-container *ngFor="let item of property.List; let x = index">
-                        <tr *ngIf="expandedItemId === property.Id" class="accordion-row">
+                        <tr *ngIf="expandedItemId === property.List[0].Id" class="accordion-row">
                             <td>{{x+1}}</td>
                             <td class="accordion-content">
                                 <div class=" d-lg-flex position-relative">
@@ -94,6 +90,11 @@
                             </td>
                         </tr>
                     </ng-container>
+                </ng-container>
+                <ng-container *ngIf="list.length === 0">
+                    <tr>
+                        <td colspan="6" class="text-center">No offers available</td>
+                    </tr>
                 </ng-container>
             </tbody>
         </table>

@@ -21,6 +21,7 @@ import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { MatIconModule } from '@angular/material/icon';
 import { SignatureComponent } from './signature/signature.component';
+import { FormService } from '@open-realtor/open-realtor/form/data-access/src';
 
 const routes: Routes = [
   {
@@ -53,7 +54,8 @@ const routes: Routes = [
   ],
   providers: [
     AlertService,
-    provideNgxMask()
+    provideNgxMask(),
+     FormService
   ],
   exports: [FormComponent, FormViewComponent, ThankYouFormComponent,SignatureComponent],
   declarations: [FormComponent, FormViewComponent, ThankYouFormComponent,SignatureComponent],

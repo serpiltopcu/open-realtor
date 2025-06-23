@@ -3,14 +3,9 @@ interface User {
   DefaultLangId: number;
   Email: string;
   Firstname: string;
-  Middlename: string;
-  PersonnelCode: string;
   PhoneNumber: string;
-  PhonePrefix: string;
   RedirectUrl: string;
   Surname: string;
-  Username: string;
-  Initials: string;
 }
 
 export interface AuthorizeResponse {

@@ -16,7 +16,7 @@ import {
 import { Dialog } from '@angular/cdk/dialog';
 import moment from 'moment';
 
-import { OfferRequestModel } from '@open-realtor/form/data-access';
+import { AttachmentModel, FormService, OfferRequestModel } from '@open-realtor/form/data-access';
 import { FormViewComponent } from './view/form-view.component';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
@@ -42,9 +42,9 @@ export class FormComponent implements OnInit, AfterViewInit {
   offerForm!: FormGroup;
   currentStep = 9;
   totalSteps = 9;
-isReviewPdf: boolean = false;
-  selectedPreApprovalFileNames: string[] = [];
-  selectedFileNames: string[] = [];
+  isReviewPdf: boolean = false;
+  selectedPreApprovalFiles: AttachmentModel[] = [];
+  selectedFiles: AttachmentModel[] = [];
 
   formattedDownPayment = '%';
 
@@ -53,7 +53,7 @@ isReviewPdf: boolean = false;
   addressControls = ['step1.PropertyAddress', 'step8.Buyer.Address', 'step8.CoBuyer.Address'];
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
 
-  constructor(private fb: FormBuilder, public dialog: Dialog, public alertService: AlertService) {
+  constructor(private fb: FormBuilder, private formService: FormService, public dialog: Dialog, public alertService: AlertService) {
     this.getTooltipField();
   }
 
@@ -409,17 +409,38 @@ isReviewPdf: boolean = false;
       }
     });
 
-    const fileNames = Array.from(validFiles).map(file => file.name);
-    type === 'PreApprovalDocuments'
-      ? this.selectedPreApprovalFileNames = fileNames
-      : this.selectedFileNames = fileNames;
+    const fileReadPromises = validFiles.map(file => {
+      return new Promise<AttachmentModel>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = (reader.result as string).split(',')[1];
+          resolve({
+            File: base64,
+            FileName: file.name,
+            ContentType: file.type
+          });
+        };
+        reader.onerror = error => reject(error);
+        reader.readAsDataURL(file);
+      });
+    });
+
+    Promise.all(fileReadPromises).then((fileModels: AttachmentModel[]) => {
+      if (type === 'PreApprovalDocuments') {
+        this.selectedPreApprovalFiles = fileModels;
+      } else {
+        this.selectedFiles = fileModels;
+      }
+    }).catch(error => {
+    });
+
 
   }
 
   removeFile(index: number, type: 'PreApprovalDocuments' | 'CheckDocuments'): void {
     type === 'PreApprovalDocuments'
-      ? this.selectedPreApprovalFileNames.splice(index, 1)
-      : this.selectedFileNames.splice(index, 1);
+      ? this.selectedPreApprovalFiles.splice(index, 1)
+      : this.selectedFiles.splice(index, 1);
   }
 
   // -------------------- Formatting --------------------
