@@ -40,7 +40,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   errorMessage: string = '';
   model: OfferRequestModel = {} as OfferRequestModel;
   offerForm!: FormGroup;
-  currentStep = 9;
+  currentStep = 1;
   totalSteps = 9;
 isReviewPdf: boolean = false;
   selectedPreApprovalFileNames: string[] = [];

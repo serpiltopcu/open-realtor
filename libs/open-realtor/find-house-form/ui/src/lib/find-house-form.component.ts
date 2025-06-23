@@ -11,7 +11,7 @@ import { Dialog } from '@angular/cdk/dialog';
     caret-color: #0082E6 #3f51b5;}::ng-deep mat-chip-option * {pointer-events: auto !important;}`]
 })
 export class FindHouseFormComponent implements OnInit {
-  currentStep = 6;
+  currentStep = 1;
   totalSteps = 8;
   minValue = 0;
   maxValue = 500000;
@@ -219,11 +219,11 @@ export class FindHouseFormComponent implements OnInit {
       this.saveForm();
     } else {
 
-      if (this.currentStep === 6 && this.form.get('step6.NewMustOptions')?.value.trim().length > 0) {
+      if (this.currentStep === 6 && this.form.get('step6.NewMustOptions')?.value != null && this.form.get('step6.NewMustOptions')?.value.trim().length > 0) {
         this.addHaveOption('step6.MustToHaves');
       }
 
-      if (this.currentStep === 7 && this.form.get('step7.NewNiceOptions')?.value.trim().length > 0) {
+      if (this.currentStep === 7 && this.form.get('step7.NewNiceOptions')?.value != null && this.form.get('step7.NewNiceOptions')?.value.trim().length > 0) {
         this.addHaveOption('step7.NiceToHaves');
       }
 
