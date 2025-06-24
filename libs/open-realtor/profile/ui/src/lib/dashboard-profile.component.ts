@@ -3,6 +3,7 @@ import { FormBuilder } from '@angular/forms';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { AuthService, UserModel } from '@open-realtor/login/data-access';
 import { ProfileService, UpdateProfileRequest } from '@open-realtor/open-realtor/profile/data-access/src';
+import { loadingFor } from '@ngneat/loadoff';
 
 @Component({
   selector: 'app-profile',
@@ -11,7 +12,7 @@ import { ProfileService, UpdateProfileRequest } from '@open-realtor/open-realtor
 export class DashboardProfileComponent implements OnInit {
 
   form: any;
-
+  loader = loadingFor('update');
   constructor(
     private fb: FormBuilder,
     public alertService: AlertService,
@@ -22,6 +23,7 @@ export class DashboardProfileComponent implements OnInit {
   ngOnInit(): void {
     this.form = this.fb.group({
       Name: '',
+      LastName: '',
       Email: '',
       PhoneNumber: null
     });
@@ -30,16 +32,17 @@ export class DashboardProfileComponent implements OnInit {
 
   update() {
     var model = {
-      Name: this.form.get('Name')?.value,
+      FirstName: this.form.get('Name')?.value,
+      LastName: this.form.get('LastName')?.value,
       Email: this.form.get('Email')?.value,
       PhoneNumber: this.form.get('PhoneNumber')?.value,
     } as UpdateProfileRequest;
 
-    this.profileService.updateProfile(model).subscribe((res) => {
+    this.profileService.updateProfile(model).pipe(this.loader.update.track()).subscribe((res) => {
       if (res.Success) {
         let cookieModel = {
           User: {
-            Name: model.Name,
+            Name:  `${model?.FirstName || ''} ${model?.LastName || ''}`.trim(),
             Id: Number(this.authService.getUserId())
           },
           Token: this.authService.getAccessToken()
@@ -84,3 +87,4 @@ export class DashboardProfileComponent implements OnInit {
     this.form.get('PhoneNumber')?.setValue(input, { emitEvent: false });
   }
 }
+

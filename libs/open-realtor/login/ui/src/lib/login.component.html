@@ -63,8 +63,16 @@
                                     </div>
                                     <div class="col-12">
                                         <button class="btn-two w-100 text-uppercase d-block mt-20" (click)="login()"
-                                            [attr.loading]="loader.login.inProgress$ | async"
-                                            [disabled]="loader.login.inProgress$ | async">Login</button>
+                                            [disabled]="loader.login.inProgress$ | async ">
+                                            <ng-container *ngIf="!(loader.login.inProgress$ | async); else loadingTpl">
+                                                Login
+                                            </ng-container>
+
+                                            <ng-template #loadingTpl>
+                                                <span class="spinner-border spinner-border-sm me-2" role="status"
+                                                    aria-hidden="true"></span>
+                                                Loading...
+                                            </ng-template></button>
                                     </div>
                                 </div>
                             </form>
@@ -110,14 +118,15 @@
                                                     [ngClass]="{ 'eye-slash': isEyeSlashActiveForPassword }"><img
                                                         src="assets/images/icon/icon_68.svg" alt=""></span></span>
                                             <div class="text-danger fs-12 mt-1"
-                                                *ngIf="registerForm.get('password').invalid && registerForm.get('password')?.errors?.['required'] ">
+                                                *ngIf="registerForm.get('password').invalid && registerForm.get('password')?.errors?.['required'] &&
+       (registerForm.get('password')?.touched || registerForm.get('password')?.dirty)">
                                                 Password is required.
                                             </div>
-                                             <div class="text-danger fs-12 mt-1"
-                                                    *ngIf="registerForm.get('password').invalid && registerForm.get('password')?.errors?.['minlength']">
-                                                    Password must be at least 8 characters long and contain at least one
-                                                    uppercase letter and one number.
-                                                </div>
+                                            <div class="text-danger fs-12 mt-1"
+                                                *ngIf="registerForm.get('password').invalid && registerForm.get('password')?.errors?.['minlength']">
+                                                Password must be at least 8 characters long and contain at least one
+                                                uppercase letter and one number.
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-6">
@@ -133,7 +142,8 @@
 
                                             <div class="mb-3">
                                                 <div class="text-danger fs-12 mt-1"
-                                                    *ngIf="registerForm.get('confirmPassword').invalid && registerForm.get('confirmPassword')?.errors?.['required'] ">
+                                                    *ngIf="registerForm.get('confirmPassword').invalid && registerForm.get('confirmPassword')?.errors?.['required'] &&
+       (registerForm.get('confirmPassword')?.touched || registerForm.get('confirmPassword')?.dirty)">
                                                     Confirm Password is required.
                                                 </div>
                                                 <div class="text-danger fs-12 mt-1"
@@ -162,8 +172,21 @@
 
                                     <div class="col-12">
                                         <button class="btn-two w-100 text-uppercase d-block mt-20" (click)="register()"
-                                            [attr.loading]="loader.register.inProgress$ | async"
-                                            [disabled]="loader.register.inProgress$ | async">Sign Up</button>
+                                            [disabled]="loader.register.inProgress$ | async">
+
+                                            <ng-container
+                                                *ngIf="!(loader.register.inProgress$ | async); else loadingTpl">
+                                                Sign Up
+                                            </ng-container>
+
+                                            <ng-template #loadingTpl>
+                                                <span class="spinner-border spinner-border-sm me-2" role="status"
+                                                    aria-hidden="true"></span>
+                                                Loading...
+                                            </ng-template>
+
+                                        </button>
+
                                     </div>
                                 </div>
                             </form>

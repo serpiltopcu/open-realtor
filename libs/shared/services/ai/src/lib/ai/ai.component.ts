@@ -4,55 +4,14 @@ import { AiService } from '../ai.service';
 @Component({
   selector: 'app-chat',
   templateUrl: './ai.component.html',
-  styles: [`.chat-container {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-.bot-avatar {
-  width: 20px;
-  height: 20px;
-}
-
-.common-questions {
-  background-color: #f8f9fa;
-}
-
-.question-card {
-  cursor: pointer;
-  transition: background 0.2s ease;
-  
-  &:hover {
-    background-color: #f1f1f1;
-  }
-}
-
-.input-box {
-  background: #fff;
-}
-  .chat-dialog {
-  position: fixed;
-  bottom: 80px;
-  right: 30px;
-  width: 90%;
-  height: 80vh;
-  display: flex;
-  flex-direction: column;
-  background-color: white;
-  z-index: 1050;
-}
-
-.chat-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.5);
-}
+  styles: [`.chat-container{max-width:600px;margin:0 auto;padding:2rem}.bot-avatar{width:20px;height:20px}.common-questions{background-color:#f8f9fa}.question-card{cursor:pointer;transition:background 0.2s ease;&:hover{background-color:#f1f1f1}}.input-box{background:#fff}.chat-dialog{position:fixed;bottom:80px;right:30px;width:90%;height:80vh;display:flex;flex-direction:column;background-color:#fff;z-index:1050}.chat-dialog::backdrop{background:rgb(0 0 0 / .5)}
 `]
 })
 export class AiComponent implements OnInit {
   isDialogOpen = false;
   showCommonQuestions = false;
   userInput = '';
-chatMessages: { sender: 'user' | 'bot', text: string }[] = [];
+  chatMessages: { sender: 'user' | 'bot', text: string }[] = [];
 
   commonQuestions = [
     { title: 'Home value', description: 'How do I price the home so I know what to offer and be competitive?' },
@@ -69,31 +28,29 @@ chatMessages: { sender: 'user' | 'bot', text: string }[] = [];
   }
 
   onQuestionSelect(question: string): void {
-  this.userInput = question;
-  this.sendMessage();
-  this.showCommonQuestions = false; 
-}
+    this.userInput = question;
+    this.sendMessage();
+    this.showCommonQuestions = false;
+  }
 
   close() {
     this.chatService.closeDialog();
   }
 
-
   sendMessage() {
     const message = this.userInput.trim();
-  if (!message) return;
+    if (!message) return;
 
-  // Kullanıcı mesajı olarak ekle
-  this.chatMessages.push({
-    sender: 'user',
-    text: message
-  });
+    this.chatMessages.push({
+      sender: 'user',
+      text: message
+    });
 
-  this.chatMessages.push({
-    sender: 'bot',
-    text: "Processing your request..."
-  });
-  
+    this.chatMessages.push({
+      sender: 'bot',
+      text: "Processing your request..."
+    });
+
     this.userInput = '';
   }
 }

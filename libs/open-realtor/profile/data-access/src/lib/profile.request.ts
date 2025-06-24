@@ -1,5 +1,6 @@
 export interface UpdateProfileRequest {
-    Name: string;
+    FirstName: string;
+    LastName: string;
     Email: string;
     PhoneNumber: string;
     Id: number;

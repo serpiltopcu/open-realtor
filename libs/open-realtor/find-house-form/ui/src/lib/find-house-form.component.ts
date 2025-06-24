@@ -5,7 +5,7 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { ThankYouFindHomeComponent } from './thank-you-find-home/thank-you-find-home.component';
 import { Dialog } from '@angular/cdk/dialog';
 import { FindFormHouseRequest, FindFormHouseService } from '@open-realtor/find-house-form/data-access';
-
+import { loadingFor } from '@ngneat/loadoff';
 @Component({
   selector: 'app-find-house-form',
   templateUrl: './find-house-form.component.html',
@@ -24,6 +24,7 @@ export class FindHouseFormComponent implements OnInit {
   showMustOtherInput = false;
   showNiceOtherInput = false;
   hasSameOption = false;
+  loader = loadingFor('save');
   sliderOptions: Options = {
     floor: 0,
     ceil: this.sliderMaxValue,
@@ -341,10 +342,10 @@ export class FindHouseFormComponent implements OnInit {
     if (this.form.valid) {
       {
         let model: FindFormHouseRequest = {
-          MinPrice: this.getFormValue("step1.minPrice").slice(1).replace(",",''),
-          MaxPrice: this.getFormValue("step1.maxPrice").slice(1).replace(",",''),
+          MinPrice: Number(this.getFormValue("step1.minPrice").slice(1).replace(",", '')),
+          MaxPrice: Number(this.getFormValue("step1.maxPrice").slice(1).replace(",", '')),
           HomeTypeKeys: this.getFormValue("step2.HomeTypes"),
-          BuyingTimeframeKey: this.getFormValue("step3.BuyingTimeframe"),
+          BuyingTimeframeKey: this.getFormValue("step3.BuyingTimeframe").toString(),
           WantToLiveInKeys: this.getFormValue("step4.WantToLiveIn").map(x => x.value),
           BedroomCountKey: this.getFormValue("step5.Bedrooms"),
           BathroomCountKey: this.getFormValue("step5.Bathrooms"),
@@ -357,9 +358,9 @@ export class FindHouseFormComponent implements OnInit {
           PhoneNumber: this.getFormValue("step8.PhoneNumber"),
           ReferralSourceKey: this.getFormValue("step8.ReferralSource"),
           ReferralSourceOther: this.getFormValue("step8.ReferralSourceOther"),
-          ProvidedRegister: this.getFormValue("step8.ProvidedRegister"),
+          IsProvidedRegister: this.getFormValue("step8.ProvidedRegister"),
         };
-        this.findFormHouseService.addFindHouseForm(model).subscribe((res) => {
+        this.findFormHouseService.addFindHouseForm(model).pipe(this.loader.save.track()).subscribe((res) => {
 
           if (res.Success) {
             this.dialog.open(ThankYouFindHomeComponent, {

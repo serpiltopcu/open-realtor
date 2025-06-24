@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Inject, numberAttribute, OnInit, Output, ViewChild } from '@angular/core';
 import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { OfferRequestModel } from '@open-realtor/open-realtor/form/data-access/src';
+import { OfferDataForViewModel, OfferRequestModel } from '@open-realtor/open-realtor/form/data-access/src';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { PDFDocument, PDFImage, PDFPage, rgb, StandardFonts } from 'pdf-lib';
@@ -44,7 +44,7 @@ export class FormViewComponent implements OnInit {
   owner: string = "Owner(s) of Record";
 
   constructor(
-    @Inject(DIALOG_DATA) public data: OfferRequestModel,
+    @Inject(DIALOG_DATA) public data: OfferDataForViewModel,
     private http: HttpClient,
     private sanitizer: DomSanitizer,
     public dialog: Dialog,

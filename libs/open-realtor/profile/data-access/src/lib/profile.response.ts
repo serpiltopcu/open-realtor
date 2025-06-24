@@ -1,8 +1,8 @@
 export interface ProfileModel {
-    Name: string;
+    FirstName: string;
+    LastName: string;
     Email: string;
     PhoneNumber: string;
-    Id: number;
 }
 
 export interface GetProfileResponse extends ProfileModel {

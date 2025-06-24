@@ -13,6 +13,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { TagInputModule } from 'ngx-chips';
 import { FindFormHouseService } from '@open-realtor/open-realtor/find-house-form/data-access/src';
+import { AiModule, AiService } from '@open-realtor/shared/services/ai/src';
 const routes: Routes = [
   {
     path: '',
@@ -33,7 +34,8 @@ const routes: Routes = [
     MatIconModule,
     MatChipsModule,
     MatAutocompleteModule,
-    TagInputModule
+    TagInputModule,
+    AiModule
   ], 
    providers: [FindFormHouseService],
   declarations: [FindHouseFormComponent

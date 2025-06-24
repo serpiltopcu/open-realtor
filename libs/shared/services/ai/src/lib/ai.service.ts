@@ -1,4 +1,3 @@
-// ai.service.ts
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
@@ -11,10 +10,10 @@ export class AiService {
   private _dialogOpen = new BehaviorSubject<boolean>(false);
   dialogOpen$ = this._dialogOpen.asObservable();
 
-   toggleDialog() {
-  const current = this._dialogOpen.getValue();
-  this._dialogOpen.next(!current);
-}
+  toggleDialog() {
+    const current = this._dialogOpen.getValue();
+    this._dialogOpen.next(!current);
+  }
 
   closeDialog() {
     this._dialogOpen.next(false);

@@ -23,7 +23,7 @@ export class LoginComponent implements AfterViewInit {
   isEyeSlashActiveForLoginPassword = false;
   isEyeSlashActiveForPassword = false;
   loader = loadingFor('register', 'login');
-activeTab: 'login' | 'signup' = 'login';
+  activeTab: 'login' | 'signup' = 'login';
 
   constructor(
     private fb: FormBuilder,
@@ -79,13 +79,13 @@ activeTab: 'login' | 'signup' = 'login';
     this.dialogRef.close();
   }
 
- goToLoginTab() {
-  this.activeTab = 'login';
-}
+  goToLoginTab() {
+    this.activeTab = 'login';
+  }
 
-goToSignupTab() {
-  this.activeTab = 'signup';
-}
+  goToSignupTab() {
+    this.activeTab = 'signup';
+  }
 
   passwordMatchValidator(form: AbstractControl): null {
     const password = form.get('password')?.value;
@@ -134,7 +134,7 @@ goToSignupTab() {
       return;
     }
 
-    this.loginService.register(user).pipe(this.loader.login.track()).subscribe(response => {
+    this.loginService.register(user).pipe(this.loader.register.track()).subscribe(response => {
       if (response.Success) {
         this.authService.setCookies(response.Result);
         this.close();

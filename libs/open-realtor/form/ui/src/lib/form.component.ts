@@ -15,8 +15,8 @@ import {
 } from '@angular/forms';
 import { Dialog } from '@angular/cdk/dialog';
 import moment from 'moment';
-
-import { AttachmentModel, FormService, OfferRequestModel } from '@open-realtor/form/data-access';
+import { loadingFor } from '@ngneat/loadoff';
+import { AttachmentModel, FormService, OfferDataForViewModel, OfferRequestModel } from '@open-realtor/form/data-access';
 import { FormViewComponent } from './view/form-view.component';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
@@ -31,16 +31,16 @@ declare const google: any;
 })
 export class FormComponent implements OnInit, AfterViewInit {
   @ViewChild('picker') picker: any;
-
+  loader = loadingFor('save');
   public date = moment();
   public dateControl = new FormControl(null);
   public minDate = new Date();
   public maxDate = new Date(2030, 11, 31);
   HasAnError: boolean = false;
   errorMessage: string = '';
-  model: OfferRequestModel = {} as OfferRequestModel;
+  viewModel: OfferDataForViewModel = {} as OfferDataForViewModel;
   offerForm!: FormGroup;
-  currentStep = 9;
+  currentStep = 0;
   totalSteps = 9;
   isReviewPdf: boolean = false;
   selectedPreApprovalFiles: AttachmentModel[] = [];
@@ -181,9 +181,7 @@ export class FormComponent implements OnInit, AfterViewInit {
           Email: [''],
           PhoneNumber: [''],
           IsSameAddressWithBuyer: [true],
-          Address: [''],
-          SignatureImage: [''],
-          SignedAt: [null]
+          Address: ['']
         }),
       }),
       step9: this.fb.group({
@@ -207,24 +205,58 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.offerForm.get('step6.Radon.ToDate')?.setValue(this.addDays(offerDate, 14));
       }
     });
-
   }
 
   convertToModel(): OfferRequestModel {
+    const formValue = this.viewModel;
+
+    return {
+      PropertyAddress: formValue.PropertyAddress,
+      PropertyUsingTypeKey: formValue.PropertyUsingTypeKey,
+      PurchasePrice: this.convertStringPrice(formValue.PurchasePrice),
+      OfferValidityDate: formValue.OfferValidityDate,
+      OfferValidityTime: formValue.OfferValidityTime,
+      PayOptionTypeKey: formValue.PayOptionTypeKey,
+      DownPaymentPercent: Number(formValue.DownPaymentPercent),
+      InitialDeposit: this.convertStringPrice(formValue.InitialDeposit),
+      AdditionalDeposit: this.convertStringPrice(formValue.AdditionalDeposit),
+      PSSignDate: formValue.PSSignDate,
+      ClosingDate: formValue.ClosingDate,
+      ClosingTime: formValue.ClosingTime,
+      PreApprovalDocuments: formValue.PreApprovalDocuments,
+      InitialDepositDocuments: formValue.InitialDepositDocuments,
+      ContingencyList: formValue.ContingencyList,
+      EscalationClause: {
+        IsSelect: formValue.EscalationClause.IsSelect,
+        MaximumOfferPrice: this.convertStringPrice(formValue.EscalationClause.MaximumOfferPrice),
+        IncrementAmount: this.convertStringPrice(formValue.EscalationClause.IncrementAmount)
+      },
+      Buyer: formValue.Buyer,
+      CoBuyer: formValue.CoBuyer,
+      ReferralSource: formValue.ReferralSource,
+      ReferralSourceOther: formValue.ReferralSourceOther
+    } as OfferRequestModel;
+  }
+
+  convertStringPrice(price: string): number {
+    return Number(price.replace('$', '').replace(',', ''));
+  }
+
+  convertToViewModel(): OfferDataForViewModel {
     const formValue = this.offerForm.value;
     return {
-      PropertyUsingType: formValue.step1.PropertyUsingType,
+      PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
       PropertyAddress: formValue.step1.PropertyAddress,
       PurchasePrice: formValue.step2.PurchasePrice,
       OfferValidityDate: formValue.step2.OfferValidityDate.toLocaleDateString('en-US'),
       OfferValidityTime: formValue.step2.OfferValidityTime + formValue.step2.OfferValidityAmPm,
-      UseLoan: formValue.step2.PayOptionType === 'Loan',
-      DownPayment: this.formattedDownPayment.replace('%', ''),
+      PayOptionTypeKey: formValue.step2.PayOptionType,
+      DownPaymentPercent: this.formattedDownPayment != null ? this.formattedDownPayment.replace('%', '') : null,
       InitialDeposit: formValue.step3.InitialDeposit,
       AdditionalDeposit: formValue.step3.AdditionalDeposit,
       PSSignDate: formValue.step4.PSSignDate.toLocaleDateString('en-US'),
       ClosingDate: formValue.step4.ClosingDate.toLocaleDateString('en-US'),
-      ClosingTime: formValue.step4.ClosingTime,
+      ClosingTime: formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
       PreApprovalDocuments: formValue.step5.PreApprovalDocuments.map((file: any) => ({
         File: file.File,
         ContentType: file.ContentType,
@@ -260,19 +292,16 @@ export class FormComponent implements OnInit, AfterViewInit {
         },
         LeadPaint: {
           IsSelect: formValue.step6.LeadPaint.IsSelect || false,
-        }
-      },
-      CustomandEscalationClause:
-      {
-        EscalationClause: {
-          IsSelect: formValue.step7.EscalationClause.IsSelect,
-          MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
-          IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
         },
         CustomContingency: {
           IsSelect: formValue.step7.CustomContingency.IsSelect,
           Address: formValue.step7.CustomContingency.Address,
         }
+      },
+      EscalationClause: {
+        IsSelect: formValue.step7.EscalationClause.IsSelect,
+        MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
+        IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
       },
       Buyer: {
         WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
@@ -296,7 +325,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       },
       ReferralSource: formValue.step9.ReferralSource,
       ReferralSourceOther: formValue.step9.ReferralSourceOther
-    };
+    } as OfferDataForViewModel;
   }
 
   // -------------------- Helpers --------------------
@@ -363,7 +392,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   nextStep(): void {
     if (this.offerForm.valid) {
       if (this.currentStep === this.totalSteps || this.currentStep === 100) {
-        this.model = this.convertToModel();
+        this.viewModel = this.convertToViewModel();
         this.openPdfForm();
       } else {
         if (this.currentStep === 0 && (!this.offerForm.get('step0.IHaveEnoughFund')?.value || !this.offerForm.get('step0.IHavePreApproval')?.value)) {
@@ -1028,7 +1057,7 @@ Typically within 24 to 48 hours`,
       width: '80%',
       height: '90%',
       disableClose: false,
-      data: this.model,
+      data: this.viewModel,
     });
 
     dialogRef.closed.subscribe(result => {
@@ -1038,12 +1067,28 @@ Typically within 24 to 48 hours`,
     });
   }
 
+  submit() {
+    if (this.offerForm.valid) {
+      {
+        let model = this.convertToModel();
 
+        this.formService.addForm(model).pipe(this.loader.save.track()).subscribe((res) => {
 
-  submit(): void {
-    this.dialog.open(ThankYouFormComponent, {
-      width: '80%',
-      disableClose: false,
-    });
+          if (res.Success) {
+            this.dialog.open(ThankYouFormComponent, {
+              width: '80%',
+              disableClose: true
+            });
+            this.offerForm.reset();
+          } else {
+            this.alertService.open({
+              message: res.ResultText,
+              type: 'warning',
+            });
+          }
+
+        })
+      }
+    }
   }
 }

@@ -15,6 +15,6 @@ export interface FindFormHouseRequest{
     PhoneNumber:string,
     ReferralSourceKey: string,
     ReferralSourceOther:string,
-    ProvidedRegister:boolean
+    IsProvidedRegister:boolean
 
 }

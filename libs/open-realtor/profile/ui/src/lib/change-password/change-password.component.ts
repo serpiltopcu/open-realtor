@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { AbstractControl, FormBuilder, Validators } from '@angular/forms';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { ProfileService } from '@open-realtor/open-realtor/profile/data-access/src';
+import { loadingFor } from '@ngneat/loadoff';
 
 @Component({
     selector: 'app-update-password',
@@ -10,7 +11,7 @@ import { ProfileService } from '@open-realtor/open-realtor/profile/data-access/s
 export class DashboardChangePasswordComponent {
 
     passwordForm: any;
-
+    loader = loadingFor('update');
     constructor(
         private fb: FormBuilder,
         public alertService: AlertService,
@@ -70,7 +71,7 @@ export class DashboardChangePasswordComponent {
             this.profileService.changePassword({
                 NewPassword: this.newPassword?.value,
                 CurrentPassword: this.currentPassword?.value
-            }).subscribe((res) => {
+            }).pipe(this.loader.update.track()).subscribe((res) => {
                 if (res.Success) {
                     this.alertService.open({
                         message: "Updated your password",
@@ -78,7 +79,7 @@ export class DashboardChangePasswordComponent {
                     });
                     setTimeout(() => {
                         window.location.href = window.location.origin + '/#/home';
-                      }, 4000);
+                    }, 4000);
                 } else {
                     this.alertService.open({
                         message: res.ResultText,

@@ -1,36 +1,26 @@
-import { expand } from "rxjs";
-
-export class OfferRequestModel {
-  PropertyAddress = '';
-  PropertyUsingType = '';
-  PurchasePrice = '';
-  OfferValidityDate = '';
-  OfferValidityTime = '';
-  UseLoan = false;
-  DownPayment = '';
-  InitialDeposit ='';
-  AdditionalDeposit ='';
-  PSSignDate = '';
-  ClosingDate = '';
-  ClosingTime = '';
-  PreApprovalDocuments: AttachmentModel[] = [];
-  InitialDepositDocuments: AttachmentModel[] = [];
-  ContingencyList: ContingencyModel = {} as ContingencyModel;
-  CustomandEscalationClause: {
-    EscalationClause: { IsSelect: boolean, MaximumOfferPrice: string, IncrementAmount: string };
-    CustomContingency: { IsSelect: boolean[], Address: string };
-  } = {
-      EscalationClause: { IsSelect: false, MaximumOfferPrice: '', IncrementAmount: '' },
-      CustomContingency: { IsSelect: [false], Address: '' }
-    };
-  Buyer: BuyerModel = {} as BuyerModel;
-  CoBuyer: CoBuyerModel = {} as CoBuyerModel;
-  ReferralSource: string = '';
-  ReferralSourceOther: string = '';
-  constructor(init?: Partial<OfferRequestModel>) {
-    Object.assign(this, init);
-  }
+export interface OfferRequestModel {
+  PropertyAddress: string ;
+  PropertyUsingTypeKey: string ;
+  PurchasePrice: number ;
+  OfferValidityDate: string ;
+  OfferValidityTime: string ;
+  PayOptionTypeKey: string ;
+  DownPaymentPercent: number ;
+  InitialDeposit: number ;
+  AdditionalDeposit: number ;
+  PSSignDate: string ;
+  ClosingDate: string ;
+  ClosingTime: string ;
+  PreApprovalDocuments: AttachmentModel[] ;
+  InitialDepositDocuments: AttachmentModel[] ;
+  ContingencyList: ContingencyModel ;
+  EscalationClause: { IsSelect: boolean, MaximumOfferPrice: number, IncrementAmount: number };
+  Buyer: BuyerModel ;
+  CoBuyer: CoBuyerModel ;
+  ReferralSource: string ;
+  ReferralSourceOther: string ;
 }
+
 
 export interface ContingencyModel {
   Inspection: ContingencyInfoModel & { DefectAllowance: string, IsDefectAllowance: boolean };
@@ -38,6 +28,7 @@ export interface ContingencyModel {
   Pest: ContingencyInfoModel;
   Radon: ContingencyInfoModel;
   LeadPaint: { IsSelect: boolean };
+  CustomContingency: { IsSelect: boolean, Address: string };
 }
 
 export interface CoBuyerModel extends BuyerInfoModel {
@@ -45,7 +36,7 @@ export interface CoBuyerModel extends BuyerInfoModel {
 }
 
 export interface BuyerModel extends BuyerInfoModel {
-  WillBuyWithSomeoneElse: boolean;  
+  WillBuyWithSomeoneElse: boolean;
   SignatureImage: string;
   SignedAt: Date | null;
 }

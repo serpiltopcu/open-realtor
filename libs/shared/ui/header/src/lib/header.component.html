@@ -1,7 +1,7 @@
 <header [ngClass]="headerClass">
     <div class="inner-content gap-one">
         <div class="top-header position-relative flex-wrap">
-            <div class="d-flex ">
+            <div class="d-flex align-items-center">
                 <div class="logo">
                     <a routerLink="/" class="d-flex align-items-center">
                         <img src="assets/images/logo/opentrue.png" alt="Opentrue Logo" class="img-fluid logo-img">
@@ -17,10 +17,10 @@
                         <li class="d-flex align-items-center login-btn-one ms-3" *ngIf="!authService.isAuthenticated()">
                             <i class="fa-regular fa-lock"></i>
                             <a href="javascript:void(0);" (click)="openLogin()" class="fw-500 tran3s">Login <span
-                                    class="d-none d-sm-inline-block">/ Sign up</span></a>
+                                    class="d-sm-inline-block">/ Sign up</span></a>
                         </li>
 
-                        <li class="nav-item dropdown d-none d-md-inline-block user-data position-relative"
+                        <li class="nav-item dropdown d-md-inline-block user-data position-relative"
                             *ngIf="authService.isAuthenticated()">
                             <a class="nav-link dropdown-toggle right" href="javascript:void(0);" role="button"
                                 data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"> Hello {{
