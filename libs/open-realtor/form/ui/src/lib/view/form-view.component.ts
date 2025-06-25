@@ -107,7 +107,7 @@ export class FormViewComponent implements OnInit {
 
     if (this.data.Buyer.SignatureImage.length > 0) {
       page1.drawText('Signed at:', { x: 180, y: 218, size: 8, font, color: rgb(0, 0, 1) });
-      page1.drawText(this.getDateString(this.data.Buyer.SignedAt), { x: 180, y: 208, size: 8, font, color: rgb(0, 0, 1) });
+      page1.drawText(this.data.Buyer.SignedAt, { x: 180, y: 208, size: 8, font, color: rgb(0, 0, 1) });
       await addImage(this.data.Buyer.SignatureImage, 80, 188, page1);
     }
 
@@ -133,7 +133,7 @@ export class FormViewComponent implements OnInit {
     if (this.data.Buyer.SignatureImage.length > 0) {
 
       page2.drawText('Signed at:', { x: 190, y: 185, size: 8, font, color: rgb(0, 0, 1) });
-      page2.drawText(this.getDateString(this.data.Buyer.SignedAt), { x: 190, y: 175, size: 8, font, color: rgb(0, 0, 1) });
+      page2.drawText(this.data.Buyer.SignedAt, { x: 190, y: 175, size: 8, font, color: rgb(0, 0, 1) });
       await addImage(this.data.Buyer.SignatureImage, 140, 155, page2);
     }
 
@@ -145,24 +145,24 @@ export class FormViewComponent implements OnInit {
       checkBox(67, 720);
 
     page2.drawText('mortgageAmount', { x: 280, y: 685, size: 12, font });
-    page2.drawText(this.getDateString(mortgage.FromDate), { x: 220, y: 657, size: 12, font });
-    page2.drawText(this.getDateString(mortgage.ToDate), { x: 465, y: 570, size: 12, font });
+    page2.drawText(mortgage.FromDate, { x: 220, y: 657, size: 12, font });
+    page2.drawText(mortgage.ToDate, { x: 465, y: 570, size: 12, font });
 
     var inspection = this.data.ContingencyList.Inspection;
     if (inspection.IsSelect)
       checkBox(67, 545);
 
-    page2.drawText(this.getDateString(inspection.FromDate), { x: 280, y: 511, size: 12, font });
+    page2.drawText(inspection.FromDate, { x: 280, y: 511, size: 12, font });
 
     var pest = this.data.ContingencyList.Pest;
     if (pest.IsSelect) checkBox(67, 430);
 
-    page2.drawText(this.getDateString(pest.FromDate), { x: 280, y: 393, size: 12, font });
+    page2.drawText(pest.FromDate ,{ x: 280, y: 393, size: 12, font });
 
     var radon = this.data.ContingencyList.Radon;
     if (radon.IsSelect) checkBox(67, 313);
 
-    page2.drawText(this.getDateString(radon.FromDate), { x: 280, y: 275, size: 12, font });
+    page2.drawText(radon.FromDate, { x: 280, y: 275, size: 12, font });
 
 
     if (signatureDataUrl) {
@@ -175,9 +175,6 @@ export class FormViewComponent implements OnInit {
       //     height: 40,
       // });
     }
-
-
-
     return await pdfDoc.save();
   }
 
@@ -189,13 +186,7 @@ export class FormViewComponent implements OnInit {
     return pdfDoc.embedPng(''); // Return an empty image if no URL is provided
   }
 
-  getDateString(date: Date | null): string {
-    if (!date) return this.nullData;
-    const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: '2-digit', day: '2-digit' };
-    return date.toLocaleDateString('en-US', options);
-  }
-
-  async generatePreview() {
+   async generatePreview() {
     const filledPdf = await this.fillForm();
     const blob = new Blob([filledPdf], { type: 'application/pdf' });
     this.pdfUrl = URL.createObjectURL(blob);

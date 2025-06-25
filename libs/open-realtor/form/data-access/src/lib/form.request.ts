@@ -5,7 +5,7 @@ export interface OfferRequestModel {
   OfferValidityDate: string ;
   OfferValidityTime: string ;
   PayOptionTypeKey: string ;
-  DownPaymentPercent: number ;
+  DownPayment: number ;
   InitialDeposit: number ;
   AdditionalDeposit: number ;
   PSSignDate: string ;
@@ -13,7 +13,7 @@ export interface OfferRequestModel {
   ClosingTime: string ;
   PreApprovalDocuments: AttachmentModel[] ;
   InitialDepositDocuments: AttachmentModel[] ;
-  ContingencyList: ContingencyModel ;
+  ContingencyData: ContingencyModel ;
   EscalationClause: { IsSelect: boolean, MaximumOfferPrice: number, IncrementAmount: number };
   Buyer: BuyerModel ;
   CoBuyer: CoBuyerModel ;
@@ -38,7 +38,7 @@ export interface CoBuyerModel extends BuyerInfoModel {
 export interface BuyerModel extends BuyerInfoModel {
   WillBuyWithSomeoneElse: boolean;
   SignatureImage: string;
-  SignedAt: Date | null;
+  SignedAt: string;
 }
 
 export interface BuyerInfoModel {
@@ -52,8 +52,8 @@ export interface BuyerInfoModel {
 
 export interface ContingencyInfoModel {
   IsSelect: boolean;
-  FromDate: Date | null;
-  ToDate: Date | null;
+  FromDate: string;
+  ToDate: string;
 }
 
 export interface AttachmentModel {

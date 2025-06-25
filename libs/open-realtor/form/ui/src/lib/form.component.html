@@ -274,7 +274,7 @@
         </div>
         <div *ngFor="let file of selectedPreApprovalFiles; let i = index">
           <div class="attached-file d-flex align-items-center justify-content-between mb-15">
-            <span> {{ file.fileName }}</span>
+            <span> {{ file.FileName }}</span>
             <button class="remove-btn" (click)="removeFile(i, 'PreApprovalDocuments')">
               <i class="bi bi-x"></i>
             </button>
@@ -303,7 +303,7 @@
         </div>
         <div *ngFor="let file of selectedFiles; let i = index">
           <div class="attached-file d-flex align-items-center justify-content-between mb-15">
-            <span> {{ file.fileName }}</span>
+            <span> {{ file.FileName }}</span>
             <button class="remove-btn" (click)="removeFile(i, 'CheckDocuments')">
               <i class="bi bi-x"></i>
             </button>

@@ -217,7 +217,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       OfferValidityDate: formValue.OfferValidityDate,
       OfferValidityTime: formValue.OfferValidityTime,
       PayOptionTypeKey: formValue.PayOptionTypeKey,
-      DownPaymentPercent: Number(formValue.DownPaymentPercent),
+      DownPayment: Number(formValue.DownPaymentPercent),
       InitialDeposit: this.convertStringPrice(formValue.InitialDeposit),
       AdditionalDeposit: this.convertStringPrice(formValue.AdditionalDeposit),
       PSSignDate: formValue.PSSignDate,
@@ -225,7 +225,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       ClosingTime: formValue.ClosingTime,
       PreApprovalDocuments: formValue.PreApprovalDocuments,
       InitialDepositDocuments: formValue.InitialDepositDocuments,
-      ContingencyList: formValue.ContingencyList,
+      ContingencyData: formValue.ContingencyList,
       EscalationClause: {
         IsSelect: formValue.EscalationClause.IsSelect,
         MaximumOfferPrice: this.convertStringPrice(formValue.EscalationClause.MaximumOfferPrice),
@@ -257,12 +257,12 @@ export class FormComponent implements OnInit, AfterViewInit {
       PSSignDate: formValue.step4.PSSignDate.toLocaleDateString('en-US'),
       ClosingDate: formValue.step4.ClosingDate.toLocaleDateString('en-US'),
       ClosingTime: formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
-      PreApprovalDocuments: formValue.step5.PreApprovalDocuments.map((file: any) => ({
+      PreApprovalDocuments: this.selectedPreApprovalFiles.map((file: any) => ({
         File: file.File,
         ContentType: file.ContentType,
         FileName: file.FileName
       })),
-      InitialDepositDocuments: formValue.step5.InitialDepositDocuments.map((file: any) => ({
+      InitialDepositDocuments: this.selectedFiles.map((file: any) => ({
         File: file.File,
         ContentType: file.ContentType,
         FileName: file.FileName
@@ -270,25 +270,25 @@ export class FormComponent implements OnInit, AfterViewInit {
       ContingencyList: {
         Mortgage: {
           IsSelect: formValue.step6.Mortgage.IsSelect || false,
-          FromDate: formValue.step6.Mortgage.FromDate,
-          ToDate: formValue.step6.Mortgage.ToDate,
+          FromDate: formValue.step6.Mortgage.FromDate.toLocaleDateString('en-US'),
+          ToDate: formValue.step6.Mortgage.ToDate.toLocaleDateString('en-US'),
         },
         Inspection: {
           IsSelect: formValue.step6.Inspection.IsSelect || false,
-          FromDate: formValue.step6.Inspection.FromDate,
-          ToDate: formValue.step6.Inspection.ToDate,
+          FromDate: formValue.step6.Inspection.FromDate.toLocaleDateString('en-US'),
+          ToDate: formValue.step6.Inspection.ToDate.toLocaleDateString('en-US'),
           IsDefectAllowance: formValue.step6.Inspection.IsDefectAllowance,
           DefectAllowance: formValue.step6.Inspection.DefectAllowance,
         },
         Pest: {
           IsSelect: formValue.step6.Pest.IsSelect || false,
-          FromDate: formValue.step6.Pest.FromDate,
-          ToDate: formValue.step6.Pest.ToDate,
+          FromDate: formValue.step6.Pest.FromDate.toLocaleDateString('en-US'),
+          ToDate: formValue.step6.Pest.ToDate.toLocaleDateString('en-US'),
         },
         Radon: {
           IsSelect: formValue.step6.Radon.IsSelect || false,
-          FromDate: formValue.step6.Radon.FromDate,
-          ToDate: formValue.step6.Radon.ToDate,
+          FromDate: formValue.step6.Radon.FromDate.toLocaleDateString('en-US'),
+          ToDate: formValue.step6.Radon.ToDate.toLocaleDateString('en-US'),
         },
         LeadPaint: {
           IsSelect: formValue.step6.LeadPaint.IsSelect || false,
