@@ -46,6 +46,7 @@ import { AiService } from '../ai.service';
 .chat-dialog::backdrop {
   background: rgba(0, 0, 0, 0.5);
 }
+  .w-24{width:24%}
 `]
 })
 export class AiComponent implements OnInit {
