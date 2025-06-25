@@ -14,6 +14,7 @@ import { loadingFor } from '@ngneat/loadoff';
 })
 export class FindHouseFormComponent implements OnInit {
   currentStep = 1;
+  currentStep = 1;
   totalSteps = 8;
   minValue = 0;
   maxValue = 500000;
@@ -227,6 +228,7 @@ export class FindHouseFormComponent implements OnInit {
         this.addHaveOption('step6.MustToHaves');
       }
 
+      if (this.currentStep === 7 && this.form.get('step7.NewNiceOptions')?.value != null && this.form.get('step7.NewNiceOptions')?.value.trim().length > 0) {
       if (this.currentStep === 7 && this.form.get('step7.NewNiceOptions')?.value != null && this.form.get('step7.NewNiceOptions')?.value.trim().length > 0) {
         this.addHaveOption('step7.NiceToHaves');
       }

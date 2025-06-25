@@ -4,7 +4,49 @@ import { AiService } from '../ai.service';
 @Component({
   selector: 'app-chat',
   templateUrl: './ai.component.html',
-  styles: [`.chat-container{max-width:600px;margin:0 auto;padding:2rem}.bot-avatar{width:20px;height:20px}.common-questions{background-color:#f8f9fa}.question-card{cursor:pointer;transition:background 0.2s ease;&:hover{background-color:#f1f1f1}}.input-box{background:#fff}.chat-dialog{position:fixed;bottom:80px;right:30px;width:90%;height:80vh;display:flex;flex-direction:column;background-color:#fff;z-index:1050}.chat-dialog::backdrop{background:rgb(0 0 0 / .5)}
+  styles: [`.chat-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.bot-avatar {
+  width: 20px;
+  height: 20px;
+}
+
+.common-questions {
+  background-color: #f8f9fa;
+}
+
+.question-card {
+  cursor: pointer;
+  transition: background 0.2s ease;
+  
+  &:hover {
+    background-color: #f1f1f1;
+  }
+}
+
+.input-box {
+  background: #fff;
+}
+  .chat-dialog {
+  position: fixed;
+  bottom: 80px;
+  right: 30px;
+  width: 90%;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  z-index: 1050;
+}
+
+.chat-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+  .w-24{width:24%}
 `]
 })
 export class AiComponent implements OnInit {
