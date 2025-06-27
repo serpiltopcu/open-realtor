@@ -4,6 +4,7 @@ import {
   ElementRef,
   OnInit,
   QueryList,
+  Renderer2,
   ViewChild,
   ViewChildren
 } from '@angular/core';
@@ -53,14 +54,25 @@ export class FormComponent implements OnInit, AfterViewInit {
   addressControls = ['step1.PropertyAddress', 'step8.Buyer.Address', 'step8.CoBuyer.Address'];
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
 
-  constructor(private fb: FormBuilder, private formService: FormService, public dialog: Dialog, public alertService: AlertService) {
+  constructor(private fb: FormBuilder, private formService: FormService,
+    private renderer: Renderer2,
+    public dialog: Dialog, public alertService: AlertService) {
     this.getTooltipField();
   }
 
   ngOnInit(): void {
+    this.addGoogleMaps()
     this.date = moment(new Date());
     this.initForm();
 
+  }
+
+  addGoogleMaps() {
+    const script = this.renderer.createElement('script');
+    script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBMmFDnBLvK1YCH6zQ8FMmSHZCW5iUETb0&libraries=places';
+    script.async = true;
+    script.defer = true;
+    this.renderer.appendChild(document.body, script);
   }
 
   ngAfterViewInit(): void {

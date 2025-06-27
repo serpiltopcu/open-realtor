@@ -5,6 +5,22 @@ import { RouterModule, Routes } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
 import { OffersService } from '@open-realtor/open-realtor/offers/data-access/src';
+import { DashboardOfferDetailComponent } from './offer-detail/offer-detail.component';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { DialogModule } from '@angular/cdk/dialog';
+import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-format';
+import { CustomTooltipModule } from '@open-realtor/shared/services/tooltip';
+import { HttpClientModule } from '@angular/common/http';
+import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
+import { MatIconModule } from '@angular/material/icon';
+import { SignatureComponent } from '@open-realtor/open-realtor/form/ui/src';
+
 const routes: Routes = [
   {
     path: '',
@@ -16,12 +32,28 @@ const routes: Routes = [
   imports: [
     CommonModule,
     DashboardNavbarModule,
-    FormsModule,
-    ReactiveFormsModule,
-    RouterModule.forChild(routes),
-  ],
-  providers: [OffersService],
-  declarations: [DashboardOffersComponent],
+       ReactiveFormsModule,
+       NgSelectModule,
+       FormsModule,
+       MatTooltipModule,
+       MatSnackBarModule,
+       DialogModule,
+       CurrencyFormatModule,
+       CustomTooltipModule,
+       HttpClientModule,
+       MatFormFieldModule,
+       MatInputModule,
+       MatDatepickerModule,
+       MatNativeDateModule,
+       NgxMaskDirective,
+       NgxMaskPipe,
+       MatIconModule,
+       RouterModule.forChild(routes),
+    ],
+  providers: [OffersService,   provideNgxMask()],
+  declarations: [DashboardOffersComponent, DashboardOfferDetailComponent,
+    SignatureComponent
+   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class DashboardOffersModule { }

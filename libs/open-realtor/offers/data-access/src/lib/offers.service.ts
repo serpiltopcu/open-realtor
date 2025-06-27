@@ -18,6 +18,12 @@ export class OffersService {
             .pipe(takeUntil(this.destroy$));
     }
 
+    getDetail(model: { Id: string }
+    ): Observable<CustomHttpResponse> {
+        return this.offersApiService.getDetail(model)
+            .pipe(takeUntil(this.destroy$));
+    }
+
     deleteOffer(model: DeleteOfferRequest
     ): Observable<CustomHttpResponse> {
         return this.offersApiService.deleteOffer(model)

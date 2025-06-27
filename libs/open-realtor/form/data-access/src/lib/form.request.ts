@@ -1,4 +1,7 @@
-export interface OfferRequestModel {
+export interface OfferRequestModel extends OfferDataModel{
+}
+
+export interface OfferDataModel {
   PropertyAddress: string ;
   PropertyUsingTypeKey: string ;
   PurchasePrice: number ;

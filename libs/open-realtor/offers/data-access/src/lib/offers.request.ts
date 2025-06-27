@@ -7,5 +7,5 @@ export interface GetOfferListRequest {
 }
 
 export interface DeleteOfferRequest {
-    id: number;
+    id: string;
 }

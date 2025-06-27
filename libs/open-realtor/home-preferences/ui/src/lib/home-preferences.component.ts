@@ -54,7 +54,7 @@ export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
 
     this.datas = [
       {
-        Id: 1,
+        Id: "1",
         PropertyAddress: " 236 River Road, Wayland",
         PurchasePrice: 910000,
         OfferValidityDate: '13 Jan, 2023',
@@ -62,14 +62,14 @@ export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
         Status: 'Pending',
         List: [
           {
-            Id: 1,
+            Id: "1",
             PurchasePrice: 910000,
             OfferValidityDate: '13 Jan, 2023',
             CreatedDate: '13 Jan, 2023',
             Status: 'Pending'
           },
           {
-            Id: 2,
+            Id: "2",
             PurchasePrice: 900000,
             OfferValidityDate: '10 Feb, 2023',
             CreatedDate: '10 Feb, 2023',
@@ -78,7 +78,7 @@ export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        Id: 22,
+        Id: "22",
         PropertyAddress: " 2 Wall Road, Wayland",
         PurchasePrice: 70000,
         OfferValidityDate: '20 Marc, 2023',
@@ -86,7 +86,7 @@ export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
         Status: 'Draft',
         List: [
           {
-            Id: 22,
+            Id: "22",
             PurchasePrice: 910000,
             OfferValidityDate: '20 Marc, 2023',
             CreatedDate: '13 Jan, 2023',

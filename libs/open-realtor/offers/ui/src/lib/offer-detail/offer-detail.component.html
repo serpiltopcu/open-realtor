@@ -1,0 +1,802 @@
+<div class="justify-content-end right p-2">
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="cdkDialogContent dashboard-body margin-0 pt-100">
+    <div class="title-one mb-30 md-mb-20">
+        <h4>
+            Update Your
+            <span>Offer
+                <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" /></span>
+        </h4>
+    </div>
+
+    <div [formGroup]="offerForm" class="dashboard-form">
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step1">
+            <h4 class="dash-title-three">
+                What is the property address you would like to make an offer ?
+            </h4>
+
+            <div class="dash-input-wrapper mb-30">
+                <label for="">Address
+                    <app-custom-tooltip [data]="findTooltipData('PropertyAddress')"></app-custom-tooltip>
+                </label>
+                <input type="text" #autoInput class="address-autocomplete" formControlName="PropertyAddress"
+                    placeholder="e.g. 16 River Road, Newton, MA 01778" />
+            </div>
+
+            <div class="dash-input-wrapper mb-30">
+                <label for="">How will you be using this property?
+                    <app-custom-tooltip [data]="findTooltipData('PropertyUsingType')"></app-custom-tooltip>
+                </label>
+                <ul class="style-none d-flex flex-wrap filter-input">
+                    <li>
+                        <input type="radio" formControlName="PropertyUsingType" id="PropertyUsingTypePrimary"
+                            [value]="'Primary'" />
+                        <label class="radio-label" for="PropertyUsingTypePrimary">Primary</label>
+                    </li>
+                    <li>
+                        <input type="radio" formControlName="PropertyUsingType" id="PropertyUsingTypeSecondary"
+                            [value]="'Secondary'" />
+                        <label class="radio-label" for="PropertyUsingTypeSecondary">Secondary</label>
+                    </li>
+                    <li>
+                        <input type="radio" formControlName="PropertyUsingType" id="PropertyUsingTypeInvestment"
+                            [value]="'Investment'" />
+                        <label class="radio-label" for="PropertyUsingTypeInvestment">Investment</label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step2">
+            <h4 class="dash-title-three">What Price would you like to offer ?</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="dash-input-wrapper mb-30">
+                        <label for="">Purchase Price
+                            <app-custom-tooltip [data]="findTooltipData('PurchasePrice')"></app-custom-tooltip>
+                        </label>
+                        <input type="text" formControlName="PurchasePrice" appCurrencyFormat placeholder="$" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="dash-input-wrapper mb-30">
+                        <label for="">Offer Validity Date
+                            <app-custom-tooltip [data]="findTooltipData('OfferValidityDate')"></app-custom-tooltip>
+                        </label>
+                        <div class="row g-2">
+                            <div class="col-md-6 col-sm-12">
+                                <mat-form-field>
+                                    <input matInput id="Validity-date"
+                                        (input)="onDateInput($event, 'step2.OfferValidityDate')"
+                                        [matDatepicker]="picker" (click)="picker.open()" [min]="minDate"
+                                        formControlName="OfferValidityDate" placeholder="MM/DD/YYYY">
+                                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker></mat-datepicker>
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-md-6 col-sm-12">
+                                <div class="time-input-wrapper d-flex gap-2">
+                                    <input type="text" placeholder="hh:mm" formControlName="OfferValidityTime"
+                                        class="form-control" mask="Hh:m0" />
+                                    <select formControlName="OfferValidityAmPm" class="form-select nice-select w-100">
+                                        <option value="AM">AM</option>
+                                        <option value="PM">PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-input-wrapper mb-30">
+                <label for="">Pay Option
+                    <app-custom-tooltip [data]="findTooltipData('PayOptionType')"></app-custom-tooltip>
+                </label>
+                <ul class="style-none d-flex flex-wrap filter-input">
+                    <li>
+                        <input type="radio" formControlName="PayOptionType" id="PayOptionTypeC" [value]="'c'" />
+                        <label class="radio-label" for="PayOptionTypeC">100% Cash</label>
+                    </li>
+                    <li>
+                        <input type="radio" formControlName="PayOptionType" id="PayOptionTypeL" [value]="'l'" />
+                        <label class="radio-label" for="PayOptionTypeL">Loan</label>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'l'">
+                    <label for="">Down Payment %
+                        <app-custom-tooltip [data]="findTooltipData('DownPayment')"></app-custom-tooltip>
+                    </label>
+                    <input type="text" formControlName="DownPayment" [value]="formattedDownPayment"
+                        (input)="onDownPaymentInput($event)" maxlength="3" placeholder="e.g. 30%" />
+                </div>
+            </div>
+
+
+            <div class="row" *ngIf="
+          offerForm.get('step2.DownPayment')?.value !== '' &&
+          offerForm.get('step2.PurchasePrice')?.value !== ''
+        ">
+                <p>
+                    Based on your entry: Down payment: {{
+                    (offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','') *
+                    this.formattedDownPayment.slice(0,-1)/100)|
+                    currency:'USD':'symbol':'1.0-0'
+                    }}
+                    Loan Amount: {{
+                    ( offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','') -
+                    (offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','') *
+                    this.formattedDownPayment.slice(0,-1)) /
+                    100) | currency:'USD':'symbol':'1.0-0'
+                    }}
+                </p>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step3">
+            <h4 class="dash-title-three">Deposits</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="dash-input-wrapper mb-30">
+                        <label for="">Initial Deposit
+                            <app-custom-tooltip [data]="findTooltipData('InitialDeposit')"></app-custom-tooltip>
+                        </label>
+                        <input type="text" formControlName="InitialDeposit" appCurrencyFormat placeholder="$" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="dash-input-wrapper mb-30">
+                        <label for="">Additional deposit upon signed purchase agreement
+                            <app-custom-tooltip [data]="findTooltipData('AdditionalDeposit')"></app-custom-tooltip>
+                        </label>
+                        <input type="text" formControlName="AdditionalDeposit" appCurrencyFormat placeholder="$" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step4">
+            <h4 class="dash-title-three">Purchase & Sales Agreement Dates</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="dash-input-wrapper mb-30">
+                        <label for="">P&S Sign Date
+                            <app-custom-tooltip [data]="findTooltipData('PSSignDate')"></app-custom-tooltip>
+                        </label>
+                        <mat-form-field>
+                            <input matInput (input)="onDateInput($event, 'step4.PSSignDate')"
+                                [matDatepicker]="pickerPSSignDate" formControlName="PSSignDate"
+                                (click)="pickerPSSignDate.open()" [matDatepickerFilter]="isWeekday"
+                                placeholder="Choose a date" [min]="minDate" [max]="maxDate">
+                            <mat-datepicker-toggle matSuffix [for]="pickerPSSignDate"></mat-datepicker-toggle>
+                            <mat-datepicker #pickerPSSignDate></mat-datepicker>
+                        </mat-form-field>
+                        <small class="text-muted d-block footnote">
+                            Pre-filled as 15 days after your Offer Validity Date, assuming the seller accepts the offer
+                            by then. If
+                            you expect faster acceptance or have a specific timeline in mind, please revise.
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="dash-input-wrapper mb-30">
+                        <label for="closing-date">Closing Date
+                            <app-custom-tooltip [data]="findTooltipData('ClosingDate')"></app-custom-tooltip>
+                        </label>
+
+                        <div class="row g-2">
+                            <div class="col-md-6 col-sm-12">
+                                <mat-form-field>
+                                    <input matInput id="closing-date" (input)="onDateInput($event, 'step4.ClosingDate')"
+                                        [matDatepicker]="pickerClosingDate" [matDatepickerFilter]="isWeekday"
+                                        (click)="pickerClosingDate.open()" [min]="minDate" formControlName="ClosingDate"
+                                        placeholder="MM/DD/YYYY">
+                                    <mat-datepicker-toggle matSuffix [for]="pickerClosingDate"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerClosingDate></mat-datepicker>
+                                </mat-form-field>
+
+                            </div>
+
+                            <div class="col-md-6 col-sm-12">
+                                <div class="time-input-wrapper d-flex gap-2">
+                                    <input type="text" placeholder="hh:mm" formControlName="ClosingTime"
+                                        class="form-control" mask="Hh:m0" />
+                                    <select formControlName="ClosingAmPm" class="form-select nice-select w-100">
+                                        <option value="AM">AM</option>
+                                        <option value="PM">PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <small class="text-muted d-block footnote mt-0">
+                                Pre-filled as 30 days after the Sales Agreement Date, which is standard for financed
+                                offers. If you're
+                                paying cash or require a different closing timeline, feel free to adjust.
+                            </small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step5">
+            <h4 class="dash-title-three">Attach pre-approval and initial deposit</h4>
+            <div class="dash-input-wrapper mb-20">
+                <div class="row mb-3">
+                    <div class="col-md-6 left">
+                        <label>Pre-approval
+                            <app-custom-tooltip [data]="findTooltipData('PreApprovalDocuments')"></app-custom-tooltip>
+                        </label>
+                    </div>
+                    <div class="col-md-6 left">
+                        <div class="upload-btn d-inline-block position-relative me-4 right">
+                            Upload File
+                            <input type="file" id="uploadPreApproval" name="uploadPreApproval" multiple placeholder=""
+                                accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, 'PreApprovalDocuments')" />
+                        </div>
+                    </div>
+                </div>
+                <div *ngFor="let file of selectedPreApprovalFiles; let i = index">
+                    <div class="attached-file d-flex align-items-center justify-content-between mb-15">
+                        <span> {{ file.FileName }}</span>
+                        <button class="remove-btn" (click)="removeFile(i, 'PreApprovalDocuments')">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <small class="text-muted d-block footnote">
+                Please upload your pre-approval document ( make sure pre-approval is amount equal or more than offer
+                amount)
+            </small>
+            <hr />
+
+            <div class="dash-input-wrapper mb-20">
+                <div class="row mb-3">
+                    <div class="col-md-6 left">
+                        <label>Attached Picture of Check
+                            <app-custom-tooltip [data]="findTooltipData('CheckDocuments')"></app-custom-tooltip>
+                        </label>
+                    </div>
+                    <div class="col-md-6 left">
+                        <div class="upload-btn d-inline-block position-relative me-4 right">
+                            Upload File
+                            <input type="file" id="uploadPictureOfCheck" name="uploadPictureOfCheck" multiple
+                                placeholder="" accept=".pdf, .jpeg, .jpg"
+                                (change)="onFilesSelected($event, 'CheckDocuments')" />
+                        </div>
+                    </div>
+                </div>
+                <div *ngFor="let file of selectedFiles; let i = index">
+                    <div class="attached-file d-flex align-items-center justify-content-between mb-15">
+                        <span> {{ file.FileName }}</span>
+                        <button class="remove-btn" (click)="removeFile(i, 'CheckDocuments')">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+                </div>
+                <small class="text-muted d-block footnote">
+                    Please write a check for the earnest money, payable to the listing agent's broker firm, and upload a
+                    picture
+                    of your pre-approval document. </small>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step6">
+            <div>
+                <h4 class="dash-title-three">Contingencies</h4>
+                <div class="dash-input-wrapper mb-30" formGroupName="Mortgage">
+                    <label for="">
+                        Would you like to add Mortgage Contingency?
+                        <app-custom-tooltip [data]="findTooltipData('MortgageIsSelect')"></app-custom-tooltip>
+                    </label>
+                    <ul class="style-none d-flex flex-wrap filter-input">
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="MortgageIsSelectT" [value]="true" />
+                            <label class="radio-label" for="MortgageIsSelectT">Yes</label>
+                        </li>
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="MortgageIsSelectF" [value]="false" />
+                            <label class="radio-label" for="MortgageIsSelectF">No</label>
+                        </li>
+                    </ul>
+                    <div class="row mt-10" *ngIf="
+              offerForm.get('step6.Mortgage.IsSelect')?.value ===
+              true
+            ">
+                        <div class="col-md-6">
+                            <div class="dash-input-wrapper mb-30">
+                                <label for="">Loan Application Date
+                                    <app-custom-tooltip
+                                        [data]="findTooltipData('MortgageFromDate')"></app-custom-tooltip>
+                                </label>
+                                <mat-form-field>
+                                    <input matInput (input)="onDateInput($event, 'step6.Mortgage.MortgageFromDate')"
+                                        [matDatepicker]="pickerMortgageFromDate" formControlName="FromDate"
+                                        (click)="pickerMortgageFromDate.open()" placeholder="Choose a date"
+                                        [min]="minDate" [max]="maxDate">
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="pickerMortgageFromDate"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerMortgageFromDate></mat-datepicker>
+                                </mat-form-field>
+                                <small class="text-muted d-block footnote">
+                                    Pre-filled as 7 days after the Sales Agreement Date to align with typical lender
+                                    requirements. Adjust
+                                    this if you've already applied or need more time. </small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="dash-input-wrapper mb-30">
+                                <label for="">Loan Commitment Date
+                                    <app-custom-tooltip [data]="findTooltipData('MortgageToDate')"></app-custom-tooltip>
+                                </label>
+                                <mat-form-field>
+                                    <input matInput (input)="onDateInput($event, 'step6.Mortgage.MortgageToDate')"
+                                        [matDatepicker]="pickerMortgageToDate" formControlName="ToDate"
+                                        (click)="pickerMortgageToDate.open()" placeholder="Choose a date"
+                                        [min]="minDate" [max]="maxDate">
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="pickerMortgageToDate"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerMortgageToDate></mat-datepicker>
+                                </mat-form-field>
+                                <small class="text-muted d-block">
+                                    Pre-filled as 21 days after the Sales Agreement Date—this is the expected date for
+                                    full lender
+                                    approval. You may modify if your lender requires a different timeline.
+                                </small>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="dash-input-wrapper mb-30" formGroupName="Inspection">
+                    <label for="">Would you like to add Inspection Contingency ?
+                        <app-custom-tooltip [data]="findTooltipData('InspectionIsSelect')"></app-custom-tooltip>
+                    </label>
+                    <ul class="style-none d-flex flex-wrap filter-input">
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="InspectionIsSelectT" [value]="true" />
+                            <label class="radio-label" for="InspectionIsSelectT">Yes</label>
+                        </li>
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="InspectionIsSelectF" [value]="false" />
+                            <label class="radio-label" for="InspectionIsSelectF">No</label>
+                        </li>
+                    </ul>
+                    <div class="row mt-10" *ngIf="
+              offerForm.get('step6.Inspection.IsSelect')?.value ===
+              true
+            ">
+                        <div class="col-md-6">
+                            <div class="dash-input-wrapper mb-30">
+                                <label for="">Inspection Date
+                                    <app-custom-tooltip
+                                        [data]="findTooltipData('InspectionFromDate')"></app-custom-tooltip>
+                                </label>
+                                <mat-form-field>
+                                    <input matInput (input)="onDateInput($event, 'step6.Inspection.InspectionFromDate')"
+                                        [matDatepicker]="pickerInspectionFromDate" formControlName="FromDate"
+                                        (click)="pickerInspectionFromDate.open()" placeholder="Choose a date"
+                                        [min]="minDate" [max]="maxDate">
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="pickerInspectionFromDate"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerInspectionFromDate></mat-datepicker>
+                                </mat-form-field>
+                                <small class="text-muted d-block">
+                                    Pre-filled as 7 days after your Offer Validity Date, giving time for scheduling once
+                                    the offer is
+                                    accepted. You can update this to match your availability.
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="dash-input-wrapper mb-30">
+                                <label for="">Inspection Revoke Date
+                                    <app-custom-tooltip
+                                        [data]="findTooltipData('InspectionToDate')"></app-custom-tooltip>
+                                </label>
+                                <mat-form-field>
+                                    <input matInput (input)="onDateInput($event, 'step6.Inspection.InspectionToDate')"
+                                        [matDatepicker]="pickerInspectionToDate" formControlName="ToDate"
+                                        (click)="pickerInspectionToDate.open()" placeholder="Choose a date"
+                                        [min]="minDate" [max]="maxDate">
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="pickerInspectionToDate"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerInspectionToDate></mat-datepicker>
+                                </mat-form-field>
+                                <small class="text-muted d-block">Pre-filled as 13 days after your Offer Validity Date,
+                                    giving you time
+                                    to respond to the inspection findings. Adjust this if your inspection is earlier or
+                                    later.</small>
+                            </div>
+                        </div>
+                        <div class="dash-input-wrapper mb-30">
+                            <label>
+                                Do want to add a defect allowance? (it is not very common to put
+                                allowance but it can useful for competitive markets)
+                                <app-custom-tooltip
+                                    [data]="findTooltipData('InspectionIsDefectAllowance')"></app-custom-tooltip>
+                            </label>
+                            <ul class="style-none d-flex flex-wrap filter-input">
+                                <li>
+                                    <input type="radio" formControlName="IsDefectAllowance" id="IsDefectAllowanceT"
+                                        [value]="true" />
+                                    <label class="radio-label" for="IsDefectAllowanceT">Yes</label>
+                                </li>
+                                <li>
+                                    <input type="radio" formControlName="IsDefectAllowance" id="IsDefectAllowanceF"
+                                        [value]="false" />
+                                    <label class="radio-label" for="IsDefectAllowanceF">No</label>
+                                </li>
+                            </ul>
+                            <div class="row mt-10" *ngIf="
+                  offerForm.get(
+                    'step6.Inspection.IsDefectAllowance'
+                  )?.value === true
+                ">
+                                <div class="col-md-6">
+
+                                    <div class="dash-input-wrapper mb-30">
+                                        <label for="">Defect Allowance
+                                            <app-custom-tooltip
+                                                [data]="findTooltipData('InspectionDefectAllowance')"></app-custom-tooltip>
+                                        </label>
+                                        <input type="text" formControlName="DefectAllowance" appCurrencyFormat
+                                            placeholder="$" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dash-input-wrapper mb-30" formGroupName="Pest">
+                    <label for="">Would you like to add PEST Inspection Contingency ?
+                        <app-custom-tooltip [data]="findTooltipData('PestIsSelect')"></app-custom-tooltip>
+                    </label>
+                    <ul class="style-none d-flex flex-wrap filter-input">
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="PestIsSelectT" [value]="true" />
+                            <label class="radio-label" for="PestIsSelectT">Yes</label>
+                        </li>
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="PestIsSelectF" [value]="false" />
+                            <label class="radio-label" for="PestIsSelectF">No</label>
+                        </li>
+                    </ul>
+
+                    <div class="row mt-10" *ngIf="
+              offerForm.get('step6.Pest.IsSelect')?.value === true
+            ">
+                        <div class="col-md-6">
+                            <div class="dash-input-wrapper mb-30">
+                                <label for="">Pest Inspection Date
+                                    <app-custom-tooltip [data]="findTooltipData('PestFromDate')"></app-custom-tooltip>
+                                </label>
+                                <mat-form-field>
+                                    <input matInput (input)="onDateInput($event, 'step6.Pest.PestFromDate')"
+                                        [matDatepicker]="pickerPestFromDate" formControlName="FromDate"
+                                        (click)="pickerPestFromDate.open()" placeholder="Choose a date" [min]="minDate"
+                                        [max]="maxDate">
+                                    <mat-datepicker-toggle matSuffix [for]="pickerPestFromDate"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerPestFromDate></mat-datepicker>
+                                </mat-form-field>
+                                <small class="text-muted d-block">
+                                    Pre-filled as 7 days after your Offer Validity Date. This gives time to schedule a
+                                    pest inspection
+                                    after offer acceptance.
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="dash-input-wrapper mb-30">
+                                <label for="">Pest Inspection Revoke Date
+                                    <app-custom-tooltip [data]="findTooltipData('PestToDate')"></app-custom-tooltip>
+                                </label>
+                                <mat-form-field>
+                                    <input matInput (input)="onDateInput($event, 'step6.Pest.PestToDate')"
+                                        [matDatepicker]="pickerPestToDate" formControlName="ToDate"
+                                        (click)="pickerPestToDate.open()" placeholder="Choose a date" [min]="minDate"
+                                        [max]="maxDate">
+                                    <mat-datepicker-toggle matSuffix [for]="pickerPestToDate"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerPestToDate></mat-datepicker>
+                                </mat-form-field>
+                                <small class="text-muted d-block">Pre-filled as 13 days after your Offer Validity Date
+                                    to allow time to
+                                    review pest report and decide next steps. Adjust if needed.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dash-input-wrapper mb-30" formGroupName="Radon">
+                    <label for="">Would you like to add Radon Contingency ?
+                        <app-custom-tooltip [data]="findTooltipData('RadonIsSelect')"></app-custom-tooltip>
+                    </label>
+                    <ul class="style-none d-flex flex-wrap filter-input">
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="RadonIsSelectT" [value]="true" />
+                            <label class="radio-label" for="RadonIsSelectT">Yes</label>
+                        </li>
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="RadonIsSelectF" [value]="false" />
+                            <label class="radio-label" for="RadonIsSelectF">No</label>
+                        </li>
+                    </ul>
+
+                    <div class="row mt-10" *ngIf="
+              offerForm.get('step6.Radon.IsSelect')?.value === true
+            ">
+                        <div class="col-md-6">
+                            <div class="dash-input-wrapper mb-30">
+                                <label for="">Radon Test Date
+                                    <app-custom-tooltip [data]="findTooltipData('RadonFromDate')"></app-custom-tooltip>
+                                </label>
+                                <mat-form-field>
+                                    <input matInput (input)="onDateInput($event, 'step6.Radon.RadonFromDate')"
+                                        [matDatepicker]="pickerRadonFromDate" formControlName="FromDate"
+                                        (click)="pickerRadonFromDate.open()" placeholder="Choose a date" [min]="minDate"
+                                        [max]="maxDate">
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="pickerRadonFromDate"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerRadonFromDate></mat-datepicker>
+                                </mat-form-field>
+                                <small class="text-muted d-block">
+                                    Pre-filled as 7 days after your Offer Validity Date. Adjust this if you already have
+                                    a radon test
+                                    scheduled or need more time.
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="dash-input-wrapper mb-30">
+                                <label for="">Radon Test Revoke Date
+                                    <app-custom-tooltip [data]="findTooltipData('RadonToDate')"></app-custom-tooltip>
+                                </label>
+                                <mat-form-field>
+                                    <input matInput (input)="onDateInput($event, 'step6.Radon.RadonToDate')"
+                                        [matDatepicker]="pickerRadonToDate" formControlName="ToDate"
+                                        (click)="pickerRadonToDate.open()" placeholder="Choose a date" [min]="minDate"
+                                        [max]="maxDate">
+                                    <mat-datepicker-toggle matSuffix [for]="pickerRadonToDate"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerRadonToDate></mat-datepicker>
+                                </mat-form-field>
+                                <small class="text-muted d-block">Pre-filled as 14 days after your Offer Validity Date,
+                                    giving you time
+                                    to receive and evaluate the radon test results. You may change this based on your
+                                    testing
+                                    schedule.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dash-input-wrapper mb-30" formGroupName="LeadPaint">
+                    <label for="">Would you like to add Lead Paint Contingency ?
+                        <app-custom-tooltip [data]="findTooltipData('LeadPaintIsSelect')"></app-custom-tooltip>
+                    </label>
+                    <ul class="style-none d-flex flex-wrap filter-input">
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="LeadPaintIsSelectT" [value]="true" />
+                            <label class="radio-label" for="LeadPaintIsSelectT">Yes</label>
+                        </li>
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="LeadPaintIsSelectF" [value]="false" />
+                            <label class="radio-label" for="LeadPaintIsSelectF">No</label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step7">
+            <h4 class="dash-title-three">
+                Custom Contingency & Escalation Clause
+            </h4>
+            <div class="dash-input-wrapper mb-20">
+
+                <div class="dash-input-wrapper mb-30" formGroupName="CustomContingency">
+                    <label for="">Would you like to add a Custom Contingency ?
+                        <app-custom-tooltip [data]="findTooltipData('CustomContingencyIsSelect')"></app-custom-tooltip>
+                    </label>
+                    <ul class="style-none d-flex flex-wrap filter-input">
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="CustomContingencyIsSelectT"
+                                [value]="true" />
+                            <label class="radio-label" for="CustomContingencyIsSelectT">Yes</label>
+                        </li>
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="CustomContingencyIsSelectF"
+                                [value]="false" />
+                            <label class="radio-label" for="CustomContingencyIsSelectF">No</label>
+                        </li>
+                    </ul>
+                    <div class="row" *ngIf="
+              offerForm.get('step7.CustomContingency.IsSelect')
+                ?.value === true
+            ">
+                        <div class="dash-input-wrapper mb-30">
+                            <label for="">Custom Contingency</label>
+                            <input type="text" formControlName="Address" />
+                        </div>
+                    </div>
+                </div>
+                <div class="dash-input-wrapper mb-30" formGroupName="EscalationClause">
+                    <label for="">Would you like to add Escalation Clause ?
+                        <app-custom-tooltip [data]="findTooltipData('EscalationClauseIsSelect')"></app-custom-tooltip>
+                    </label>
+                    <ul class="style-none d-flex flex-wrap filter-input">
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="IsSelectT" [value]="true" />
+                            <label class="radio-label" for="IsSelectT">Yes</label>
+                        </li>
+                        <li>
+                            <input type="radio" formControlName="IsSelect" id="IsSelectF" [value]="false" />
+                            <label class="radio-label" for="IsSelectF">No</label>
+                        </li>
+                    </ul>
+
+                    <div class="row mt-10" *ngIf="
+              offerForm.get('step7.EscalationClause.IsSelect')?.value === true
+            ">
+                        <div class="col-md-6">
+                            <div class="dash-input-wrapper mb-30">
+                                <label for="">Maximum Offer Price
+                                </label>
+                                <input type="text" formControlName="MaximumOfferPrice" appCurrencyFormat
+                                    placeholder="$" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="dash-input-wrapper mb-30">
+                                <label for="">Increment Amount
+                                </label>
+                                <input type="text" formControlName="IncrementAmount" appCurrencyFormat
+                                    placeholder="$" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step8">
+            <h4 class="dash-title-three">Who is making the offer ?</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="dash-input-wrapper mb-30">
+                        <label for="">First Name</label>
+                        <input type="text" formControlName="FirstName" placeholder="Your First Name" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="dash-input-wrapper mb-30">
+                        <label for="">Last Name</label>
+                        <input type="text" formControlName="LastName" placeholder="Your Last Name" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="dash-input-wrapper mb-30">
+                        <label for="">Email</label>
+                        <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="dash-input-wrapper mb-30">
+                        <label for="">Phone Number</label>
+                        <input type="tel" formControlName="PhoneNumber" mask="(000) 000-0000"
+                            placeholder="e.g. (000) 000-0000" />
+                    </div>
+                </div>
+            </div>
+            <div class="dash-input-wrapper mb-30">
+                <label for="">Address
+                    <app-custom-tooltip [data]="findTooltipData('Address')"></app-custom-tooltip>
+                </label>
+                <input type="text" #autoInput class="address-autocomplete" formControlName="Address"
+                    placeholder="e.g. 16 River Road, Newton, MA 01778" />
+            </div>
+
+            <div class="dash-input-wrapper mb-30">
+                <label for="">Are you buying this property with someone else(Co-buyer)?
+                    <app-custom-tooltip [data]="findTooltipData('Co-buyer')"></app-custom-tooltip>
+                </label>
+                <ul class="style-none d-flex flex-wrap filter-input">
+                    <li>
+                        <input type="radio" formControlName="WillBuyWithSomeoneElse" id="WillBuyWithSomeoneElseT"
+                            [value]="true" />
+                        <label class="radio-label" for="WillBuyWithSomeoneElseT">Yes</label>
+                    </li>
+                    <li>
+                        <input type="radio" formControlName="WillBuyWithSomeoneElse" id="WillBuyWithSomeoneElseF"
+                            [value]="false" />
+                        <label class="radio-label" for="WillBuyWithSomeoneElseF">No</label>
+                    </li>
+                </ul>
+            </div>
+            <div class="row" *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true"
+                formGroupName="CoBuyer">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="dash-input-wrapper mb-30">
+                            <label for="">First Name (Co-buyer)</label>
+                            <input type="text" formControlName="FirstName" placeholder="Co-buyer Name" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="dash-input-wrapper mb-30">
+                            <label for="">Last Name (Co-buyer)</label>
+                            <input type="text" formControlName="LastName" placeholder="Co-buyer Last Name" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="dash-input-wrapper mb-30">
+                            <label for="">Email (Co-buyer)</label>
+                            <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="dash-input-wrapper mb-30">
+                            <label for="">Phone Number (Co-buyer)</label>
+                            <input type="tel" formControlName="PhoneNumber" mask="(000) 000-0000"
+                                placeholder="e.g. (000) 000-0000" />
+                        </div>
+                    </div>
+                </div>
+                <div class="dash-input-wrapper mb-30">
+                    <label for="">Co-buyer's address is same as with primary buyer ? (If it is No,
+                        please fill-out below)
+                    </label>
+                    <ul class="style-none d-flex flex-wrap filter-input">
+                        <li>
+                            <input type="radio" formControlName="IsSameAddressWithBuyer" id="IsSameAddressWithBuyerT"
+                                [value]="true" />
+                            <label class="radio-label" for="IsSameAddressWithBuyerT">Yes</label>
+                        </li>
+                        <li>
+                            <input type="radio" formControlName="IsSameAddressWithBuyer" id="IsSameAddressWithBuyerF"
+                                [value]="false" />
+                            <label class="radio-label" for="IsSameAddressWithBuyerF">No</label>
+                        </li>
+                    </ul>
+                </div>
+                <div class="dash-input-wrapper mb-30" *ngIf="
+            offerForm.get('step8.CoBuyer.IsSameAddressWithBuyer')?.value ===
+            false
+          ">
+                    <label for="">Address
+                        <app-custom-tooltip [data]="findTooltipData('Co-buyerAddress')"></app-custom-tooltip>
+                    </label>
+                    <input type="text" #autoInput class="address-autocomplete" formControlName="Address"
+                        placeholder="e.g. 16 River Road, Newton, MA 01778" />
+                </div>
+            </div>
+
+        </div>
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step8">
+            <div class="dash-input-wrapper mb-30">
+
+                <div class="row mt-30">
+                    <div class="col-md-6">
+                        <label>Buyer's Signature</label>
+                        <app-signature (signatureImage)="onBuyerSignatureChanged($event)"></app-signature>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div
+            class="form-navigation button-group align-items-center border-top bg-white py-3 px-4 text-end flex-shrink-0">
+            <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s me-3 right">
+                <span>Preview Pdf</span>
+            </button>
+             <button type="button" (click)="submit()" class="dash-btn-two tran3s me-3 right">
+                <span>Update</span>
+            </button>
+        </div>
+    </div>
+</div>
