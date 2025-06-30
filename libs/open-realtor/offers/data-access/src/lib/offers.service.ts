@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { CustomHttpResponse } from "@open-realtor/shared/http-client";
 import { Observable, Subject, takeUntil } from "rxjs";
 import { OffersApiService } from "./offers.api.service";
-import { DeleteOfferRequest, GetOfferListRequest } from "./offers.request";
+import { GetOfferListRequest, UpdateOfferRequest } from "./offers.request";
 
 @Injectable()
 export class OffersService {
@@ -24,9 +24,16 @@ export class OffersService {
             .pipe(takeUntil(this.destroy$));
     }
 
-    deleteOffer(model: DeleteOfferRequest
+    delete(model: { Id: string }
     ): Observable<CustomHttpResponse> {
-        return this.offersApiService.deleteOffer(model)
+        return this.offersApiService.delete(model)
             .pipe(takeUntil(this.destroy$));
     }
+
+    updateOffer(model: UpdateOfferRequest
+    ): Observable<CustomHttpResponse> {
+        return this.offersApiService.updateOffer(model)
+            .pipe(takeUntil(this.destroy$));
+    }
+
 }

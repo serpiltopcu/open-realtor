@@ -1,5 +1,5 @@
 <div class="justify-content-end right p-2">
-    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeDialog()"></button>
 </div>
 <div class="cdkDialogContent dashboard-body margin-0 pt-100">
     <div class="title-one mb-30 md-mb-20">
@@ -794,7 +794,7 @@
             <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s me-3 right">
                 <span>Preview Pdf</span>
             </button>
-             <button type="button" (click)="submit()" class="dash-btn-two tran3s me-3 right">
+            <button type="button" (click)="submit()" class="dash-btn-two tran3s me-3 right">
                 <span>Update</span>
             </button>
         </div>

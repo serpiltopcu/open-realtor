@@ -4,7 +4,7 @@ import { DashboardOffersComponent } from './offers.component';
 import { RouterModule, Routes } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
-import { OffersService } from '@open-realtor/open-realtor/offers/data-access/src';
+import { OffersService } from '@open-realtor/offers/data-access';
 import { DashboardOfferDetailComponent } from './offer-detail/offer-detail.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -19,7 +19,8 @@ import { CustomTooltipModule } from '@open-realtor/shared/services/tooltip';
 import { HttpClientModule } from '@angular/common/http';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { MatIconModule } from '@angular/material/icon';
-import { SignatureComponent } from '@open-realtor/open-realtor/form/ui/src';
+import { OfferCommonMethodService } from '@shared/common-methods';
+
 
 const routes: Routes = [
   {
@@ -48,12 +49,10 @@ const routes: Routes = [
        NgxMaskDirective,
        NgxMaskPipe,
        MatIconModule,
-       RouterModule.forChild(routes),
+       RouterModule.forChild(routes)
     ],
-  providers: [OffersService,   provideNgxMask()],
-  declarations: [DashboardOffersComponent, DashboardOfferDetailComponent,
-    SignatureComponent
-   ],
+  providers: [OffersService,   provideNgxMask(), OfferCommonMethodService],
+  declarations: [DashboardOffersComponent, DashboardOfferDetailComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class DashboardOffersModule { }

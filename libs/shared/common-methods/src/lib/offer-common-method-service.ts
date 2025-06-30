@@ -4,6 +4,546 @@ import { Injectable } from "@angular/core";
   providedIn: 'root'
 })
 export class OfferCommonMethodService {
-  doSomething() { ... }
-  calculateSomething() { ... }
+  getTooltipField(): any[] {
+    return [
+      {
+        name: 'IHaveEnoughFund',
+        tooltip: {
+          text: 'I  have enough fund in my bank to    make initial deposit ($1k-$5k or more ) ',
+          more: ``,
+        }
+      },
+      {
+        name: 'IHavePreApproval',
+        tooltip: {
+          text: 'I have  pre-approval.',
+          more: ``,
+        }
+      },
+      {
+        name: 'PropertyAddress',
+        tooltip: {
+          text: 'Enter the full address of the home you’re making an offer on. This must match the listing.',
+          more: ` <p>Provide the complete address of the property you want to buy, including:</p>
+  <ul>
+    <li>Street number and name</li>
+    <li>Unit or apartment number (if applicable)</li>
+    <li>City, State, and ZIP Code</li>
+  </ul>
+  <p>This address will be used on all legal documents and submitted to the seller. Make sure it matches exactly as shown on the property listing or MLS record.</p>
+  <p><strong>Example:</strong><br>123 Maple Avenue, Unit 2A, Somerville, MA 02143</p>
+  <p>If you’re unsure of the exact format, refer to the listing page or tax record to confirm.</p>`,
+        }
+      },
+      {
+        name: 'PropertyUsingType',
+        tooltip: {
+          text: 'Why it matters: Lenders and sellers treat offers differently based on how you plan to use the home. It can affect your loan terms, required down payment, and how competitive your offer looks',
+          more: `<ul>
+    <li><strong>Primary Residence:</strong> This will be your main home where you live most of the year.</li>
+    <li><strong>Secondary Residence:</strong> This will be a second home, like a vacation property or part-time residence.</li>
+    <li><strong>Investment Property:</strong> This property will be rented out or used to generate income.</li>
+  </ul>
+
+  <h4>Why this matters</h4>
+  <p>How you intend to use the property—whether as a primary home, secondary residence, or investment—can affect:</p>
+
+  <ul>
+    <li><strong>Loan requirements:</strong> Lenders offer better rates and lower down payments for primary homes.</li>
+    <li><strong>Underwriting rules:</strong> Investment and second homes often require more documentation and higher reserves.</li>
+    <li><strong>Offer strength:</strong> Sellers may favor buyers planning to live in the home, especially in competitive markets.</li>
+    <li><strong>Taxes & insurance:</strong> Property taxes and insurance premiums can vary significantly based on usage.</li>
+  </ul>
+
+  <p><strong>Choosing the right category helps us to support you better.</strong></p>`,
+        }
+      },
+      {
+        name: 'PurchasePrice',
+        tooltip: {
+          text: 'The purchase amount is the price you are offering to buy the property.',
+          more: `<p><strong>Purchase Price</strong> is the dollar amount you’re willing to pay for the property. It’s the headline number of your offer and plays a major role in how competitive your offer is.</p>
+
+  <ul>
+    <li>A higher purchase price can make your offer more appealing to the seller.</li>
+    <li>However, offering too much over the home's appraised value might impact your loan approval or require more cash at closing.</li>
+  </ul>
+
+  <p><strong>Example:</strong> If a home is listed at <strong>$500,000</strong> and you offer <strong>$510,000</strong>, your purchase price is <strong>$510,000</strong>. If the appraisal later comes in at <strong>$495,000</strong>, you may need to negotiate or cover the <strong>$15,000</strong> gap yourself.</p>`,
+        }
+      },
+      {
+        name: 'OfferValidityDate',
+        tooltip: {
+          text: `The deadline for the seller to accept, reject, or counter your offer. After this time, the offer expires.
+Typically within 24 to 48 hours`,
+          more: ` <p><strong>Offer Validity Date</strong> (sometimes called <em>Offer Validity Date</em>) tells the seller how long your offer is valid. If the seller hasn’t responded by this date and time, the offer is no longer legally binding.</p>
+
+  <ul>
+    <li>Setting a clear deadline helps move negotiations along and can prevent delays in competitive markets.</li>
+  </ul>
+
+  <p><strong>Example:</strong> You submit an offer on <strong>May 30</strong> and set the validity to <strong>June 1 at 5:00 PM</strong>. If the seller doesn’t respond by then, you’re no longer obligated to proceed — even if they accept after the deadline.</p>`,
+        }
+      },
+      {
+        name: 'PayOptionType',
+        tooltip: {
+          text: 'Choose how you plan to pay for the home—either with all cash or through a mortgage loan. This affects how sellers view the strength of your offer.',
+          more: `
+  <p>Your <strong>Pay Option</strong> indicates whether you're buying the home with all cash or using a mortgage loan:</p>
+
+  <ul>
+    <li><strong>100% Cash:</strong> You’re paying the full price without financing. This is attractive to sellers because it means faster closing and fewer risks.</li>
+    <li><strong>Loan:</strong> You’re financing some or most of the purchase. Sellers may ask for a pre-approval letter and consider the risk of financing delays.</li>
+  </ul>
+
+  <p><strong>Example:</strong></p>
+  <ul>
+    <li>A cash offer for <strong>$500,000</strong> can close quickly, often within 1–2 weeks.</li>
+    <li>A financed offer for the same amount may take 30–45 days and depends on lender approval, appraisal, and underwriting.</li>
+  </ul>
+`,
+        }
+      },
+      {
+        name: 'InitialDeposit',
+        tooltip: {
+          text: `A good-faith deposit(earnest money) you offer when making an offer, showing the seller you're serious. It’s typically 1% of the purchase price.`,
+          more: `
+  <p>The <strong>Initial Deposit</strong> (or <em>Earnest Money Deposit</em>) is the amount you put down when submitting your offer to show your commitment. It’s held in escrow and later applied toward your closing costs or down payment.</p>
+
+  <ul>
+    <li>This money is refundable if the deal falls through due to a contingency (e.g., inspection or financing).</li>
+    <li>It’s non-refundable if you back out for reasons not protected by a contingency.</li>
+  </ul>
+
+  <p><strong>Example:</strong><br>
+  For a <strong>$500,000</strong> home, a typical earnest deposit might be <strong>$10,000</strong>. If your offer is accepted, that $10K is held in escrow. If the deal closes, it goes toward your costs. If you cancel for a non-contingent reason, you may lose it.</p>
+`,
+        }
+      },
+      {
+        name: 'AdditionalDeposit',
+        tooltip: {
+          text: 'A second deposit made after your offer is accepted, at the time the purchase agreement is signed. It further confirms your commitment.',
+          more: `
+  <p>This <strong>Additional Deposit</strong> is a follow-up earnest money payment you make once the seller formally accepts your offer and both parties sign the purchase agreement. It increases the total escrowed amount, showing stronger intent to close.</p>
+
+  <ul>
+    <li>Combined with your initial deposit, it contributes to your down payment or closing costs.</li>
+    <li>It's often negotiated and can range from 1–3% of the purchase price depending on local customs.</li>
+  </ul>
+
+  <p><strong>Example:</strong><br>
+  You offer <strong>$500,000</strong> with a <strong>$5,000</strong> initial deposit. Once the offer is accepted, you agree to add another <strong>$10,000</strong> within 3 business days. Your total deposit becomes <strong>$15,000</strong>, applied to your final payment at closing.</p>
+`,
+        }
+      },
+      {
+        name: 'PSSignDate',
+        tooltip: {
+          text: 'The date when both buyer and seller sign the purchase agreement. This marks the official start of the contract timeline.',
+          more: `
+  <p>The <strong>Sales Agreement Date</strong> (also known as the Contract Date or Mutual Acceptance Date) is when both parties have signed the purchase agreement and are officially under contract.</p>
+
+  <ul>
+    <li>This date starts the clock for all key milestones—inspections, contingencies, financing, and closing deadlines.</li>
+  </ul>
+
+  <p>It's critical for legal timelines and coordination with lenders, attorneys, and agents.</p>
+
+  <p><strong>Example:</strong><br>
+  If you and the seller both sign on <strong>June 5</strong>, the Sales Agreement Date is June 5. If your inspection contingency allows 10 days, it would expire on June 15.</p>
+`,
+        }
+      },
+      {
+        name: 'ClosingDate',
+        tooltip: {
+          text: 'The day when the sale is finalized—ownership transfers, funds are paid, and you get the keys.',
+          more: `
+  <p>The <strong>Closing Date</strong> is the scheduled day when the buyer and seller complete the transaction.</p>
+
+  <ul>
+    <li>On this day, the buyer signs final loan documents, pays closing costs, and the title officially transfers.</li>
+    <li>The closing date is negotiable and typically occurs 30–45 days after signing the purchase agreement (or sooner for cash deals).</li>
+  </ul>
+
+  <p><strong>Example:</strong><br>
+  If your offer is accepted on <strong>May 15</strong> and you request a closing date of <strong>June 20</strong>, that gives time for inspections, appraisals, loan processing, and final walkthroughs.</p>
+`
+        }
+      },
+      {
+        name: 'ClosingDate',
+        tooltip: {
+          text: 'The day when the sale is finalized—ownership transfers, funds are paid, and you get the keys.',
+          more: `
+        <p>The <strong>Closing Date</strong> is the scheduled day when the buyer and seller complete the transaction.</p>
+        <ul>
+          <li>On this day, the buyer signs final loan documents, pays closing costs, and the title officially transfers.</li>
+          <li>The closing date is negotiable and typically occurs 30–45 days after signing the purchase agreement (or sooner for cash deals).</li>
+        </ul>
+        <p><strong>Example:</strong><br>
+        If your offer is accepted on <strong>May 15</strong> and you request a closing date of <strong>June 20</strong>, that gives time for inspections, appraisals, loan processing, and final walkthroughs.</p>
+      `
+        }
+      },
+      {
+        name: 'PreApprovalDocuments',
+        tooltip: {
+          text: "Pre-approval is a statement from your lender confirming that you qualify for a loan based on your financial information, showing you're ready to proceed with the purchase.",
+          more: `
+        <p>A <strong>Pre-Approval Letter</strong> is a document from your lender confirming how much you're qualified to borrow based on your credit, income, and assets.</p>
+        <ul>
+          <li>Including this letter with your offer reassures sellers that you’re a serious, financially capable buyer.</li>
+          <li>In competitive markets, offers without a pre-approval are often not considered.</li>
+        </ul>
+        <p><strong>Example:</strong><br>
+        You’re making a <strong>$450,000</strong> offer and upload a pre-approval letter showing you're approved for up to <strong>$500,000</strong>. This gives the seller confidence in your ability to close.</p>
+      `
+        }
+      },
+      {
+        name: 'MortgageIsSelect',
+        tooltip: {
+          text: `Adds a condition to your offer that allows you to cancel without penalty if you're unable to get financing. Common in offers with a loan.`,
+          more: `
+        <p>A <strong>Mortgage Contingency</strong> protects you if your loan falls through. If you can’t secure financing by a certain date, you can legally back out of the deal and get your deposit refunded.</p>
+        <ul>
+          <li>Recommended if you're financing the home</li>
+          <li>Waiving this contingency may strengthen your offer—but it increases your financial risk</li>
+        </ul>
+        <p><strong>Example:</strong><br>
+        You offer <strong>$500,000</strong> with a mortgage contingency giving you 21 days to finalize your loan. If your lender declines the mortgage within that time, you can walk away without losing your deposit.</p>
+      `
+        }
+      },
+      {
+        name: 'MortgageFromDate',
+        tooltip: {
+          text: 'The date you plan to formally apply for your mortgage. This is usually required within a few days of offer acceptance.',
+          more: `
+        <p>The <strong>Loan Application Date</strong> is when you agree to submit your full mortgage application to your lender—typically within 3 to 5 business days after your offer is accepted.</p>
+        <ul>
+          <li>It helps the seller and their agent track financing progress.</li>
+          <li>Delays in applying can push back the entire closing timeline.</li>
+        </ul>
+        <p><strong>Example:</strong><br>
+        Your offer is accepted on <strong>June 1</strong>. If you enter <strong>June 4</strong> as your loan application date, it shows you're on track to meet financing deadlines and avoid delays.</p>
+      `
+        }
+      },
+      {
+        name: 'MortgageToDate',
+        tooltip: {
+          text: 'The deadline by which your lender must provide a formal mortgage commitment. This confirms your financing is fully approved.',
+          more: `
+        <p>The <strong>Loan Commitment Date</strong> is the day your lender is expected to issue a binding commitment to fund your mortgage—meaning underwriting is complete and all major conditions have been met.</p>
+        <ul>
+          <li>This gives the seller confidence that financing is on track.</li>
+          <li>If you don’t meet this date, the seller may cancel the agreement unless an extension is granted.</li>
+        </ul>
+        <p>Typical timeline: 21–30 days after the offer is accepted.</p>
+        <p><strong>Example:</strong><br>
+        Your offer is accepted on <strong>June 1</strong>, and you set a Loan Commitment Date of <strong>June 25</strong>. That means your lender must issue final approval by then, or you risk breaching the contract.</p>
+      `
+        }
+      },
+      {
+        name: 'InspectionIsSelect',
+        tooltip: {
+          text: 'Adds a condition that allows you to inspect the home and cancel or renegotiate if major issues are found. Protects you from buying a home with hidden problems.',
+          more: `
+        <p>An <strong>Inspection Contingency</strong> gives you the right to hire a licensed inspector to examine the home for structural, mechanical, or safety issues.</p>
+        <ul>
+          <li>If serious problems are found, you can negotiate repairs, ask for a price reduction, or cancel the contract and get your deposit back.</li>
+          <li>If you waive this contingency, you accept the home “as is” and carry the risk for any repairs.</li>
+        </ul>
+        <p>Typical timeframe: 5–10 business days after the offer is accepted.</p>
+        <p><strong>Example:</strong><br>
+        You submit an offer on <strong>May 15</strong> with a 7-day inspection contingency. After inspection, you find roof damage and request a <strong>$7,000</strong> credit. If the seller refuses, you can walk away without penalty.</p>
+      `
+        }
+      },
+      {
+        name: 'InspectionFromDate',
+        tooltip: {
+          text: 'The day you plan to complete the home inspection. It must fall within your contingency window if included.',
+          more: `
+        <p>The <strong>Inspection Date</strong> is when you expect to have a licensed home inspector evaluate the property for structural, electrical, plumbing, roofing, and other key issues.</p>
+        <ul>
+          <li>This must occur within the inspection contingency period—typically 5 to 10 days from the offer acceptance.</li>
+          <li>Scheduling early helps avoid delays and gives you time to review the report and respond.</li>
+        </ul>
+        <p><strong>Example:</strong><br>
+        Your offer is accepted on <strong>June 1</strong> and you have a 7-day inspection contingency. You schedule the inspection for <strong>June 5</strong> to leave time for reviewing the report and requesting repairs if needed.</p>
+      `
+        }
+      },
+      {
+        name: 'InspectionToDate',
+        tooltip: {
+          text: 'The last date you can cancel the deal or request changes based on the inspection findings—before the contingency expires.',
+          more: `
+        <p>The <strong>Inspection Revoke Date</strong> is the deadline by which you must take action—either cancel the contract, request repairs, or proceed—based on your home inspection.</p>
+        <ul>
+          <li>If you do nothing by this date, the contingency expires, and you move forward “as is.”</li>
+          <li>If you choose to cancel before this date due to inspection results, your deposit is typically refundable.</li>
+        </ul>
+        <p><strong>Example:</strong><br>
+        Your inspection is on <strong>June 5</strong>, and your contingency period is 7 days. Your Inspection Revoke Date would be <strong>June 8</strong>. If serious issues are found, you must submit a written notice to revoke or negotiate by this date.</p>
+      `
+        }
+      },
+      {
+        name: 'InspectionIsDefectAllowance',
+        tooltip: {
+          text: `(Optional) Choose whether you'd like to include a repair allowance in your offer. Not common, but can be a smart move in competitive market`,
+          more: `
+        <p>Selecting <strong>Yes</strong> allows you to add a <strong>Defect Allowance</strong>—a set dollar amount you’re willing to cover for inspection-related repairs without asking the seller to fix them.</p>
+        <p>While not standard, this can make your offer more attractive in a hot market by showing flexibility and reducing potential delays.</p>
+        <p><strong>Example:</strong> In a bidding war, including a <strong>$5,000</strong> allowance may signal to the seller that you won’t nickel-and-dime them after the inspection, giving you a competitive edge.</p>
+      `
+        }
+      },
+      {
+        name: 'InspectionDefectAllowance',
+        tooltip: {
+          text: `The dollar amount you’re willing to absorb for repairs instead of asking the seller to fix them.`,
+          more: `
+        <p>The <strong>Defect Allowance</strong> is a predefined amount (e.g., $2,000–$10,000) you’re willing to accept for possible repairs revealed during inspection. If you are adding defect allowance, we do not recommend including more than 1–3% of your offer price. Higher amounts may weaken your negotiating position.</p>
+        <ul>
+          <li>It simplifies post-inspection negotiations.</li>
+          <li>You’re signaling to the seller: “I’ll take care of repairs—just reduce the price or credit me this amount.”</li>
+        </ul>
+        <p><strong>Example:</strong> You offer $450,000 and include a $7,500 defect allowance. After inspection, if minor electrical or plumbing issues come up under that amount, you proceed without asking for further concessions.</p>
+      `
+        }
+      },
+      {
+        name: 'PestIsSelect',
+        tooltip: {
+          text: 'This contingency allows the buyer to conduct a professional inspection for pests, such as termites, and to request remedies or withdraw from the contract if significant issues are found. Lets you inspect the home for termites or other wood-destroying pests. You can cancel the deal if major pest issues are found.',
+          more: `
+        <p>A <strong>Pest Inspection Contingency</strong> gives you the right to have the home professionally checked for termites, carpenter ants, or other wood-destroying organisms (WDOs).</p>
+        <ul>
+          <li>Common in certain states or with older homes</li>
+          <li>If significant pest damage is found, you can renegotiate or back out without losing your deposit</li>
+        </ul>
+        <p><strong>Example:</strong> You include a pest contingency with a 7-day window. If the report shows termite activity in the foundation, you can request treatment or walk away from the deal.</p>
+      `
+        }
+      },
+      {
+        name: 'PestFromDate',
+        tooltip: {
+          text: 'The day you plan to have the pest inspection completed. Must fall within your pest contingency window.',
+          more: `
+        <p>The <strong>Pest Inspection Date</strong> is when a licensed pest control expert will evaluate the property for signs of infestation or damage.</p>
+        <p>This should happen early in the contingency window to allow time for follow-up.</p>
+        <p><strong>Example:</strong> If your offer is accepted on June 1 and you have a 7-day pest contingency, you might schedule the inspection for June 4.</p>
+      `
+        }
+      },
+
+      {
+        name: 'PestToDate',
+        tooltip: {
+          text: 'The last day you can cancel or renegotiate based on pest inspection results without penalty.',
+          more: `
+        <p>The <strong>Pest Inspection Revoke Date</strong> is your deadline to act based on pest findings—cancel the deal, request repairs, or proceed.</p>
+
+        <ul>
+          <li>If no action is taken by this date, the pest contingency expires, and you move forward as-is.</li>
+        </ul>
+
+        <p><strong>Example:</strong> With a pest inspection on June 4 and a 3-day review period, your revoke date might be June 7. If active termite damage is found, you must notify the seller by then to cancel or renegotiate.</p>
+      `
+        }
+      },
+      {
+        name: 'RadonIsSelect',
+        tooltip: {
+          text: 'Allows you to test the home for radon gas—a radioactive health hazard—and cancel or renegotiate if levels are above safe limits.',
+          more: `
+        <p><strong>Radon</strong> is a colorless, odorless, radioactive gas that naturally occurs in soil and rock. It can seep into homes—especially through basements and foundations—and build up to unsafe levels over time. Long-term exposure to high radon levels can increase the risk of lung cancer.</p>
+
+        <p>A <strong>Radon Contingency</strong> lets you test the home for radon after your offer is accepted. If the test shows unsafe levels (4.0 pCi/L or higher, as defined by the EPA), you have the right to:</p>
+
+        <ul>
+          <li>Request the seller to fix the issue (typically by installing a radon mitigation system),</li>
+          <li>Negotiate a credit or price reduction, or</li>
+          <li>Cancel the deal entirely and get your deposit back.</li>
+        </ul>
+
+        <p>This contingency is optional, but recommended in areas where radon is common or if the home has a basement or is built on a slab foundation.</p>
+
+        <p><strong>Example:</strong><br>
+          You submit an offer on a home and include a 7-day radon contingency. A licensed technician tests the home and finds a level of 6.3 pCi/L. You notify the seller and request a mitigation system. If the seller refuses, you can cancel the offer without penalty.</p>
+      `
+        }
+      },
+      {
+        name: 'RadonFromDate',
+        tooltip: {
+          text: 'The day you’ll start radon testing (usually a 48-hour test). Must happen within your contingency window to allow for results and decisions.',
+          more: `
+        <p><strong>The Radon Test Date</strong> is when the testing process begins. A licensed radon technician or certified home inspector will place a small electronic monitor or charcoal canister in the home, usually in the lowest livable level (such as a basement or crawl space).</p>
+
+        <p>The test needs to run for at least 48 hours, during which time the home must remain in <strong>"closed conditions"</strong>—meaning windows and doors stay closed as much as possible.</p>
+
+        <ul>
+          <li>It's important to schedule this test early, so you have time to get results and decide how to proceed.</li>
+          <li>The test will detect whether radon levels are below or above the EPA safety threshold of 4.0 pCi/L.</li>
+        </ul>
+
+        <p><strong>Example:</strong><br>
+          You schedule the radon test to begin on June 3. The technician retrieves the test on June 5. If the levels are too high, you still have time to request remediation before the contingency window ends.</p>
+      `
+        }
+      },
+      {
+        name: 'RadonToDate',
+        tooltip: {
+          text: 'The final day to act on radon test results. You can back out or request mitigation if unsafe levels are found—after this, you accept the results as-is.',
+          more: `
+        <p><strong>The Radon Test Revoke Date</strong> is your deadline to act based on the radon test results. If the test shows high radon levels, you can:</p>
+
+        <ul>
+          <li>Ask the seller to install a mitigation system,</li>
+          <li>Request a price reduction or credit to cover future mitigation, or</li>
+          <li>Cancel the purchase and get your earnest money deposit back.</li>
+        </ul>
+
+        <p>But you must do this <strong>before the revoke date</strong>. If that date passes and you haven't taken action, the contingency automatically expires and you agree to proceed regardless of the radon levels.</p>
+
+        <p><strong>Example:</strong><br>
+          Your offer is accepted on June 1 and includes a 7-day radon contingency. You test the home on June 3 and receive results on June 5. You set June 7 as the revoke date, meaning you must notify the seller of any issues or requests before that day ends. After that, you waive your right to walk away based on radon concerns.</p>
+      `
+        }
+      },
+      {
+        name: 'LeadPaintIsSelect',
+        tooltip: {
+          text: '(Optional) Allows you to test for lead-based paint in older homes and cancel or renegotiate if hazardous levels are found.',
+          more: `
+        <p><strong>Lead-based paint</strong> was commonly used in homes built before 1978, but it can pose serious health risks—especially to children and pregnant individuals. If the paint is peeling, chipping, or disturbed during renovations, it can release toxic lead dust into the home.</p>
+
+        <p>A <strong>Lead Paint Contingency</strong> gives you the right to:</p>
+        <ul>
+          <li>Have the home professionally tested for lead-based paint, and</li>
+          <li>Cancel the contract or request remediation if dangerous levels are found.</li>
+        </ul>
+
+        <p>This contingency is particularly important if:</p>
+        <ul>
+          <li>The home was built before 1978,</li>
+          <li>There are young children in your household, or</li>
+          <li>You plan to renovate the property.</li>
+        </ul>
+
+        <p>In most U.S. states, sellers are legally required to disclose known lead hazards and provide buyers with a federal lead-based paint disclosure form for homes built before 1978.</p>
+
+        <p><strong>Example:</strong><br>
+          You're buying a home built in 1965. You add a lead paint contingency and have a certified inspector conduct a test. If lead is found in deteriorating paint, you can ask the seller to remove it professionally—or walk away from the deal.</p>
+      `
+        }
+      },
+      {
+        name: 'CustomContingencyIsSelect',
+        tooltip: {
+          text: '(Optional) Add a specific condition unique to your situation—like selling your current home or getting HOA approval.',
+          more: `
+        <p>A <strong>Custom Contingency</strong> allows you to include any special condition that must be met for the deal to move forward. This gives you flexibility to protect your interests when standard contingencies don't cover everything you need.</p>
+
+        <p>You can use a custom contingency for situations such as:</p>
+        <ul>
+          <li>Needing to sell your current home first</li>
+          <li>Requiring approval from a homeowners\' association (HOA)</li>
+          <li>Waiting for a zoning or permit decision</li>
+          <li>Wanting to review specific documents before proceeding</li>
+        </ul>
+
+        <p>Just like with other contingencies, if the condition isn\'t met by the deadline you specify, you have the right to cancel the deal and keep your deposit.</p>
+
+        <p><strong>Example:</strong><br>
+          You write: "This offer is contingent on the buyer receiving final approval from the condo association within 10 business days." If the HOA denies your application, you can cancel without penalty.</p>
+      `
+        }
+      },
+      {
+        name: 'EscalationClauseIsSelect',
+        tooltip: {
+          text: '(Optional) Automatically raise your offer if competing bids come in—up to a maximum price you set.',
+          more: `
+        <p>An <strong>Escalation Clause</strong> strengthens your offer in a bidding war by automatically increasing your bid if another buyer makes a higher offer. It helps you stay competitive without overpaying upfront.</p>
+
+        <p><strong>How it works:</strong></p>
+        <ul>
+          <li>You offer a base price (e.g., $500,000)</li>
+          <li>You agree to beat any competing offer by a set increment (e.g., $5,000)</li>
+          <li>You set a maximum cap (e.g., up to $540,000)</li>
+        </ul>
+
+        <p>The seller must provide proof of the competing offer for your price to increase.</p>
+
+        <p><strong>Example:</strong><br>
+          You offer $500,000 with an escalation clause: "$5,000 above any competing offer, up to $540,000." If another buyer offers $525,000, your offer automatically increases to $530,000.</p>
+
+        <p><span style="color: #d9534f;">&#9888; Note:</span> Some sellers prefer clean offers without escalation clauses, so use with care.</p>
+      `
+        }
+      },
+      {
+        name: 'Address',
+        tooltip: {
+          text: 'Your current home address—used for the offer paperwork and sometimes by the lender or title company',
+          more: `
+        <p>Provide your <strong>current residential address</strong> (not the property you’re buying). This may be used by:</p>
+        <ul>
+          <li>The lender to verify identity</li>
+          <li>The escrow/title company to send documents</li>
+          <li>The seller to confirm your residence if requested</li>
+        </ul>
+
+        <p>Use your <strong>legal primary residence</strong>, even if it’s temporary or out of state.</p>
+      `
+        }
+      },
+      {
+        name: 'Co-buyer',
+        tooltip: {
+          text: 'Let us know if another person is buying the home with you. If yes, we’ll collect their info too.',
+          more: `
+        <p>If you are purchasing the property <strong>jointly with another person</strong>—such as a spouse, partner, relative, or business partner—you must include them as a co-buyer.</p>
+        <ul>
+          <li>Their name will appear on the purchase agreement</li>
+          <li>They may be responsible for part of the loan or deposit</li>
+          <li>They will also need to sign closing documents</li>
+        </ul>
+        <p>You can add one or more co-buyers depending on how you plan to hold title (e.g., <em>joint tenancy</em> or <em>tenants in common</em>).</p>
+      `
+        }
+      },
+      {
+        name: 'Co-buyerAddress',
+        tooltip: {
+          text: 'The co-buyer’s current home address, used for legal, lending, and document purposes.',
+          more: `
+        <p>Enter the co-buyer’s <strong>primary residential address</strong>—this should be where they currently live, not the property being purchased. This information is important for:</p>
+        <ul>
+          <li>Verifying the co-buyer’s identity and residency</li>
+          <li>Preparing mortgage and legal documents</li>
+          <li>Title and escrow processing</li>
+        </ul>
+        <p>Even if the co-buyer lives at the same address as you, it should still be entered explicitly.</p>
+        <p><strong>Example:</strong><br>
+          If the co-buyer lives at <em>456 Oak Street, Apartment 3B, Boston, MA 02116</em>, that full address should be included—even if the primary buyer lives at the same location.</p>
+      `
+        }
+      }
+    ];
+  }
 }

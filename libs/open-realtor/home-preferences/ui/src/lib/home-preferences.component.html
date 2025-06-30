@@ -18,63 +18,35 @@
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">Property</th>
-                    <th scope="col">Offer Validity Date</th>
-                    <th scope="col">Created Date</th>
-                    <th scope="col">Status</th>
+                   <th>Price Range</th>
+          <th>Home Types</th>
+          <th>Want to Live In</th>
+          <th>Bedrooms/Bathrooms</th>
+          <th>Status</th>
+          <th>Details</th>
                     <th scope="col">Action</th>
                 </tr>
             </thead>
             <tbody class="border-0">
-                <ng-container *ngFor="let property of datas; let i = index">
-                    <tr (click)="toggleAccordion(property.Id)" class="accordion-style-three" style="cursor: pointer;">
+                    <tr  class="accordion-style-three" style="cursor: pointer;" *ngFor="let item of list; let i = index">
                         <td>
                             <b>#</b>
                         </td>
-                        <td>
-                            <div class=" d-lg-flex align-items-center position-relative">
-                                <div class="ps-lg-4 md-pt-10">
-                                    <a href="javascript:void(0);"
-                                        class="property-name tran3s color-dark fw-500 stretched-link">
-                                        {{ property.PropertyAddress }}
-                                    </a>
-                                    <div class="address"></div>
-                                    <strong>${{ property.PurchasePrice | number:'1.0-0'}}</strong>
-                                </div>
-                            </div>
+                        <td>${{item.MinPrice  | number:'1.0-0'}} - ${{item.MaxPrice | number:'1.0-0'}}
                         </td>
-                        <td>{{ property.OfferValidityDate }}</td>
-                        <td>{{ property.CreatedDate }}</td>
+                        <td>{{item.HomeTypes}}</td>
+                        <td>{{ item.WantToLiveIns }}</td>
+                        <td>{{item.BedroomCount}} / {{item.BathroomCount}}</td>
                         <td>
                             <div
-                                [ngClass]="{'property-status': true, 'pending': property.Status === 'Pending', 'processing': property.Status === 'Processing'}">
-                                {{ property.Status }}
+                                [ngClass]="{'property-status': true, 'new': item.StatusKey === 'New', 'processing': item.StatusKey  === 'Processing'}">
+                                {{ item.Status }}
                             </div>
                         </td>
-                        <td class="accordion-item ">
-                            <i class="accordion-button collapsed" data-id={{property.Id}}></i>
+                        <td >
+                        <div (click)="getDetail(item)">🔍</div>
                         </td>
-                    </tr>
-                    <ng-container *ngFor="let item of property.List; let x = index">
-                        <tr *ngIf="expandedItemId === property.Id" class="accordion-row">
-                            <td>{{x+1}}</td>
-                            <td class="accordion-content">
-                                <div class=" d-lg-flex position-relative">
-                                    <div class="ps-lg-4 md-pt-10">
-
-                                        <strong>${{ item.PurchasePrice | number:'1.0-0'}}</strong>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>{{ item.OfferValidityDate }}</td>
-                            <td>{{ item.CreatedDate }}</td>
-                            <td>
-                                <div
-                                    [ngClass]="{'property-status': true, 'pending': item.Status === 'Pending', 'processing': item.Status === 'Processing'}">
-                                    {{ item.Status }}
-                                </div>
-                            </td>
-                            <td>
+                        <td>
                                 <div class="action-dots float-end dropdown dropdown-container">
                                     <button class="action-btn dropdown-toggle" type="button"
                                         [ngClass]="{ 'show': dropdownIndex === x }" (click)="toggleDropdown(x)">
@@ -82,19 +54,17 @@
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end"
                                         [ngClass]="{ 'show': dropdownIndex === x }">
-                                        <li><a class="dropdown-item" href="javascript:void(0);"><img
-                                                    src="assets/dashboard-images/icon/icon_20.svg" alt=""
-                                                    class="lazy-img"> Edit</a></li>
                                         <li><a class="dropdown-item" href="javascript:void(0);"
-                                                (click)="removeOffer(item.Id)"><img
+                                                (click)="delete(item.Id)"><img
                                                     src="assets/dashboard-images/icon/icon_21.svg" alt=""
                                                     class="lazy-img"> Delete</a></li>
                                     </ul>
                                 </div>
                             </td>
-                        </tr>
-                    </ng-container>
-                </ng-container>
+                    </tr>                 
+                    <tr *ngIf="list.length == 0">
+                        <td colspan="8" class="text-center"><b>No Data</b></td>
+                    </tr>  
             </tbody>
         </table>
 

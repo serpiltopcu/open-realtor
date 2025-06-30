@@ -33,19 +33,19 @@ export class SignatureComponent implements OnInit {
 
   context!: CanvasRenderingContext2D;
   isDrawing: boolean = false;
-sigPadElement:any;
+  sigPadElement: any;
   ctx!: CanvasRenderingContext2D;
 
- 
- ngOnInit() {
+
+  ngOnInit() {
     this.sigPadElement = this.canvasRef.nativeElement;
     this.context = this.sigPadElement.getContext('2d');
     this.context.strokeStyle = '#3742fa';
   }
 
   @HostListener('document:mouseup', ['$event'])
-  onMouseUp(e:any) {
-      if (this.isDrawing) {
+  onMouseUp(e: any) {
+    if (this.isDrawing) {
       this.isDrawing = false;
       this.emitSignature();
     }
@@ -57,7 +57,7 @@ sigPadElement:any;
     this.context.moveTo(coords.x, coords.y);
   }
 
-  onMouseMove(e:any) {
+  onMouseMove(e: any) {
     if (this.isDrawing) {
       const coords = this.relativeCoords(e);
       this.context.lineTo(coords.x, coords.y);
@@ -65,7 +65,7 @@ sigPadElement:any;
     }
   }
 
-   relativeCoords(event:any) {
+  relativeCoords(event: any) {
     const bounds = event.target.getBoundingClientRect();
     const x = event.clientX - bounds.left;
     const y = event.clientY - bounds.top;
@@ -75,7 +75,7 @@ sigPadElement:any;
   clear() {
     this.context.clearRect(0, 0, this.sigPadElement.width, this.sigPadElement.height);
     this.context.beginPath();
-        this.signatureImage.emit(null);
+    this.signatureImage.emit(null);
   }
 
   private emitSignature() {

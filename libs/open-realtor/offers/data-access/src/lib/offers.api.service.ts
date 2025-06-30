@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
-import { DeleteOfferRequest, GetOfferListRequest } from "./offers.request";
+import { GetOfferListRequest, UpdateOfferRequest } from "./offers.request";
 import { Observable } from "rxjs";
 import { GetOfferDetailResponseModel } from "./offers.response";
 
@@ -16,16 +16,20 @@ export class OffersApiService {
     return this.http.get('/api/Offer/GetList', model);
   }
 
-   getDetail(model: { Id: string }) {
+  getDetail(model: { Id: string }) {
     return this.http.get<CustomHttpResponse<GetOfferDetailResponseModel>>(
       '/api/Offer/GetDetail',
       model
     );
   }
 
-  deleteOffer(model: DeleteOfferRequest): Observable<CustomHttpResponse> {
+  delete(model: { Id: string }): Observable<CustomHttpResponse> {
+    return this.http.post('/api/Offer/Delete', model);
+  }
+
+  updateOffer(model: UpdateOfferRequest): Observable<CustomHttpResponse> {
     return this.http.post<
       CustomHttpResponse,
-      DeleteOfferRequest>('/api/ContactUs/DeleteOffer', model);
+      UpdateOfferRequest>('/api/Offer/UpdateOffer', model);
   }
 }

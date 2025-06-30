@@ -14,4 +14,5 @@ export interface OfferListInfoResponseModel {
 }
 
 export interface GetOfferDetailResponseModel extends OfferDataModel{
+    Id:string
 }

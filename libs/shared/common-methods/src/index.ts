@@ -1,1 +1,1 @@
-export * from './lib/shared-common-methods.module';
+export * from './lib/offer-common-method-service';

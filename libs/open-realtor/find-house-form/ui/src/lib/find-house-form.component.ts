@@ -59,7 +59,6 @@ export class FindHouseFormComponent implements OnInit {
   mustHaveOptions = [...this.mustNiceHaveOptions];
   niceHaveOptions = [...this.mustNiceHaveOptions];
 
-
   homeTypeOptions = [
     { label: 'House', img: 'assets/images/find-house/house.png', value: '1' },
     { label: 'Condo/Co-op', img: 'assets/images/find-house/condo.png', value: '2' },
@@ -346,7 +345,7 @@ export class FindHouseFormComponent implements OnInit {
           MaxPrice: Number(this.getFormValue("step1.maxPrice").slice(1).replace(",", '')),
           HomeTypeKeys: this.getFormValue("step2.HomeTypes"),
           BuyingTimeframeKey: this.getFormValue("step3.BuyingTimeframe").toString(),
-          WantToLiveInKeys: this.getFormValue("step4.WantToLiveIn").map(x => x.value),
+          WantToLiveInKeys: this.getFormValue("step4.WantToLiveInKeys").map((x: { value: string; }) => x.value),
           BedroomCountKey: this.getFormValue("step5.Bedrooms"),
           BathroomCountKey: this.getFormValue("step5.Bathrooms"),
           MustToHaveKeys: this.getFormValue("step6.MustToHaves"),

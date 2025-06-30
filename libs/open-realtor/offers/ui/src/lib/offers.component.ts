@@ -1,9 +1,6 @@
 import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Title } from '@angular/platform-browser';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
-import { FormBuilder } from '@angular/forms';
-import { DeleteOfferRequest, GetOfferDetailResponseModel, GetOfferListRequest, GetOfferListResponseModel, OffersService } from '@open-realtor/offers/data-access';
+import { GetOfferDetailResponseModel, GetOfferListRequest, GetOfferListResponseModel, OffersService } from '@open-realtor/offers/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { Dialog } from '@angular/cdk/dialog';
 import { DashboardOfferDetailComponent } from './offer-detail/offer-detail.component';
@@ -17,14 +14,14 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   expandedItemId: number | null = null;
   clickListener!: (event: MouseEvent) => void;
   list: GetOfferListResponseModel[] = [];
-data?: GetOfferDetailResponseModel;
+  data?: GetOfferDetailResponseModel;
 
   constructor(
     private confirmService: ConfirmService,
     private offersService: OffersService,
     private alertService: AlertService,
     private renderer: Renderer2,
-     public dialog: Dialog
+    public dialog: Dialog
   ) { }
 
   ngOnInit(): void {
@@ -38,25 +35,25 @@ data?: GetOfferDetailResponseModel;
     document.removeEventListener('click', this.clickListener);
   }
 
-      addGoogleMaps() {
-        const script = this.renderer.createElement('script');
-        script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBMmFDnBLvK1YCH6zQ8FMmSHZCW5iUETb0&libraries=places';
-        script.async = true;
-        script.defer = true;
-        this.renderer.appendChild(document.body, script);
-    }
+  addGoogleMaps() {
+    const script = this.renderer.createElement('script');
+    script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBMmFDnBLvK1YCH6zQ8FMmSHZCW5iUETb0&libraries=places';
+    script.async = true;
+    script.defer = true;
+    this.renderer.appendChild(document.body, script);
+  }
 
-  getDetail(id:string){
-    this.offersService.getDetail({Id:id}).subscribe((res) => {
+  getDetail(id: string) {
+    this.offersService.getDetail({ Id: id }).subscribe((res) => {
       if (res.Success) {
         this.data = res.Result;
 
-      this.dialog.open(DashboardOfferDetailComponent, {
-      width: '80%',
-      height: '90%',
-      disableClose: false,
-      data: this.data,
-    });
+        this.dialog.open(DashboardOfferDetailComponent, {
+          width: '80%',
+          height: '90%',
+          disableClose: false,
+          data: this.data,
+        });
       } else {
         this.alertService.open({
           message: res.ResultText,
@@ -107,11 +104,11 @@ data?: GetOfferDetailResponseModel;
       .subscribe((response) => {
         if (response) {
           const data = {
-            id: Id,
-          } as DeleteOfferRequest;
+            Id: Id,
+          };
 
           this.offersService
-            .deleteOffer(data)
+            .delete(data)
             .subscribe((res: any) => {
               if (res.Success) {
                 this.alertService.open({

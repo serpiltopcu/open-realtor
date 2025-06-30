@@ -144,7 +144,7 @@ export class FormViewComponent implements OnInit {
     if (this.data.ContingencyList.Mortgage.IsSelect)
       checkBox(67, 720);
 
-    page2.drawText('mortgageAmount', { x: 280, y: 685, size: 12, font });
+    page2.drawText(this.calculateMortgageAmount(), { x: 280, y: 685, size: 12, font });
     page2.drawText(mortgage.FromDate, { x: 220, y: 657, size: 12, font });
     page2.drawText(mortgage.ToDate, { x: 465, y: 570, size: 12, font });
 
@@ -197,6 +197,13 @@ export class FormViewComponent implements OnInit {
     const initialDeposit = Number(this.data.InitialDeposit.replace('$', '').replace(',', '')) || 0;
     const additionalDeposit = numberAttribute(this.data.AdditionalDeposit.replace('$', '').replace(',', '')) || 0;
     return purchasePrice - initialDeposit - additionalDeposit;
+  }
+
+  
+  calculateMortgageAmount(): string {
+    const purchasePrice = Number(this.data.PurchasePrice.replace('$', '').replace(',', '')) || 0;
+    const downPayment = Number(this.data.DownPaymentPercent.replace('%', '')) || 0;
+    return (purchasePrice * (1-downPayment)).toString();
   }
 
   download() {

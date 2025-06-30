@@ -1,3 +1,4 @@
+import { OfferRequestModel } from "@open-realtor/open-realtor/form/data-access/src";
 
 
 export interface GetOfferListRequest {
@@ -6,6 +7,6 @@ export interface GetOfferListRequest {
     search: string;
 }
 
-export interface DeleteOfferRequest {
-    id: string;
+export interface UpdateOfferRequest extends OfferRequestModel{
+    id:string
 }

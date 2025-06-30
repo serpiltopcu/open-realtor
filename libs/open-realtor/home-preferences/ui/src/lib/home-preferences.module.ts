@@ -4,6 +4,10 @@ import { RouterModule, Routes } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
 import { DashboardHomePreferencesComponent } from './home-preferences.component';
+import { HomePreferenceService } from '@open-realtor/home-preferences/data-access';
+import { DashboardHomePreferenceDetailComponent } from './detail/home-preference-detail.component';
+
+
 const routes: Routes = [
   {
     path: '',
@@ -19,7 +23,9 @@ const routes: Routes = [
     ReactiveFormsModule,
     RouterModule.forChild(routes),
   ],
-  declarations: [DashboardHomePreferencesComponent],
- schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  declarations: [DashboardHomePreferencesComponent, DashboardHomePreferenceDetailComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  providers: [HomePreferenceService],
+
 })
-export class DashboardHomePreferencesModule {}
+export class DashboardHomePreferencesModule { }
