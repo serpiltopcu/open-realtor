@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
 import { Observable } from "rxjs";
-import { GetHomePreferenceDetailResponseModel } from "./home-preferences.response";
 import { GetHomePreferenceListRequest } from "./home-preferences.request";
 
 

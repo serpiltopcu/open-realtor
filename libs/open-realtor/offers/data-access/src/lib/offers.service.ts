@@ -3,6 +3,7 @@ import { CustomHttpResponse } from "@open-realtor/shared/http-client";
 import { Observable, Subject, takeUntil } from "rxjs";
 import { OffersApiService } from "./offers.api.service";
 import { GetOfferListRequest, UpdateOfferRequest } from "./offers.request";
+import { GetOfferListResponseModel } from "./offers.response";
 
 @Injectable()
 export class OffersService {
@@ -13,7 +14,7 @@ export class OffersService {
     ) { }
 
     getList(model: GetOfferListRequest
-    ): Observable<CustomHttpResponse> {
+    ): Observable<CustomHttpResponse<GetOfferListResponseModel[]>> {
         return this.offersApiService.getList(model)
             .pipe(takeUntil(this.destroy$));
     }

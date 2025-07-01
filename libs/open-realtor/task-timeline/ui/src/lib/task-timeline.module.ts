@@ -1,13 +1,14 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { DashboardTaskTimelineComponent } from './task-timeline.component';
+import { TaskTimelineService } from '@open-realtor/task-timeline/data-access';
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
-import { DashboardDocumentsComponent } from './documents.component';
+
 const routes: Routes = [
   {
     path: '',
-    component: DashboardDocumentsComponent,
+    component: DashboardTaskTimelineComponent,
   },
 ];
 
@@ -15,11 +16,11 @@ const routes: Routes = [
   imports: [
     CommonModule,
     DashboardNavbarModule,
-    FormsModule,
-    ReactiveFormsModule,
     RouterModule.forChild(routes),
   ],
-  declarations: [DashboardDocumentsComponent],
- schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  declarations: [DashboardTaskTimelineComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  providers: [TaskTimelineService],
+
 })
-export class DashboardDocumentsModule {}
+export class DashboardTaskTimelineModule {}

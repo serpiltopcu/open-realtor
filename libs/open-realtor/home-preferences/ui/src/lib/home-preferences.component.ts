@@ -6,29 +6,37 @@ import { AlertService } from '@open-realtor/shared/services/alert';
 import { GetHomePreferenceDetailResponseModel, GetHomePreferenceListRequest, GetHomePreferenceListResponseModel, HomePreferenceService } from '@open-realtor/home-preferences/data-access';
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import { DashboardHomePreferenceDetailComponent } from './detail/home-preference-detail.component';
-
+import { DashboardCommonMethodService } from '@shared/common-methods';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-home-preferences',
   templateUrl: './home-preferences.component.html',
 })
-export class DashboardHomePreferencesComponent implements OnInit {
+export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
   list: GetHomePreferenceListResponseModel[] = [];
   dropdownIndex: number | null = null;
   short = [
     { value: '1', label: 'Price Low' }, { value: '2', label: 'Price High' }
   ];
-
+  sub = new Subscription();
 
   constructor(
     private confirmService: ConfirmService,
     private homePreferenceService: HomePreferenceService,
     private alertService: AlertService,
+    private refreshService: DashboardCommonMethodService,
     public dialog: Dialog
   ) { }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getList();
+    this.sub = this.refreshService.refresh$.subscribe(() => {
+      this.getList();
+    });
+  }
 
+  ngOnDestroy() {
+    this.sub.unsubscribe();
   }
 
   getList() {

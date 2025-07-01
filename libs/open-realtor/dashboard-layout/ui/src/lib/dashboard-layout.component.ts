@@ -1,5 +1,6 @@
 import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { DashboardCommonMethodService } from '@shared/common-methods';
 
 @Component({
   selector: 'app-dashboard-layout',
@@ -7,6 +8,8 @@ import { CommonModule } from '@angular/common';
 })
 export class DashboardLayoutComponent {
   scrollVisible: boolean = false;
+
+  constructor(private refreshService: DashboardCommonMethodService) {}
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
@@ -16,7 +19,12 @@ export class DashboardLayoutComponent {
       this.scrollVisible = false;
     }
   }
+  
   scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+  refresh() {
+  this.refreshService.trigger();
+}
 }

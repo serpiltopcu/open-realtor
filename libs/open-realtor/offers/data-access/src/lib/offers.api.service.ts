@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
 import { GetOfferListRequest, UpdateOfferRequest } from "./offers.request";
 import { Observable } from "rxjs";
-import { GetOfferDetailResponseModel } from "./offers.response";
+import { GetOfferDetailResponseModel, GetOfferListResponseModel } from "./offers.response";
 
 
 
@@ -12,7 +12,7 @@ export class OffersApiService {
     private http: HttpService
   ) { }
 
-  getList(model: GetOfferListRequest): Observable<CustomHttpResponse<GetOfferListRequest[]>> {
+  getList(model: GetOfferListRequest): Observable<CustomHttpResponse<GetOfferListResponseModel[]>> {
     return this.http.get('/api/Offer/GetList', model);
   }
 

@@ -27,8 +27,8 @@ import { AiService } from '../../ai.service';
     right: 5px;
     z-index: 99;
     height:35px;
-    max-width: 90vw;
-  min-width: 200px; 
+    max-width: 100vw;
+  min-width: 210px; 
 }
 
 .ask-ai-btn img {

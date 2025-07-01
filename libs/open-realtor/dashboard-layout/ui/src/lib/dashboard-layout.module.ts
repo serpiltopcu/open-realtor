@@ -1,14 +1,12 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HeaderModule } from '@open-realtor/shared/ui/header';
-import { FooterModule } from '@open-realtor/shared/ui/footer';
 import { RouterModule, Routes } from '@angular/router';
-import { SidenavModule } from '@open-realtor/shared/ui/sidenav';
 import { DashboardHeaderModule } from '@open-realtor/shared/ui/dashboard-header';
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
 import { DashboardLayoutComponent } from './dashboard-layout.component';
 import { ConfirmComponent } from '@open-realtor/shared/services/confirm/src/lib/confirm/confirm.component';
+import { DashboardCommonMethodService } from '@shared/common-methods';
 
 
 const routes: Routes = [
@@ -48,6 +46,20 @@ const routes: Routes = [
           import('@open-realtor/documents/ui').then(
             (m) => m.DashboardDocumentsModule
           ),
+      },
+        {
+        path: 'task-timeline',
+        loadChildren: () =>
+          import('@open-realtor/task-timeline/ui').then(
+            (m) => m.DashboardTaskTimelineModule
+          ),
+      } ,
+      {
+        path: 'drafts',
+        loadChildren: () =>
+          import('@open-realtor/offer-drafts/ui').then(
+            (m) => m.DashboardOfferDraftsModule
+          ),
       }
     ],
   }
@@ -63,6 +75,7 @@ const routes: Routes = [
   ],
   exports: [RouterModule],
   declarations: [DashboardLayoutComponent,ConfirmComponent],
+  providers:[DashboardCommonMethodService],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 

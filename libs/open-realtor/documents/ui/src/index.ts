@@ -1,1 +1,1 @@
-export * from './lib/dashboard-documents.module';
+export * from './lib/documents.module';

@@ -1,0 +1,21 @@
+import { Injectable } from "@angular/core";
+import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
+import { Observable } from "rxjs";
+import { GetDocumentListInfoResponseModel } from "./document.response";
+
+
+
+@Injectable({ providedIn: 'root' })
+export class DocumentApiService {
+  constructor(
+    private http: HttpService
+  ) { }
+
+  getList(): Observable<CustomHttpResponse<GetDocumentListInfoResponseModel[]>> {
+    return this.http.get('/api/Document/GetList');
+  }
+
+  delete(model: { Id: string }): Observable<CustomHttpResponse> {
+    return this.http.post('/api/Document/Delete', model);
+  }
+}

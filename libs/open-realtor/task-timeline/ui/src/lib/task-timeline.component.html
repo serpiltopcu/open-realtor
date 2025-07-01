@@ -1,0 +1,53 @@
+<app-dashboard-navbar [Title]="'My Home Preferences'"></app-dashboard-navbar>
+
+<h2 class="main-title d-block d-lg-none">My Home Preferences</h2>
+<div class="d-sm-flex align-items-center justify-content-between mb-25">
+    <div class="d-flex ms-auto xs-mt-30">
+        <div class="short-filter d-flex align-items-center ms-sm-auto">
+            <div class="fs-16 me-2">Short by:</div>
+            <ng-select [items]="short" bindLabel="label" bindValue="value" [placeholder]="'Newest'">
+                <ng-option *ngFor="let range of short" [value]="range.value">{{ range.label }}</ng-option>
+            </ng-select>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white card-box p0 border-20 ">
+    <div class="table-responsive pt-25 pb-25 pe-4 ps-4">
+        <table class="table property-list-table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th># of Days</th>
+                    <th>Due date</th>
+                </tr>
+            </thead>
+            <tbody class="border-0">
+                <tr class="accordion-style-three" style="cursor: pointer;" *ngFor="let item of list; let i = index">
+                    <td>
+                        <b>{{i}}</b>
+                    </td>
+                    <td>{{item.Task}}</td>
+                    <td>
+                        <div
+                            [ngClass]="{'property-status': true, 'open': item.StatusKey === 'open', 'close': item.StatusKey  === 'close'}">
+                            {{ item.Status }}
+                        </div>
+                    </td>
+                    <td>
+                        {{item.OfDays}}
+                    </td>
+                    <td>
+                        {{item.DueDate}}                       
+                    </td>
+                </tr>
+                <tr *ngIf="list.length == 0">
+                    <td colspan="8" class="text-center"><b>No Data</b></td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>

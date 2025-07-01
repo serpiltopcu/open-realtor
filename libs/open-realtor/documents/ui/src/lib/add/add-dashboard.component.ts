@@ -31,16 +31,14 @@ export class AddDashboardComponent {
   selectedFileNames: string[] = [];
 
   removeFile(index: number): void {
- 
-      this.selectedFileNames.splice(index, 1);
-    
+    this.selectedFileNames.splice(index, 1);
   }
 
   onFilesSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) { 
-        this.selectedFileNames = Array.from(input.files).map(file => file.name);
-      
+    if (input.files && input.files.length > 0) {
+      this.selectedFileNames = Array.from(input.files).map(file => file.name);
+
     } else {
       this.selectedFileNames = [];
     }

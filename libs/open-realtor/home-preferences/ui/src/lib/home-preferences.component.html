@@ -18,53 +18,51 @@
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                   <th>Price Range</th>
-          <th>Home Types</th>
-          <th>Want to Live In</th>
-          <th>Bedrooms/Bathrooms</th>
-          <th>Status</th>
-          <th>Details</th>
+                    <th>Price Range</th>
+                    <th>Home Types</th>
+                    <th>Want to Live In</th>
+                    <th>Bedrooms/Bathrooms</th>
+                    <th>Status</th>
+                    <th>Details</th>
                     <th scope="col">Action</th>
                 </tr>
             </thead>
             <tbody class="border-0">
-                    <tr  class="accordion-style-three" style="cursor: pointer;" *ngFor="let item of list; let i = index">
-                        <td>
-                            <b>#</b>
-                        </td>
-                        <td>${{item.MinPrice  | number:'1.0-0'}} - ${{item.MaxPrice | number:'1.0-0'}}
-                        </td>
-                        <td>{{item.HomeTypes}}</td>
-                        <td>{{ item.WantToLiveIns }}</td>
-                        <td>{{item.BedroomCount}} / {{item.BathroomCount}}</td>
-                        <td>
-                            <div
-                                [ngClass]="{'property-status': true, 'new': item.StatusKey === 'New', 'processing': item.StatusKey  === 'Processing'}">
-                                {{ item.Status }}
-                            </div>
-                        </td>
-                        <td >
+                <tr class="accordion-style-three" style="cursor: pointer;" *ngFor="let item of list; let i = index">
+                    <td>
+                        <b>#</b>
+                    </td>
+                    <td>${{item.MinPrice | number:'1.0-0'}} - ${{item.MaxPrice | number:'1.0-0'}}
+                    </td>
+                    <td>{{item.HomeTypes}}</td>
+                    <td>{{ item.WantToLiveIns }}</td>
+                    <td>{{item.BedroomCount}} / {{item.BathroomCount}}</td>
+                    <td>
+                        <div
+                            [ngClass]="{'property-status': true, 'new': item.StatusKey === 'New', 'processing': item.StatusKey  === 'Processing'}">
+                            {{ item.Status }}
+                        </div>
+                    </td>
+                    <td>
                         <div (click)="getDetail(item)">🔍</div>
-                        </td>
-                        <td>
-                                <div class="action-dots float-end dropdown dropdown-container">
-                                    <button class="action-btn dropdown-toggle" type="button"
-                                        [ngClass]="{ 'show': dropdownIndex === x }" (click)="toggleDropdown(x)">
-                                        <span></span>
-                                    </button>
-                                    <ul class="dropdown-menu dropdown-menu-end"
-                                        [ngClass]="{ 'show': dropdownIndex === x }">
-                                        <li><a class="dropdown-item" href="javascript:void(0);"
-                                                (click)="delete(item.Id)"><img
-                                                    src="assets/dashboard-images/icon/icon_21.svg" alt=""
-                                                    class="lazy-img"> Delete</a></li>
-                                    </ul>
-                                </div>
-                            </td>
-                    </tr>                 
-                    <tr *ngIf="list.length == 0">
-                        <td colspan="8" class="text-center"><b>No Data</b></td>
-                    </tr>  
+                    </td>
+                    <td>
+                        <div class="action-dots float-end dropdown dropdown-container">
+                            <button class="action-btn dropdown-toggle" type="button"
+                                [ngClass]="{ 'show': dropdownIndex === x }" (click)="toggleDropdown(x)">
+                                <span></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === x }">
+                                <li><a class="dropdown-item" href="javascript:void(0);" (click)="delete(item.Id)"><img
+                                            src="assets/dashboard-images/icon/icon_21.svg" alt="" class="lazy-img">
+                                        Delete</a></li>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+                <tr *ngIf="list.length == 0">
+                    <td colspan="8" class="text-center"><b>No Data</b></td>
+                </tr>
             </tbody>
         </table>
 

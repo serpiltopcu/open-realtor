@@ -4,6 +4,8 @@ import { GetOfferDetailResponseModel, GetOfferListRequest, GetOfferListResponseM
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { Dialog } from '@angular/cdk/dialog';
 import { DashboardOfferDetailComponent } from './offer-detail/offer-detail.component';
+import { DashboardCommonMethodService } from '@shared/common-methods';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-offers',
@@ -15,12 +17,13 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   clickListener!: (event: MouseEvent) => void;
   list: GetOfferListResponseModel[] = [];
   data?: GetOfferDetailResponseModel;
-
+  sub = new Subscription();
   constructor(
     private confirmService: ConfirmService,
     private offersService: OffersService,
     private alertService: AlertService,
     private renderer: Renderer2,
+    private refreshService: DashboardCommonMethodService,
     public dialog: Dialog
   ) { }
 
@@ -29,10 +32,14 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     this.clickListener = this.handleOutsideClick.bind(this);
     document.addEventListener('click', this.clickListener);
     this.addGoogleMaps();
+    this.sub = this.refreshService.refresh$.subscribe(() => {
+      this.getList();
+    });
   }
 
   ngOnDestroy(): void {
     document.removeEventListener('click', this.clickListener);
+    this.sub.unsubscribe();
   }
 
   addGoogleMaps() {

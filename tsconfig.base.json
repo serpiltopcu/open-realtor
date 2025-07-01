@@ -63,6 +63,12 @@
       "@open-realtor/not-found/ui": [
         "libs/open-realtor/not-found/ui/src/index.ts"
       ],
+      "@open-realtor/offer-drafts/data-access": [
+        "libs/open-realtor/offer-drafts/data-access/src/index.ts"
+      ],
+      "@open-realtor/offer-drafts/ui": [
+        "libs/open-realtor/offer-drafts/ui/src/index.ts"
+      ],
       "@open-realtor/offers/data-access": [
         "libs/open-realtor/offers/data-access/src/index.ts"
       ],
@@ -122,6 +128,12 @@
         "libs/shared/utils/check/src/index.ts"
       ],
       "@open-realtor/shell": ["libs/open-realtor/shell/src/index.ts"],
+      "@open-realtor/task-timeline/data-access": [
+        "libs/open-realtor/task-timeline/data-access/src/index.ts"
+      ],
+      "@open-realtor/task-timeline/ui": [
+        "libs/open-realtor/task-timeline/ui/src/index.ts"
+      ],
       "@shared/common-methods": ["libs/shared/common-methods/src/index.ts"]
     },
     "types": ["node"],
