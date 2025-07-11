@@ -36,7 +36,7 @@ export class HttpService {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.httpClient.post<T>(
       this.environmentUrlService.getEnvironmentURL(url),
-      JSON.stringify(data),
+      JSON.stringify(data ?? {}),
       {
         headers,
         context: httpContext,

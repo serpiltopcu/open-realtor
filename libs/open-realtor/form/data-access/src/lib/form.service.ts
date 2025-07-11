@@ -1,20 +1,54 @@
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse } from "@open-realtor/shared/http-client";
-import { Observable, Subject, takeUntil } from "rxjs";
-import { OfferRequestModel } from "./form.request";
+import { Observable, Subject, takeUntil, tap } from "rxjs";
+import { AddDraftRequestModel, OfferRequestModel } from "./form.request";
 import { FormApiService } from "./form.api.service";
+import { GetDraftDetailResponseModel } from "./form.response";
 
 @Injectable()
 export class FormService {
     destroy$: Subject<boolean> = new Subject<boolean>();
 
     constructor(
-        private contactUsApiService: FormApiService
+        private formApiService: FormApiService
     ) { }
 
     addForm(model: OfferRequestModel
     ): Observable<CustomHttpResponse> {
-       return this.contactUsApiService.addForm(model)
-       .pipe(takeUntil(this.destroy$));
+        return this.formApiService.addForm(model)
+            .pipe(takeUntil(this.destroy$));
+    }
+
+
+    getDraft(): Observable<CustomHttpResponse<GetDraftDetailResponseModel>> {
+        let draftId = localStorage.getItem('draft_id');
+        if (draftId == null)
+            return new Observable<CustomHttpResponse<GetDraftDetailResponseModel>>();
+
+        let model: { Id: string } = { Id: draftId };
+
+        return this.formApiService.getDraft(model)
+            .pipe(takeUntil(this.destroy$));
+    }
+
+    addDraft(model: AddDraftRequestModel
+    ): Observable<CustomHttpResponse<string>> {
+        return this.formApiService.addDraft(model)
+            .pipe(
+                takeUntil(this.destroy$),
+                tap((res) => {
+                    if (res.Result != '0') { localStorage.setItem('draft_id', res.Result); }
+                })
+            );
+    }
+
+    checkHasOfferPreparation(): Observable<CustomHttpResponse<boolean>> {
+        return this.formApiService.checkHasOfferPreparation()
+            .pipe(takeUntil(this.destroy$));
+    }
+
+    addPreparation(): Observable<CustomHttpResponse> {
+        return this.formApiService.addPreparation()
+            .pipe(takeUntil(this.destroy$));
     }
 }

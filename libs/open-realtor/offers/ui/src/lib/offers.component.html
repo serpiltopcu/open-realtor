@@ -1,20 +1,19 @@
-
 <app-dashboard-navbar [Title]="'My Offers'"></app-dashboard-navbar>
 
 <h2 class="main-title d-block d-lg-none">My Offers</h2>
 <div class="d-sm-flex align-items-center justify-content-between mb-25">
     <div class="d-flex ms-auto xs-mt-30">
-       
+
     </div>
 </div>
 
-<div class="bg-white card-box p0 border-20 ">
-    <div class="table-responsive pt-25 pb-25 pe-4 ps-4">
+<div class="bg-white card-box p0 border-20 " *ngIf="list; else loadingTemplate">
+    <div class="table-responsive pt-25 pb-25 pe-4 ps-4  table-wrapper">
         <table class="table property-list-table">
             <thead>
                 <tr>
-                    <th scope="col">#</th>
                     <th scope="col">Property</th>
+                    <th scope="col">Price</th>
                     <th scope="col">Offer Validity Date</th>
                     <th scope="col">Created Date</th>
                     <th scope="col">Status</th>
@@ -23,10 +22,8 @@
             </thead>
             <tbody class="border-0">
                 <ng-container *ngFor="let property of list; let i = index">
-                    <tr (click)="toggleAccordion(property.List[0].Id)" class="accordion-style-three" style="cursor: pointer;">
-                        <td>
-                            <b>#</b>
-                        </td>
+                    <tr (click)="toggleAccordion(property.List[0].Id)" *ngIf="property.List.length>1"
+                        class="accordion-style-three" style="cursor: pointer;">
                         <td>
                             <div class=" d-lg-flex align-items-center position-relative">
                                 <div class="ps-lg-4 md-pt-10">
@@ -35,25 +32,19 @@
                                         {{ property.PropertyAddress }}
                                     </a>
                                     <div class="address"></div>
-                                    <strong>${{ property.List[0].PurchasePrice | number:'1.0-0'}}</strong>
                                 </div>
                             </div>
                         </td>
-                        <td>{{ property.List[0].OfferValidityDate }}</td>
-                        <td>{{ property.List[0].CreatedDate }}</td>
-                        <td>
-                            <div
-                                [ngClass]="{'property-status': true, 'pending': property.List[0].Status === 'Pending', 'processing': property.List[0].Status === 'Processing'}">
-                                {{ property.List[0].Status }}
-                            </div>
+                        <td colspan="4" class="text-center">Multi Offer
                         </td>
                         <td class="accordion-item ">
-                            <i class="accordion-button collapsed" data-id={{property.List[0].Id}}></i>
+                            <i class="accordion-button" *ngIf=" expandedItemId === property.List[0].Id" data-id={{property.List[0].Id}}></i>
+                            <i class="accordion-button collapsed" *ngIf=" expandedItemId != property.List[0].Id" data-id={{property.List[0].Id}}></i>
                         </td>
                     </tr>
                     <ng-container *ngFor="let item of property.List; let x = index">
-                        <tr *ngIf="expandedItemId === property.List[0].Id" class="accordion-row">
-                            <td>{{x+1}}</td>
+                        <tr *ngIf=" expandedItemId === property.List[0].Id" class="accordion-row">
+                            <td class="text-end">Offer {{x+1}}</td>
                             <td class="accordion-content">
                                 <div class=" d-lg-flex position-relative">
                                     <div class="ps-lg-4 md-pt-10">
@@ -78,7 +69,8 @@
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end"
                                         [ngClass]="{ 'show': dropdownIndex === x }">
-                                        <li><a class="dropdown-item" href="javascript:void(0);" (click)="getDetail(item.Id)"><img
+                                        <li><a class="dropdown-item" href="javascript:void(0);"
+                                                (click)="getDetail(item.Id)"><img
                                                     src="assets/dashboard-images/icon/icon_20.svg" alt=""
                                                     class="lazy-img"> Edit</a></li>
                                         <li><a class="dropdown-item" href="javascript:void(0);"
@@ -91,6 +83,55 @@
                         </tr>
                     </ng-container>
                 </ng-container>
+                <ng-container *ngFor="let property of list; let x = index">
+                    <tr *ngIf="property.List.length === 1">
+                        <td>
+                            <div class=" d-lg-flex align-items-center position-relative">
+                                <div class="ps-lg-4 md-pt-10">
+                                    <a href="javascript:void(0);"
+                                        class="property-name tran3s color-dark fw-500 stretched-link">
+                                        {{ property.PropertyAddress }}
+                                    </a>
+                                    <div class="address"></div>
+                                </div>
+                            </div></td>
+                        <td class="accordion-content">
+                            <div class=" d-lg-flex position-relative">
+                                <div class="ps-lg-4 md-pt-10">
+
+                                    <strong>${{ property.List[0].PurchasePrice | number:'1.0-0'}}</strong>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ property.List[0].OfferValidityDate }}</td>
+                        <td>{{ property.List[0].CreatedDate }}</td>
+                        <td>
+                            <div
+                                [ngClass]="{'property-status': true, 'pending': property.List[0].Status === 'Pending', 'processing': property.List[0].Status === 'Processing', 'pending': property.List[0].Status === 'Draft'}">
+                                {{ property.List[0].Status }}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-dots float-end dropdown dropdown-container">
+                                <button class="action-btn dropdown-toggle" type="button"
+                                    [ngClass]="{ 'show': dropdownIndex === x }" (click)="toggleDropdown(x)">
+                                    <span></span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === x }">
+                                    <li><a class="dropdown-item" href="javascript:void(0);"
+                                            (click)="getDetail(property.List[0].Id)"><img
+                                                src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
+                                            Edit</a></li>
+                                    <li><a class="dropdown-item" href="javascript:void(0);"
+                                            (click)="removeOffer(property.List[0].Id)"><img
+                                                src="assets/dashboard-images/icon/icon_21.svg" alt="" class="lazy-img">
+                                            Delete</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-container>
+
                 <ng-container *ngIf="list.length === 0">
                     <tr>
                         <td colspan="6" class="text-center">No offers available</td>
@@ -101,3 +142,7 @@
 
     </div>
 </div>
+
+<ng-template #loadingTemplate>
+    <app-loader></app-loader>
+</ng-template>

@@ -44,8 +44,6 @@ export class AuthService {
 
 
   isAuthenticated(): boolean {
-    // return !!this.user;
-
     if (!this.cookieService.get('access_token')) return false;
 
     const helper = new JwtHelperService();

@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { AuthService } from '@open-realtor/login/data-access';
 
 import { Subscription } from 'rxjs';
@@ -14,7 +13,6 @@ export class DashboardHeaderComponent {
   routerSubscription: Subscription;
 
   constructor(
-    private route: ActivatedRoute,
     private router: Router,
     public authService: AuthService
   ) {
@@ -22,13 +20,11 @@ export class DashboardHeaderComponent {
     this.routerSubscription = this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         this.activeLink = event.urlAfterRedirects;
-        console.log('Active Link:', this.activeLink);
       }
     });
   }
 
   ngOnDestroy(): void {
-    // Bellek sızıntısını önlemek için aboneliği iptal et
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe();
     }

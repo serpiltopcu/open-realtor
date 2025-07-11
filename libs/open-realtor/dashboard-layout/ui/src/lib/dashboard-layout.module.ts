@@ -8,7 +8,6 @@ import { DashboardLayoutComponent } from './dashboard-layout.component';
 import { ConfirmComponent } from '@open-realtor/shared/services/confirm/src/lib/confirm/confirm.component';
 import { DashboardCommonMethodService } from '@shared/common-methods';
 
-
 const routes: Routes = [
   {
     path: '',
@@ -53,14 +52,7 @@ const routes: Routes = [
           import('@open-realtor/task-timeline/ui').then(
             (m) => m.DashboardTaskTimelineModule
           ),
-      } ,
-      {
-        path: 'drafts',
-        loadChildren: () =>
-          import('@open-realtor/offer-drafts/ui').then(
-            (m) => m.DashboardOfferDraftsModule
-          ),
-      }
+      } 
     ],
   }
 ];

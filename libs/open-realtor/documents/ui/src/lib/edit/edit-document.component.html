@@ -1,0 +1,25 @@
+<div class="justify-content-end right p-2">
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeDialog()"></button>
+</div>
+<div [formGroup]="form" class="add-dashboard-body p-4 bg-white rounded-4 shadow-sm">
+    <h5 class="fw-semibold mb-4">Update Document Name</h5>
+    <div class="mb-3 mt-50">
+        <input type="text" placeholder="File Name" [value]="this.data.FileName" class="form-control"
+            formControlName="fileName" />
+        <div *ngIf="form.get('fileName')?.touched && form.get('fileName')?.invalid" class="text-danger small mt-1">
+            File name is required.
+        </div>
+    </div>
+   <button class="btn-one  d-block mt-50" (click)="save()"
+      [disabled]="loader.save.inProgress$ | async">
+
+      <ng-container *ngIf="!(loader.save.inProgress$ | async); else loadingTpl">
+        Save
+      </ng-container>
+
+      <ng-template #loadingTpl>
+        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+        Loading...
+      </ng-template>
+    </button>
+</div>

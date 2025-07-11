@@ -1,23 +1,47 @@
 import { Injectable } from "@angular/core";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators
+} from '@angular/forms';
+import { AttachmentModel, FormService, OfferDataForViewModel, OfferRequestModel } from '@open-realtor/form/data-access';
+import { GetOfferDetailResponseModel, OfferListInfoResponseModel, OffersService, UpdateOfferRequest } from '@open-realtor/offers/data-access';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OfferCommonMethodService {
+  formattedDownPayment = '%';
+
+  constructor(private fb: FormBuilder) { }
+
   getTooltipField(): any[] {
     return [
       {
         name: 'IHaveEnoughFund',
         tooltip: {
-          text: 'I  have enough fund in my bank to    make initial deposit ($1k-$5k or more ) ',
-          more: ``,
+          text: 'This means you have some money saved to show you’re serious about buying. It’s called a “deposit” and it goes toward the home.',
+          more: `<p>A pre-approval letter is a short document from a bank or mortgage company that says you're financially qualified to buy a home.</p>
+<p>It shows the seller that:</p>
+<p>You've already talked to a lender</p>
+<p>The lender has looked at your income, credit, and savings</p>
+<p>You can likely borrow the money you need to buy the home</p>
+<p>📌 Why it matters:</p>
+<p>Sellers trust buyers with pre-approval letters more because they know you’re serious and can likely finish the purchase. Without one, sellers might not consider your offer—especially if others are bidding too.</p>`,
         }
       },
       {
         name: 'IHavePreApproval',
         tooltip: {
-          text: 'I have  pre-approval.',
-          more: ``,
+          text: `A pre-approval is a letter from a bank or mortgage company that says you’re likely approved to borrow the money you need to buy a home. It means a lender has reviewed your finances and confirmed you're ready to make an offer.`,
+          more: `<p>A pre-approval letter is a short document from a bank or mortgage company that says you're financially qualified to buy a home.</p>
+<p>It shows the seller that:</p>
+<p>You've already talked to a lender</p>
+<p>The lender has looked at your income, credit, and savings</p>
+<p>You can likely borrow the money you need to buy the home</p>
+<p>📌 Why it matters:</p>
+<p>Sellers trust buyers with pre-approval letters more because they know you’re serious and can likely finish the purchase. Without one, sellers might not consider your offer—especially if others are bidding too.</p>`,
         }
       },
       {
@@ -546,4 +570,459 @@ Typically within 24 to 48 hours`,
       }
     ];
   }
+
+  convertToViewModel(offerForm: FormGroup, selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferDataForViewModel {
+    const formValue = offerForm.value;
+    return {
+      PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
+      PropertyAddress: formValue.step1.PropertyAddress,
+      PurchasePrice: formValue.step2.PurchasePrice,
+      OfferValidityDate: formValue.step2.OfferValidityDate,
+      OfferValidityTime: formValue.step2.OfferValidityTime + formValue.step2.OfferValidityAmPm,
+      PayOptionTypeKey: formValue.step2.PayOptionType,
+      DownPaymentPercent: this.formattedDownPayment != null ? this.formattedDownPayment.replace('%', '') : null,
+      InitialDeposit: formValue.step3.InitialDeposit,
+      AdditionalDeposit: formValue.step3.AdditionalDeposit,
+      PSSignDate: formValue.step4.PSSignDate,
+      ClosingDate: formValue.step4.ClosingDate,
+      ClosingTime: formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
+      PreApprovalDocuments: selectedPreApprovalFiles,
+      InitialDepositDocuments: selectedFiles,
+      ContingencyList: {
+        Mortgage: {
+          IsSelect: formValue.step6.Mortgage.IsSelect || false,
+          FromDate: formValue.step6.Mortgage.FromDate,
+          ToDate: formValue.step6.Mortgage.ToDate,
+        },
+        Inspection: {
+          IsSelect: formValue.step6.Inspection.IsSelect || false,
+          FromDate: formValue.step6.Inspection.FromDate,
+          ToDate: formValue.step6.Inspection.ToDate,
+          IsDefectAllowance: formValue.step6.Inspection.IsDefectAllowance,
+          DefectAllowance: formValue.step6.Inspection.DefectAllowance,
+        },
+        Pest: {
+          IsSelect: formValue.step6.Pest.IsSelect || false,
+          FromDate: formValue.step6.Pest.FromDate,
+          ToDate: formValue.step6.Pest.ToDate,
+        },
+        Radon: {
+          IsSelect: formValue.step6.Radon.IsSelect || false,
+          FromDate: formValue.step6.Radon.FromDate,
+          ToDate: formValue.step6.Radon.ToDate,
+        },
+        LeadPaint: {
+          IsSelect: formValue.step6.LeadPaint.IsSelect || false,
+        },
+        CustomContingency: {
+          IsSelect: formValue.step7.CustomContingency.IsSelect,
+          Address: formValue.step7.CustomContingency.Address,
+        }
+      },
+      EscalationClause: {
+        IsSelect: formValue.step7.EscalationClause.IsSelect,
+        MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
+        IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
+      },
+      Buyer: {
+        WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
+        FirstName: formValue.step8.FirstName,
+        LastName: formValue.step8.LastName,
+        Email: formValue.step8.Email,
+        PhoneNumber: formValue.step8.PhoneNumber,
+        Address: formValue.step8.Address,
+        FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`,
+        SignatureImage: formValue.step8.SignatureImage
+      },
+      CoBuyer: {
+        FirstName: formValue.step8.CoBuyer.FirstName,
+        LastName: formValue.step8.CoBuyer.LastName,
+        Email: formValue.step8.CoBuyer.Email,
+        PhoneNumber: formValue.step8.CoBuyer.PhoneNumber,
+        IsSameAddressWithBuyer: formValue.step8.CoBuyer.IsSameAddressWithBuyer,
+        Address: formValue.step8.CoBuyer.Address,
+        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`
+      }
+    } as OfferDataForViewModel;
+  }
+
+  initForm(): FormGroup {
+    return this.fb.group({
+      step0: this.fb.group({
+        IHaveEnoughFund: [false],
+        IHavePreApproval: [false],
+      }),
+      step1: this.fb.group({
+        PropertyAddress: [''],
+        PropertyUsingType: [''],
+      }),
+      step2: this.fb.group({
+        PurchasePrice: [''],
+        OfferValidityDate: [''],
+        OfferValidityTime: ['05:00', [Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
+        OfferValidityAmPm: ['PM'],
+        PayOptionType: [''],
+        DownPayment: [''],
+      }),
+      step3: this.fb.group({
+        InitialDeposit: [''],
+        AdditionalDeposit: [''],
+      }),
+      step4: this.fb.group({
+        PSSignDate: [''],
+        ClosingDate: [''],
+        ClosingTime: ['05:00', [Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
+        ClosingAmPm: ['PM'],
+      }),
+      step5: this.fb.group({
+        PreApprovalDocuments: this.fb.array([]),
+        InitialDepositDocuments: this.fb.array([]),
+      }),
+      step6: this.fb.group({
+        Inspection: this.fb.group({
+          IsSelect: [null],
+          FromDate: [null],
+          ToDate: [null],
+          IsDefectAllowance: [false],
+          DefectAllowance: [null],
+        }),
+        Mortgage: this.fb.group({
+          IsSelect: [null],
+          FromDate: [null],
+          ToDate: [null],
+        }),
+        Pest: this.fb.group({
+          IsSelect: [null],
+          FromDate: [null],
+          ToDate: [null],
+        }),
+        Radon: this.fb.group({
+          IsSelect: [null],
+          FromDate: [null],
+          ToDate: [null],
+        }),
+        LeadPaint: this.fb.group({
+          IsSelect: [null],
+        }),
+      }),
+      step7: this.fb.group({
+        CustomContingency: this.fb.group({
+          IsSelect: [false],
+          Address: [''],
+        }),
+        EscalationClause: this.fb.group({
+          IsSelect: [false],
+          MaximumOfferPrice: [''],
+          IncrementAmount: [''],
+        }),
+      }),
+      step8: this.fb.group({
+        FirstName: [''],
+        LastName: [''],
+        Email: [''],
+        PhoneNumber: [''],
+        WillBuyWithSomeoneElse: [''],
+        Address: [''],
+        SignatureImage: [''],
+        SignedAt: [null],
+        CoBuyer: this.fb.group({
+          FirstName: [''],
+          LastName: [''],
+          Email: [''],
+          PhoneNumber: [''],
+          IsSameAddressWithBuyer: [true],
+          Address: ['']
+        }),
+      }),
+       step9: this.fb.group({
+        ReferralSource: [''],
+        ReferralSourceOther: [''],
+      }),
+    });
+  }
+
+  convertStringPrice(price: string | null): number | null {
+    if (price === null || price === undefined || price === '0') return null;
+    return Number(price.replace(/[$,]/g, ''));
+  }
+
+  onDownPaymentInput(event: any): void {
+    const inputElement = event.target as HTMLInputElement;
+    let value = inputElement.value;
+
+    value = value.replace('%', '').replace(/\D/g, '');
+
+    if (value.length > 2) {
+      value = value.slice(0, 2);
+    }
+
+    const number = Number(value);
+
+    if (!isNaN(number)) {
+      this.formattedDownPayment = number.toString() + '%';
+      inputElement.value = this.formattedDownPayment;
+    } else {
+      this.formattedDownPayment = '';
+      inputElement.value = '';
+    }
+
+    const cursorPosition = inputElement.value.length - 1;
+    setTimeout(() => {
+      inputElement.setSelectionRange(cursorPosition, cursorPosition);
+    });
+  }
+
+  onDateInput(event: Event, formPath: string): string {
+    const input = event.target as HTMLInputElement;
+    let value = input.value.replace(/\D/g, ''); // Sadece rakamlar
+
+    if (value.length > 8) value = value.slice(0, 8); // Maksimum 8 hane
+
+    const parts = [];
+    if (value.length >= 2) parts.push(value.slice(0, 2));         // MM
+    if (value.length >= 4) parts.push(value.slice(2, 4));         // DD
+    if (value.length > 4) parts.push(value.slice(4));             // YYYY
+    else if (value.length > 2) parts.push(value.slice(2));        // D
+
+    return parts.join('/');
+  }
+
+  isWeekday = (d: Date | null): boolean => {
+    const day = (d || new Date()).getDay();
+    return day !== 0 && day !== 6;
+  };
+
+  addBusinessDays(startDate: Date, businessDaysToAdd: number): Date {
+    const result = new Date(startDate);
+
+    result.setDate(result.getDate() + businessDaysToAdd);
+
+    const finalDay = result.getDay();
+    if (finalDay === 6) {
+      result.setDate(result.getDate() + 2);
+    } else if (finalDay === 0) {
+      result.setDate(result.getDate() + 1);
+    }
+    return result;
+  }
+
+  addDays(startDate: Date, toAdd: number): string {
+    const result = new Date(startDate);
+
+    result.setDate(result.getDate() + toAdd);
+    return result.toDateString();
+  }
+
+  patchOfferForm(data: GetOfferDetailResponseModel): FormGroup {
+    const offerForm = this.fb.group({
+      step1: this.fb.group({
+        PropertyAddress: [data.PropertyAddress],
+        PropertyUsingType: [data.PropertyUsingTypeKey]
+      }),
+      step2: this.fb.group({
+        PurchasePrice: [data.PurchasePrice],
+        OfferValidityDate: [data.OfferValidityDate],
+        OfferValidityTime: [this.getClosingTime(data.OfferValidityTime)],
+        OfferValidityAmPm: [this.getAmPmFromTime(data.OfferValidityTime)],
+        PayOptionType: [data.PayOptionTypeKey],
+        DownPayment: [data.DownPayment.toString()+this.formattedDownPayment]
+      }),
+      step3: this.fb.group({
+        InitialDeposit: [data.InitialDeposit],
+        AdditionalDeposit: [data.AdditionalDeposit]
+      }),
+      step4: this.fb.group({
+        PSSignDate: [data.PSSignDate],
+        ClosingDate: [data.ClosingDate],
+        ClosingTime: [this.getClosingTime(data.ClosingTime)],
+        ClosingAmPm: [this.getAmPmFromTime(data.ClosingTime)]
+      }),
+      step5: this.fb.group({
+        PreApprovalDocuments: [data.PreApprovalDocuments],
+        InitialDepositDocuments: [data.InitialDepositDocuments]
+      }),
+      step6: this.fb.group({
+        Inspection: this.fb.group({
+          IsSelect: [data.ContingencyData?.Inspection?.IsSelect],
+          FromDate: [data.ContingencyData?.Inspection?.FromDate],
+          ToDate: [data.ContingencyData?.Inspection?.ToDate],
+          IsDefectAllowance: [data.ContingencyData?.Inspection?.IsDefectAllowance],
+          DefectAllowance: [data.ContingencyData?.Inspection?.DefectAllowance]
+        }),
+        Mortgage: this.fb.group({
+          IsSelect: [data.ContingencyData?.Mortgage?.IsSelect],
+          FromDate: [data.ContingencyData?.Mortgage?.FromDate],
+          ToDate: [data.ContingencyData?.Mortgage?.ToDate]
+        }),
+        Pest: this.fb.group({
+          IsSelect: [data.ContingencyData?.Pest?.IsSelect],
+          FromDate: [data.ContingencyData?.Pest?.FromDate],
+          ToDate: [data.ContingencyData?.Pest?.ToDate]
+        }),
+        Radon: this.fb.group({
+          IsSelect: [data.ContingencyData?.Radon?.IsSelect],
+          FromDate: [data.ContingencyData?.Radon?.FromDate],
+          ToDate: [data.ContingencyData?.Radon?.ToDate]
+        }),
+        LeadPaint: this.fb.group({
+          IsSelect: [data.ContingencyData?.LeadPaint?.IsSelect]
+        })
+      }),
+      step7: this.fb.group({
+        CustomContingency: this.fb.group({
+          IsSelect: [data.ContingencyData?.CustomContingency?.IsSelect],
+          Address: [data.ContingencyData?.CustomContingency?.Address]
+        }),
+        EscalationClause: this.fb.group({
+          IsSelect: [data.EscalationClause?.IsSelect],
+          MaximumOfferPrice: [data.EscalationClause?.MaximumOfferPrice],
+          IncrementAmount: [data.EscalationClause?.IncrementAmount]
+        })
+      }),
+      step8: this.fb.group({
+        FirstName: [data.Buyer?.FirstName],
+        LastName: [data.Buyer?.LastName],
+        Email: [data.Buyer?.Email],
+        PhoneNumber: [data.Buyer?.PhoneNumber],
+        WillBuyWithSomeoneElse: [data.Buyer?.WillBuyWithSomeoneElse],
+        Address: [data.Buyer?.Address],
+        SignatureImage: [data.Buyer?.SignatureImage],
+        SignedAt: [data.Buyer?.SignedAt],
+        CoBuyer: this.fb.group({
+          FirstName: [data.CoBuyer?.FirstName],
+          LastName: [data.CoBuyer?.LastName],
+          Email: [data.CoBuyer?.Email],
+          PhoneNumber: [data.CoBuyer?.PhoneNumber],
+          IsSameAddressWithBuyer: [data.CoBuyer?.IsSameAddressWithBuyer],
+          Address: [data.CoBuyer?.Address]
+        })
+      })
+    });
+
+    return offerForm;
+  }
+
+  getAmPmFromTime(time: string): 'AM' | 'PM' {
+    if (!time) return 'AM';
+
+    const upperTime = time.toUpperCase();
+    if (upperTime.includes('AM')) return 'AM';
+    if (upperTime.includes('PM')) return 'PM';
+    return 'PM';
+  }
+
+  getClosingTime(time: string) {
+    return time.split(' ')[0];
+  }
+
+  convertToModel(viewModel: OfferDataForViewModel): OfferRequestModel {
+    const formValue = viewModel;
+
+    return {
+      PropertyAddress: formValue.PropertyAddress,
+      PropertyUsingTypeKey: formValue.PropertyUsingTypeKey,
+      PurchasePrice: this.convertStringPrice(formValue.PurchasePrice),
+      OfferValidityDate: formValue.OfferValidityDate,
+      OfferValidityTime: formValue.OfferValidityTime,
+      PayOptionTypeKey: formValue.PayOptionTypeKey,
+      DownPayment: Number(formValue.DownPaymentPercent),
+      InitialDeposit: this.convertStringPrice(formValue.InitialDeposit),
+      AdditionalDeposit: this.convertStringPrice(formValue.AdditionalDeposit),
+      PSSignDate: formValue.PSSignDate,
+      ClosingDate: formValue.ClosingDate,
+      ClosingTime: formValue.ClosingTime,
+      PreApprovalDocuments: formValue.PreApprovalDocuments,
+      InitialDepositDocuments: formValue.InitialDepositDocuments,
+      ContingencyData: formValue.ContingencyList,
+      EscalationClause: {
+        IsSelect: formValue.EscalationClause?.IsSelect,
+        MaximumOfferPrice: this.convertStringPrice(formValue.EscalationClause?.MaximumOfferPrice),
+        IncrementAmount: this.convertStringPrice(formValue.EscalationClause?.IncrementAmount)
+      },
+      Buyer: formValue.Buyer,
+      CoBuyer: formValue.CoBuyer,
+      ReferralSource: formValue.ReferralSource,
+      ReferralSourceOther: formValue.ReferralSourceOther
+    } as OfferRequestModel;
+  }
+
+   convertToModelForDraft(offerForm: FormGroup,selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferRequestModel {
+    const formValue = offerForm.value;
+
+    return {
+      PropertyAddress:  formValue.step1.PropertyAddress,
+      PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
+      PurchasePrice: this.convertStringPrice(formValue.step2.PurchasePrice?.toString()),
+      OfferValidityDate: formValue.step2.OfferValidityDate,
+      OfferValidityTime: formValue.step2.OfferValidityTime + formValue.step2.OfferValidityAmPm,
+      PayOptionTypeKey: formValue.step2.PayOptionType,
+      DownPayment: Number(this.formattedDownPayment != null ? this.formattedDownPayment.replace('%', '') : null),
+      InitialDeposit: this.convertStringPrice(formValue.step3.InitialDeposit?.toString()),
+      AdditionalDeposit: this.convertStringPrice(formValue.step3.AdditionalDeposit?.toString()),
+      PSSignDate: formValue.step4.PSSignDate,
+      ClosingDate: formValue.step4.ClosingDate,
+      ClosingTime: formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
+      PreApprovalDocuments:selectedPreApprovalFiles,
+      InitialDepositDocuments: selectedFiles,
+      ContingencyData: {
+        Mortgage: {
+          IsSelect: formValue.step6.Mortgage.IsSelect || false,
+          FromDate: formValue.step6.Mortgage.FromDate,
+          ToDate: formValue.step6.Mortgage.ToDate,
+        },
+        Inspection: {
+          IsSelect: formValue.step6.Inspection.IsSelect || false,
+          FromDate: formValue.step6.Inspection.FromDate,
+          ToDate: formValue.step6.Inspection.ToDate,
+          IsDefectAllowance: formValue.step6.Inspection.IsDefectAllowance,
+          DefectAllowance: formValue.step6.Inspection.DefectAllowance,
+        },
+        Pest: {
+          IsSelect: formValue.step6.Pest.IsSelect || false,
+          FromDate: formValue.step6.Pest.FromDate,
+          ToDate: formValue.step6.Pest.ToDate,
+        },
+        Radon: {
+          IsSelect: formValue.step6.Radon.IsSelect || false,
+          FromDate: formValue.step6.Radon.FromDate,
+          ToDate: formValue.step6.Radon.ToDate,
+        },
+        LeadPaint: {
+          IsSelect: formValue.step6.LeadPaint.IsSelect || false,
+        },
+        CustomContingency: {
+          IsSelect: formValue.step7.CustomContingency.IsSelect,
+          Address: formValue.step7.CustomContingency.Address,
+        }
+      },
+      EscalationClause: {
+        IsSelect: formValue.step7.EscalationClause.IsSelect,
+        MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
+        IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
+      },
+       Buyer: {
+        WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
+        FirstName: formValue.step8.FirstName,
+        LastName: formValue.step8.LastName,
+        Email: formValue.step8.Email,
+        PhoneNumber: formValue.step8.PhoneNumber,
+        Address: formValue.step8.Address,
+        FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`,
+        SignatureImage: formValue.step8.SignatureImage
+      },
+      CoBuyer: {
+        FirstName: formValue.step8.CoBuyer.FirstName,
+        LastName: formValue.step8.CoBuyer.LastName,
+        Email: formValue.step8.CoBuyer.Email,
+        PhoneNumber: formValue.step8.CoBuyer.PhoneNumber,
+        IsSameAddressWithBuyer: formValue.step8.CoBuyer.IsSameAddressWithBuyer,
+        Address: formValue.step8.CoBuyer.Address,
+        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`
+      },
+      ReferralSource: formValue.ReferralSource,
+      ReferralSourceOther: formValue.ReferralSourceOther
+    } as OfferRequestModel;
+  }
+
+
 }

@@ -29,9 +29,10 @@ export class LoginComponent implements AfterViewInit {
     private fb: FormBuilder,
     private authService: AuthService,
     public loginService: LoginService,
-    private dialogRef: DialogRef<LoginComponent>,
+    private dialogRef: DialogRef,
     public route: ActivatedRoute,
-    private alertService: AlertService
+    private alertService: AlertService,
+
   ) {
     this.authService.clear();
     this.loginFormInit();
@@ -110,7 +111,7 @@ export class LoginComponent implements AfterViewInit {
     this.loginService.login(user).pipe(this.loader.login.track()).subscribe(response => {
       if (response.Success) {
         this.authService.setCookies(response.Result);
-        this.close();
+        this.dialogRef.close('success');
       } else {
         this.alertService.open({ message: 'Wrong username or password!', type: 'danger' });
       }
@@ -137,7 +138,7 @@ export class LoginComponent implements AfterViewInit {
     this.loginService.register(user).pipe(this.loader.register.track()).subscribe(response => {
       if (response.Success) {
         this.authService.setCookies(response.Result);
-        this.close();
+        this.dialogRef.close('success');
       } else {
         this.alertService.open({ message: response.ResultText, type: 'danger' });
       }

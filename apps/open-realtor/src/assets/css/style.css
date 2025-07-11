@@ -16409,3 +16409,9 @@ input .ng-invalid {
 }
 
 .cdk-overlay-pane{overflow:auto;}
+
+.table-wrapper {
+  min-height: 300px;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto; 
+}

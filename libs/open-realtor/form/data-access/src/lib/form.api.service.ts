@@ -1,7 +1,8 @@
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
 import { Observable } from "rxjs";
-import { OfferRequestModel } from "./form.request";
+import { AddDraftRequestModel, OfferRequestModel } from "./form.request";
+import {  GetDraftDetailResponseModel } from "./form.response";
 
 @Injectable({ providedIn: 'root' })
 export class FormApiService {
@@ -15,5 +16,28 @@ export class FormApiService {
       CustomHttpResponse,
       OfferRequestModel>('/api/Offer/AddOffer', model);
   }
+
+  addDraft(model: AddDraftRequestModel): Observable<CustomHttpResponse<string>> {
+    return this.http.post<
+      CustomHttpResponse<string>,
+      AddDraftRequestModel>('/api/Offer/AddOffer', model);
+  }
+
+  getDraft(model: { Id: string }): Observable<CustomHttpResponse<GetDraftDetailResponseModel>> {
+    return this.http.get<
+      CustomHttpResponse<GetDraftDetailResponseModel>>('/api/Offer/GetDetail', model);
+  }
+
+  addPreparation(): Observable<CustomHttpResponse> {
+    return this.http.post<
+      CustomHttpResponse,
+      null>('/api/Offer/AddPreparation');
+  }
+
+  checkHasOfferPreparation(): Observable<CustomHttpResponse<boolean>> {
+    return this.http.get<CustomHttpResponse<boolean>>('/api/Offer/CheckHasOfferPreparation');
+  }
+
+
 
 }

@@ -84,26 +84,7 @@ export class TokenInterceptor implements HttpInterceptor {
           this.sessionControl();
           this.completeSession = false;
         } else {
-          if (!this.completeSession) {
-            const url = this.environmentUrlService.getEnvironmentURL(
-              '/api/user/logout'
-            );
-            fetch(url, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${this.cookie.get('access_token')}`,
-              },
-            })
-              .then((res) => res.json())
-              .then((res) => {
-                if (res.Success) {
-                  this.logout();
-                }
-              });
-          }
-
-          this.completeSession = true;
+          this.handleLogout();
         }
       } else {
         this.logout();
@@ -112,6 +93,30 @@ export class TokenInterceptor implements HttpInterceptor {
 
     return request;
   }
+
+  private handleLogout() {
+    const url = this.environmentUrlService.getEnvironmentURL(
+      '/api/user/logout'
+    );
+
+    fetch(url, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        // access_token süresi geçmiş olabilir, isteğe opsiyonel ekle
+        Authorization: this.cookie.check('access_token')
+          ? `Bearer ${this.cookie.get('access_token')}`
+          : '',
+        body: JSON.stringify({})
+      },
+    })
+      .then((r) => (r.ok ? r.json() : { Success: r.status === 401 }))
+      .then(() => this.logout())
+      .catch(() => this.logout()); // ağ hatası vs.
+
+    this.completeSession = true;
+  }
+
 
   private setTimeCookies(): void {
     const newStartTime = moment().toISOString(true);

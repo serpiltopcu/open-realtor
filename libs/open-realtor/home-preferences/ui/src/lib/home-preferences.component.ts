@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
@@ -13,7 +13,7 @@ import { Subscription } from 'rxjs';
   templateUrl: './home-preferences.component.html',
 })
 export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
-  list: GetHomePreferenceListResponseModel[] = [];
+  list!: GetHomePreferenceListResponseModel[];
   dropdownIndex: number | null = null;
   short = [
     { value: '1', label: 'Price Low' }, { value: '2', label: 'Price High' }
@@ -49,6 +49,7 @@ export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
       if (res.Success) {
         this.list = res.Result;
       } else {
+        this.list = [];
         this.alertService.open({
           message: res.ResultText,
           type: 'warning',
@@ -102,6 +103,17 @@ export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
     } else {
 
       this.dropdownIndex = index;
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    // Tıklanan element
+    const target = event.target as HTMLElement;
+
+    // Eğer tıklanan element dropdown butonunun veya dropdown menüsünün içindeyse kapatma
+    if (!target.closest('.action-dots')) {
+      this.dropdownIndex = null;
     }
   }
 }

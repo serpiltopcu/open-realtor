@@ -22,6 +22,7 @@ import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component
 import { MatIconModule } from '@angular/material/icon';
 import { SignatureComponent } from './signature/signature.component';
 import { FormService } from '@open-realtor/open-realtor/form/data-access/src';
+import { LoginModule } from '@open-realtor/open-realtor/login/ui/src';
 
 const routes: Routes = [
   {
@@ -51,6 +52,7 @@ const routes: Routes = [
     NgxMaskPipe,
     MatIconModule,
     RouterModule.forChild(routes),
+    LoginModule
   ],
   providers: [
     AlertService,

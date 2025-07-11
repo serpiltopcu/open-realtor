@@ -4,7 +4,6 @@ import { LoginRequest, RegisterRequest } from "./login.request";
 import { Injectable } from "@angular/core";
 import { jwtDecode } from "jwt-decode";
 import { LoginResponse, RequestResponse, UserModel } from "./login.response";
-import { AuthService } from "@open-realtor/login/data-access";
 import { Observable, Subject, takeUntil } from "rxjs";
 
 
@@ -14,13 +13,11 @@ import { Observable, Subject, takeUntil } from "rxjs";
 export class LoginService {
     destroy$: Subject<boolean> = new Subject<boolean>();
     private clientId = '818652287808-36o2cfestquou97fi72mojnrms00j568.apps.googleusercontent.com';
-    private user: any = null;
     private loginSuccessSubject = new Subject<any>();
     loginSuccess$ = this.loginSuccessSubject.asObservable();
 
     constructor(
-        private loginApiService: LoginApiService,
-        private authService: AuthService
+        private loginApiService: LoginApiService
     ) { }
 
     login(

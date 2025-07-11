@@ -3,8 +3,8 @@ import { CustomHttpResponse } from "@open-realtor/shared/http-client";
 import { Observable, Subject, takeUntil } from "rxjs";
 import { DocumentApiService } from "./document.api.service";
 import { GetDocumentListInfoResponseModel } from "./document.response";
-
-@Injectable()
+import { AddDocumentRequestModel, UpdateDocumentNameRequestModel } from "./document.request";
+@Injectable({ providedIn: 'any' })
 export class DocumentService {
     destroy$: Subject<boolean> = new Subject<boolean>();
 
@@ -20,6 +20,18 @@ export class DocumentService {
     delete(model: { Id: string }
     ): Observable<CustomHttpResponse> {
         return this.documentApiService.delete(model)
+            .pipe(takeUntil(this.destroy$));
+    }
+
+    add(model: AddDocumentRequestModel
+    ): Observable<CustomHttpResponse> {
+        return this.documentApiService.add(model)
+            .pipe(takeUntil(this.destroy$));
+    }
+
+    updateDocumentName(model: UpdateDocumentNameRequestModel
+    ): Observable<CustomHttpResponse> {
+        return this.documentApiService.updateDocumentName(model)
             .pipe(takeUntil(this.destroy$));
     }
 }

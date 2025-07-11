@@ -3,8 +3,13 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
-import { DashboardDocumentsComponent } from './documents.component';
 import {DocumentService} from '@open-realtor/documents/data-access';
+import {DashboardLoaderModule} from '@open-realtor/shared/ui/dashboard/loader';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { AddDocumentComponent } from './add/add-document.component';
+import { AlertService } from '@open-realtor/shared/services/alert/src';
+import { DashboardDocumentsComponent } from './documents.component';
+import { EditDocumentComponent } from './edit/edit-document.component';
 
 const routes: Routes = [
   {
@@ -18,11 +23,15 @@ const routes: Routes = [
     CommonModule,
     DashboardNavbarModule,
     FormsModule,
-    ReactiveFormsModule,
+    ReactiveFormsModule,    
+    DashboardLoaderModule,
+    NgSelectModule,
     RouterModule.forChild(routes),
   ],
-  declarations: [DashboardDocumentsComponent],
-  providers: [DocumentService],
+  declarations: [DashboardDocumentsComponent, AddDocumentComponent,  EditDocumentComponent],
+  providers: [
+    DocumentService
+  ],
  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class DashboardDocumentsModule {}

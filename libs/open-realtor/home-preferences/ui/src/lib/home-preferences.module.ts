@@ -6,7 +6,7 @@ import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar'
 import { DashboardHomePreferencesComponent } from './home-preferences.component';
 import { HomePreferenceService } from '@open-realtor/home-preferences/data-access';
 import { DashboardHomePreferenceDetailComponent } from './detail/home-preference-detail.component';
-
+import {DashboardLoaderModule} from '@open-realtor/shared/ui/dashboard/loader';
 
 const routes: Routes = [
   {
@@ -21,6 +21,7 @@ const routes: Routes = [
     DashboardNavbarModule,
     FormsModule,
     ReactiveFormsModule,
+    DashboardLoaderModule,
     RouterModule.forChild(routes),
   ],
   declarations: [DashboardHomePreferencesComponent, DashboardHomePreferenceDetailComponent],

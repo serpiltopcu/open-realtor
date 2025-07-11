@@ -1,6 +1,6 @@
 import { OfferDataModel } from '@open-realtor/open-realtor/form/data-access/src';
 
-export interface GetOfferListResponseModel extends OfferListInfoResponseModel {
+export interface GetOfferListResponseModel  {
     PropertyAddress: string;
     List: OfferListInfoResponseModel[];
 }
@@ -11,6 +11,7 @@ export interface OfferListInfoResponseModel {
     OfferValidityDate: string;
     CreatedDate: string;
     Status: string;
+    IsDraft:boolean;
 }
 
 export interface GetOfferDetailResponseModel extends OfferDataModel{

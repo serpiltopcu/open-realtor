@@ -20,7 +20,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { MatIconModule } from '@angular/material/icon';
 import { OfferCommonMethodService } from '@shared/common-methods';
-
+import {DashboardLoaderModule} from '@open-realtor/shared/ui/dashboard/loader';
 
 const routes: Routes = [
   {
@@ -49,6 +49,7 @@ const routes: Routes = [
        NgxMaskDirective,
        NgxMaskPipe,
        MatIconModule,
+           DashboardLoaderModule,
        RouterModule.forChild(routes)
     ],
   providers: [OffersService,   provideNgxMask(), OfferCommonMethodService],

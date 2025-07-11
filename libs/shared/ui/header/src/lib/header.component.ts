@@ -26,24 +26,15 @@ export class HeaderComponent {
     public router: Router
   ) { }
 
-  isHomePage(): boolean {
-    return this.router.url === '/' || this.router.url === '/home';
-  }
-
   openLogin() {
     this.dialog.open(LoginComponent, {
       width: '650px'
     });
   }
-
-  closeDropdown(): void {
-    this.isProfileOpen = false;
-  }
-
   logout() {
     this.authService.logout();
   }
-
+  
   toggleNavbar() {
     this.isNavbarCollapsed = !this.isNavbarCollapsed;
   }

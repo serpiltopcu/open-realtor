@@ -1,12 +1,13 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
-import { AddDashboardComponent } from './add/add-dashboard.component';
+import { AddDocumentComponent } from './add/add-document.component';
 import { Dialog } from '@angular/cdk/dialog';
 import { DocumentService, GetDocumentListInfoResponseModel } from '@open-realtor/documents/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert';
-import { DashboardCommonMethodService } from '@shared/common-methods';
 import { Subscription } from 'rxjs';
+import { EditDocumentComponent } from './edit/edit-document.component';
+import { DashboardCommonMethodService } from '@shared/common-methods';
 
 @Component({
   selector: 'app-documents',
@@ -16,7 +17,7 @@ export class DashboardDocumentsComponent implements OnInit, OnDestroy {
   private sub = new Subscription();
   dropdownIndex: number | null = null;
   expandedItemId: number | null = null;
-  list: GetDocumentListInfoResponseModel[] = [];
+  list!: GetDocumentListInfoResponseModel[];
 
   constructor(
     private confirmService: ConfirmService,
@@ -25,14 +26,14 @@ export class DashboardDocumentsComponent implements OnInit, OnDestroy {
     private refreshService: DashboardCommonMethodService,
     public dialog: Dialog
   ) {
-    this.getList();
+    this.sub = this.refreshService.refresh$.subscribe(() => {
+      this.getList();
+    });
   }
 
 
   ngOnInit() {
-    this.sub = this.refreshService.refresh$.subscribe(() => {
-      this.getList();
-    });
+    this.getList();
   }
 
   ngOnDestroy() {
@@ -44,6 +45,7 @@ export class DashboardDocumentsComponent implements OnInit, OnDestroy {
       if (res.Success) {
         this.list = res.Result;
       } else {
+        this.list = [];
         this.alertService.open({
           message: res.ResultText,
           type: 'warning',
@@ -58,6 +60,15 @@ export class DashboardDocumentsComponent implements OnInit, OnDestroy {
       this.dropdownIndex = null;
     } else {
       this.dropdownIndex = index;
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+
+    if (!target.closest('.action-dots')) {
+      this.dropdownIndex = null;
     }
   }
 
@@ -91,10 +102,9 @@ export class DashboardDocumentsComponent implements OnInit, OnDestroy {
   }
 
   openDoc(doc: any) {
-    const contentType = doc.ContentType; // örnek: 'application/pdf'
+    const contentType = doc.ContentType;
     const base64Data = doc.File;
 
-    // Base64'ü decode edip Uint8Array'e çevir
     const byteCharacters = atob(base64Data);
     const byteNumbers = new Array(byteCharacters.length);
     for (let i = 0; i < byteCharacters.length; i++) {
@@ -102,22 +112,42 @@ export class DashboardDocumentsComponent implements OnInit, OnDestroy {
     }
     const byteArray = new Uint8Array(byteNumbers);
 
-    // Blob oluştur
     const blob = new Blob([byteArray], { type: contentType });
 
-    // Blob URL oluştur
     const blobUrl = URL.createObjectURL(blob);
 
-    // Yeni sekmede aç
     window.open(blobUrl, '_blank');
   }
 
 
   openAddDocument() {
-    this.dialog.open(AddDashboardComponent, {
+    var dialogRef = this.dialog.open(AddDocumentComponent, {
       width: '1000px',
       disableClose: false
     });
+
+    dialogRef.closed.subscribe(result => {
+      if (result === 'submit') {
+        this.getList();
+      }
+    });
   }
 
+  openUpdateName(arg: GetDocumentListInfoResponseModel) {
+
+    var dialogRef = this.dialog.open(EditDocumentComponent, {
+      width: '1000px',
+      disableClose: false,
+      data: {
+        FileName: arg.FileName,
+        DocumentId: arg.Id
+      }
+    });
+
+    dialogRef.closed.subscribe(result => {
+      if (result === 'submit') {
+        this.getList();
+      }
+    });
+  }
 }

@@ -1,27 +1,34 @@
-export interface OfferRequestModel extends OfferDataModel{
+export interface OfferRequestModel extends OfferDataModel {
+}
+
+export interface AddDraftRequestModel extends OfferDataModel {
+  DraftId?: string | null;
+  IsDraft: boolean;
+  CurrentStep: number;
 }
 
 export interface OfferDataModel {
-  PropertyAddress: string ;
-  PropertyUsingTypeKey: string ;
-  PurchasePrice: number ;
-  OfferValidityDate: string ;
-  OfferValidityTime: string ;
-  PayOptionTypeKey: string ;
-  DownPayment: number ;
-  InitialDeposit: number ;
-  AdditionalDeposit: number ;
-  PSSignDate: string ;
-  ClosingDate: string ;
-  ClosingTime: string ;
-  PreApprovalDocuments: AttachmentModel[] ;
-  InitialDepositDocuments: AttachmentModel[] ;
-  ContingencyData: ContingencyModel ;
-  EscalationClause: { IsSelect: boolean, MaximumOfferPrice: number, IncrementAmount: number };
-  Buyer: BuyerModel ;
-  CoBuyer: CoBuyerModel ;
-  ReferralSource: string ;
-  ReferralSourceOther: string ;
+  PropertyAddress: string;
+  PropertyUsingTypeKey: string;
+  PurchasePrice: number;
+  OfferValidityDate: string;
+  OfferValidityTime: string;
+  PayOptionTypeKey: string;
+  DownPayment: number;
+  DownPaymentStr: string;
+  InitialDeposit: number;
+  AdditionalDeposit: number;
+  PSSignDate: string;
+  ClosingDate: string;
+  ClosingTime: string;
+  PreApprovalDocuments?: AttachmentModel[] | null;
+  InitialDepositDocuments?: AttachmentModel[] | null;
+  ContingencyData?: ContingencyModel | null;
+  EscalationClause?: { IsSelect: boolean, MaximumOfferPrice: number, IncrementAmount: number } | null;
+  Buyer?: BuyerModel | null;
+  CoBuyer?: CoBuyerModel | null;
+  ReferralSource: string;
+  ReferralSourceOther: string;
 }
 
 
@@ -60,6 +67,7 @@ export interface ContingencyInfoModel {
 }
 
 export interface AttachmentModel {
+  Id?:string;
   File: string;
   ContentType: string;
   FileName: string;

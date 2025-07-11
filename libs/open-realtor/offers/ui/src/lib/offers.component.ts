@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { GetOfferDetailResponseModel, GetOfferListRequest, GetOfferListResponseModel, OffersService } from '@open-realtor/offers/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert';
@@ -13,9 +13,9 @@ import { Subscription } from 'rxjs';
 })
 export class DashboardOffersComponent implements OnInit, OnDestroy {
   dropdownIndex: number | null = null;
-  expandedItemId: number | null = null;
+  expandedItemId: string | null = null;
   clickListener!: (event: MouseEvent) => void;
-  list: GetOfferListResponseModel[] = [];
+  list!: GetOfferListResponseModel[];
   data?: GetOfferDetailResponseModel;
   sub = new Subscription();
   constructor(
@@ -72,7 +72,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   }
 
   handleOutsideClick(event: MouseEvent): void {
-    const dropdowns = document.querySelectorAll('.dropdown-container'); // sınıf adı örnek
+    const dropdowns = document.querySelectorAll('.dropdown-container');
     let clickedInside = false;
 
     dropdowns.forEach((dropdown) => {
@@ -95,7 +95,14 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     this.offersService.getList(request).subscribe((res) => {
       if (res.Success) {
         this.list = res.Result;
+
+          if (this.list.length > 0 && this.list[0].List.length > 0) {
+        this.expandedItemId = this.list[0].List[0].Id;
       } else {
+        this.expandedItemId = null;
+      }
+      } else {
+        this.list = [];
         this.alertService.open({
           message: res.ResultText,
           type: 'warning',
@@ -135,7 +142,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   }
 
 
-  toggleAccordion(id: number) {
+  toggleAccordion(id: string) {
     this.expandedItemId = this.expandedItemId === id ? null : id;
     document.querySelectorAll('.accordion-button').forEach(button => {
       button.classList.add('collapsed');
@@ -156,6 +163,15 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     } else {
 
       this.dropdownIndex = index;
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+
+    if (!target.closest('.action-dots')) {
+      this.dropdownIndex = null;
     }
   }
 }

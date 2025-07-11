@@ -1,6 +1,6 @@
 
-export interface GetHomePreferenceListResponseModel extends GetHomePreferenceDetailResponseModel  {
-   
+export interface GetHomePreferenceListResponseModel extends GetHomePreferenceDetailResponseModel {
+
 }
 
 export interface GetHomePreferenceDetailResponseModel {
@@ -12,7 +12,8 @@ export interface GetHomePreferenceDetailResponseModel {
     BuyingTimeframe: string,
     BedroomCount: string,
     BathroomCount: string,
-    MustToHaves:string,
+    MustToHaves: string,
     NiceToHaves: string,
-     Status: string;
+    Status: string;
+    CreatedDate: string;
 }
