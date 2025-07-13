@@ -44,7 +44,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     offerForm!: FormGroup;
     selectedPreApprovalFiles?: AttachmentModel[] | null = [];
     selectedFiles?: AttachmentModel[] | null = [];
-
+isReviewPdf: boolean=false;
     formattedDownPayment = '%';
 
     tooltipFields: any[] = [];
@@ -209,6 +209,8 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     // -------------------- Dialog --------------------
 
     openPdfForm(): void {
+               this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm, this.selectedPreApprovalFiles, this.selectedFiles);
+ this.isReviewPdf = true;
         var dialogRef = this.dialog.open(FormViewComponent, {
             width: '80%',
             height: '90%',
@@ -224,7 +226,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     }
 
     submit() {
-        if (this.offerForm.valid) {
+        if (this.offerForm.valid  && this.isReviewPdf) {
             {
                 let model = this.offerCommonMethodService.convertToModel(this.viewModel);
 
@@ -237,7 +239,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
 
                     if (res.Success) {
                         this.alertService.open({
-                            message: 'Offer loaded successfully',
+                            message: 'Offer updated successfully',
                             type: 'success',
                         });
                     } else {

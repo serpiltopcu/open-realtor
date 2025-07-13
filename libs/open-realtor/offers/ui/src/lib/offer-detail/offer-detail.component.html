@@ -791,7 +791,7 @@
             <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s me-3 right">
                 <span>Preview Pdf</span>
             </button>
-            <button type="button" (click)="submit()" class="dash-btn-two tran3s me-3 right">
+            <button type="button" (click)="submit()" class="dash-btn-two tran3s me-3 right" [disabled]="!this.isReviewPdf">
                 <span>Update</span>
             </button>
         </div>

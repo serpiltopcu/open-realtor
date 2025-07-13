@@ -173,7 +173,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.getActiveFormStep();
     if (this.currentFormGroup.valid) {
       if (this.currentStep === this.totalSteps || this.currentStep === 100) {
-        this.offerCommonMethodService.convertToViewModel(this.offerForm, this.selectedPreApprovalFiles, this.selectedFiles);
+       this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm, this.selectedPreApprovalFiles, this.selectedFiles);
         this.openPdfForm();
       } else {
         if (this.currentStep === 0) {
