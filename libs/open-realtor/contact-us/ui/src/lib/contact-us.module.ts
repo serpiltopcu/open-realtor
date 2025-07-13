@@ -4,7 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { ContactUsComponent } from './contact-us.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomHttpClientModule } from '@open-realtor/shared/http-client'; 
-import { ContactUsService } from '@open-realtor/open-realtor/contact-us/data-access/src';
+import { ContactUsService } from '@open-realtor/contact-us/data-access';
 
 const routes: Routes = [
   {

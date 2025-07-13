@@ -88,7 +88,14 @@ const routes: Routes = [
           import('@open-realtor/purchase-step/ui').then(
             (m) => m.PurchaseStepModule
           ),
-      }
+      },
+ {
+        path: 'confirm-email',
+        loadChildren: () =>
+          import('@open-realtor/confirm-email/ui').then(
+            (m) => m.ConfirmEmailModule
+          ),
+      },
     ],
   }
 ];

@@ -16415,3 +16415,4 @@ input .ng-invalid {
   max-height: calc(100vh - 200px);
   overflow-y: auto; 
 }
+.min-vh-35{min-height:35vh}
