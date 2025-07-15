@@ -1,4 +1,4 @@
-import { AfterViewInit, Component } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators, AbstractControl } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { DialogRef } from '@angular/cdk/dialog';
@@ -7,9 +7,13 @@ import {
   AuthService,
   LoginRequest,
   LoginService,
+  LoginWithProviderRequest,
+  ProviderTypeKeyModel,
   RegisterRequest
 } from '@open-realtor/login/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
+import { FacebookClientLoaderService, GoogleClientLoaderService } from '@shared/common-methods';
+import { jwtDecode } from 'jwt-decode';
 
 @Component({
   selector: 'app-login',
@@ -32,7 +36,8 @@ export class LoginComponent implements AfterViewInit {
     private dialogRef: DialogRef,
     public route: ActivatedRoute,
     private alertService: AlertService,
-
+    private googleClientLoaderService: GoogleClientLoaderService,
+    public facebookClientLoaderService:FacebookClientLoaderService
   ) {
     this.authService.clear();
     this.loginFormInit();
@@ -40,8 +45,41 @@ export class LoginComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.loginService.initializeGoogleSignIn();
-    this.loginService.loginSuccess$.subscribe(() => this.close());
+    this.googleClientLoaderService.load().then(() => {
+      this.initializeGoogleSignIn();
+    }).catch(err => {
+      console.error(err);
+    });
+  }
+
+
+
+  initializeGoogleSignIn() {
+    // @ts-ignore
+    google.accounts.id.initialize({
+      client_id: this.loginService.clientId,
+      callback: (response: any) => {
+        const decoded: any = jwtDecode(response.credential);
+        let model: LoginWithProviderRequest = {
+          IdToken: decoded.id,
+          ProviderTypeKey: ProviderTypeKeyModel.Gmail
+        };
+
+        this.loginService.loginWithProvider(model).pipe(this.loader.register.track()).subscribe(response => {
+          if (response.Success) {
+            this.authService.setCookies(response.Result);
+            this.dialogRef.close('success');
+          } else {
+            this.alertService.open({ message: response.ResultText, type: 'danger' });
+          }
+        });
+      }
+    });
+    // @ts-ignore
+    google.accounts.id.renderButton(
+      document.getElementById('google-button'),
+      { size: 'large' }
+    );
   }
 
   registerFormInit() {
@@ -130,11 +168,10 @@ export class LoginComponent implements AfterViewInit {
       password: this.registerForm.value.password
     };
 
-    if (user.password.length < 6) {
+    if (user.password?.length < 6) {
       this.registerForm.get('confirmPassword')?.setErrors({ minlength: true });
       return;
     }
-
     this.loginService.register(user).pipe(this.loader.register.track()).subscribe(response => {
       if (response.Success) {
         this.authService.setCookies(response.Result);
@@ -145,7 +182,8 @@ export class LoginComponent implements AfterViewInit {
     });
   }
 
-  private markFormFieldsInvalid(form: any): void {
+
+  markFormFieldsInvalid(form: any): void {
     Object.keys(form.controls).forEach(field => {
       const control = form.get(field);
       if (control && control.invalid) {

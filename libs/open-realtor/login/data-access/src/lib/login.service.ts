@@ -1,64 +1,41 @@
 import { CustomHttpResponse } from "@open-realtor/shared/http-client";
 import { LoginApiService } from "./login.api.service";
-import { LoginRequest, RegisterRequest } from "./login.request";
-import { Injectable } from "@angular/core";
+import { LoginRequest, LoginWithProviderRequest, RegisterRequest} from "./login.request";
+import { AfterViewInit, Injectable } from "@angular/core";
 import { jwtDecode } from "jwt-decode";
 import { LoginResponse, RequestResponse, UserModel } from "./login.response";
 import { Observable, Subject, takeUntil } from "rxjs";
-
+import { GoogleClientLoaderService } from '@shared/common-methods';
 
 @Injectable({
     providedIn: 'root',
-  })
+})
 export class LoginService {
     destroy$: Subject<boolean> = new Subject<boolean>();
-    private clientId = '818652287808-36o2cfestquou97fi72mojnrms00j568.apps.googleusercontent.com';
-    private loginSuccessSubject = new Subject<any>();
-    loginSuccess$ = this.loginSuccessSubject.asObservable();
-
+    public clientId = '198665873069-uo86qr3b69vvqtr5nnf3cgl0s6jr7upl.apps.googleusercontent.com';
+    
     constructor(
-        private loginApiService: LoginApiService
-    ) { }
+        private loginApiService: LoginApiService) { }
 
     login(
         params: LoginRequest
     ): Observable<CustomHttpResponse<LoginResponse>> {
-       return this.loginApiService.login(params)
-       .pipe(takeUntil(this.destroy$));
+        return this.loginApiService.login(params)
+            .pipe(takeUntil(this.destroy$));
+    }
+
+    loginWithProvider(
+        params: LoginWithProviderRequest
+    ): Observable<CustomHttpResponse<LoginResponse>> {
+        return this.loginApiService.loginWithProvider(params)
+            .pipe(takeUntil(this.destroy$));
     }
 
     register(
         params: RegisterRequest
     ): Observable<CustomHttpResponse<RequestResponse>> {
-       return this.loginApiService.register(params)
-       .pipe(takeUntil(this.destroy$));
+        return this.loginApiService.register(params)
+            .pipe(takeUntil(this.destroy$));
     }
-
-    initializeGoogleSignIn() {
-        // @ts-ignore
-        google.accounts.id.initialize({
-            client_id: this.clientId,
-            callback: (response: any) => this.handleCredentialResponse(response)
-        });
-        // @ts-ignore
-        google.accounts.id.renderButton(
-            document.getElementById('google-button'),
-            { size: 'large' }
-        );
-        
-    }
-
-    handleCredentialResponse(response: any) {
-        const decoded: any = jwtDecode(response.credential);
-        console.log('Decoded user info', decoded);
-        this.setUserModel(response);
-        this.loginSuccessSubject.next(response);
-    }
-
-    setUserModel(model:UserModel) {
-        localStorage.setItem('token', model.Token);
-        localStorage.setItem('user', JSON.stringify(model.User));
-    }
-
 
 }
