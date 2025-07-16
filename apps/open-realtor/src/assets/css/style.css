@@ -7,6 +7,7 @@
   width: 5px;
 }
 
+
 ::-webkit-scrollbar-track {
   background: #fff;
 }
@@ -12166,6 +12167,23 @@ iframe {
   color: #B5A367;
 }
 
+.dashboard-body .property-list-table td .property-status.submitted {
+  background-color: var(--status-submitted);
+  color:black;
+}
+
+.dashboard-body .property-list-table td .property-status.accepted {
+  background-color: var(--status-accepted);
+}
+
+.dashboard-body .property-list-table td .property-status.rejected {
+  background-color: var(--status-rejected);  color: #D06767;
+}
+
+.dashboard-body .property-list-table td .property-status.counter-offer {
+  background-color: var(--status-counter-offer);
+}
+
 .dashboard-body .property-list-table tbody tr:last-child td {
   border: none;
 }
@@ -16416,3 +16434,12 @@ input .ng-invalid {
   overflow-y: auto; 
 }
 .min-vh-35{min-height:35vh}
+
+
+:root {
+  --soft-blue: #E5F3FF;
+  --status-submitted: rgba(0, 0, 0, 0.125);
+  --status-accepted: #D4F8D4;
+  --status-rejected: #FFE5E5;
+  --status-counter-offer: #FFF7DB;
+}
