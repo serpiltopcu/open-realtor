@@ -16,7 +16,7 @@
           "file-saver",
           "pako"
         ],
-        "outputPath": "dist/apps/open-realtor",
+        "outputPath": "apps/open-realtor/dist",
         "index": "apps/open-realtor/src/index.html",
         "main": "apps/open-realtor/src/main.ts",
         "polyfills": "apps/open-realtor/src/polyfills.ts",
