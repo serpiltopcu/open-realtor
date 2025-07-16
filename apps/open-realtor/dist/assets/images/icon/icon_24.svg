@@ -1,0 +1,9 @@
+<svg width="115" height="115" viewBox="0 0 115 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="57.5" cy="57.5" r="57" stroke="black"/>
+<rect x="26.75" y="48.4482" width="63.1031" height="30.8016" rx="5.25" fill="white" stroke="black" stroke-width="1.5"/>
+<path d="M58 30L35.9126 48.1351" stroke="black" stroke-width="1.5"/>
+<path d="M58.8652 28.9287L81.1271 48.1351" stroke="black" stroke-width="1.5"/>
+<circle cx="59.265" cy="29.865" r="4.115" fill="#FFD4B6" stroke="black" stroke-width="1.5"/>
+
+<text x="57.5" y="70" text-anchor="middle"  font-family="Arial" fill="black">OFFER</text>
+</svg>
