@@ -28,6 +28,11 @@ export class FormApiService {
       CustomHttpResponse<GetDraftDetailResponseModel>>('/api/Offer/GetDetail', model);
   }
 
+    getDraft(model: { Id: string }): Observable<CustomHttpResponse<GetDraftDetailResponseModel>> {
+    return this.http.get<
+      CustomHttpResponse<GetDraftDetailResponseModel>>('/api/Offer/GetDetail', model);
+  }
+
   addPreparation(): Observable<CustomHttpResponse> {
     return this.http.post<
       CustomHttpResponse,
