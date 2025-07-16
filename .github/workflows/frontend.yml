@@ -43,7 +43,7 @@ jobs:
           action: "upload"
           app_location: "apps/open-realtor"                        # Angular app kaynak klasörü
           output_location: "apps/open-realtor/dist/open-realtor"  # Angular build çıktısı
-          app_build_command: "npm run build"                       # Angular build komutu
+          app_build_command: "npm run build:open-realtor"                       # Angular build komutu
           github_id_token: ${{ steps.idtoken.outputs.result }}
 
   close_pull_request_job:
