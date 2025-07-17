@@ -23,6 +23,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { SignatureComponent } from './signature/signature.component';
 import { FormService } from '@open-realtor/open-realtor/form/data-access/src';
 import { LoginModule } from '@open-realtor/open-realtor/login/ui/src';
+import { PhoneVerificationComponent } from './phone-verification/phone-verification.component';
 
 const routes: Routes = [
   {
@@ -59,8 +60,8 @@ const routes: Routes = [
     provideNgxMask(),
      FormService
   ],
-  exports: [FormComponent, FormViewComponent, ThankYouFormComponent,SignatureComponent],
-  declarations: [FormComponent, FormViewComponent, ThankYouFormComponent,SignatureComponent],
+  exports: [FormComponent, FormViewComponent, ThankYouFormComponent,SignatureComponent, PhoneVerificationComponent],
+  declarations: [FormComponent, FormViewComponent, ThankYouFormComponent,SignatureComponent, PhoneVerificationComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FormModule { }

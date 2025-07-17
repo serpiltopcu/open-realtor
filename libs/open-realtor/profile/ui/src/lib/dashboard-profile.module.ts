@@ -5,8 +5,9 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DashboardProfileComponent } from './dashboard-profile.component';
 import { RouterModule, Routes } from '@angular/router';
-import {ProfileService} from '@open-realtor/profile/data-access'
+import { ProfileService } from '@open-realtor/profile/data-access'
 import { DashboardChangePasswordComponent } from './change-password/change-password.component';
+import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 
 const routes: Routes = [
   {
@@ -20,11 +21,13 @@ const routes: Routes = [
     CommonModule,
     DashboardNavbarModule,
     FormsModule,
-    ReactiveFormsModule,    
-    RouterModule.forChild(routes)
+    ReactiveFormsModule,
+    RouterModule.forChild(routes),
+    NgxMaskDirective,
+    NgxMaskPipe
   ],
-  providers: [ProfileService],
+  providers: [ProfileService, provideNgxMask()],
   declarations: [DashboardProfileComponent, DashboardChangePasswordComponent],
- schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class DashboardProfileModule {}
+export class DashboardProfileModule { }

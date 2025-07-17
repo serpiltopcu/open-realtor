@@ -26,6 +26,7 @@ import { GoogleMapsLoaderService, OfferCommonMethodService } from '@shared/commo
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
 import { LoginComponent } from '@open-realtor/login/ui';
+import { PhoneVerificationComponent } from './phone-verification/phone-verification.component';
 
 declare const google: any;
 
@@ -186,8 +187,9 @@ export class FormComponent implements OnInit, AfterViewInit {
             this.openLogin();
             return;
           }
+          
         }
-
+this.openPhoneVerification();
         this.currentStep++;
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -203,11 +205,26 @@ export class FormComponent implements OnInit, AfterViewInit {
 
     dialogRef.closed.subscribe(result => {
       if (result === 'success') {
+
+
         this.addOfferPreparation();
         this.nextStep();
         if (localStorage.getItem('draft_id') && localStorage.getItem('draft_id') != '0') {
           this.openDraftDialog();
         }
+      }
+    });
+  }
+
+  
+  openPhoneVerification() {
+    var dialogRef = this.dialog.open(PhoneVerificationComponent, {
+      width: '650px',
+      disableClose: true
+    });
+
+    dialogRef.closed.subscribe(result => {
+      if (result === 'success') {
       }
     });
   }
@@ -305,9 +322,11 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.checkHasPreparation = res.Result;
         this.currentStep++;
 
-        if (localStorage.getItem('draft_id') && localStorage.getItem('draft_id') != '0') {
-          this.openDraftDialog();
-        }
+        // if (localStorage.getItem('draft_id') && localStorage.getItem('draft_id') != '0') {
+        //   this.openDraftDialog();
+        // }
+
+        this.openPhoneVerification();
       }
     });
   }

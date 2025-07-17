@@ -70,21 +70,5 @@ export class DashboardProfileComponent implements OnInit {
     }
     );
   }
-
-  formatPhone(event: any): void {
-    let input = event.target.value;
-
-    input = input.replace(/[^0-9+]/g, '');
-
-    const plusIndex = input.indexOf('+');
-    if (plusIndex > 0) {
-      input = input.replace(/\+/g, '');
-      input = '+' + input;
-    } else if (plusIndex === -1) {
-      input = '+' + input;
-    }
-
-    this.form.get('PhoneNumber')?.setValue(input, { emitEvent: false });
-  }
 }
 
