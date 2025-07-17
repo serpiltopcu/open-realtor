@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse } from "@open-realtor/shared/http-client";
 import { Observable, Subject, takeUntil, tap } from "rxjs";
-import { AddDraftRequestModel, OfferRequestModel } from "./form.request";
+import { AddDraftRequestModel, AddPhoneVerificationRequestModel, OfferRequestModel } from "./form.request";
 import { FormApiService } from "./form.api.service";
 import { GetDraftDetailResponseModel } from "./form.response";
 
@@ -49,6 +49,16 @@ export class FormService {
 
     addPreparation(): Observable<CustomHttpResponse> {
         return this.formApiService.addPreparation()
+            .pipe(takeUntil(this.destroy$));
+    }
+
+    addPhoneVerification(model: AddPhoneVerificationRequestModel): Observable<CustomHttpResponse> {
+        return this.formApiService.addPhoneVerification(model)
+            .pipe(takeUntil(this.destroy$));
+    }
+
+    checkPhoneVerification(): Observable<CustomHttpResponse<boolean>> {
+        return this.formApiService.checkPhoneVerification()
             .pipe(takeUntil(this.destroy$));
     }
 }

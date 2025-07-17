@@ -72,3 +72,7 @@ export interface AttachmentModel {
   ContentType: string;
   FileName: string;
 }
+
+export interface AddPhoneVerificationRequestModel {
+  PhoneNumber: string;
+}

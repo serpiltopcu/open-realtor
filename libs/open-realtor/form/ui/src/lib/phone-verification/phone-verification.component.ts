@@ -1,8 +1,10 @@
 import { DialogRef } from '@angular/cdk/dialog';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormService } from '@open-realtor/form/data-access';
 import { FirebaseService } from '@open-realtor/shared/common-methods/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
+import { values } from 'pdf-lib';
 
 @Component({
   selector: 'app-phone-verification',
@@ -15,7 +17,10 @@ export class PhoneVerificationComponent implements OnInit {
   countdown = 0;
   countdownInterval: any;
   submitted = false;
-  constructor(private fb: FormBuilder, private dialogRef: DialogRef,
+
+  constructor(private fb: FormBuilder,
+    private dialogRef: DialogRef,
+    private formService: FormService,
     private firebaseService: FirebaseService,
     public alertService: AlertService) { }
 
@@ -30,18 +35,20 @@ export class PhoneVerificationComponent implements OnInit {
   closeDialog(): void { this.dialogRef.close() }
 
 
-  async onSubmit() {
+  async verify() {
     if (this.phoneForm.get('code')?.valid) {
 
-      const { phone, code } = this.phoneForm.value;
+      const { phoneNumber, code } = this.phoneForm.value;
 
       let isVerified = await this.firebaseService.verifyCode(code);
       if (isVerified) {
-        this.alertService.open({
-          message: `Verification success!`,
-          type: 'success',
-        });
-        this.dialogRef.close();
+        this.formService.addPhoneVerification({ PhoneNumber: this.getPhoneNumber(phoneNumber) }).subscribe((res) => {
+          this.alertService.open({
+            message: `Verification success!`,
+            type: 'success',
+          });
+          this.dialogRef.close('success');
+        })
       } else {
         this.alertService.open({
           message: `Verification failed!`,
@@ -49,6 +56,10 @@ export class PhoneVerificationComponent implements OnInit {
         });
       }
     }
+  }
+
+  getPhoneNumber(phone: string): string {
+    return phone.replace(/\D/g, '');
   }
 
 
@@ -72,7 +83,7 @@ export class PhoneVerificationComponent implements OnInit {
     this.submitted = true;
     if (this.phoneForm.get('phoneNumber')?.valid && !this.resendDisabled) {
 
-      const phone = this.phoneForm.get('phoneNumber')?.value.replace(/\D/g, '');
+      const phone = this.getPhoneNumber(this.phoneForm.get('phoneNumber')?.value)
       if (phone) {
         this.firebaseService.sendVerificationCode(phone);
         console.log('Resending code to', phone);

@@ -7,7 +7,7 @@
         <button type="button" class="btn-close" (click)="closeDialog()"></button>
       </div>
       <div class="modal-body">
-        <form [formGroup]="phoneForm" (ngSubmit)="onSubmit()">    
+        <form [formGroup]="phoneForm">    
                     <div id="recaptcha-container"></div>
 
           <div id="phoneGroup" *ngIf="!isSentSms">
@@ -23,7 +23,7 @@
             </div>
 
             <div class="d-grid gap-2 mt-50">
-              <button type="button" class="btn btn-two" (click)="sendVerificationCode()">Send Code</button>
+              <a javascript="::javascript(0)" type="button" class="btn btn-two" (click)="sendVerificationCode()">Send Code</a>
             </div>
           </div>
 
@@ -45,7 +45,7 @@
             </div>
 
             <div class="d-grid gap-2 mt-50">
-              <button class="btn btn-two" type="submit">Verify phone number</button>
+              <button class="btn btn-two" type="button" (click)="verify()">Verify phone number</button>
             </div>
           </div>
         </form>

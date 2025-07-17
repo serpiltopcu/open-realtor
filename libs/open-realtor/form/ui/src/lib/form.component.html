@@ -794,8 +794,8 @@
       </div>
     </div>
     <div class="form-navigation button-group align-items-center mt-30">
-      <button type="button" (click)="prevStep()" [disabled]="currentStep === 0" class="dash-btn-one tran3s left btn"
-        [hidden]="currentStep === 0">
+      <button type="button" (click)="prevStep()" [disabled]="currentStep<1" class="dash-btn-one tran3s left btn"
+        [hidden]="currentStep <2">
         Back
       </button>
       <button type="button" (click)="nextStep()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep != 0">
