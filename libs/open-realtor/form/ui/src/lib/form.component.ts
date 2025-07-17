@@ -22,7 +22,7 @@ import { AddDraftRequestModel, AttachmentModel, FormService, GetDraftDetailRespo
 import { FormViewComponent } from './view/form-view.component';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
-import { GoogleMapsLoaderService, OfferCommonMethodService } from '@shared/common-methods';
+import { FirebaseService, GoogleMapsLoaderService, OfferCommonMethodService } from '@shared/common-methods';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
 import { LoginComponent } from '@open-realtor/login/ui';

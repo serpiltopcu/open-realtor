@@ -25,6 +25,8 @@ import { FormService } from '@open-realtor/open-realtor/form/data-access/src';
 import { LoginModule } from '@open-realtor/open-realtor/login/ui/src';
 import { PhoneVerificationComponent } from './phone-verification/phone-verification.component';
 
+import { FirebaseService } from '@open-realtor/shared/common-methods/src';
+
 const routes: Routes = [
   {
     path: '',
@@ -53,15 +55,16 @@ const routes: Routes = [
     NgxMaskPipe,
     MatIconModule,
     RouterModule.forChild(routes),
-    LoginModule
+    LoginModule,
   ],
   providers: [
     AlertService,
     provideNgxMask(),
-     FormService
+    FormService,
+    FirebaseService
   ],
-  exports: [FormComponent, FormViewComponent, ThankYouFormComponent,SignatureComponent, PhoneVerificationComponent],
-  declarations: [FormComponent, FormViewComponent, ThankYouFormComponent,SignatureComponent, PhoneVerificationComponent],
+  exports: [FormComponent, FormViewComponent, ThankYouFormComponent, SignatureComponent, PhoneVerificationComponent],
+  declarations: [FormComponent, FormViewComponent, ThankYouFormComponent, SignatureComponent, PhoneVerificationComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FormModule { }
