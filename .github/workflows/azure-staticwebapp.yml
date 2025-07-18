@@ -18,13 +18,13 @@ jobs:
           node-version: '18'
 
       - name: Install NX globally
-      run: npm install -g nx
+        run: npm install -g nx
 
       - name: Check Nx availability
-      run: nx --version
+        run: nx --version
 
       - name: Build with Nx
-      run: nx build open-realtor
+        run: nx build open-realtor
 
       - name: Deploy to Azure Static Web App
         uses: Azure/static-web-apps-deploy@v1
