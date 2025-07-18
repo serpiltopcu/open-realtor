@@ -116,7 +116,7 @@ export class DashboardTaskTimelineComponent implements OnInit, OnDestroy {
             disableClose: false,
             data: {
                 Id: arg.Id,
-                StatusKey: arg.Status
+                StatusKey: arg.StatusKey
             }
         });
 
