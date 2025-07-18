@@ -11,6 +11,8 @@ export interface OfferListInfoResponseModel {
     OfferValidityDate: string;
     CreatedDate: string;
     Status: string;
+    StatusKey: string;
+    StatusReason: string;
     IsDraft:boolean;
 }
 

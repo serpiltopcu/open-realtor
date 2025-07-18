@@ -1,6 +1,15 @@
 import { OfferDataModel } from "./form.request";
 
-export interface GetDraftDetailResponseModel extends OfferDataModel{
-    Id:string;
-     CurrentStep:number;
+export interface GetDraftDetailResponseModel extends OfferDataModel {
+    Id: string;
+    CurrentStep: number;
+}
+
+export interface GetDocumentResponseModel {
+    Id: string;
+    FileName: string;
+    Type: string;
+    File:string;
+    ContentType: string;
+    Date: Date;
 }

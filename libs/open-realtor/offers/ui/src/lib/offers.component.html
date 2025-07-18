@@ -57,9 +57,10 @@
                             <td>{{ item.CreatedDate }}</td>
                             <td>
                                 <div
-                                    [ngClass]="{'property-status': true, 'pending': item.Status === 'Pending', 'processing': item.Status === 'Processing'}">
-                                    {{ item.Status }}
+                                    [ngClass]="{'property-status': true, 'submitted': item.StatusKey === 'S', 'accepted': item.StatusKey === 'A', 'rejected': item.StatusKey === 'R', 'counter-offer': item.StatusKey === 'CO'}">
+                                    {{ item.Status }}  
                                 </div>
+                                <small *ngIf="item.StatusReason"> {{ item.StatusReason }}</small>
                             </td>
                             <td>
                                 <div class="action-dots float-end dropdown dropdown-container">
@@ -107,9 +108,9 @@
                         <td>{{ property.List[0].CreatedDate }}</td>
                         <td>
                             <div
-                                [ngClass]="{'property-status': true, 'pending': property.List[0].Status === 'Pending', 'processing': property.List[0].Status === 'Processing', 'pending': property.List[0].Status === 'Draft'}">
+                                [ngClass]="{'property-status': true, 'submitted': property.List[0].StatusKey === 'S', 'accepted': property.List[0].StatusKey === 'A', 'rejected': (property.List[0].StatusKey === 'R' || property.List[0].StatusKey === 'D'), 'counter-offer': property.List[0].StatusKey === 'CO'}">
                                 {{ property.List[0].Status }}
-                            </div>
+                            </div> <small *ngIf="property.List[0].StatusReason">     {{ property.List[0].StatusReason }}</small>
                         </td>
                         <td>
                             <div class="action-dots float-end dropdown dropdown-container">

@@ -22,10 +22,11 @@ import { AddDraftRequestModel, AttachmentModel, FormService, GetDraftDetailRespo
 import { FormViewComponent } from './view/form-view.component';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
-import { GoogleMapsLoaderService, OfferCommonMethodService } from '@shared/common-methods';
+import { FirebaseService, GoogleMapsLoaderService, OfferCommonMethodService } from '@shared/common-methods';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
 import { LoginComponent } from '@open-realtor/login/ui';
+import { PhoneVerificationComponent } from './phone-verification/phone-verification.component';
 
 declare const google: any;
 
@@ -52,6 +53,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   selectedPreApprovalFiles: AttachmentModel[] | null = [];
   selectedFiles: AttachmentModel[] | null = [];
   checkHasPreparation: boolean = false;
+  checkHasPhoneVerification: boolean = false;
   isSavedPreparation: boolean = false;
   currentFormGroup!: FormGroup;
   formattedDownPayment = '%';
@@ -72,6 +74,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.date = moment(new Date());
     this.offerForm = this.offerCommonMethodService.initForm();
     this.checkHasOfferPreparation();
+    this.checkPhoneVerification();
   }
 
   ngAfterViewInit(): void {
@@ -84,22 +87,14 @@ export class FormComponent implements OnInit, AfterViewInit {
     });
   }
 
-  openDraftDialog() {
-    this.confirmService
-      .confirm("Do you want to continue with draft offer?")
-      .subscribe((response) => {
-        if (response) {
-          this.getDraft();
-        }
-      })
-  }
+
 
 
   patchOfferForm(data: GetDraftDetailResponseModel): void {
     this.offerForm = this.offerCommonMethodService.patchOfferForm(data);
 
-    this.selectedFiles = data.InitialDepositDocuments;
-    this.selectedPreApprovalFiles = data.PreApprovalDocuments;
+    this.selectedFiles = data.InitialDepositDocuments ?? [];
+    this.selectedPreApprovalFiles = data.PreApprovalDocuments ?? [];
 
     this.offerForm.get('step2.OfferValidityDate')?.valueChanges.subscribe((offerDate: Date) => {
 
@@ -117,11 +112,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.offerForm.get('step6.Radon.ToDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 14));
       }
     });
-
   }
-
-
-
 
   onBuyerSignatureChanged(signatureBase64: string | null) {
     this.offerForm.get('step8.SignatureImage')?.setValue(signatureBase64);
@@ -147,16 +138,10 @@ export class FormComponent implements OnInit, AfterViewInit {
     });
   }
 
-
   // -------------------- Helpers --------------------
   onDateInput(event: Event, formPath: string): void {
     this.offerForm.get(formPath)?.setValue(this.offerCommonMethodService.onDateInput(event, formPath), { emitEvent: false });
   }
-
-
-
-
-
 
   updatePSSignDate(): void {
     const start = this.offerForm.get('step2.OfferValidityDate')?.value;
@@ -168,12 +153,11 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   // -------------------- Step Navigation --------------------
-
   nextStep(): void {
     this.getActiveFormStep();
-    if (this.currentFormGroup.valid) {
+    if (this.currentFormGroup.valid ) {
       if (this.currentStep === this.totalSteps || this.currentStep === 100) {
-       this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm, this.selectedPreApprovalFiles, this.selectedFiles);
+        this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm, this.selectedPreApprovalFiles, this.selectedFiles);
         this.openPdfForm();
       } else {
         if (this.currentStep === 0) {
@@ -186,13 +170,35 @@ export class FormComponent implements OnInit, AfterViewInit {
             this.openLogin();
             return;
           }
-        }
 
+          if (!this.checkHasPhoneVerification) {
+            this.openPhoneVerification();
+            return;
+          }
+        }
         this.currentStep++;
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
       }
     }
+  }
+
+  // -------------------- Dialog --------------------
+
+  openPdfForm(): void {
+    this.isReviewPdf = true;
+    var dialogRef = this.dialog.open(FormViewComponent, {
+      width: '80%',
+      height: '90%',
+      disableClose: false,
+      data: this.viewModel,
+    });
+
+    dialogRef.closed.subscribe(result => {
+      if (result === 'submit') {
+        this.submit();
+      }
+    });
   }
 
   openLogin() {
@@ -203,11 +209,48 @@ export class FormComponent implements OnInit, AfterViewInit {
 
     dialogRef.closed.subscribe(result => {
       if (result === 'success') {
+
         this.addOfferPreparation();
-        this.nextStep();
-        if (localStorage.getItem('draft_id') && localStorage.getItem('draft_id') != '0') {
-          this.openDraftDialog();
+
+        if (this.checkHasPhoneVerification) {
+          this.processOfLogin();
+        } else {
+          this.openPhoneVerification();
         }
+      }
+    });
+  }
+
+  processOfLogin() {
+    this.nextStep();
+    this.openDraftDialog();
+
+  }
+
+  openDraftDialog() {
+    if (localStorage.getItem('draft_id') && localStorage.getItem('draft_id') != '0' && this.checkHasPhoneVerification) {
+      this.confirmService
+        .confirm("Do you want to continue with draft offer?")
+        .subscribe((response) => {
+          if (response) {
+            this.getDraft();
+          }
+        })
+    }
+  }
+
+  openPhoneVerification() {
+    if(this.checkHasPhoneVerification) return;
+
+    var dialogRef = this.dialog.open(PhoneVerificationComponent, {
+      width: '650px',
+      disableClose: true
+    });
+
+    dialogRef.closed.subscribe(result => {
+      if (result === 'success') {
+        this.checkHasPhoneVerification = true;
+        this.nextStep();
       }
     });
   }
@@ -267,47 +310,38 @@ export class FormComponent implements OnInit, AfterViewInit {
     });
   }
 
-
-  // -------------------- Formatting --------------------
-
-
-
   // -------------------- Tooltip --------------------
 
   findTooltipData(type: string) {
     return this.tooltipFields.find(t => t.name === type)?.tooltip;
   }
 
-  // -------------------- Dialog --------------------
 
-  openPdfForm(): void {
-    this.isReviewPdf = true;
-    var dialogRef = this.dialog.open(FormViewComponent, {
-      width: '80%',
-      height: '90%',
-      disableClose: false,
-      data: this.viewModel,
-    });
-
-    dialogRef.closed.subscribe(result => {
-      if (result === 'submit') {
-        this.submit();
-      }
-    });
-  }
 
   checkHasOfferPreparation() {
     if (!this.authService.isAuthenticated())
       return;
 
     this.formService.checkHasOfferPreparation().subscribe((res) => {
-      if (res.Success) {
+      if (res.Success && this.checkHasPhoneVerification) {
         this.checkHasPreparation = res.Result;
         this.currentStep++;
+        this.openDraftDialog();
+      }
+    });
+  }
 
-        if (localStorage.getItem('draft_id') && localStorage.getItem('draft_id') != '0') {
-          this.openDraftDialog();
-        }
+
+  checkPhoneVerification() {
+    if (!this.authService.isAuthenticated())
+      return;
+
+    this.formService.checkPhoneVerification().subscribe((res) => {
+      if (res.Success) {
+        this.checkHasPhoneVerification = res.Result;
+      }
+      if (!this.checkHasPhoneVerification) {
+        this.openPhoneVerification();
       }
     });
   }

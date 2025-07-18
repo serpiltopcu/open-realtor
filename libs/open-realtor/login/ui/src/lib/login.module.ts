@@ -4,13 +4,14 @@ import { LoginComponent } from './login.component';
 import { CustomHttpClientModule } from '@open-realtor/shared/http-client'; 
 import { LoginService, AuthService } from '@open-realtor/login/data-access';
 import { ReactiveFormsModule } from '@angular/forms';
+import { FacebookClientLoaderService, GoogleClientLoaderService } from '@shared/common-methods';
 
 @NgModule({
   imports: [CommonModule,
     CustomHttpClientModule,
     ReactiveFormsModule,
   ],
-  providers: [AuthService, LoginService],
+  providers: [AuthService, LoginService, GoogleClientLoaderService, FacebookClientLoaderService],
   declarations: [LoginComponent],
   exports: [LoginComponent, CustomHttpClientModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

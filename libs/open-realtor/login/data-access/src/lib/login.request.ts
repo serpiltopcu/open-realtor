@@ -8,3 +8,13 @@ export interface RegisterRequest {
     email: string;
     name: string;
 }
+
+export interface LoginWithProviderRequest {
+    IdToken:string;
+ProviderTypeKey:string;
+}
+
+export enum ProviderTypeKeyModel{
+  Gmail='Gmail',
+  Facebook='Facebook'
+}

@@ -10,6 +10,10 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-offers',
   templateUrl: './offers.component.html',
+  styles: [`
+    .accordion-row td{
+  background-color: var(--soft-blue);
+}`]
 })
 export class DashboardOffersComponent implements OnInit, OnDestroy {
   dropdownIndex: number | null = null;

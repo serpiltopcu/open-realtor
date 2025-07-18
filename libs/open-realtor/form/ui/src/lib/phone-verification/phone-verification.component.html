@@ -1,0 +1,55 @@
+<!-- Telefon Doğrulama Modalı -->
+<div class="modal show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0, 0, 0, 0.5);">
+  <div class="modal-dialog modal-dialog-centered modal-md">
+    <div class="modal-content shadow rounded-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Phone Verification</h5>
+        <button type="button" class="btn-close" (click)="closeDialog()"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="phoneForm">    
+                    <div id="recaptcha-container"></div>
+
+          <div id="phoneGroup" *ngIf="!isSentSms">
+            <h5>Enter your phone number</h5>
+            <span>This is so our home buying specialists can reach you to provide additional support.</span>
+            <div class="mb-3 mt-20">
+              <input type="tel" class="form-control" formControlName="phoneNumber" mask="(000) 000-0000"
+                placeholder="e.g. (000) 000-0000" [dropSpecialCharacters]="false" />
+
+              <div *ngIf="(submitted  && phoneForm.get('phoneNumber')?.invalid )" class="text-danger small">
+                Valid phone number required
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 mt-50">
+              <a javascript="::javascript(0)" type="button" class="btn btn-two" (click)="sendVerificationCode()">Send Code</a>
+            </div>
+          </div>
+
+          <div id="codeGroup" *ngIf="isSentSms">
+            <h5>Enter verification code</h5>
+            <small>One Time Password (OTP) has been sent via SMS to <b>+1
+                {{this.phoneForm.get('phoneNumber').value}}</b></small>
+
+            <div class="mb-3 mt-20">
+              <input type="text" id="code" class="form-control" formControlName="code" maxlength="6">
+              <div *ngIf="phoneForm.get('code')?.invalid && phoneForm.get('code')?.touched" class="text-danger small">
+                Code must be 6 digits
+              </div>
+              <div class="mt-20">
+                <button (click)="sendVerificationCode()"><small>Didn't get a code?</small> </button>
+                <small *ngIf="resendDisabled">You can resend the OTP in {{ countdown }}s</small>
+              </div>
+
+            </div>
+
+            <div class="d-grid gap-2 mt-50">
+              <button class="btn btn-two" type="button" (click)="verify()">Verify phone number</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
