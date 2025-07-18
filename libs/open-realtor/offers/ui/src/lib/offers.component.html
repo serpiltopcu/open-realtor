@@ -38,12 +38,14 @@
                         <td colspan="4" class="text-center">Multi Offer
                         </td>
                         <td class="accordion-item ">
-                            <i class="accordion-button" *ngIf=" expandedItemId === property.List[0].Id" data-id={{property.List[0].Id}}></i>
-                            <i class="accordion-button collapsed" *ngIf=" expandedItemId != property.List[0].Id" data-id={{property.List[0].Id}}></i>
+                            <i class="accordion-button" *ngIf=" expandedItemId === property.List[0].Id"
+                                data-id={{property.List[0].Id}}></i>
+                            <i class="accordion-button collapsed" *ngIf=" expandedItemId != property.List[0].Id"
+                                data-id={{property.List[0].Id}}></i>
                         </td>
                     </tr>
-                    <ng-container *ngFor="let item of property.List; let x = index">
-                        <tr *ngIf=" expandedItemId === property.List[0].Id" class="accordion-row">
+                    <ng-container *ngFor="let item of property.List; let x = index" >
+                        <tr *ngIf="property.List.length>1 && expandedItemId === property.List[0].Id" class="accordion-row">
                             <td class="text-end">Offer {{x+1}}</td>
                             <td class="accordion-content">
                                 <div class=" d-lg-flex position-relative">
@@ -58,7 +60,7 @@
                             <td>
                                 <div
                                     [ngClass]="{'property-status': true, 'submitted': item.StatusKey === 'S', 'accepted': item.StatusKey === 'A', 'rejected': item.StatusKey === 'R', 'counter-offer': item.StatusKey === 'CO'}">
-                                    {{ item.Status }}  
+                                    {{ item.Status }}
                                 </div>
                                 <small *ngIf="item.StatusReason"> {{ item.StatusReason }}</small>
                             </td>
@@ -95,7 +97,8 @@
                                     </a>
                                     <div class="address"></div>
                                 </div>
-                            </div></td>
+                            </div>
+                        </td>
                         <td class="accordion-content">
                             <div class=" d-lg-flex position-relative">
                                 <div class="ps-lg-4 md-pt-10">
@@ -110,7 +113,8 @@
                             <div
                                 [ngClass]="{'property-status': true, 'submitted': property.List[0].StatusKey === 'S', 'accepted': property.List[0].StatusKey === 'A', 'rejected': (property.List[0].StatusKey === 'R' || property.List[0].StatusKey === 'D'), 'counter-offer': property.List[0].StatusKey === 'CO'}">
                                 {{ property.List[0].Status }}
-                            </div> <small *ngIf="property.List[0].StatusReason">     {{ property.List[0].StatusReason }}</small>
+                            </div> <small *ngIf="property.List[0].StatusReason"> {{ property.List[0].StatusReason
+                                }}</small>
                         </td>
                         <td>
                             <div class="action-dots float-end dropdown dropdown-container">
