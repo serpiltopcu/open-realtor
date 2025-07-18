@@ -29,3 +29,12 @@ export interface OfferDataForViewModel {
   ReferralSource: string;
   ReferralSourceOther: string;
 }
+
+export interface DocumentItem {
+  Id: string;
+  File: string;
+  ContentType: string;
+  FileName: string;
+  UploadDate: Date;
+  Selected: boolean;
+}

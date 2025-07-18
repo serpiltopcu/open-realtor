@@ -68,9 +68,9 @@ export interface ContingencyInfoModel {
 
 export interface AttachmentModel {
   Id?:string;
-  File: string;
-  ContentType: string;
-  FileName: string;
+  File?: string;
+  ContentType?: string;
+  FileName?: string;
 }
 
 export interface AddPhoneVerificationRequestModel {

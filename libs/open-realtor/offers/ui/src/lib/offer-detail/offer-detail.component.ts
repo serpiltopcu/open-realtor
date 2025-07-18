@@ -195,9 +195,10 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     }
 
     removeFile(index: number, type: 'PreApprovalDocuments' | 'CheckDocuments'): void {
-        type === 'PreApprovalDocuments'
-            ? this.selectedPreApprovalFiles?.splice(index, 1)
-            : this.selectedFiles?.splice(index, 1);
+        if( type === 'PreApprovalDocuments')
+            this.selectedPreApprovalFiles = this.offerCommonMethodService.removeFile(index, this.selectedPreApprovalFiles?? []);
+        else
+            this.selectedFiles = this.offerCommonMethodService.removeFile(index, this.selectedFiles?? []);
     }
 
 

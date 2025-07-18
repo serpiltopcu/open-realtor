@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse } from "@open-realtor/shared/http-client";
-import { Observable, Subject, takeUntil, tap } from "rxjs";
+import { Observable, of, Subject, takeUntil, tap } from "rxjs";
 import { AddDraftRequestModel, AddPhoneVerificationRequestModel, OfferRequestModel } from "./form.request";
 import { FormApiService } from "./form.api.service";
 import { GetDraftDetailResponseModel } from "./form.response";
@@ -61,4 +61,11 @@ export class FormService {
         return this.formApiService.checkPhoneVerification()
             .pipe(takeUntil(this.destroy$));
     }
+
+    getUploadedDocuments() {
+    return of([
+      { Id: '1', FileName: 'ID.pdf', UploadDate: new Date('2024-01-01') },
+      { Id: '2', FileName: 'Bill.jpg', UploadDate: new Date('2024-02-01') },
+    ]);
+  }
 }

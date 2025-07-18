@@ -18,7 +18,7 @@ import {
 import { Dialog } from '@angular/cdk/dialog';
 import moment from 'moment';
 import { loadingFor } from '@ngneat/loadoff';
-import { AddDraftRequestModel, AttachmentModel, FormService, GetDraftDetailResponseModel, OfferDataForViewModel, OfferRequestModel } from '@open-realtor/form/data-access';
+import { AddDraftRequestModel, AttachmentModel, DocumentItem, FormService, GetDraftDetailResponseModel, OfferDataForViewModel, OfferRequestModel } from '@open-realtor/form/data-access';
 import { FormViewComponent } from './view/form-view.component';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
@@ -27,13 +27,15 @@ import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
 import { LoginComponent } from '@open-realtor/login/ui';
 import { PhoneVerificationComponent } from './phone-verification/phone-verification.component';
+import { FormUserDocumentComponent } from './document/form-user-document.component';
+import { elementAt } from 'rxjs';
 
 declare const google: any;
 
 @Component({
   selector: 'app-form',
   templateUrl: './form.component.html',
-  styles: [`.upload-btn input{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;width:175px;line-height:40px;height:42px;text-align:center;border-radius:7px;color: #0082E6;border:1px solid  #0082E6;cursor:pointer}.form-field{display:flex;flex-direction:column}.time-section{max-width:220px}.time-input-wrapper{display:flex;gap:8px;align-items:center}.hint{font-size:12px;color:gray;margin-top:4px}::ng-deep .mat-mdc-form-field-subscript-wrapper{display:none}
+  styles: [`.btn-font{ font-size: 15px; letter-spacing: -.15px; font-weight: 500;}.upload-btn input{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;line-height:40px;height:42px;text-align:center;border-radius:7px;color: #0082E6;border:1px solid  #0082E6;cursor:pointer}.form-field{display:flex;flex-direction:column}.time-section{max-width:220px}.time-input-wrapper{display:flex;gap:8px;align-items:center}.hint{font-size:12px;color:gray;margin-top:4px}::ng-deep .mat-mdc-form-field-subscript-wrapper{display:none}
 `]
 })
 export class FormComponent implements OnInit, AfterViewInit {
@@ -74,7 +76,6 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.date = moment(new Date());
     this.offerForm = this.offerCommonMethodService.initForm();
     this.checkHasOfferPreparation();
-    this.checkPhoneVerification();
   }
 
   ngAfterViewInit(): void {
@@ -86,8 +87,6 @@ export class FormComponent implements OnInit, AfterViewInit {
       });
     });
   }
-
-
 
 
   patchOfferForm(data: GetDraftDetailResponseModel): void {
@@ -155,7 +154,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   // -------------------- Step Navigation --------------------
   nextStep(): void {
     this.getActiveFormStep();
-    if (this.currentFormGroup.valid ) {
+    if (this.currentFormGroup.valid) {
       if (this.currentStep === this.totalSteps || this.currentStep === 100) {
         this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm, this.selectedPreApprovalFiles, this.selectedFiles);
         this.openPdfForm();
@@ -240,19 +239,43 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   openPhoneVerification() {
-    if(this.checkHasPhoneVerification) return;
+    if (this.checkHasPhoneVerification) return;
 
-    var dialogRef = this.dialog.open(PhoneVerificationComponent, {
+    this.dialog.open(PhoneVerificationComponent, {
       width: '650px',
       disableClose: true
-    });
-
-    dialogRef.closed.subscribe(result => {
+    }).closed.subscribe(result => {
+      // Dialog başarıyla kapandıysa
       if (result === 'success') {
         this.checkHasPhoneVerification = true;
-        this.nextStep();
+        this.currentStep++;
+        this.openDraftDialog();
       }
     });
+  }
+
+  openExistDocuments(type: string): void {
+    this.dialog.open(FormUserDocumentComponent, {
+      width: '650px',
+      disableClose: true,
+      data: {
+        type: type
+      }
+    }).closed.subscribe((selectedDocs => {
+      const docs = selectedDocs as DocumentItem[] | null;
+      if (docs && docs.length > 0) {
+        const attachments: AttachmentModel[] = docs.map(doc => ({
+          Id: doc.Id,
+          FileName: doc.FileName,
+          ContentType: doc.ContentType
+        }));
+        if (type === 'PreApprovalDocuments') {
+          this.selectedPreApprovalFiles?.push(...attachments);
+        } else {
+          this.selectedFiles?.push(...attachments);
+        }
+      }
+    }));
   }
 
   prevStep(): void {
@@ -264,6 +287,12 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   // -------------------- File Handling --------------------
+  removeFile(index: number, type: 'PreApprovalDocuments' | 'CheckDocuments'): void {
+    if (type === 'PreApprovalDocuments')
+      this.selectedPreApprovalFiles = this.offerCommonMethodService.removeFile(index, this.selectedPreApprovalFiles ?? []);
+    else
+      this.selectedFiles = this.offerCommonMethodService.removeFile(index, this.selectedFiles ?? []);
+  }
 
   onFilesSelected(event: Event, type: string): void {
     const input = event.target as HTMLInputElement;
@@ -302,9 +331,9 @@ export class FormComponent implements OnInit, AfterViewInit {
 
     Promise.all(fileReadPromises).then((fileModels: AttachmentModel[]) => {
       if (type === 'PreApprovalDocuments') {
-        this.selectedPreApprovalFiles = fileModels;
+        this.selectedPreApprovalFiles?.push(...fileModels);
       } else {
-        this.selectedFiles = fileModels;
+        this.selectedFiles?.push(...fileModels);
       }
     }).catch(error => {
     });
@@ -316,14 +345,16 @@ export class FormComponent implements OnInit, AfterViewInit {
     return this.tooltipFields.find(t => t.name === type)?.tooltip;
   }
 
-
-
   checkHasOfferPreparation() {
     if (!this.authService.isAuthenticated())
       return;
 
-    this.formService.checkHasOfferPreparation().subscribe((res) => {
-      if (res.Success && this.checkHasPhoneVerification) {
+    this.formService.checkHasOfferPreparation().subscribe(async (res) => {
+      if (res.Success) {
+        const phoneVerified = await this.checkPhoneVerification();
+
+        if (!phoneVerified) return;
+
         this.checkHasPreparation = res.Result;
         this.currentStep++;
         this.openDraftDialog();
@@ -331,20 +362,30 @@ export class FormComponent implements OnInit, AfterViewInit {
     });
   }
 
-
-  checkPhoneVerification() {
-    if (!this.authService.isAuthenticated())
-      return;
-
-    this.formService.checkPhoneVerification().subscribe((res) => {
-      if (res.Success) {
-        this.checkHasPhoneVerification = res.Result;
+  checkPhoneVerification(): Promise<boolean> {
+    return new Promise((resolve) => {
+      if (!this.authService.isAuthenticated()) {
+        resolve(false);
+        return;
       }
-      if (!this.checkHasPhoneVerification) {
-        this.openPhoneVerification();
-      }
+
+      this.formService.checkPhoneVerification().subscribe((res) => {
+        if (res.Success) {
+          this.checkHasPhoneVerification = res.Result;
+
+          if (!this.checkHasPhoneVerification) {
+            this.openPhoneVerification();
+            resolve(false);
+          } else {
+            resolve(true);
+          }
+        } else {
+          resolve(false);
+        }
+      });
     });
   }
+
 
   addOfferPreparation() {
     if (this.isSavedPreparation) return;

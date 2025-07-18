@@ -19,8 +19,8 @@
   </div>
 
   <form [formGroup]="offerForm" class="dashboard-form">
-    <div class="bg-white card-box border-20 mt-40" *ngIf="(currentStep === 0 || currentStep === 100) && !checkHasPreparation"
-      formGroupName="step0">
+    <div class="bg-white card-box border-20 mt-40"
+      *ngIf="(currentStep === 0 || currentStep === 100) && !checkHasPreparation" formGroupName="step0">
 
       <h4 class="dash-title-three">
         Do you have everything you need to make and offer ?
@@ -141,8 +141,8 @@
         <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'l'">
           <label for="">Down Payment %
           </label>
-          <input type="text" formControlName="DownPayment"
-            (input)="offerCommonMethodService.onDownPaymentInput($event)" maxlength="3" placeholder="e.g. 30%" />
+          <input type="text" formControlName="DownPayment" (input)="offerCommonMethodService.onDownPaymentInput($event)"
+            maxlength="3" placeholder="e.g. 30%" />
         </div>
       </div>
 
@@ -199,8 +199,9 @@
             </label>
             <mat-form-field>
               <input matInput (input)="onDateInput($event, 'step4.PSSignDate')" [matDatepicker]="pickerPSSignDate"
-                formControlName="PSSignDate" (click)="pickerPSSignDate.open()" [matDatepickerFilter]="offerCommonMethodService.isWeekday"
-                placeholder="Choose a date" [min]="minDate" [max]="maxDate">
+                formControlName="PSSignDate" (click)="pickerPSSignDate.open()"
+                [matDatepickerFilter]="offerCommonMethodService.isWeekday" placeholder="Choose a date" [min]="minDate"
+                [max]="maxDate">
               <mat-datepicker-toggle matSuffix [for]="pickerPSSignDate"></mat-datepicker-toggle>
               <mat-datepicker #pickerPSSignDate></mat-datepicker>
             </mat-form-field>
@@ -261,13 +262,19 @@
             </label>
           </div>
           <div class="col-md-6 left">
-            <div class="upload-btn d-inline-block position-relative me-4 right">
+            <div class="upload-btn d-inline-block position-relative me-4 right px-2 px-sm-3 px-md-4 px-lg-5">
               Upload File
               <input type="file" id="uploadPreApproval" name="uploadPreApproval" multiple placeholder=""
                 accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, 'PreApprovalDocuments')" />
             </div>
+            <div class="upload-btn d-inline-block position-relative me-4 right">
+              <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font" (click)="openExistDocuments('PreApprovalDocuments')">Select
+                from previously uploaded</button>
+            </div>
+
           </div>
         </div>
+
         <div *ngFor="let file of selectedPreApprovalFiles; let i = index">
           <div class="attached-file d-flex align-items-center justify-content-between mb-15">
             <span> {{ file.FileName }}</span>
@@ -290,13 +297,18 @@
             </label>
           </div>
           <div class="col-md-6 left">
-            <div class="upload-btn d-inline-block position-relative me-4 right">
+            <div class="upload-btn d-inline-block position-relative me-4 right px-2 px-sm-3 px-md-4 px-lg-5">
               Upload File
               <input type="file" id="uploadPictureOfCheck" name="uploadPictureOfCheck" multiple placeholder=""
                 accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, 'CheckDocuments')" />
             </div>
+            <div class="upload-btn d-inline-block position-relative me-4 right">
+              <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font" (click)="openExistDocuments('CheckDocuments')">Select from
+                previously uploaded</button>
+            </div>
           </div>
         </div>
+
         <div *ngFor="let file of selectedFiles; let i = index">
           <div class="attached-file d-flex align-items-center justify-content-between mb-15">
             <span> {{ file.FileName }}</span>
@@ -802,10 +814,10 @@
         <span *ngIf="currentStep === this.totalSteps">Submit</span>
         <span *ngIf="currentStep < this.totalSteps">Next</span>
       </button>
-       <button type="button" (click)="saveDraft()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep != 0">
+      <button type="button" (click)="saveDraft()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep != 0">
         <span>Save Draft</span>
       </button>
-       <button type="button" (click)="nextStep()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep === 0">
+      <button type="button" (click)="nextStep()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep === 0">
         <span *ngIf="currentStep < this.totalSteps">I am ready to make an offer</span>
       </button>
     </div>

@@ -26,6 +26,7 @@ import { LoginModule } from '@open-realtor/open-realtor/login/ui/src';
 import { PhoneVerificationComponent } from './phone-verification/phone-verification.component';
 
 import { FirebaseService } from '@open-realtor/shared/common-methods/src';
+import { FormUserDocumentComponent } from './document/form-user-document.component';
 
 const routes: Routes = [
   {
@@ -63,8 +64,8 @@ const routes: Routes = [
     FormService,
     FirebaseService
   ],
-  exports: [FormComponent, FormViewComponent, ThankYouFormComponent, SignatureComponent, PhoneVerificationComponent],
-  declarations: [FormComponent, FormViewComponent, ThankYouFormComponent, SignatureComponent, PhoneVerificationComponent],
+  exports: [FormComponent, FormViewComponent, ThankYouFormComponent, SignatureComponent, PhoneVerificationComponent, FormUserDocumentComponent],
+  declarations: [FormComponent, FormViewComponent, ThankYouFormComponent, SignatureComponent, PhoneVerificationComponent, FormUserDocumentComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FormModule { }

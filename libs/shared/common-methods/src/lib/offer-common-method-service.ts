@@ -734,7 +734,7 @@ Typically within 24 to 48 hours`,
           Address: ['']
         }),
       }),
-       step9: this.fb.group({
+      step9: this.fb.group({
         ReferralSource: [''],
         ReferralSourceOther: [''],
       }),
@@ -825,7 +825,7 @@ Typically within 24 to 48 hours`,
         OfferValidityTime: [this.getClosingTime(data.OfferValidityTime)],
         OfferValidityAmPm: [this.getAmPmFromTime(data.OfferValidityTime)],
         PayOptionType: [data.PayOptionTypeKey],
-        DownPayment: [data.DownPayment.toString()+this.formattedDownPayment]
+        DownPayment: [data.DownPayment.toString() + this.formattedDownPayment]
       }),
       step3: this.fb.group({
         InitialDeposit: [data.InitialDeposit],
@@ -946,11 +946,11 @@ Typically within 24 to 48 hours`,
     } as OfferRequestModel;
   }
 
-   convertToModelForDraft(offerForm: FormGroup,selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferRequestModel {
+  convertToModelForDraft(offerForm: FormGroup, selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferRequestModel {
     const formValue = offerForm.value;
 
     return {
-      PropertyAddress:  formValue.step1.PropertyAddress,
+      PropertyAddress: formValue.step1.PropertyAddress,
       PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
       PurchasePrice: this.convertStringPrice(formValue.step2.PurchasePrice?.toString()),
       OfferValidityDate: formValue.step2.OfferValidityDate,
@@ -962,7 +962,7 @@ Typically within 24 to 48 hours`,
       PSSignDate: formValue.step4.PSSignDate,
       ClosingDate: formValue.step4.ClosingDate,
       ClosingTime: formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
-      PreApprovalDocuments:selectedPreApprovalFiles,
+      PreApprovalDocuments: selectedPreApprovalFiles,
       InitialDepositDocuments: selectedFiles,
       ContingencyData: {
         Mortgage: {
@@ -1000,7 +1000,7 @@ Typically within 24 to 48 hours`,
         MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
         IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
       },
-       Buyer: {
+      Buyer: {
         WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
         FirstName: formValue.step8.FirstName,
         LastName: formValue.step8.LastName,
@@ -1024,5 +1024,8 @@ Typically within 24 to 48 hours`,
     } as OfferRequestModel;
   }
 
+  removeFile(index: number, files: AttachmentModel[]): AttachmentModel[] {
+    return files.filter((_, i) => i !== index);
+  }
 
 }
