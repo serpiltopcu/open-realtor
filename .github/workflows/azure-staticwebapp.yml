@@ -20,11 +20,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Check Nx availability
-        run: npx nx --version
+      - name: Check Nx availability (manual path)
+        run: node_modules/.bin/nx --version
 
-      - name: Build with Nx
-        run: npx nx build open-realtor
+      - name: Build with Nx (manual path)
+        run: node_modules/.bin/nx build open-realtor
 
       - name: Deploy to Azure Static Web App
         uses: Azure/static-web-apps-deploy@v1
