@@ -245,7 +245,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       width: '650px',
       disableClose: true
     }).closed.subscribe(result => {
-      // Dialog başarıyla kapandıysa
+
       if (result === 'success') {
         this.checkHasPhoneVerification = true;
         this.currentStep++;

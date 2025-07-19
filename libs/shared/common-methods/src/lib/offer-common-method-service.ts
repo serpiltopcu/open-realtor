@@ -750,7 +750,7 @@ Typically within 24 to 48 hours`,
     const inputElement = event.target as HTMLInputElement;
     let value = inputElement.value;
 
-    value = value.replace('%', '').replace(/\D/g, '');
+    value = value.replace(/\D/g, '');
 
     if (value.length > 2) {
       value = value.slice(0, 2);
@@ -759,7 +759,7 @@ Typically within 24 to 48 hours`,
     const number = Number(value);
 
     if (!isNaN(number)) {
-      this.formattedDownPayment = number.toString() + '%';
+      this.formattedDownPayment = number.toString();
       inputElement.value = this.formattedDownPayment;
     } else {
       this.formattedDownPayment = '';

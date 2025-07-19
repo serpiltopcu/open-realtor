@@ -20,7 +20,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { MatIconModule } from '@angular/material/icon';
 import { OfferCommonMethodService } from '@shared/common-methods';
-import {DashboardLoaderModule} from '@open-realtor/shared/ui/dashboard/loader';
+import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader';
 
 const routes: Routes = [
   {
@@ -33,26 +33,26 @@ const routes: Routes = [
   imports: [
     CommonModule,
     DashboardNavbarModule,
-       ReactiveFormsModule,
-       NgSelectModule,
-       FormsModule,
-       MatTooltipModule,
-       MatSnackBarModule,
-       DialogModule,
-       CurrencyFormatModule,
-       CustomTooltipModule,
-       HttpClientModule,
-       MatFormFieldModule,
-       MatInputModule,
-       MatDatepickerModule,
-       MatNativeDateModule,
-       NgxMaskDirective,
-       NgxMaskPipe,
-       MatIconModule,
-           DashboardLoaderModule,
-       RouterModule.forChild(routes)
-    ],
-  providers: [OffersService,   provideNgxMask(), OfferCommonMethodService],
+    ReactiveFormsModule,
+    NgSelectModule,
+    FormsModule,
+    MatTooltipModule,
+    MatSnackBarModule,
+    DialogModule,
+    CurrencyFormatModule,
+    CustomTooltipModule,
+    HttpClientModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    NgxMaskDirective,
+    NgxMaskPipe,
+    MatIconModule,
+    DashboardLoaderModule,
+    RouterModule.forChild(routes)
+  ],
+  providers: [OffersService, provideNgxMask(), OfferCommonMethodService],
   declarations: [DashboardOffersComponent, DashboardOfferDetailComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

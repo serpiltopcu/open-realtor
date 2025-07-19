@@ -141,8 +141,8 @@
         <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'l'">
           <label for="">Down Payment %
           </label>
-          <input type="text" formControlName="DownPayment" (input)="offerCommonMethodService.onDownPaymentInput($event)"
-            maxlength="3" placeholder="e.g. 30%" />
+          <input type="text" formControlName="DownPayment" 
+            maxlength="2" placeholder="e.g. 30" />
         </div>
       </div>
 
@@ -152,14 +152,12 @@
         <p>
           Based on your entry: Down payment: {{
           (offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','') *
-          offerForm.get('step2.DownPayment')/100)|
+          offerForm.get('step2.DownPayment')?.value/100)|
           currency:'USD':'symbol':'1.0-0'
           }}
           Loan Amount: {{
-          ( offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','') -
-          (offerForm.get('step2.DownPayment')*
-          offerForm.get('step2.DownPayment'))/
-          100) | currency:'USD':'symbol':'1.0-0'
+           offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','')-(offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','') *
+          offerForm.get('step2.DownPayment')?.value/100) | currency:'USD':'symbol':'1.0-0'
           }}
         </p>
       </div>
