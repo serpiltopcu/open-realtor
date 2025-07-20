@@ -52,7 +52,7 @@
         <label for="">Address
           <app-custom-tooltip [data]="findTooltipData('PropertyAddress')"></app-custom-tooltip>
         </label>
-        <input type="text" [class.is-invalid]="isInvalid('step2.PropertyAddress')" #autoInput class="address-autocomplete" formControlName="PropertyAddress"
+        <input type="text" #autoInput class="address-autocomplete" formControlName="PropertyAddress"
           placeholder="e.g. 16 River Road, Newton, MA 01778" />
       </div>
 
