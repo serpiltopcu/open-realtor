@@ -52,7 +52,7 @@
         <label for="">Address
           <app-custom-tooltip [data]="findTooltipData('PropertyAddress')"></app-custom-tooltip>
         </label>
-        <input type="text" #autoInput class="address-autocomplete" formControlName="PropertyAddress"
+        <input type="text" [class.is-invalid]="isInvalid('step2.PropertyAddress')" #autoInput class="address-autocomplete" formControlName="PropertyAddress"
           placeholder="e.g. 16 River Road, Newton, MA 01778" />
       </div>
 
@@ -128,11 +128,11 @@
         </label>
         <ul class="style-none d-flex flex-wrap filter-input">
           <li>
-            <input type="radio" formControlName="PayOptionType" id="PayOptionTypeC" [value]="'c'" />
+            <input type="radio" formControlName="PayOptionType" id="PayOptionTypeC" [value]="'Cash'" />
             <label class="radio-label" for="PayOptionTypeC">100% Cash</label>
           </li>
           <li>
-            <input type="radio" formControlName="PayOptionType" id="PayOptionTypeL" [value]="'l'" />
+            <input type="radio" formControlName="PayOptionType" id="PayOptionTypeL" [value]="'Loan'" />
             <label class="radio-label" for="PayOptionTypeL">Loan</label>
           </li>
         </ul>
@@ -140,6 +140,7 @@
       <div class="col-md-6">
         <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'l'">
           <label for="">Down Payment %
+                      <app-custom-tooltip [data]="findTooltipData('DownPayment')"></app-custom-tooltip>
           </label>
           <input type="text" formControlName="DownPayment" 
             maxlength="2" placeholder="e.g. 30" />

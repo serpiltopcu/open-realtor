@@ -7,9 +7,8 @@ import { DialogRef } from '@angular/cdk/dialog';
   templateUrl: './signature.component.html',
   styles: [`.canvas-container {
   position: relative;
-  width: 100%;
-  max-width: 500px;
-  height: auto;
+   width: 100%;      /* parent genişliğine uyar */
+  aspect-ratio: 4 / 1;  /* oran koruma */
   aspect-ratio: 300 / 114; /* 4.39:1 oranı */
 }
 .canvas-container canvas {
@@ -27,7 +26,7 @@ import { DialogRef } from '@angular/cdk/dialog';
 }
 `],
 })
-export class SignatureComponent implements OnInit {
+export class SignatureComponent implements OnInit , AfterViewInit{
   @ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
   @Output() signatureImage = new EventEmitter<string | null>();
 
@@ -42,6 +41,26 @@ export class SignatureComponent implements OnInit {
     this.context = this.sigPadElement.getContext('2d');
     this.context.strokeStyle = '#3742fa';
   }
+
+  ngAfterViewInit() {
+  this.resizeCanvas();
+  window.addEventListener('resize', () => this.resizeCanvas());
+}
+
+resizeCanvas() {
+  const canvas = this.canvasRef.nativeElement;
+  const container = canvas.parentElement!;
+  
+  // Container'ın gerçek boyutunu al
+  const rect = container.getBoundingClientRect();
+  
+  // Canvas’ın piksel boyutunu container boyutuna ayarla
+  canvas.width = rect.width;
+  canvas.height = rect.height;
+
+  // Context’i yeniden al (resize sonrası gerekir)
+  this.ctx = canvas.getContext('2d')!;
+}
 
   @HostListener('document:mouseup', ['$event'])
   onMouseUp(e: any) {

@@ -8,5 +8,5 @@
     "types": []
   },
   "exclude": ["src/**/*.spec.ts", "jest.config.ts", "src/**/*.test.ts"],
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts", "../../../shared/ui/offer/signature/src/lib/signature.component.ts", "../../../shared/ui/offer/document/src/lib/offer-user-document-list.component.ts"]
 }

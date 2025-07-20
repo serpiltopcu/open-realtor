@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import {
+  AbstractControl,
   FormBuilder,
   FormControl,
   FormGroup,
@@ -127,6 +128,22 @@ Typically within 24 to 48 hours`,
     <li>A cash offer for <strong>$500,000</strong> can close quickly, often within 1–2 weeks.</li>
     <li>A financed offer for the same amount may take 30–45 days and depends on lender approval, appraisal, and underwriting.</li>
   </ul>
+`,
+        }
+      },
+      {
+        name: 'DownPayment',
+        tooltip: {
+          text: 'The down payment is the portion of the home’s price you pay upfront with your own money. This % shows how much you’re contributing before getting a loan.',
+          more: `
+  <p>The down payment is the money you bring to the table when buying a home—not borrowed from the bank. It’s usually expressed as a percentage of the purchase price.
+</p>
+<br>Example:</br>
+If the home costs $400,000 and you put down 10%, that means you’re paying $40,000 up front and borrowing the remaining $360,000 through a loan.</p>
+<p>Why it matters:</br>
+A higher down payment (like 20%) can get you better loan rates and help you avoid private mortgage insurance (PMI).</p>
+<p>A lower down payment (like 3%–5%) is allowed for many loan types, but may lead to higher monthly payments or PMI.</p>
+<p>Cash buyers usually put down 100% (no loan).</p>
 `,
         }
       },
@@ -647,62 +664,62 @@ Typically within 24 to 48 hours`,
   }
 
   initForm(): FormGroup {
-    return this.fb.group({
+    const form = this.fb.group({
       step0: this.fb.group({
-        IHaveEnoughFund: [false],
-        IHavePreApproval: [false],
+        IHaveEnoughFund: [false, Validators.required],
+        IHavePreApproval: [false, Validators.required],
       }),
       step1: this.fb.group({
-        PropertyAddress: [''],
-        PropertyUsingType: [''],
+        PropertyAddress: ['', Validators.required],
+        PropertyUsingType: ['', Validators.required],
       }),
       step2: this.fb.group({
-        PurchasePrice: [''],
-        OfferValidityDate: [''],
-        OfferValidityTime: ['05:00', [Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
-        OfferValidityAmPm: ['PM'],
-        PayOptionType: [''],
+        PurchasePrice: ['', Validators.required],
+        OfferValidityDate: ['', Validators.required],
+        OfferValidityTime: ['05:00', [Validators.required, Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
+        OfferValidityAmPm: ['PM', Validators.required],
+        PayOptionType: ['', Validators.required],
         DownPayment: [''],
       }),
       step3: this.fb.group({
-        InitialDeposit: [''],
-        AdditionalDeposit: [''],
+        InitialDeposit: ['', Validators.required],
+        AdditionalDeposit: ['', Validators.required],
       }),
       step4: this.fb.group({
-        PSSignDate: [''],
-        ClosingDate: [''],
-        ClosingTime: ['05:00', [Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
-        ClosingAmPm: ['PM'],
+        PSSignDate: ['', Validators.required],
+        ClosingDate: ['', Validators.required],
+        ClosingTime: ['05:00', [Validators.required, Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
+        ClosingAmPm: ['PM', Validators.required],
       }),
       step5: this.fb.group({
-        PreApprovalDocuments: this.fb.array([]),
-        InitialDepositDocuments: this.fb.array([]),
+        PreApprovalDocuments: this.fb.array([], Validators.required),
+        InitialDepositDocuments: this.fb.array([], Validators.required),
       }),
       step6: this.fb.group({
         Inspection: this.fb.group({
-          IsSelect: [null],
+          IsSelect: [null, Validators.required],
           FromDate: [null],
           ToDate: [null],
           IsDefectAllowance: [false],
           DefectAllowance: [null],
         }),
         Mortgage: this.fb.group({
-          IsSelect: [null],
+          IsSelect: [null, Validators.required],
           FromDate: [null],
           ToDate: [null],
         }),
         Pest: this.fb.group({
-          IsSelect: [null],
+          IsSelect: [null, Validators.required],
           FromDate: [null],
           ToDate: [null],
         }),
         Radon: this.fb.group({
-          IsSelect: [null],
+          IsSelect: [null, Validators.required],
           FromDate: [null],
           ToDate: [null],
         }),
         LeadPaint: this.fb.group({
-          IsSelect: [null],
+          IsSelect: [null, Validators.required],
         }),
       }),
       step7: this.fb.group({
@@ -717,13 +734,13 @@ Typically within 24 to 48 hours`,
         }),
       }),
       step8: this.fb.group({
-        FirstName: [''],
-        LastName: [''],
-        Email: [''],
-        PhoneNumber: [''],
-        WillBuyWithSomeoneElse: [''],
-        Address: [''],
-        SignatureImage: [''],
+        FirstName: ['', Validators.required],
+        LastName: ['', Validators.required],
+        Email: ['', Validators.required],
+        PhoneNumber: ['', Validators.required],
+        WillBuyWithSomeoneElse: [null, Validators.required],
+        Address: ['', Validators.required],
+        SignatureImage: ['', Validators.required],
         SignedAt: [null],
         CoBuyer: this.fb.group({
           FirstName: [''],
@@ -735,10 +752,131 @@ Typically within 24 to 48 hours`,
         }),
       }),
       step9: this.fb.group({
-        ReferralSource: [''],
+        ReferralSource: ['', Validators.required],
         ReferralSourceOther: [''],
       }),
     });
+
+    this.bindStep6DynamicValidation(
+      form.get('step6.Inspection') as FormGroup,
+      'IsSelect',
+      ['FromDate', 'ToDate', 'DefectAllowance']
+    );
+
+    this.bindStep6DynamicValidation(
+      form.get('step6.Mortgage') as FormGroup,
+      'IsSelect',
+      ['FromDate', 'ToDate']
+    );
+
+    this.bindStep6DynamicValidation(
+      form.get('step6.Pest') as FormGroup,
+      'IsSelect',
+      ['FromDate', 'ToDate']
+    );
+
+    this.bindStep6DynamicValidation(
+      form.get('step6.Radon') as FormGroup,
+      'IsSelect',
+      ['FromDate', 'ToDate']
+    );
+
+    this.checkRequiredFormDownPayment(form);
+    this.checkRequiredFormCoBuyer(form);
+    this.checkRequiredFormReferralSource(form);
+
+    return form;
+  }
+
+  checkRequiredFormReferralSource(form: FormGroup) {
+    const stepGroup = form.get('step9') as FormGroup;
+    const referralSourceControl = stepGroup.get('ReferralSource');
+    const referralSourceOtherControl = stepGroup.get('ReferralSourceOther');
+
+    referralSourceControl?.valueChanges.subscribe((value) => {
+      if (value === 'other') {
+        referralSourceOtherControl?.setValidators([Validators.required]);
+      } else {
+        referralSourceOtherControl?.clearValidators();
+      }
+      referralSourceOtherControl?.updateValueAndValidity();
+    });
+  }
+
+  bindStep6DynamicValidation(
+    parentGroup: FormGroup,
+    isSelectName: string,
+    requiredFields: string[]
+  ) {
+    const isSelectControl = parentGroup.get(isSelectName);
+
+    isSelectControl?.valueChanges.subscribe((selected: boolean) => {
+      requiredFields.forEach(fieldName => {
+        const field = parentGroup.get(fieldName);
+        if (!field) return;
+
+        if (selected) {
+          field.setValidators([Validators.required]);
+        } else {
+          field.clearValidators();
+        }
+        field.updateValueAndValidity();
+      });
+    });
+  }
+
+  checkRequiredFormDownPayment(form: FormGroup) {
+    const stepGroup = form.get('step2') as FormGroup;
+    const payOptionTypeControl = stepGroup.get('PayOptionType');
+    const downPaymentControl = stepGroup.get('DownPayment');
+
+    payOptionTypeControl?.valueChanges.subscribe((value) => {
+      if (value === 'Loan') {
+        downPaymentControl?.setValidators([Validators.required]);
+      } else {
+        downPaymentControl?.clearValidators();
+      }
+      downPaymentControl?.updateValueAndValidity();
+    });
+  }
+
+  checkRequiredFormCoBuyer(form: FormGroup) {
+    const stepGroup = form.get('step8') as FormGroup;
+    const willBuyWithSomeoneElse = stepGroup.get('WillBuyWithSomeoneElse');
+    const firstNameControl = stepGroup.get('CoBuyer.FirstName');
+    const lastNameControl = stepGroup.get('CoBuyer.LastName');
+    const emailControl = stepGroup.get('CoBuyer.Email');
+    const phoneNumberControl = stepGroup.get('CoBuyer.PhoneNumber');
+    const isSameAddressWithBuyerControl = stepGroup.get('CoBuyer.IsSameAddressWithBuyer');
+    const addressControl = stepGroup.get('CoBuyer.Address');
+
+    willBuyWithSomeoneElse?.valueChanges.subscribe((value) => {
+      if (value === true) {
+        firstNameControl?.setValidators([Validators.required]);
+        lastNameControl?.setValidators([Validators.required]);
+        emailControl?.setValidators([Validators.required]);
+        phoneNumberControl?.setValidators([Validators.required]);
+      } else {
+        firstNameControl?.clearValidators();
+        lastNameControl?.clearValidators();
+        emailControl?.clearValidators();
+        phoneNumberControl?.clearValidators();
+      }
+      firstNameControl?.updateValueAndValidity();
+      lastNameControl?.updateValueAndValidity();
+      emailControl?.updateValueAndValidity();
+      phoneNumberControl?.updateValueAndValidity();
+    });
+
+    isSameAddressWithBuyerControl?.valueChanges.subscribe((value) => {
+      if (value) {
+        addressControl?.clearValidators();
+      } else {
+        addressControl?.setValidators([Validators.required]);
+      }
+      addressControl?.updateValueAndValidity();
+    });
+
   }
 
   convertStringPrice(price: string | null): number | null {

@@ -27,8 +27,7 @@ import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
 import { LoginComponent } from '@open-realtor/login/ui';
 import { PhoneVerificationComponent } from './phone-verification/phone-verification.component';
-import { FormUserDocumentComponent } from './document/form-user-document.component';
-import { elementAt } from 'rxjs';
+import { OfferUserDocumentListComponent } from '@open-realtor/shared/ui/offer/document/src/lib/offer-user-document-list.component';
 
 declare const google: any;
 
@@ -255,7 +254,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   openExistDocuments(type: string): void {
-    this.dialog.open(FormUserDocumentComponent, {
+    this.dialog.open(OfferUserDocumentListComponent, {
       width: '650px',
       disableClose: true,
       data: {

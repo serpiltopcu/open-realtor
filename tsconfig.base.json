@@ -22,6 +22,12 @@
       "@open-realtor/calculator/ui": [
         "libs/open-realtor/calculator/ui/src/index.ts"
       ],
+      "@open-realtor/confirm-email/data-access": [
+        "libs/open-realtor/confirm-email/data-access/src/index.ts"
+      ],
+      "@open-realtor/confirm-email/ui": [
+        "libs/open-realtor/confirm-email/ui/src/index.ts"
+      ],
       "@open-realtor/contact-us/data-access": [
         "libs/open-realtor/contact-us/data-access/src/index.ts"
       ],
@@ -118,6 +124,9 @@
       ],
       "@open-realtor/shared/ui/footer": ["libs/shared/ui/footer/src/index.ts"],
       "@open-realtor/shared/ui/header": ["libs/shared/ui/header/src/index.ts"],
+      "@open-realtor/shared/ui/offer/signature": [
+        "libs/shared/ui/offer/signature/src/index.ts"
+      ],
       "@open-realtor/shared/ui/sidenav": [
         "libs/shared/ui/sidenav/src/index.ts"
       ],
@@ -132,12 +141,7 @@
         "libs/open-realtor/task-timeline/ui/src/index.ts"
       ],
       "@shared/common-methods": ["libs/shared/common-methods/src/index.ts"],
-      "@open-realtor/confirm-email/data-access": [
-        "libs/open-realtor/confirm-email/data-access/src/index.ts"
-      ],
-      "@open-realtor/confirm-email/ui": [
-        "libs/open-realtor/confirm-email/ui/src/index.ts"
-      ]
+      "@open-realtor/shared/ui/offer/document": ["libs/shared/ui/offer/document/src/index.ts"]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,
