@@ -590,19 +590,20 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
   convertToViewModel(offerForm: FormGroup, selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferDataForViewModel {
     const formValue = offerForm.value;
+    console.log('convertToViewModel', formValue);
     return {
       PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
       PropertyAddress: formValue.step1.PropertyAddress,
       PurchasePrice: formValue.step2.PurchasePrice,
       OfferValidityDate: formValue.step2.OfferValidityDate,
-      OfferValidityTime: formValue.step2.OfferValidityTime + formValue.step2.OfferValidityAmPm,
+      OfferValidityTime: formValue.step2.OfferValidityTime,
       PayOptionTypeKey: formValue.step2.PayOptionType,
       DownPaymentPercent: this.formattedDownPayment != null ? this.formattedDownPayment.replace('%', '') : null,
       InitialDeposit: formValue.step3.InitialDeposit,
       AdditionalDeposit: formValue.step3.AdditionalDeposit,
       PSSignDate: formValue.step4.PSSignDate,
       ClosingDate: formValue.step4.ClosingDate,
-      ClosingTime: formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
+      ClosingTime: formValue.step4.ClosingTime,
       PreApprovalDocuments: selectedPreApprovalFiles,
       InitialDepositDocuments: selectedFiles,
       ContingencyList: {
@@ -692,8 +693,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         ClosingAmPm: ['PM', Validators.required],
       }),
       step5: this.fb.group({
-        PreApprovalDocuments: this.fb.array([], Validators.required),
-        InitialDepositDocuments: this.fb.array([], Validators.required),
+        PreApprovalDocuments: this.fb.array([]),
+        InitialDepositDocuments: this.fb.array([]),
       }),
       step6: this.fb.group({
         Inspection: this.fb.group({
@@ -724,11 +725,11 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       }),
       step7: this.fb.group({
         CustomContingency: this.fb.group({
-          IsSelect: [false],
+          IsSelect: [false, Validators.required],
           Address: [''],
         }),
         EscalationClause: this.fb.group({
-          IsSelect: [false],
+          IsSelect: [null, Validators.required],
           MaximumOfferPrice: [''],
           IncrementAmount: [''],
         }),
@@ -740,7 +741,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         PhoneNumber: ['', Validators.required],
         WillBuyWithSomeoneElse: [null, Validators.required],
         Address: ['', Validators.required],
-        SignatureImage: ['', Validators.required],
+        SignatureImage: [''],
         SignedAt: [null],
         CoBuyer: this.fb.group({
           FirstName: [''],
@@ -785,6 +786,18 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       form.get('step6.Radon') as FormGroup,
       'IsSelect',
       ['FromDate', 'ToDate']
+    );
+
+    this.bindStep6DynamicValidation(
+      form.get('step7.CustomContingency') as FormGroup,
+      'IsSelect',
+      ['Address']
+    );
+
+    this.bindStep6DynamicValidation(
+      form.get('step7.EscalationClause') as FormGroup,
+      'IsSelect',
+      ['MaximumOfferPrice', 'IncrementAmount']
     );
 
     this.checkRequiredFormDownPayment(form);
@@ -950,6 +963,31 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return result;
   }
 
+  addDynamicDays(
+  startDate: Date,
+  daysToAdd: number,
+  options?: { business?: boolean; asString?: boolean }
+): Date | string {
+  let result = new Date(startDate);
+
+  result.setDate(result.getDate() + daysToAdd);
+
+  if (options?.business) {
+    const day = result.getDay();
+    if (day === 6) {
+      result.setDate(result.getDate() + 2); 
+    } else if (day === 0) {
+      result.setDate(result.getDate() + 1);
+    }
+  }
+
+  if (options?.asString) {
+    return result.toISOString(); 
+  }
+
+  return result; 
+}
+
   addDays(startDate: Date, toAdd: number): string {
     const result = new Date(startDate);
 
@@ -1040,6 +1078,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           IsSameAddressWithBuyer: [data.CoBuyer?.IsSameAddressWithBuyer],
           Address: [data.CoBuyer?.Address]
         })
+      }),
+      step9: this.fb.group({
+        ReferralSource: [null],
+        ReferralSourceOther: [null]
       })
     });
 
@@ -1065,13 +1107,13 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return {
       PropertyAddress: formValue.PropertyAddress,
       PropertyUsingTypeKey: formValue.PropertyUsingTypeKey,
-      PurchasePrice: this.convertStringPrice(formValue.PurchasePrice),
+      PurchasePrice: formValue.PurchasePrice,
       OfferValidityDate: formValue.OfferValidityDate,
       OfferValidityTime: formValue.OfferValidityTime,
       PayOptionTypeKey: formValue.PayOptionTypeKey,
       DownPayment: Number(formValue.DownPaymentPercent),
-      InitialDeposit: this.convertStringPrice(formValue.InitialDeposit),
-      AdditionalDeposit: this.convertStringPrice(formValue.AdditionalDeposit),
+      InitialDeposit: formValue.InitialDeposit,
+      AdditionalDeposit: formValue.AdditionalDeposit,
       PSSignDate: formValue.PSSignDate,
       ClosingDate: formValue.ClosingDate,
       ClosingTime: formValue.ClosingTime,
@@ -1141,8 +1183,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       },
       EscalationClause: {
         IsSelect: formValue.step7.EscalationClause.IsSelect,
-        MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
-        IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
+        MaximumOfferPrice: this.convertStringPrice(formValue.step7.EscalationClause.MaximumOfferPrice?.toString()),
+        IncrementAmount: this.convertStringPrice(formValue.step7.EscalationClause.IncrementAmount?.toString()),
       },
       Buyer: {
         WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,

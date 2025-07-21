@@ -20,9 +20,9 @@ import moment from 'moment';
 import { loadingFor } from '@ngneat/loadoff';
 import { AttachmentModel, FormService, OfferDataForViewModel, OfferRequestModel } from '@open-realtor/form/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
-import { FormViewComponent } from '@open-realtor/form/ui';
 import { GetOfferDetailResponseModel, OfferListInfoResponseModel, OffersService, UpdateOfferRequest } from '@open-realtor/offers/data-access';
 import { GoogleMapsLoaderService, OfferCommonMethodService } from '@shared/common-methods';
+import { PdfViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-view.component';
 
 declare const google: any;
 
@@ -66,6 +66,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     ngOnInit(): void {
         this.offerForm = this.offerCommonMethodService.initForm();
         this.patchOfferForm();
+        this.openPdfForm()
     }
 
     ngAfterViewInit(): void {
@@ -212,7 +213,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     openPdfForm(): void {
         this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm, this.selectedPreApprovalFiles, this.selectedFiles);
         this.isReviewPdf = true;
-        var dialogRef = this.dialog.open(FormViewComponent, {
+        var dialogRef = this.dialog.open(PdfViewComponent, {
             width: '80%',
             height: '90%',
             disableClose: false,

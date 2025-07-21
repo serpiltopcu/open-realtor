@@ -19,7 +19,6 @@ import { Dialog } from '@angular/cdk/dialog';
 import moment from 'moment';
 import { loadingFor } from '@ngneat/loadoff';
 import { AddDraftRequestModel, AttachmentModel, DocumentItem, FormService, GetDraftDetailResponseModel, OfferDataForViewModel, OfferRequestModel } from '@open-realtor/form/data-access';
-import { FormViewComponent } from './view/form-view.component';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { FirebaseService, GoogleMapsLoaderService, OfferCommonMethodService } from '@shared/common-methods';
@@ -28,6 +27,7 @@ import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
 import { LoginComponent } from '@open-realtor/login/ui';
 import { PhoneVerificationComponent } from './phone-verification/phone-verification.component';
 import { OfferUserDocumentListComponent } from '@open-realtor/shared/ui/offer/document/src/lib/offer-user-document-list.component';
+import { PdfViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-view.component';
 
 declare const google: any;
 
@@ -74,6 +74,23 @@ export class FormComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.date = moment(new Date());
     this.offerForm = this.offerCommonMethodService.initForm();
+    this.offerForm.get('step2.OfferValidityDate')?.valueChanges.subscribe((offerDate: Date) => {
+
+      if (offerDate && offerDate.getFullYear() >= (new Date()).getFullYear()) {
+        this.offerForm.get('step4.PSSignDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 15, { business: true, asString: true }));
+
+        var psDate = new Date(this.offerForm.get('step4.PSSignDate')?.value);
+        this.offerForm.get('step4.ClosingDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 30, { business: true, asString: true }));
+        this.offerForm.get('step6.Mortgage.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 7, { asString: true }));
+        this.offerForm.get('step6.Mortgage.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 21, { asString: true }));
+        this.offerForm.get('step6.Inspection.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
+        this.offerForm.get('step6.Inspection.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 13, { asString: true }));
+        this.offerForm.get('step6.Pest.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
+        this.offerForm.get('step6.Pest.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 13, { asString: true }));
+        this.offerForm.get('step6.Radon.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
+        this.offerForm.get('step6.Radon.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 14, { asString: true }));
+      }
+    });
     this.checkHasOfferPreparation();
   }
 
@@ -89,27 +106,11 @@ export class FormComponent implements OnInit, AfterViewInit {
 
 
   patchOfferForm(data: GetDraftDetailResponseModel): void {
+    debugger
     this.offerForm = this.offerCommonMethodService.patchOfferForm(data);
 
     this.selectedFiles = data.InitialDepositDocuments ?? [];
     this.selectedPreApprovalFiles = data.PreApprovalDocuments ?? [];
-
-    this.offerForm.get('step2.OfferValidityDate')?.valueChanges.subscribe((offerDate: Date) => {
-
-      if (offerDate && offerDate.getFullYear() >= (new Date()).getFullYear()) {
-        this.offerForm.get('step4.PSSignDate')?.setValue(this.offerCommonMethodService.addBusinessDays(offerDate, 15));
-        var psDate = new Date(this.offerForm.get('step4.PSSignDate')?.value);
-        this.offerForm.get('step4.ClosingDate')?.setValue(this.offerCommonMethodService.addBusinessDays(psDate, 30));
-        this.offerForm.get('step6.Mortgage.FromDate')?.setValue(this.offerCommonMethodService.addDays(psDate, 7));
-        this.offerForm.get('step6.Mortgage.ToDate')?.setValue(this.offerCommonMethodService.addDays(psDate, 21));
-        this.offerForm.get('step6.Inspection.FromDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 7));
-        this.offerForm.get('step6.Inspection.ToDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 13));
-        this.offerForm.get('step6.Pest.FromDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 7));
-        this.offerForm.get('step6.Pest.ToDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 13));
-        this.offerForm.get('step6.Radon.FromDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 7));
-        this.offerForm.get('step6.Radon.ToDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 14));
-      }
-    });
   }
 
   onBuyerSignatureChanged(signatureBase64: string | null) {
@@ -153,39 +154,67 @@ export class FormComponent implements OnInit, AfterViewInit {
   // -------------------- Step Navigation --------------------
   nextStep(): void {
     this.getActiveFormStep();
-    if (this.currentFormGroup.valid) {
-      if (this.currentStep === this.totalSteps || this.currentStep === 100) {
-        this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm, this.selectedPreApprovalFiles, this.selectedFiles);
-        this.openPdfForm();
-      } else {
-        if (this.currentStep === 0) {
-          if (!this.offerForm.get('step0.IHaveEnoughFund')?.value || !this.offerForm.get('step0.IHavePreApproval')?.value) {
-            this.HasAnError = true;
-            this.errorMessage = 'Please select both "I have enough fund" and "I have pre-approval" to proceed.';
-            return;
-          }
-          if (!this.authService.isAuthenticated()) {
-            this.openLogin();
-            return;
-          }
+    if (!this.currentFormGroup.valid || !this.checkValidPriceofStepByStep()) { this.currentFormGroup.markAllAsTouched(); return; }
 
-          if (!this.checkHasPhoneVerification) {
-            this.openPhoneVerification();
-            return;
-          }
+    if (this.currentStep === this.totalSteps || this.currentStep === 100) {
+      this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm, this.selectedPreApprovalFiles, this.selectedFiles);
+      this.openPdfForm();
+    } else {
+      if (this.currentStep === 0) {
+        if (!this.offerForm.get('step0.IHaveEnoughFund')?.value || !this.offerForm.get('step0.IHavePreApproval')?.value) {
+          this.HasAnError = true;
+          this.errorMessage = 'Please select both "I have enough fund" and "I have pre-approval" to proceed.';
+          return;
         }
-        this.currentStep++;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!this.authService.isAuthenticated()) {
+          this.openLogin();
+          return;
+        }
 
+        if (!this.checkHasPhoneVerification) {
+          this.openPhoneVerification();
+          return;
+        }
+      }
+      this.currentStep++;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    }
+  }
+
+  checkValidPriceofStepByStep(): boolean {
+    if (this.currentStep === 2) {
+      if (this.offerForm.get('step2.PurchasePrice')?.value === '$' || this.offerForm.get('step2.PurchasePrice')?.value === '$0') {
+        return false;
+      }
+    } else if (this.currentStep === 3) {
+      if (this.offerForm.get('step3.AdditionalDeposit')?.value === '$' || this.offerForm.get('step3.AdditionalDeposit')?.value === '$0') {
+        return false;
+      }
+      if (this.offerForm.get('step3.InitialDeposit')?.value === '$' || this.offerForm.get('step3.InitialDeposit')?.value === '$0') {
+        return false;
+      }
+    } else if (this.currentStep === 6 && this.offerForm.get('step6.Inspection.IsSelect')?.value) {
+      if (this.offerForm.get('step6.Inspection.DefectAllowance')?.value === '$' || this.offerForm.get('step6.Inspection.DefectAllowance')?.value === '$0') {
+        return false;
       }
     }
+    else if (this.currentStep === 7 && this.offerForm.get('step7.EscalationClause.IsSelect')?.value) {
+      if (this.offerForm.get('step7.EscalationClause.MaximumOfferPrice')?.value === '$' || this.offerForm.get('step7.EscalationClause.MaximumOfferPrice')?.value === '$0') {
+        return false;
+      }
+      if (this.offerForm.get('step7.EscalationClause.IncrementAmount')?.value === '$' || this.offerForm.get('step7.EscalationClause.IncrementAmount')?.value === '$0') {
+        return false;
+      }
+    }
+    return true;
   }
 
   // -------------------- Dialog --------------------
 
   openPdfForm(): void {
     this.isReviewPdf = true;
-    var dialogRef = this.dialog.open(FormViewComponent, {
+    var dialogRef = this.dialog.open(PdfViewComponent, {
       width: '80%',
       height: '90%',
       disableClose: false,
@@ -432,7 +461,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   saveDraft() {
     this.getActiveFormStep();
-    if (!this.currentFormGroup.valid) { this.currentFormGroup.markAllAsTouched(); return; }
+    if (!this.currentFormGroup.valid || !this.checkValidPriceofStepByStep()) { this.currentFormGroup.markAllAsTouched(); return; }
 
     const model: AddDraftRequestModel = {
       CurrentStep: this.currentStep,

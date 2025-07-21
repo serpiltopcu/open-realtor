@@ -39,6 +39,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     this.sub = this.refreshService.refresh$.subscribe(() => {
       this.getList();
     });
+    this.getDetail('7n1ZjObJ1a6bU-2fnvg9TDVg-3d-3d')
   }
 
   ngOnDestroy(): void {

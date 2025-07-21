@@ -22,6 +22,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { OfferCommonMethodService } from '@shared/common-methods';
 import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader';
 import { SignatureModule } from '@open-realtor/shared/ui/offer/signature';
+import { OfferPdfViewModule } from '@open-realtor/shared/ui/offer/pdf-view/src';
 
 const routes: Routes = [
   {
@@ -52,7 +53,8 @@ const routes: Routes = [
     MatIconModule,
     DashboardLoaderModule,
     RouterModule.forChild(routes),
-    SignatureModule
+    SignatureModule,
+    OfferPdfViewModule
   ],
   providers: [OffersService, provideNgxMask(), OfferCommonMethodService],
   declarations: [DashboardOffersComponent, DashboardOfferDetailComponent],

@@ -10,13 +10,13 @@ export interface TooltipContent {
 export interface OfferDataForViewModel {
   PropertyAddress: string;
   PropertyUsingTypeKey: string;
-  PurchasePrice: string;
+  PurchasePrice: number;
   OfferValidityDate: string;
   OfferValidityTime: string;
   PayOptionTypeKey: string;
   DownPaymentPercent: string;
-  InitialDeposit: string;
-  AdditionalDeposit: string;
+  InitialDeposit: number;
+  AdditionalDeposit: number;
   PSSignDate: string;
   ClosingDate: string;
   ClosingTime: string;

@@ -2,7 +2,6 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormComponent } from './form.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { FormViewComponent } from './view/form-view.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -27,6 +26,7 @@ import { PhoneVerificationComponent } from './phone-verification/phone-verificat
 import { SignatureModule } from '@open-realtor/shared/ui/offer/signature';
 import { FirebaseService } from '@open-realtor/shared/common-methods/src';
 import { OfferUserDocumentListModule } from '@open-realtor/shared/ui/offer/document';
+import { OfferPdfViewModule } from '@open-realtor/shared/ui/offer/pdf-view';
 
 const routes: Routes = [
   {
@@ -58,7 +58,8 @@ const routes: Routes = [
     RouterModule.forChild(routes),
     LoginModule,
     SignatureModule,
-    OfferUserDocumentListModule
+    OfferUserDocumentListModule,
+    OfferPdfViewModule
   ],
   providers: [
     AlertService,
@@ -66,8 +67,8 @@ const routes: Routes = [
     FormService,
     FirebaseService
   ],
-  exports: [FormComponent, FormViewComponent, ThankYouFormComponent, PhoneVerificationComponent],
-  declarations: [FormComponent, FormViewComponent, ThankYouFormComponent, PhoneVerificationComponent],
+  exports: [FormComponent,  ThankYouFormComponent, PhoneVerificationComponent],
+  declarations: [FormComponent, ThankYouFormComponent, PhoneVerificationComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FormModule { }

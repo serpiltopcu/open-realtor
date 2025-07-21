@@ -778,7 +778,7 @@
           </div>
         </div>
         <div class="dash-input-wrapper mb-30" formGroupName="EscalationClause">
-          <label for="">Would you like to add Escalation Clause ?
+          <label for="">Would you like to add Escalation Clause ? 
             <app-custom-tooltip [data]="findTooltipData('EscalationClauseIsSelect')"></app-custom-tooltip>
           </label>
           <ul class="style-none d-flex flex-wrap filter-input">
@@ -1042,7 +1042,7 @@
         <span *ngIf="currentStep === this.totalSteps">Submit</span>
         <span *ngIf="currentStep < this.totalSteps">Next</span>
       </button>
-      <button type="button" (click)="saveDraft()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep != 0">
+      <button type="button" (click)="saveDraft()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep != 0 && currentStep!= this.totalSteps">
         <span>Save Draft</span>
       </button>
       <button type="button" (click)="nextStep()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep === 0">
