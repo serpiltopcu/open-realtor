@@ -54,6 +54,10 @@
         </label>
         <input type="text" #autoInput class="address-autocomplete" formControlName="PropertyAddress"
           placeholder="e.g. 16 River Road, Newton, MA 01778" />
+        <div *ngIf="offerForm.get('step1.PropertyAddress')?.invalid && offerForm.get('step1.PropertyAddress')?.touched"
+          class="text-danger small">
+          * Required field
+        </div>
       </div>
 
       <div class="dash-input-wrapper mb-30">
@@ -76,6 +80,11 @@
             <label class="radio-label" for="PropertyUsingTypeInvestment">Investment</label>
           </li>
         </ul>
+        <div
+          *ngIf="offerForm.get('step1.PropertyUsingType')?.invalid && offerForm.get('step1.PropertyUsingType')?.touched"
+          class="text-danger small">
+          * Required field
+        </div>
       </div>
     </div>
 
@@ -89,6 +98,11 @@
               <app-custom-tooltip [data]="findTooltipData('PurchasePrice')"></app-custom-tooltip>
             </label>
             <input type="text" formControlName="PurchasePrice" appCurrencyFormat placeholder="$" />
+            <div
+              *ngIf="(offerForm.get('step2.PurchasePrice')?.invalid || offerForm.get('step2.PurchasePrice').value === '$') && offerForm.get('step2.PurchasePrice')?.touched "
+              class="text-danger small">
+              * Required field
+            </div>
           </div>
         </div>
         <div class="col-md-6">
@@ -105,6 +119,11 @@
                   <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                   <mat-datepicker #picker></mat-datepicker>
                 </mat-form-field>
+                <div
+                  *ngIf="offerForm.get('step2.OfferValidityDate')?.invalid && offerForm.get('step2.OfferValidityDate')?.touched"
+                  class="text-danger small">
+                  * Required field
+                </div>
               </div>
 
               <div class="col-md-6 col-sm-12">
@@ -115,6 +134,11 @@
                     <option value="AM">AM</option>
                     <option value="PM">PM</option>
                   </select>
+                </div>
+                <div
+                  *ngIf="offerForm.get('step2.OfferValidityTime')?.invalid && offerForm.get('step2.OfferValidityTime')?.touched"
+                  class="text-danger small">
+                  * Required field
                 </div>
               </div>
             </div>
@@ -136,20 +160,28 @@
             <label class="radio-label" for="PayOptionTypeL">Loan</label>
           </li>
         </ul>
+        <div *ngIf="offerForm.get('step2.PayOptionType')?.invalid && offerForm.get('step2.PayOptionType')?.touched"
+          class="text-danger small">
+          * Required field
+        </div>
       </div>
       <div class="col-md-6">
-        <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'l'">
+        <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'Loan'">
           <label for="">Down Payment %
-                      <app-custom-tooltip [data]="findTooltipData('DownPayment')"></app-custom-tooltip>
+            <app-custom-tooltip [data]="findTooltipData('DownPayment')"></app-custom-tooltip>
           </label>
-          <input type="text" formControlName="DownPayment" 
-            maxlength="2" placeholder="e.g. 30" />
+          <input type="text" formControlName="DownPayment" maxlength="2" placeholder="e.g. 30" />
+          <div
+            *ngIf="offerForm.get('step2.PayOptionType')?.value=== 'Loan' && offerForm.get('step2.DownPayment')?.invalid && offerForm.get('step2.DownPayment')?.touched"
+            class="text-danger small">
+            * Required field
+          </div>
         </div>
       </div>
 
 
       <div class="row" *ngIf="
-          offerForm.get('step2.PayOptionType')?.value=== 'l'      ">
+          offerForm.get('step2.PayOptionType')?.value=== 'Loan'      ">
         <p>
           Based on your entry: Down payment: {{
           (offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','') *
@@ -157,7 +189,8 @@
           currency:'USD':'symbol':'1.0-0'
           }}
           Loan Amount: {{
-           offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','')-(offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','') *
+          offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','')-(offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','')
+          *
           offerForm.get('step2.DownPayment')?.value/100) | currency:'USD':'symbol':'1.0-0'
           }}
         </p>
@@ -174,6 +207,11 @@
               <app-custom-tooltip [data]="findTooltipData('InitialDeposit')"></app-custom-tooltip>
             </label>
             <input type="text" formControlName="InitialDeposit" appCurrencyFormat placeholder="$" />
+            <div
+              *ngIf="(offerForm.get('step3.InitialDeposit')?.invalid || offerForm.get('step3.InitialDeposit').value === '$') && offerForm.get('step3.InitialDeposit')?.touched"
+              class="text-danger small">
+              * Required field
+            </div>
           </div>
         </div>
         <div class="col-md-6">
@@ -182,6 +220,11 @@
               <app-custom-tooltip [data]="findTooltipData('AdditionalDeposit')"></app-custom-tooltip>
             </label>
             <input type="text" formControlName="AdditionalDeposit" appCurrencyFormat placeholder="$" />
+            <div
+              *ngIf="(offerForm.get('step3.AdditionalDeposit')?.invalid || offerForm.get('step3.AdditionalDeposit').value === '$') && offerForm.get('step3.AdditionalDeposit')?.touched"
+              class="text-danger small">
+              * Required field
+            </div>
           </div>
         </div>
       </div>
@@ -204,6 +247,10 @@
               <mat-datepicker-toggle matSuffix [for]="pickerPSSignDate"></mat-datepicker-toggle>
               <mat-datepicker #pickerPSSignDate></mat-datepicker>
             </mat-form-field>
+            <div *ngIf="offerForm.get('step4.PSSignDate')?.invalid && offerForm.get('step4.PSSignDate')?.touched"
+              class="text-danger small">
+              * Required field
+            </div>
             <small class="text-muted d-block footnote">
               Pre-filled as 15 days after your Offer Validity Date, assuming the seller accepts the offer by then. If
               you expect faster acceptance or have a specific timeline in mind, please revise.
@@ -226,7 +273,10 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerClosingDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerClosingDate></mat-datepicker>
                 </mat-form-field>
-
+                <div *ngIf="offerForm.get('step4.ClosingDate')?.invalid && offerForm.get('step4.ClosingDate')?.touched"
+                  class="text-danger small">
+                  * Required field
+                </div>
               </div>
 
               <div class="col-md-6 col-sm-12">
@@ -237,6 +287,11 @@
                     <option value="AM">AM</option>
                     <option value="PM">PM</option>
                   </select>
+                  <div
+                    *ngIf="offerForm.get('step4.ClosingTime')?.invalid && offerForm.get('step4.ClosingTime')?.touched"
+                    class="text-danger small">
+                    * Required field
+                  </div>
                 </div>
               </div>
               <small class="text-muted d-block footnote mt-0">
@@ -265,9 +320,15 @@
               Upload File
               <input type="file" id="uploadPreApproval" name="uploadPreApproval" multiple placeholder=""
                 accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, 'PreApprovalDocuments')" />
+              <div
+                *ngIf="offerForm.get('step5.PreApprovalDocuments')?.invalid && offerForm.get('step5.PreApprovalDocuments')?.touched"
+                class="text-danger small">
+                * Required field
+              </div>
             </div>
             <div class="upload-btn d-inline-block position-relative me-4 right">
-              <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font" (click)="openExistDocuments('PreApprovalDocuments')">Select
+              <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font"
+                (click)="openExistDocuments('PreApprovalDocuments')">Select
                 from previously uploaded</button>
             </div>
 
@@ -300,9 +361,15 @@
               Upload File
               <input type="file" id="uploadPictureOfCheck" name="uploadPictureOfCheck" multiple placeholder=""
                 accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, 'CheckDocuments')" />
+              <div
+                *ngIf="offerForm.get('step5.CheckDocuments')?.invalid && offerForm.get('step5.CheckDocuments')?.touched"
+                class="text-danger small">
+                * Required field
+              </div>
             </div>
             <div class="upload-btn d-inline-block position-relative me-4 right">
-              <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font" (click)="openExistDocuments('CheckDocuments')">Select from
+              <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font"
+                (click)="openExistDocuments('CheckDocuments')">Select from
                 previously uploaded</button>
             </div>
           </div>
@@ -341,6 +408,11 @@
               <label class="radio-label" for="MortgageIsSelectF">No</label>
             </li>
           </ul>
+          <div
+            *ngIf="offerForm.get('step6.Mortgage.IsSelect')?.invalid && offerForm.get('step6.Mortgage.IsSelect')?.touched"
+            class="text-danger small">
+            * Required field
+          </div>
           <div class="row mt-10" *ngIf="
               offerForm.get('step6.Mortgage.IsSelect')?.value ===
               true
@@ -357,6 +429,11 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerMortgageFromDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerMortgageFromDate></mat-datepicker>
                 </mat-form-field>
+                <div
+                  *ngIf="offerForm.get('step6.Mortgage.FromDate')?.invalid && offerForm.get('step6.Mortgage.FromDate')?.touched"
+                  class="text-danger small">
+                  * Required field
+                </div>
                 <small class="text-muted d-block footnote">
                   Pre-filled as 7 days after the Sales Agreement Date to align with typical lender requirements. Adjust
                   this if you've already applied or need more time. </small>
@@ -374,6 +451,11 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerMortgageToDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerMortgageToDate></mat-datepicker>
                 </mat-form-field>
+                <div
+                  *ngIf="offerForm.get('step6.Mortgage.ToDate')?.invalid && offerForm.get('step6.Mortgage.ToDate')?.touched"
+                  class="text-danger small">
+                  * Required field
+                </div>
                 <small class="text-muted d-block">
                   Pre-filled as 21 days after the Sales Agreement Date—this is the expected date for full lender
                   approval. You may modify if your lender requires a different timeline.
@@ -397,6 +479,11 @@
               <label class="radio-label" for="InspectionIsSelectF">No</label>
             </li>
           </ul>
+          <div
+            *ngIf="offerForm.get('step6.Inspection.IsSelect')?.invalid && offerForm.get('step6.Inspection.IsSelect')?.touched"
+            class="text-danger small">
+            * Required field
+          </div>
           <div class="row mt-10" *ngIf="
               offerForm.get('step6.Inspection.IsSelect')?.value ===
               true
@@ -414,6 +501,11 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerInspectionFromDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerInspectionFromDate></mat-datepicker>
                 </mat-form-field>
+                <div
+                  *ngIf="offerForm.get('step6.Inspection.FromDate')?.invalid && offerForm.get('step6.Inspection.FromDate')?.touched"
+                  class="text-danger small">
+                  * Required field
+                </div>
                 <small class="text-muted d-block">
                   Pre-filled as 7 days after your Offer Validity Date, giving time for scheduling once the offer is
                   accepted. You can update this to match your availability.
@@ -432,6 +524,11 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerInspectionToDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerInspectionToDate></mat-datepicker>
                 </mat-form-field>
+                <div
+                  *ngIf="offerForm.get('step6.Inspection.ToDate')?.invalid && offerForm.get('step6.Inspection.ToDate')?.touched"
+                  class="text-danger small">
+                  * Required field
+                </div>
                 <small class="text-muted d-block">Pre-filled as 13 days after your Offer Validity Date, giving you time
                   to respond to the inspection findings. Adjust this if your inspection is earlier or later.</small>
               </div>
@@ -452,6 +549,11 @@
                   <label class="radio-label" for="IsDefectAllowanceF">No</label>
                 </li>
               </ul>
+              <div
+                *ngIf="offerForm.get('step6.Inspection.IsDefectAllowance')?.invalid && offerForm.get('step6.Inspection.IsDefectAllowance')?.touched"
+                class="text-danger small">
+                * Required field
+              </div>
               <div class="row mt-10" *ngIf="
                   offerForm.get(
                     'step6.Inspection.IsDefectAllowance'
@@ -464,6 +566,11 @@
                       <app-custom-tooltip [data]="findTooltipData('InspectionDefectAllowance')"></app-custom-tooltip>
                     </label>
                     <input type="text" formControlName="DefectAllowance" appCurrencyFormat placeholder="$" />
+                    <div
+                      *ngIf="(offerForm.get('step6.Inspection.DefectAllowance')?.invalid || offerForm.get('step6.Inspection.DefectAllowance').value === '$') && offerForm.get('step6.Inspection.DefectAllowance')?.touched "
+                      class="text-danger small">
+                      * Required field
+                    </div>
                   </div>
                 </div>
               </div>
@@ -484,7 +591,10 @@
               <label class="radio-label" for="PestIsSelectF">No</label>
             </li>
           </ul>
-
+          <div *ngIf="offerForm.get('step6.Pest.IsSelect')?.invalid && offerForm.get('step6.Pest.IsSelect')?.touched"
+            class="text-danger small">
+            * Required field
+          </div>
           <div class="row mt-10" *ngIf="
               offerForm.get('step6.Pest.IsSelect')?.value === true
             ">
@@ -500,6 +610,11 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerPestFromDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerPestFromDate></mat-datepicker>
                 </mat-form-field>
+                <div
+                  *ngIf="offerForm.get('step6.Pest.FromDate')?.invalid && offerForm.get('step6.Pest.FromDate')?.touched"
+                  class="text-danger small">
+                  * Required field
+                </div>
                 <small class="text-muted d-block">
                   Pre-filled as 7 days after your Offer Validity Date. This gives time to schedule a pest inspection
                   after offer acceptance.
@@ -518,6 +633,10 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerPestToDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerPestToDate></mat-datepicker>
                 </mat-form-field>
+                <div *ngIf="offerForm.get('step6.Pest.ToDate')?.invalid && offerForm.get('step6.Pest.ToDate')?.touched"
+                  class="text-danger small">
+                  * Required field
+                </div>
                 <small class="text-muted d-block">Pre-filled as 13 days after your Offer Validity Date to allow time to
                   review pest report and decide next steps. Adjust if needed.</small>
               </div>
@@ -538,6 +657,10 @@
               <label class="radio-label" for="RadonIsSelectF">No</label>
             </li>
           </ul>
+          <div *ngIf="offerForm.get('step6.Radon.IsSelect')?.invalid && offerForm.get('step6.Radon.IsSelect')?.touched"
+            class="text-danger small">
+            * Required field
+          </div>
 
           <div class="row mt-10" *ngIf="
               offerForm.get('step6.Radon.IsSelect')?.value === true
@@ -554,6 +677,11 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerRadonFromDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerRadonFromDate></mat-datepicker>
                 </mat-form-field>
+                <div
+                  *ngIf="offerForm.get('step6.Radon.FromDate')?.invalid && offerForm.get('step6.Radon.FromDate')?.touched"
+                  class="text-danger small">
+                  * Required field
+                </div>
                 <small class="text-muted d-block">
                   Pre-filled as 7 days after your Offer Validity Date. Adjust this if you already have a radon test
                   scheduled or need more time.
@@ -572,6 +700,11 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerRadonToDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerRadonToDate></mat-datepicker>
                 </mat-form-field>
+                <div
+                  *ngIf="offerForm.get('step6.Radon.ToDate')?.invalid && offerForm.get('step6.Radon.ToDate')?.touched"
+                  class="text-danger small">
+                  * Required field
+                </div>
                 <small class="text-muted d-block">Pre-filled as 14 days after your Offer Validity Date, giving you time
                   to receive and evaluate the radon test results. You may change this based on your testing
                   schedule.</small>
@@ -593,6 +726,12 @@
               <label class="radio-label" for="LeadPaintIsSelectF">No</label>
             </li>
           </ul>
+          <div
+            *ngIf="offerForm.get('step6.LeadPaint.IsSelect')?.invalid && offerForm.get('step6.LeadPaint.IsSelect')?.touched"
+            class="text-danger small">
+            * Required field
+          </div>
+
         </div>
       </div>
     </div>
@@ -618,6 +757,11 @@
               <label class="radio-label" for="CustomContingencyIsSelectF">No</label>
             </li>
           </ul>
+          <div
+            *ngIf="offerForm.get('step6.CustomContingency.IsSelect')?.invalid && offerForm.get('step6.CustomContingency.IsSelect')?.touched"
+            class="text-danger small">
+            * Required field
+          </div>
           <div class="row" *ngIf="
               offerForm.get('step7.CustomContingency.IsSelect')
                 ?.value === true
@@ -625,6 +769,11 @@
             <div class="dash-input-wrapper mb-30">
               <label for="">Custom Contingency</label>
               <input type="text" formControlName="Address" />
+              <div
+                *ngIf="offerForm.get('step7.CustomContingency.Address')?.invalid && offerForm.get('step7.CustomContingency.Address')?.touched"
+                class="text-danger small">
+                * Required field
+              </div>
             </div>
           </div>
         </div>
@@ -642,6 +791,11 @@
               <label class="radio-label" for="IsSelectF">No</label>
             </li>
           </ul>
+          <div
+            *ngIf="offerForm.get('step7.EscalationClause.IsSelect')?.invalid && offerForm.get('step7.EscalationClause.IsSelect')?.touched"
+            class="text-danger small">
+            * Required field
+          </div>
 
           <div class="row mt-10" *ngIf="
               offerForm.get('step7.EscalationClause.IsSelect')?.value === true
@@ -651,6 +805,11 @@
                 <label for="">Maximum Offer Price
                 </label>
                 <input type="text" formControlName="MaximumOfferPrice" appCurrencyFormat placeholder="$" />
+                <div
+                  *ngIf="(offerForm.get('step7.EscalationClause.MaximumOfferPrice')?.invalid || offerForm.get('step7.EscalationClause.MaximumOfferPrice').value === '$') && offerForm.get('step7.EscalationClause.MaximumOfferPrice')?.touched "
+                  class="text-danger small">
+                  * Required field
+                </div>
               </div>
             </div>
             <div class="col-md-6">
@@ -658,6 +817,11 @@
                 <label for="">Increment Amount
                 </label>
                 <input type="text" formControlName="IncrementAmount" appCurrencyFormat placeholder="$" />
+                <div
+                  *ngIf="(offerForm.get('step7.EscalationClause.IncrementAmount')?.invalid || offerForm.get('step7.EscalationClause.IncrementAmount').value === '$') && offerForm.get('step7.EscalationClause.IncrementAmount')?.touched "
+                  class="text-danger small">
+                  * Required field
+                </div>
               </div>
             </div>
           </div>
@@ -673,12 +837,20 @@
           <div class="dash-input-wrapper mb-30">
             <label for="">First Name</label>
             <input type="text" formControlName="FirstName" placeholder="Your First Name" />
+            <div *ngIf="offerForm.get('step8.FirstName')?.invalid && offerForm.get('step8.FirstName')?.touched"
+              class="text-danger small">
+              * Required field
+            </div>
           </div>
         </div>
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
             <label for="">Last Name</label>
             <input type="text" formControlName="LastName" placeholder="Your Last Name" />
+            <div *ngIf="offerForm.get('step8.LastName')?.invalid && offerForm.get('step8.LastName')?.touched"
+              class="text-danger small">
+              * Required field
+            </div>
           </div>
         </div>
       </div>
@@ -687,12 +859,20 @@
           <div class="dash-input-wrapper mb-30">
             <label for="">Email</label>
             <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
+            <div *ngIf="offerForm.get('step8.Email')?.invalid && offerForm.get('step8.Email')?.touched"
+              class="text-danger small">
+              * Required field
+            </div>
           </div>
         </div>
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
             <label for="">Phone Number</label>
             <input type="tel" formControlName="PhoneNumber" mask="(000) 000-0000" placeholder="e.g. (000) 000-0000" />
+            <div *ngIf="offerForm.get('step8.PhoneNumber')?.invalid && offerForm.get('step8.PhoneNumber')?.touched"
+              class="text-danger small">
+              * Required field
+            </div>
           </div>
         </div>
       </div>
@@ -702,6 +882,10 @@
         </label>
         <input type="text" #autoInput class="address-autocomplete" formControlName="Address"
           placeholder="e.g. 16 River Road, Newton, MA 01778" />
+        <div *ngIf="offerForm.get('step8.Address')?.invalid && offerForm.get('step8.Address')?.touched"
+          class="text-danger small">
+          * Required field
+        </div>
       </div>
 
       <div class="dash-input-wrapper mb-30">
@@ -718,6 +902,11 @@
             <label class="radio-label" for="WillBuyWithSomeoneElseF">No</label>
           </li>
         </ul>
+        <div
+          *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.invalid && offerForm.get('step8.WillBuyWithSomeoneElse')?.touched"
+          class="text-danger small">
+          * Required field
+        </div>
       </div>
       <div class="row" *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true" formGroupName="CoBuyer">
         <div class="row">
@@ -725,12 +914,22 @@
             <div class="dash-input-wrapper mb-30">
               <label for="">First Name (Co-buyer)</label>
               <input type="text" formControlName="FirstName" placeholder="Co-buyer Name" />
+              <div
+                *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true && offerForm.get('step8.CoBuyer.FirstName')?.invalid && offerForm.get('step8.CoBuyer.FirstName')?.touched"
+                class="text-danger small">
+                * Required field
+              </div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="dash-input-wrapper mb-30">
               <label for="">Last Name (Co-buyer)</label>
               <input type="text" formControlName="LastName" placeholder="Co-buyer Last Name" />
+              <div
+                *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true && offerForm.get('step8.CoBuyer.LastName')?.invalid && offerForm.get('step8.CoBuyer.LastName')?.touched"
+                class="text-danger small">
+                * Required field
+              </div>
             </div>
           </div>
         </div>
@@ -739,12 +938,22 @@
             <div class="dash-input-wrapper mb-30">
               <label for="">Email (Co-buyer)</label>
               <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
+              <div
+                *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true && offerForm.get('step8.CoBuyer.Email')?.invalid && offerForm.get('step8.CoBuyer.Email')?.touched"
+                class="text-danger small">
+                * Required field
+              </div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="dash-input-wrapper mb-30">
               <label for="">Phone Number (Co-buyer)</label>
               <input type="tel" formControlName="PhoneNumber" mask="(000) 000-0000" placeholder="e.g. (000) 000-0000" />
+              <div
+                *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true && offerForm.get('step8.CoBuyer.PhoneNumber')?.invalid && offerForm.get('step8.CoBuyer.PhoneNumber')?.touched"
+                class="text-danger small">
+                * Required field
+              </div>
             </div>
           </div>
         </div>
@@ -764,6 +973,11 @@
               <label class="radio-label" for="IsSameAddressWithBuyerF">No</label>
             </li>
           </ul>
+          <div
+            *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true && offerForm.get('step8.CoBuyer.IsSameAddressWithBuyer')?.invalid && offerForm.get('step8.CoBuyer.IsSameAddressWithBuyer')?.touched"
+            class="text-danger small">
+            * Required field
+          </div>
         </div>
         <div class="dash-input-wrapper mb-30" *ngIf="
             offerForm.get('step8.CoBuyer.IsSameAddressWithBuyer')?.value ===
@@ -774,6 +988,11 @@
           </label>
           <input type="text" #autoInput class="address-autocomplete" formControlName="Address"
             placeholder="e.g. 16 River Road, Newton, MA 01778" />
+          <div
+            *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true && offerForm.get('step8.CoBuyer.IsSameAddressWithBuyer')?.value === true && offerForm.get('step8.CoBuyer.Address')?.invalid && offerForm.get('step8.CoBuyer.Address')?.touched"
+            class="text-danger small">
+            * Required field
+          </div>
         </div>
       </div>
 
@@ -790,9 +1009,19 @@
               <option value="ads">Online Advertisement (Google Ads, Facebook Ads, etc.)</option>
               <option value="other">Other</option>
             </select>
+            <div
+              *ngIf="offerForm.get('step9.ReferralSource')?.invalid && offerForm.get('step9.ReferralSource')?.touched"
+              class="text-danger small">
+              * Required field
+            </div>
             <div *ngIf="offerForm.get('step9.ReferralSource')?.value === 'other'" class="mt-3">
               <textarea class="form-control" formControlName="ReferralSourceOther"
                 placeholder="Please specify..."></textarea>
+              <div
+                *ngIf="offerForm.get('step9.ReferralSource')?.value === 'other' && offerForm.get('step9.ReferralSourceOther')?.invalid && offerForm.get('step9.ReferralSourceOther')?.touched"
+                class="text-danger small">
+                * Required field
+              </div>
             </div>
           </div>
         </div>

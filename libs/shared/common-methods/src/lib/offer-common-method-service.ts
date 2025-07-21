@@ -760,7 +760,13 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     this.bindStep6DynamicValidation(
       form.get('step6.Inspection') as FormGroup,
       'IsSelect',
-      ['FromDate', 'ToDate', 'DefectAllowance']
+      ['FromDate', 'ToDate']
+    );
+
+    this.bindStep6DynamicValidation(
+      form.get('step6.Inspection') as FormGroup,
+      'IsDefectAllowance',
+      ['DefectAllowance']
     );
 
     this.bindStep6DynamicValidation(
