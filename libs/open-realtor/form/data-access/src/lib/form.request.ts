@@ -15,7 +15,6 @@ export interface OfferDataModel {
   OfferValidityTime: string;
   PayOptionTypeKey: string;
   DownPayment: number;
-  DownPaymentStr: string;
   InitialDeposit: number;
   AdditionalDeposit: number;
   PSSignDate: string;

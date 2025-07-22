@@ -4,3 +4,7 @@ export * from './lib/google-maps-loader.service';
 export * from './lib/google-client-loader.service';
 export * from './lib/facebook-client-loader.service';
 export * from './lib/firebase.service';
+export * from './lib/offer-dialog.service';
+export * from './lib/offer-draft.service';
+export * from './lib/offer-file.service';
+export * from './lib/offer-step-navigation.service';

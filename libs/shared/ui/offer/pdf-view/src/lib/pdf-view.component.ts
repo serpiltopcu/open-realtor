@@ -83,13 +83,14 @@ export class PdfViewComponent implements OnInit {
       page1.drawText(this.data.Buyer.FullName, { x: 425, y: 700, size: 10, font });
     }
 
-   
 
-if(this.data.PayOptionTypeKey === 'Cash') {
-      page1.drawText('X', {x: 370, y: 555, size: 13, font, color: rgb(0, 0, 0) });}
-      else{
+
+    if (this.data.PayOptionTypeKey === 'Cash') {
+      page1.drawText('X', { x: 370, y: 555, size: 13, font, color: rgb(0, 0, 0) });
+    }
+    else {
       page1.drawText('X', { x: 370, y: 570, size: 13, font, color: rgb(0, 0, 0) });
-      }
+    }
 
     page1.drawText('(represent ourself)', { x: 425, y: 690, size: 10, font });
     page1.drawText(this.data.PropertyAddress, { x: 230, y: 667, size: 10, font });
@@ -159,8 +160,8 @@ if(this.data.PayOptionTypeKey === 'Cash') {
 
     page2.drawText(this.data.Buyer.FullName, { x: 55, y: 125, size: 10, font });
 
-    var mortgage = this.data.ContingencyList.Mortgage;
-    if (mortgage.IsSelect) {
+    var mortgage = this.data.ContingencyList?.Mortgage;
+    if (mortgage?.IsSelect) {
       checkBox(5, 650);
 
       page2.drawText(this.calculateMortgageAmount(), { x: 150, y: 627, size: 10, font });
@@ -169,31 +170,31 @@ if(this.data.PayOptionTypeKey === 'Cash') {
     }
 
 
-    var inspection = this.data.ContingencyList.Inspection;
-    if (inspection.IsSelect) {
+    var inspection = this.data.ContingencyList?.Inspection;
+    if (inspection?.IsSelect) {
       checkBox(5, 538);
       page2.drawText(new Date(inspection.FromDate).toLocaleDateString('en-US'), { x: 370, y: 527, size: 10, font });
       page2.drawText(new Date(inspection.ToDate).toLocaleDateString('en-US'), { x: 90, y: 466, size: 10, font });
-      
-      if(inspection.IsDefectAllowance)
+
+      if (inspection.IsDefectAllowance)
         page2.drawText(inspection.DefectAllowance, { x: 260, y: 490, size: 10, font });
     }
 
-    var radon = this.data.ContingencyList.Radon;
-    if (radon.IsSelect) {
+    var radon = this.data.ContingencyList?.Radon;
+    if (radon?.IsSelect) {
       checkBox(5, 452);
       page2.drawText(new Date(radon.FromDate).toLocaleDateString('en-US'), { x: 100, y: 393, size: 10, font });
     }
 
-    var pest = this.data.ContingencyList.Pest;
-    if (pest.IsSelect) {
+    var pest = this.data.ContingencyList?.Pest;
+    if (pest?.IsSelect) {
       checkBox(5, 378);
       page2.drawText(new Date(pest.FromDate).toLocaleDateString('en-US'), { x: 350, y: 368, size: 10, font });
       page2.drawText(new Date(pest.ToDate).toLocaleDateString('en-US'), { x: 100, y: 318, size: 10, font });
     }
 
-    var leadPaint = this.data.ContingencyList.LeadPaint;
-    if (leadPaint.IsSelect) {
+    var leadPaint = this.data.ContingencyList?.LeadPaint;
+    if (leadPaint?.IsSelect) {
       checkBox(5, 303);
     }
 
@@ -234,12 +235,12 @@ if(this.data.PayOptionTypeKey === 'Cash') {
 
   calculateDepositAmount(): number {
     const purchasePrice = this.data.PurchasePrice || 0;
-    return purchasePrice - purchasePrice * Number(this.data.DownPaymentPercent) / 100;
+    return purchasePrice - purchasePrice * this.data.DownPayment / 100;
   }
 
   calculateMortgageAmount(): string {
     const purchasePrice = this.data.PurchasePrice || 0;
-    const downPayment = Number(this.data.DownPaymentPercent) || 0;
+    const downPayment = this.data.DownPayment || 0;
     return formatCurrency(purchasePrice * (1 - downPayment), 'en-US', '', 'USD', '1.0-0');
   }
 

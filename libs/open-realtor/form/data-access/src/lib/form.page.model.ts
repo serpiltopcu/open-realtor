@@ -14,7 +14,7 @@ export interface OfferDataForViewModel {
   OfferValidityDate: string;
   OfferValidityTime: string;
   PayOptionTypeKey: string;
-  DownPaymentPercent: string;
+  DownPayment: number;
   InitialDeposit: number;
   AdditionalDeposit: number;
   PSSignDate: string;
@@ -22,7 +22,7 @@ export interface OfferDataForViewModel {
   ClosingTime: string;
   PreApprovalDocuments: AttachmentModel[];
   InitialDepositDocuments: AttachmentModel[];
-  ContingencyList: ContingencyModel;
+  ContingencyList?: ContingencyModel | null ;
   EscalationClause: { IsSelect: boolean, MaximumOfferPrice: string, IncrementAmount: string }
   Buyer: BuyerModel;
   CoBuyer: CoBuyerModel;

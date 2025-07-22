@@ -13,7 +13,6 @@ import { GetOfferDetailResponseModel, OfferListInfoResponseModel, OffersService,
   providedIn: 'root'
 })
 export class OfferCommonMethodService {
-  formattedDownPayment = '%';
 
   constructor(private fb: FormBuilder) { }
 
@@ -598,7 +597,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       OfferValidityDate: formValue.step2.OfferValidityDate,
       OfferValidityTime: formValue.step2.OfferValidityTime,
       PayOptionTypeKey: formValue.step2.PayOptionType,
-      DownPaymentPercent: this.formattedDownPayment != null ? this.formattedDownPayment.replace('%', '') : null,
+      DownPayment: formValue.step2.DownPayment,
       InitialDeposit: formValue.step3.InitialDeposit,
       AdditionalDeposit: formValue.step3.AdditionalDeposit,
       PSSignDate: formValue.step4.PSSignDate,
@@ -758,144 +757,79 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       }),
     });
 
-    this.bindStep6DynamicValidation(
-      form.get('step6.Inspection') as FormGroup,
-      'IsSelect',
-      ['FromDate', 'ToDate']
-    );
-
-    this.bindStep6DynamicValidation(
-      form.get('step6.Inspection') as FormGroup,
-      'IsDefectAllowance',
-      ['DefectAllowance']
-    );
-
-    this.bindStep6DynamicValidation(
-      form.get('step6.Mortgage') as FormGroup,
-      'IsSelect',
-      ['FromDate', 'ToDate']
-    );
-
-    this.bindStep6DynamicValidation(
-      form.get('step6.Pest') as FormGroup,
-      'IsSelect',
-      ['FromDate', 'ToDate']
-    );
-
-    this.bindStep6DynamicValidation(
-      form.get('step6.Radon') as FormGroup,
-      'IsSelect',
-      ['FromDate', 'ToDate']
-    );
-
-    this.bindStep6DynamicValidation(
-      form.get('step7.CustomContingency') as FormGroup,
-      'IsSelect',
-      ['Address']
-    );
-
-    this.bindStep6DynamicValidation(
-      form.get('step7.EscalationClause') as FormGroup,
-      'IsSelect',
-      ['MaximumOfferPrice', 'IncrementAmount']
-    );
-
-    this.checkRequiredFormDownPayment(form);
-    this.checkRequiredFormCoBuyer(form);
-    this.checkRequiredFormReferralSource(form);
+    this.setupDynamicValidations(form);
 
     return form;
   }
 
-  checkRequiredFormReferralSource(form: FormGroup) {
-    const stepGroup = form.get('step9') as FormGroup;
-    const referralSourceControl = stepGroup.get('ReferralSource');
-    const referralSourceOtherControl = stepGroup.get('ReferralSourceOther');
-
-    referralSourceControl?.valueChanges.subscribe((value) => {
-      if (value === 'other') {
-        referralSourceOtherControl?.setValidators([Validators.required]);
-      } else {
-        referralSourceOtherControl?.clearValidators();
-      }
-      referralSourceOtherControl?.updateValueAndValidity();
-    });
+  findTooltipData(type: string) {
+    return this.getTooltipField().find(t => t.name === type)?.tooltip;
   }
 
-  bindStep6DynamicValidation(
-    parentGroup: FormGroup,
-    isSelectName: string,
-    requiredFields: string[]
-  ) {
-    const isSelectControl = parentGroup.get(isSelectName);
+    /** --------------------------------
+   *  DYNAMIC VALIDATION
+   *--------------------------------*/
+  private setupDynamicValidations(form: FormGroup) {
+    const step9 = form.get('step9') as FormGroup;
+    const referralSource = step9.get('ReferralSource');
+    const referralOther = step9.get('ReferralSourceOther');
+    referralSource?.valueChanges.subscribe(value => {
+      if (value === 'other') {
+        referralOther?.setValidators([Validators.required]);
+      } else {
+        referralOther?.clearValidators();
+      }
+      referralOther?.updateValueAndValidity();
+    });
 
-    isSelectControl?.valueChanges.subscribe((selected: boolean) => {
-      requiredFields.forEach(fieldName => {
-        const field = parentGroup.get(fieldName);
-        if (!field) return;
+    const configs = [
+      { path: 'step6.Inspection', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
+      { path: 'step6.Inspection', trigger: 'IsDefectAllowance', fields: ['DefectAllowance'] },
+      { path: 'step6.Mortgage', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
+      { path: 'step6.Pest', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
+      { path: 'step6.Radon', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
+      { path: 'step7.CustomContingency', trigger: 'IsSelect', fields: ['Address'] },
+      { path: 'step7.EscalationClause', trigger: 'IsSelect', fields: ['MaximumOfferPrice', 'IncrementAmount'] }
+    ];
+    configs.forEach(cfg => this.bindDynamicValidation(form.get(cfg.path) as FormGroup, cfg.trigger, cfg.fields));
 
-        if (selected) {
-          field.setValidators([Validators.required]);
-        } else {
-          field.clearValidators();
-        }
-        field.updateValueAndValidity();
+    const step2 = form.get('step2') as FormGroup;
+    step2.get('PayOptionType')?.valueChanges.subscribe(val => {
+      const down = step2.get('DownPayment');
+      if (val === 'Loan') down?.setValidators([Validators.required]);
+      else down?.clearValidators();
+      down?.updateValueAndValidity();
+    });
+
+    const step8 = form.get('step8') as FormGroup;
+    const willBuy = step8.get('WillBuyWithSomeoneElse');
+    const coBuyer = step8.get('CoBuyer') as FormGroup;
+    willBuy?.valueChanges.subscribe(val => {
+      ['FirstName', 'LastName', 'Email', 'PhoneNumber'].forEach(ctrl => {
+        const field = coBuyer.get(ctrl);
+        if (val === true) field?.setValidators([Validators.required]);
+        else field?.clearValidators();
+        field?.updateValueAndValidity();
       });
     });
-  }
-
-  checkRequiredFormDownPayment(form: FormGroup) {
-    const stepGroup = form.get('step2') as FormGroup;
-    const payOptionTypeControl = stepGroup.get('PayOptionType');
-    const downPaymentControl = stepGroup.get('DownPayment');
-
-    payOptionTypeControl?.valueChanges.subscribe((value) => {
-      if (value === 'Loan') {
-        downPaymentControl?.setValidators([Validators.required]);
-      } else {
-        downPaymentControl?.clearValidators();
-      }
-      downPaymentControl?.updateValueAndValidity();
+    coBuyer.get('IsSameAddressWithBuyer')?.valueChanges.subscribe(val => {
+      const addr = coBuyer.get('Address');
+      if (val) addr?.clearValidators();
+      else addr?.setValidators([Validators.required]);
+      addr?.updateValueAndValidity();
     });
   }
 
-  checkRequiredFormCoBuyer(form: FormGroup) {
-    const stepGroup = form.get('step8') as FormGroup;
-    const willBuyWithSomeoneElse = stepGroup.get('WillBuyWithSomeoneElse');
-    const firstNameControl = stepGroup.get('CoBuyer.FirstName');
-    const lastNameControl = stepGroup.get('CoBuyer.LastName');
-    const emailControl = stepGroup.get('CoBuyer.Email');
-    const phoneNumberControl = stepGroup.get('CoBuyer.PhoneNumber');
-    const isSameAddressWithBuyerControl = stepGroup.get('CoBuyer.IsSameAddressWithBuyer');
-    const addressControl = stepGroup.get('CoBuyer.Address');
-
-    willBuyWithSomeoneElse?.valueChanges.subscribe((value) => {
-      if (value === true) {
-        firstNameControl?.setValidators([Validators.required]);
-        lastNameControl?.setValidators([Validators.required]);
-        emailControl?.setValidators([Validators.required]);
-        phoneNumberControl?.setValidators([Validators.required]);
-      } else {
-        firstNameControl?.clearValidators();
-        lastNameControl?.clearValidators();
-        emailControl?.clearValidators();
-        phoneNumberControl?.clearValidators();
-      }
-      firstNameControl?.updateValueAndValidity();
-      lastNameControl?.updateValueAndValidity();
-      emailControl?.updateValueAndValidity();
-      phoneNumberControl?.updateValueAndValidity();
+  private bindDynamicValidation(parent: FormGroup, trigger: string, requiredFields: string[]) {
+    parent.get(trigger)?.valueChanges.subscribe(selected => {
+      requiredFields.forEach(field => {
+        const ctrl = parent.get(field);
+        if (!ctrl) return;
+        if (selected) ctrl.setValidators([Validators.required]);
+        else ctrl.clearValidators();
+        ctrl.updateValueAndValidity();
+      });
     });
-
-    isSameAddressWithBuyerControl?.valueChanges.subscribe((value) => {
-      if (value) {
-        addressControl?.clearValidators();
-      } else {
-        addressControl?.setValidators([Validators.required]);
-      }
-      addressControl?.updateValueAndValidity();
-    });
-
   }
 
   convertStringPrice(price: string | null): number | null {
@@ -916,10 +850,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     const number = Number(value);
 
     if (!isNaN(number)) {
-      this.formattedDownPayment = number.toString();
-      inputElement.value = this.formattedDownPayment;
+      inputElement.value = number.toString();
     } else {
-      this.formattedDownPayment = '';
       inputElement.value = '';
     }
 
@@ -931,9 +863,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
   onDateInput(event: Event, formPath: string): string {
     const input = event.target as HTMLInputElement;
-    let value = input.value.replace(/\D/g, ''); // Sadece rakamlar
+    let value = input.value.replace(/\D/g, ''); 
 
-    if (value.length > 8) value = value.slice(0, 8); // Maksimum 8 hane
+    if (value.length > 8) value = value.slice(0, 8); 
 
     const parts = [];
     if (value.length >= 2) parts.push(value.slice(0, 2));         // MM
@@ -949,51 +881,32 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return day !== 0 && day !== 6;
   };
 
-  addBusinessDays(startDate: Date, businessDaysToAdd: number): Date {
-    const result = new Date(startDate);
 
-    result.setDate(result.getDate() + businessDaysToAdd);
+  addDynamicDays(
+    startDate: Date,
+    daysToAdd: number,
+    options?: { business?: boolean; asString?: boolean }
+  ): Date | string {
+    let result = new Date(startDate);
 
-    const finalDay = result.getDay();
-    if (finalDay === 6) {
-      result.setDate(result.getDate() + 2);
-    } else if (finalDay === 0) {
-      result.setDate(result.getDate() + 1);
+    result.setDate(result.getDate() + daysToAdd);
+
+    if (options?.business) {
+      const day = result.getDay();
+      if (day === 6) {
+        result.setDate(result.getDate() + 2);
+      } else if (day === 0) {
+        result.setDate(result.getDate() + 1);
+      }
     }
+
+    if (options?.asString) {
+      return result.toISOString();
+    }
+
     return result;
   }
 
-  addDynamicDays(
-  startDate: Date,
-  daysToAdd: number,
-  options?: { business?: boolean; asString?: boolean }
-): Date | string {
-  let result = new Date(startDate);
-
-  result.setDate(result.getDate() + daysToAdd);
-
-  if (options?.business) {
-    const day = result.getDay();
-    if (day === 6) {
-      result.setDate(result.getDate() + 2); 
-    } else if (day === 0) {
-      result.setDate(result.getDate() + 1);
-    }
-  }
-
-  if (options?.asString) {
-    return result.toISOString(); 
-  }
-
-  return result; 
-}
-
-  addDays(startDate: Date, toAdd: number): string {
-    const result = new Date(startDate);
-
-    result.setDate(result.getDate() + toAdd);
-    return result.toDateString();
-  }
 
   patchOfferForm(data: GetOfferDetailResponseModel): FormGroup {
     const offerForm = this.fb.group({
@@ -1007,7 +920,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         OfferValidityTime: [this.getClosingTime(data.OfferValidityTime)],
         OfferValidityAmPm: [this.getAmPmFromTime(data.OfferValidityTime)],
         PayOptionType: [data.PayOptionTypeKey],
-        DownPayment: [data.DownPayment.toString() + this.formattedDownPayment]
+        DownPayment: [data.DownPayment.toString()]
       }),
       step3: this.fb.group({
         InitialDeposit: [data.InitialDeposit],
@@ -1101,35 +1014,81 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return time.split(' ')[0];
   }
 
-  convertToModel(viewModel: OfferDataForViewModel): OfferRequestModel {
-    const formValue = viewModel;
+  convertToModel(offerForm: FormGroup, selectedPreApprovalFiles: AttachmentModel[] , selectedFiles: AttachmentModel[]): OfferRequestModel {
+    const formValue = offerForm.value;
 
     return {
-      PropertyAddress: formValue.PropertyAddress,
-      PropertyUsingTypeKey: formValue.PropertyUsingTypeKey,
-      PurchasePrice: formValue.PurchasePrice,
-      OfferValidityDate: formValue.OfferValidityDate,
-      OfferValidityTime: formValue.OfferValidityTime,
-      PayOptionTypeKey: formValue.PayOptionTypeKey,
-      DownPayment: Number(formValue.DownPaymentPercent),
-      InitialDeposit: formValue.InitialDeposit,
-      AdditionalDeposit: formValue.AdditionalDeposit,
-      PSSignDate: formValue.PSSignDate,
-      ClosingDate: formValue.ClosingDate,
-      ClosingTime: formValue.ClosingTime,
-      PreApprovalDocuments: formValue.PreApprovalDocuments,
-      InitialDepositDocuments: formValue.InitialDepositDocuments,
-      ContingencyData: formValue.ContingencyList,
-      EscalationClause: {
-        IsSelect: formValue.EscalationClause?.IsSelect,
-        MaximumOfferPrice: this.convertStringPrice(formValue.EscalationClause?.MaximumOfferPrice),
-        IncrementAmount: this.convertStringPrice(formValue.EscalationClause?.IncrementAmount)
+      PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
+      PropertyAddress: formValue.step1.PropertyAddress,
+      PurchasePrice: formValue.step2.PurchasePrice,
+      OfferValidityDate: formValue.step2.OfferValidityDate,
+      OfferValidityTime: formValue.step2.OfferValidityTime,
+      PayOptionTypeKey: formValue.step2.PayOptionType,
+      DownPayment: formValue.step2.DownPayment,
+      InitialDeposit: formValue.step3.InitialDeposit,
+      AdditionalDeposit: formValue.step3.AdditionalDeposit,
+      PSSignDate: formValue.step4.PSSignDate,
+      ClosingDate: formValue.step4.ClosingDate,
+      ClosingTime: formValue.step4.ClosingTime,
+      PreApprovalDocuments: selectedPreApprovalFiles,
+      InitialDepositDocuments: selectedFiles,
+      ContingencyData: {
+        Mortgage: {
+          IsSelect: formValue.step6.Mortgage.IsSelect || false,
+          FromDate: formValue.step6.Mortgage.FromDate,
+          ToDate: formValue.step6.Mortgage.ToDate
+        },
+        Inspection: {
+          IsSelect: formValue.step6.Inspection.IsSelect || false,
+          FromDate: formValue.step6.Inspection.FromDate,
+          ToDate: formValue.step6.Inspection.ToDate,
+          IsDefectAllowance: formValue.step6.Inspection.IsDefectAllowance || false,
+          DefectAllowance: formValue.step6.Inspection.DefectAllowance
+        },
+        Pest: {
+          IsSelect: formValue.step6.Pest.IsSelect || false,
+          FromDate: formValue.step6.Pest.FromDate,
+          ToDate: formValue.step6.Pest.ToDate
+        },
+        Radon: {
+          IsSelect: formValue.step6.Radon.IsSelect || false,
+          FromDate: formValue.step6.Radon.FromDate,
+          ToDate: formValue.step6.Radon.ToDate
+        },
+        LeadPaint: {
+          IsSelect: formValue.step6.LeadPaint.IsSelect || false
+        },
+        CustomContingency: {
+          IsSelect: formValue.step7.CustomContingency.IsSelect || false,
+          Address: formValue.step7.CustomContingency.Address,
+        }
       },
-      Buyer: formValue.Buyer,
-      CoBuyer: formValue.CoBuyer,
-      ReferralSource: formValue.ReferralSource,
-      ReferralSourceOther: formValue.ReferralSourceOther
-    } as OfferRequestModel;
+       EscalationClause: {
+        IsSelect: formValue.step7.EscalationClause.IsSelect,
+        MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
+        IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
+      },
+      Buyer: {
+        WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
+        FirstName: formValue.step8.FirstName,
+        LastName: formValue.step8.LastName,
+        Email: formValue.step8.Email,
+        PhoneNumber: formValue.step8.PhoneNumber,
+        Address: formValue.step8.Address,
+        FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`,
+        SignatureImage: formValue.step8.SignatureImage,
+        SignedAt: formValue.step8.PSSignDate
+      },
+      CoBuyer: {
+        FirstName: formValue.step8.CoBuyer.FirstName,
+        LastName: formValue.step8.CoBuyer.LastName,
+        Email: formValue.step8.CoBuyer.Email,
+        PhoneNumber: formValue.step8.CoBuyer.PhoneNumber,
+        IsSameAddressWithBuyer: formValue.step8.CoBuyer.IsSameAddressWithBuyer,
+        Address: formValue.step8.CoBuyer.Address,
+        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`
+      }
+    }  as OfferRequestModel;
   }
 
   convertToModelForDraft(offerForm: FormGroup, selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferRequestModel {
@@ -1142,7 +1101,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       OfferValidityDate: formValue.step2.OfferValidityDate,
       OfferValidityTime: formValue.step2.OfferValidityTime + formValue.step2.OfferValidityAmPm,
       PayOptionTypeKey: formValue.step2.PayOptionType,
-      DownPayment: Number(this.formattedDownPayment != null ? this.formattedDownPayment.replace('%', '') : null),
+      DownPayment: formValue.step2.DownPayment,
       InitialDeposit: this.convertStringPrice(formValue.step3.InitialDeposit?.toString()),
       AdditionalDeposit: this.convertStringPrice(formValue.step3.AdditionalDeposit?.toString()),
       PSSignDate: formValue.step4.PSSignDate,
@@ -1209,9 +1168,4 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       ReferralSourceOther: formValue.ReferralSourceOther
     } as OfferRequestModel;
   }
-
-  removeFile(index: number, files: AttachmentModel[]): AttachmentModel[] {
-    return files.filter((_, i) => i !== index);
-  }
-
 }

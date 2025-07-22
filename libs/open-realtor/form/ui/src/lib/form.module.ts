@@ -19,9 +19,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { MatIconModule } from '@angular/material/icon';
-import { SignatureComponent } from '../../../../../shared/ui/offer/signature/src/lib/signature.component';
-import { FormService } from '@open-realtor/open-realtor/form/data-access/src';
-import { LoginModule } from '@open-realtor/open-realtor/login/ui/src';
+import { FormService } from '@open-realtor/form/data-access';
+import { LoginModule } from '@open-realtor/login/ui';
 import { PhoneVerificationComponent } from './phone-verification/phone-verification.component';
 import { SignatureModule } from '@open-realtor/shared/ui/offer/signature';
 import { FirebaseService } from '@open-realtor/shared/common-methods/src';
@@ -56,7 +55,7 @@ const routes: Routes = [
     NgxMaskPipe,
     MatIconModule,
     RouterModule.forChild(routes),
-    LoginModule,
+    //LoginModule,
     SignatureModule,
     OfferUserDocumentListModule,
     OfferPdfViewModule

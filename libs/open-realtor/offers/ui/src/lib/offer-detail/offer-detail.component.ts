@@ -45,7 +45,6 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     selectedPreApprovalFiles?: AttachmentModel[] | null = [];
     selectedFiles?: AttachmentModel[] | null = [];
     isReviewPdf: boolean = false;
-    formattedDownPayment = '%';
 
     tooltipFields: any[] = [];
     addressFields = ['', '', ''];
@@ -117,17 +116,17 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
         this.offerForm.get('step2.OfferValidityDate')?.valueChanges.subscribe((offerDate: Date) => {
 
             if (offerDate && offerDate.getFullYear() >= (new Date()).getFullYear()) {
-                this.offerForm.get('step4.PSSignDate')?.setValue(this.offerCommonMethodService.addBusinessDays(offerDate, 15));
+                this.offerForm.get('step4.PSSignDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 15, { business: true, asString: true }));
                 var psDate = new Date(this.offerForm.get('step4.PSSignDate')?.value);
-                this.offerForm.get('step4.ClosingDate')?.setValue(this.offerCommonMethodService.addBusinessDays(psDate, 30));
-                this.offerForm.get('step6.Mortgage.FromDate')?.setValue(this.offerCommonMethodService.addDays(psDate, 7));
-                this.offerForm.get('step6.Mortgage.ToDate')?.setValue(this.offerCommonMethodService.addDays(psDate, 21));
-                this.offerForm.get('step6.Inspection.FromDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 7));
-                this.offerForm.get('step6.Inspection.ToDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 13));
-                this.offerForm.get('step6.Pest.FromDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 7));
-                this.offerForm.get('step6.Pest.ToDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 13));
-                this.offerForm.get('step6.Radon.FromDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 7));
-                this.offerForm.get('step6.Radon.ToDate')?.setValue(this.offerCommonMethodService.addDays(offerDate, 14));
+                this.offerForm.get('step4.ClosingDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 30, { asString: true }));
+                this.offerForm.get('step6.Mortgage.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 7, { asString: true }));
+                this.offerForm.get('step6.Mortgage.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 21, { asString: true }));
+                this.offerForm.get('step6.Inspection.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
+                this.offerForm.get('step6.Inspection.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 13, { asString: true }));
+                this.offerForm.get('step6.Pest.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
+                this.offerForm.get('step6.Pest.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 13, { asString: true }));
+                this.offerForm.get('step6.Radon.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
+                this.offerForm.get('step6.Radon.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 14, { asString: true }));
             }
         });
     }
@@ -140,8 +139,8 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
         const start = this.offerForm.get('step2.OfferValidityDate')?.value;
         if (start) {
             const startDate = new Date(start);
-            const endDate = this.offerCommonMethodService.addBusinessDays(startDate, 30);
-            this.offerForm.get('step4.PSSignDate')?.setValue(endDate.toISOString().split('T')[0]);
+            const endDate = this.offerCommonMethodService.addDynamicDays(startDate, 30, { business: true, asString: true }) as string;
+            this.offerForm.get('step4.PSSignDate')?.setValue(endDate.split('T')[0]);
         }
     }
 
@@ -195,14 +194,6 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
 
     }
 
-    removeFile(index: number, type: 'PreApprovalDocuments' | 'CheckDocuments'): void {
-        if( type === 'PreApprovalDocuments')
-            this.selectedPreApprovalFiles = this.offerCommonMethodService.removeFile(index, this.selectedPreApprovalFiles?? []);
-        else
-            this.selectedFiles = this.offerCommonMethodService.removeFile(index, this.selectedFiles?? []);
-    }
-
-
 
     findTooltipData(type: string) {
         return this.tooltipFields.find(t => t.name === type)?.tooltip;
@@ -229,30 +220,28 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
 
     submit() {
         if (this.offerForm.valid && this.isReviewPdf) {
-            {
-                let model = this.offerCommonMethodService.convertToModel(this.viewModel);
+            let model = this.offerCommonMethodService.convertToModel(this.offerForm, this.selectedPreApprovalFiles ?? [], this.selectedFiles ?? []);
 
-                let requestModel: UpdateOfferRequest = {
-                    id: this.data.Id,
-                    ...model
-                };
+            let requestModel: UpdateOfferRequest = {
+                id: this.data.Id,
+                ...model
+            };
 
-                this.offerService.updateOffer(requestModel).pipe(this.loader.save.track()).subscribe((res) => {
+            this.offerService.updateOffer(requestModel).pipe(this.loader.save.track()).subscribe((res) => {
 
-                    if (res.Success) {
-                        this.alertService.open({
-                            message: 'Offer updated successfully',
-                            type: 'success',
-                        });
-                    } else {
-                        this.alertService.open({
-                            message: res.ResultText,
-                            type: 'warning',
-                        });
-                    }
+                if (res.Success) {
+                    this.alertService.open({
+                        message: 'Offer updated successfully',
+                        type: 'success',
+                    });
+                } else {
+                    this.alertService.open({
+                        message: res.ResultText,
+                        type: 'warning',
+                    });
+                }
 
-                })
-            }
+            })
         }
     }
 }
