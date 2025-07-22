@@ -89,11 +89,18 @@ const routes: Routes = [
             (m) => m.PurchaseStepModule
           ),
       },
- {
+      {
         path: 'confirm-email',
         loadChildren: () =>
           import('@open-realtor/confirm-email/ui').then(
             (m) => m.ConfirmEmailModule
+          ),
+      },
+       {
+        path: 'reset-password',
+        loadChildren: () =>
+          import('@open-realtor/reset-password/ui').then(
+            (m) => m.ResetPasswordModule
           ),
       },
     ],
@@ -107,7 +114,7 @@ const routes: Routes = [
     HeaderModule,
     FooterModule,
     SidenavModule,
-    RouterModule.forChild(routes),    
+    RouterModule.forChild(routes),
     AiModule
   ],
   exports: [RouterModule],

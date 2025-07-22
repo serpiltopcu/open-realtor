@@ -49,7 +49,7 @@
       ],
       "@open-realtor/find-house-form/ui": [
         "libs/open-realtor/find-house-form/ui/src/index.ts"
-      ],
+      ],     
       "@open-realtor/form/data-access": [
         "libs/open-realtor/form/data-access/src/index.ts"
       ],
@@ -127,6 +127,9 @@
       "@open-realtor/shared/ui/offer/document": [
         "libs/shared/ui/offer/document/src/index.ts"
       ],
+      "@open-realtor/shared/ui/offer/pdf-view": [
+        "libs/shared/ui/offer/pdf-view/src/index.ts"
+      ],
       "@open-realtor/shared/ui/offer/signature": [
         "libs/shared/ui/offer/signature/src/index.ts"
       ],
@@ -144,7 +147,12 @@
         "libs/open-realtor/task-timeline/ui/src/index.ts"
       ],
       "@shared/common-methods": ["libs/shared/common-methods/src/index.ts"],
-      "@open-realtor/shared/ui/offer/pdf-view": ["libs/shared/ui/offer/pdf-view/src/index.ts"]
+      "@open-realtor/reset-password/data-access": [
+        "libs/open-realtor/reset-password/data-access/src/index.ts"
+      ],
+      "@open-realtor/reset-password/ui": [
+        "libs/open-realtor/reset-password/ui/src/index.ts"
+      ]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,

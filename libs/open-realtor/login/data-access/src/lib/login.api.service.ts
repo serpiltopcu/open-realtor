@@ -29,10 +29,9 @@ export class LoginApiService {
       RegisterRequest>('/api/User/Register', model);
   }
 
-   sendPasswordReset(model: SendPasswordResetRequest): Observable<CustomHttpResponse> {
-     return this.http.post<
+  sendPasswordReset(model: SendPasswordResetRequest): Observable<CustomHttpResponse> {
+    return this.http.post<
       CustomHttpResponse<RequestResponse>,
       SendPasswordResetRequest>('/api/User/ForgotPassword', model);
-
   }
 }
