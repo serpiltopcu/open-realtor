@@ -587,7 +587,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     ];
   }
 
-  convertToViewModel(offerForm: FormGroup, selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferDataForViewModel {
+  convertToViewModel(offerForm: FormGroup): OfferDataForViewModel {
     const formValue = offerForm.value;
     console.log('convertToViewModel', formValue);
     return {
@@ -602,9 +602,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       AdditionalDeposit: formValue.step3.AdditionalDeposit,
       PSSignDate: formValue.step4.PSSignDate,
       ClosingDate: formValue.step4.ClosingDate,
-      ClosingTime: formValue.step4.ClosingTime,
-      PreApprovalDocuments: selectedPreApprovalFiles,
-      InitialDepositDocuments: selectedFiles,
+      ClosingTime:formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
       ContingencyList: {
         Mortgage: {
           IsSelect: formValue.step6.Mortgage.IsSelect || false,

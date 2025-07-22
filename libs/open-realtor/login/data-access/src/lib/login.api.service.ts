@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse, CustomHttpClientModule, HttpService } from "@open-realtor/shared/http-client";
-import { LoginRequest, LoginWithProviderRequest, RegisterRequest } from "./login.request";
+import { LoginRequest, LoginWithProviderRequest, RegisterRequest, SendPasswordResetRequest } from "./login.request";
 import { LoginResponse, RequestResponse } from "./login.response";
 import { Observable } from "rxjs";
 
@@ -27,6 +27,12 @@ export class LoginApiService {
      return this.http.post<
       CustomHttpResponse<RequestResponse>,
       RegisterRequest>('/api/User/Register', model);
+  }
+
+   sendPasswordReset(model: SendPasswordResetRequest): Observable<CustomHttpResponse> {
+     return this.http.post<
+      CustomHttpResponse<RequestResponse>,
+      SendPasswordResetRequest>('/api/User/ForgotPassword', model);
 
   }
 }

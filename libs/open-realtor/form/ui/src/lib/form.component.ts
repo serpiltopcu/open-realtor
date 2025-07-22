@@ -153,7 +153,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     if (!this.currentFormGroup.valid || !this.stepNavigationService.validateStep(this.offerForm, this.currentStep)) { this.currentFormGroup.markAllAsTouched(); return; }
 
     if (this.currentStep === this.totalSteps || this.currentStep === 100) {
-      this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm, this.selectedPreApprovalFiles, this.selectedFiles);
+      this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm);
       this.dialogService.openPdfForm(this.viewModel, () => { this.submit() });
     } else {
       if (this.currentStep === 0) {
@@ -336,7 +336,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       CurrentStep: this.currentStep,
       DraftId: localStorage.getItem('draft_id'),
       IsDraft: true,
-      ...this.offerCommonMethodService.convertToModelForDraft(this.offerForm, this.selectedPreApprovalFiles, this.selectedFiles)
+      ...this.offerCommonMethodService.convertToModel(this.offerForm, this.selectedPreApprovalFiles ?? [], this.selectedFiles ?? [])
     };
 
     if (this.currentStep < 8) {

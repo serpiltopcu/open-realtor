@@ -1,6 +1,6 @@
 import { CustomHttpResponse } from "@open-realtor/shared/http-client";
 import { LoginApiService } from "./login.api.service";
-import { LoginRequest, LoginWithProviderRequest, RegisterRequest} from "./login.request";
+import { LoginRequest, LoginWithProviderRequest, RegisterRequest, SendPasswordResetRequest} from "./login.request";
 import { AfterViewInit, Injectable } from "@angular/core";
 import { jwtDecode } from "jwt-decode";
 import { LoginResponse, RequestResponse, UserModel } from "./login.response";
@@ -38,4 +38,9 @@ export class LoginService {
             .pipe(takeUntil(this.destroy$));
     }
 
+    sendPasswordReset(model:SendPasswordResetRequest
+    ): Observable<CustomHttpResponse> {
+        return this.loginApiService.sendPasswordReset(model)
+            .pipe(takeUntil(this.destroy$));
+    }
 }
