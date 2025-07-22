@@ -10,22 +10,31 @@ export interface TooltipContent {
 export interface OfferDataForViewModel {
   PropertyAddress: string;
   PropertyUsingTypeKey: string;
-  PurchasePrice: string;
+  PurchasePrice: number;
   OfferValidityDate: string;
   OfferValidityTime: string;
   PayOptionTypeKey: string;
-  DownPaymentPercent: string;
-  InitialDeposit: string;
-  AdditionalDeposit: string;
+  DownPayment: number;
+  InitialDeposit: number;
+  AdditionalDeposit: number;
   PSSignDate: string;
   ClosingDate: string;
   ClosingTime: string;
   PreApprovalDocuments: AttachmentModel[];
   InitialDepositDocuments: AttachmentModel[];
-  ContingencyList: ContingencyModel;
+  ContingencyList?: ContingencyModel | null ;
   EscalationClause: { IsSelect: boolean, MaximumOfferPrice: string, IncrementAmount: string }
   Buyer: BuyerModel;
   CoBuyer: CoBuyerModel;
   ReferralSource: string;
   ReferralSourceOther: string;
+}
+
+export interface DocumentItem {
+  Id: string;
+  File: string;
+  ContentType: string;
+  FileName: string;
+  UploadDate: Date;
+  Selected: boolean;
 }

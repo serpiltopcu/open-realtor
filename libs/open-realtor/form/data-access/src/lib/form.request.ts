@@ -15,7 +15,6 @@ export interface OfferDataModel {
   OfferValidityTime: string;
   PayOptionTypeKey: string;
   DownPayment: number;
-  DownPaymentStr: string;
   InitialDeposit: number;
   AdditionalDeposit: number;
   PSSignDate: string;
@@ -68,9 +67,9 @@ export interface ContingencyInfoModel {
 
 export interface AttachmentModel {
   Id?:string;
-  File: string;
-  ContentType: string;
-  FileName: string;
+  File?: string;
+  ContentType?: string;
+  FileName?: string;
 }
 
 export interface AddPhoneVerificationRequestModel {

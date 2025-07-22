@@ -2,7 +2,6 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormComponent } from './form.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { FormViewComponent } from './view/form-view.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -20,12 +19,13 @@ import { HttpClientModule } from '@angular/common/http';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { MatIconModule } from '@angular/material/icon';
-import { SignatureComponent } from './signature/signature.component';
-import { FormService } from '@open-realtor/open-realtor/form/data-access/src';
-import { LoginModule } from '@open-realtor/open-realtor/login/ui/src';
+import { FormService } from '@open-realtor/form/data-access';
+import { LoginModule } from '@open-realtor/login/ui';
 import { PhoneVerificationComponent } from './phone-verification/phone-verification.component';
-
+import { SignatureModule } from '@open-realtor/shared/ui/offer/signature';
 import { FirebaseService } from '@open-realtor/shared/common-methods/src';
+import { OfferUserDocumentListModule } from '@open-realtor/shared/ui/offer/document';
+import { OfferPdfViewModule } from '@open-realtor/shared/ui/offer/pdf-view';
 
 const routes: Routes = [
   {
@@ -55,7 +55,10 @@ const routes: Routes = [
     NgxMaskPipe,
     MatIconModule,
     RouterModule.forChild(routes),
-    LoginModule,
+    //LoginModule,
+    SignatureModule,
+    OfferUserDocumentListModule,
+    OfferPdfViewModule
   ],
   providers: [
     AlertService,
@@ -63,8 +66,8 @@ const routes: Routes = [
     FormService,
     FirebaseService
   ],
-  exports: [FormComponent, FormViewComponent, ThankYouFormComponent, SignatureComponent, PhoneVerificationComponent],
-  declarations: [FormComponent, FormViewComponent, ThankYouFormComponent, SignatureComponent, PhoneVerificationComponent],
+  exports: [FormComponent,  ThankYouFormComponent, PhoneVerificationComponent],
+  declarations: [FormComponent, ThankYouFormComponent, PhoneVerificationComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FormModule { }

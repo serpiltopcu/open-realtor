@@ -18,3 +18,7 @@ export enum ProviderTypeKeyModel{
   Gmail='Gmail',
   Facebook='Facebook'
 }
+
+export interface SendPasswordResetRequest{
+  Email: string;
+}

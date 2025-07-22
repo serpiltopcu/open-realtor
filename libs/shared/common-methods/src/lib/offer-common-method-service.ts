@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import {
+  AbstractControl,
   FormBuilder,
   FormControl,
   FormGroup,
@@ -12,7 +13,6 @@ import { GetOfferDetailResponseModel, OfferListInfoResponseModel, OffersService,
   providedIn: 'root'
 })
 export class OfferCommonMethodService {
-  formattedDownPayment = '%';
 
   constructor(private fb: FormBuilder) { }
 
@@ -127,6 +127,22 @@ Typically within 24 to 48 hours`,
     <li>A cash offer for <strong>$500,000</strong> can close quickly, often within 1–2 weeks.</li>
     <li>A financed offer for the same amount may take 30–45 days and depends on lender approval, appraisal, and underwriting.</li>
   </ul>
+`,
+        }
+      },
+      {
+        name: 'DownPayment',
+        tooltip: {
+          text: 'The down payment is the portion of the home’s price you pay upfront with your own money. This % shows how much you’re contributing before getting a loan.',
+          more: `
+  <p>The down payment is the money you bring to the table when buying a home—not borrowed from the bank. It’s usually expressed as a percentage of the purchase price.
+</p>
+<br>Example:</br>
+If the home costs $400,000 and you put down 10%, that means you’re paying $40,000 up front and borrowing the remaining $360,000 through a loan.</p>
+<p>Why it matters:</br>
+A higher down payment (like 20%) can get you better loan rates and help you avoid private mortgage insurance (PMI).</p>
+<p>A lower down payment (like 3%–5%) is allowed for many loan types, but may lead to higher monthly payments or PMI.</p>
+<p>Cash buyers usually put down 100% (no loan).</p>
 `,
         }
       },
@@ -571,23 +587,22 @@ Typically within 24 to 48 hours`,
     ];
   }
 
-  convertToViewModel(offerForm: FormGroup, selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferDataForViewModel {
+  convertToViewModel(offerForm: FormGroup): OfferDataForViewModel {
     const formValue = offerForm.value;
+    console.log('convertToViewModel', formValue);
     return {
       PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
       PropertyAddress: formValue.step1.PropertyAddress,
       PurchasePrice: formValue.step2.PurchasePrice,
       OfferValidityDate: formValue.step2.OfferValidityDate,
-      OfferValidityTime: formValue.step2.OfferValidityTime + formValue.step2.OfferValidityAmPm,
+      OfferValidityTime: formValue.step2.OfferValidityTime,
       PayOptionTypeKey: formValue.step2.PayOptionType,
-      DownPaymentPercent: this.formattedDownPayment != null ? this.formattedDownPayment.replace('%', '') : null,
+      DownPayment: formValue.step2.DownPayment,
       InitialDeposit: formValue.step3.InitialDeposit,
       AdditionalDeposit: formValue.step3.AdditionalDeposit,
       PSSignDate: formValue.step4.PSSignDate,
       ClosingDate: formValue.step4.ClosingDate,
-      ClosingTime: formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
-      PreApprovalDocuments: selectedPreApprovalFiles,
-      InitialDepositDocuments: selectedFiles,
+      ClosingTime:formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
       ContingencyList: {
         Mortgage: {
           IsSelect: formValue.step6.Mortgage.IsSelect || false,
@@ -647,32 +662,32 @@ Typically within 24 to 48 hours`,
   }
 
   initForm(): FormGroup {
-    return this.fb.group({
+    const form = this.fb.group({
       step0: this.fb.group({
-        IHaveEnoughFund: [false],
-        IHavePreApproval: [false],
+        IHaveEnoughFund: [false, Validators.required],
+        IHavePreApproval: [false, Validators.required],
       }),
       step1: this.fb.group({
-        PropertyAddress: [''],
-        PropertyUsingType: [''],
+        PropertyAddress: ['', Validators.required],
+        PropertyUsingType: ['', Validators.required],
       }),
       step2: this.fb.group({
-        PurchasePrice: [''],
-        OfferValidityDate: [''],
-        OfferValidityTime: ['05:00', [Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
-        OfferValidityAmPm: ['PM'],
-        PayOptionType: [''],
+        PurchasePrice: ['', Validators.required],
+        OfferValidityDate: ['', Validators.required],
+        OfferValidityTime: ['05:00', [Validators.required, Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
+        OfferValidityAmPm: ['PM', Validators.required],
+        PayOptionType: ['', Validators.required],
         DownPayment: [''],
       }),
       step3: this.fb.group({
-        InitialDeposit: [''],
-        AdditionalDeposit: [''],
+        InitialDeposit: ['', Validators.required],
+        AdditionalDeposit: ['', Validators.required],
       }),
       step4: this.fb.group({
-        PSSignDate: [''],
-        ClosingDate: [''],
-        ClosingTime: ['05:00', [Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
-        ClosingAmPm: ['PM'],
+        PSSignDate: ['', Validators.required],
+        ClosingDate: ['', Validators.required],
+        ClosingTime: ['05:00', [Validators.required, Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
+        ClosingAmPm: ['PM', Validators.required],
       }),
       step5: this.fb.group({
         PreApprovalDocuments: this.fb.array([]),
@@ -680,49 +695,49 @@ Typically within 24 to 48 hours`,
       }),
       step6: this.fb.group({
         Inspection: this.fb.group({
-          IsSelect: [null],
+          IsSelect: [null, Validators.required],
           FromDate: [null],
           ToDate: [null],
           IsDefectAllowance: [false],
           DefectAllowance: [null],
         }),
         Mortgage: this.fb.group({
-          IsSelect: [null],
+          IsSelect: [null, Validators.required],
           FromDate: [null],
           ToDate: [null],
         }),
         Pest: this.fb.group({
-          IsSelect: [null],
+          IsSelect: [null, Validators.required],
           FromDate: [null],
           ToDate: [null],
         }),
         Radon: this.fb.group({
-          IsSelect: [null],
+          IsSelect: [null, Validators.required],
           FromDate: [null],
           ToDate: [null],
         }),
         LeadPaint: this.fb.group({
-          IsSelect: [null],
+          IsSelect: [null, Validators.required],
         }),
       }),
       step7: this.fb.group({
         CustomContingency: this.fb.group({
-          IsSelect: [false],
+          IsSelect: [false, Validators.required],
           Address: [''],
         }),
         EscalationClause: this.fb.group({
-          IsSelect: [false],
+          IsSelect: [null, Validators.required],
           MaximumOfferPrice: [''],
           IncrementAmount: [''],
         }),
       }),
       step8: this.fb.group({
-        FirstName: [''],
-        LastName: [''],
-        Email: [''],
-        PhoneNumber: [''],
-        WillBuyWithSomeoneElse: [''],
-        Address: [''],
+        FirstName: ['', Validators.required],
+        LastName: ['', Validators.required],
+        Email: ['', Validators.required],
+        PhoneNumber: ['', Validators.required],
+        WillBuyWithSomeoneElse: [null, Validators.required],
+        Address: ['', Validators.required],
         SignatureImage: [''],
         SignedAt: [null],
         CoBuyer: this.fb.group({
@@ -734,10 +749,84 @@ Typically within 24 to 48 hours`,
           Address: ['']
         }),
       }),
-       step9: this.fb.group({
-        ReferralSource: [''],
+      step9: this.fb.group({
+        ReferralSource: ['', Validators.required],
         ReferralSourceOther: [''],
       }),
+    });
+
+    this.setupDynamicValidations(form);
+
+    return form;
+  }
+
+  findTooltipData(type: string) {
+    return this.getTooltipField().find(t => t.name === type)?.tooltip;
+  }
+
+    /** --------------------------------
+   *  DYNAMIC VALIDATION
+   *--------------------------------*/
+  private setupDynamicValidations(form: FormGroup) {
+    const step9 = form.get('step9') as FormGroup;
+    const referralSource = step9.get('ReferralSource');
+    const referralOther = step9.get('ReferralSourceOther');
+    referralSource?.valueChanges.subscribe(value => {
+      if (value === 'other') {
+        referralOther?.setValidators([Validators.required]);
+      } else {
+        referralOther?.clearValidators();
+      }
+      referralOther?.updateValueAndValidity();
+    });
+
+    const configs = [
+      { path: 'step6.Inspection', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
+      { path: 'step6.Inspection', trigger: 'IsDefectAllowance', fields: ['DefectAllowance'] },
+      { path: 'step6.Mortgage', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
+      { path: 'step6.Pest', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
+      { path: 'step6.Radon', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
+      { path: 'step7.CustomContingency', trigger: 'IsSelect', fields: ['Address'] },
+      { path: 'step7.EscalationClause', trigger: 'IsSelect', fields: ['MaximumOfferPrice', 'IncrementAmount'] }
+    ];
+    configs.forEach(cfg => this.bindDynamicValidation(form.get(cfg.path) as FormGroup, cfg.trigger, cfg.fields));
+
+    const step2 = form.get('step2') as FormGroup;
+    step2.get('PayOptionType')?.valueChanges.subscribe(val => {
+      const down = step2.get('DownPayment');
+      if (val === 'Loan') down?.setValidators([Validators.required]);
+      else down?.clearValidators();
+      down?.updateValueAndValidity();
+    });
+
+    const step8 = form.get('step8') as FormGroup;
+    const willBuy = step8.get('WillBuyWithSomeoneElse');
+    const coBuyer = step8.get('CoBuyer') as FormGroup;
+    willBuy?.valueChanges.subscribe(val => {
+      ['FirstName', 'LastName', 'Email', 'PhoneNumber'].forEach(ctrl => {
+        const field = coBuyer.get(ctrl);
+        if (val === true) field?.setValidators([Validators.required]);
+        else field?.clearValidators();
+        field?.updateValueAndValidity();
+      });
+    });
+    coBuyer.get('IsSameAddressWithBuyer')?.valueChanges.subscribe(val => {
+      const addr = coBuyer.get('Address');
+      if (val) addr?.clearValidators();
+      else addr?.setValidators([Validators.required]);
+      addr?.updateValueAndValidity();
+    });
+  }
+
+  private bindDynamicValidation(parent: FormGroup, trigger: string, requiredFields: string[]) {
+    parent.get(trigger)?.valueChanges.subscribe(selected => {
+      requiredFields.forEach(field => {
+        const ctrl = parent.get(field);
+        if (!ctrl) return;
+        if (selected) ctrl.setValidators([Validators.required]);
+        else ctrl.clearValidators();
+        ctrl.updateValueAndValidity();
+      });
     });
   }
 
@@ -750,7 +839,7 @@ Typically within 24 to 48 hours`,
     const inputElement = event.target as HTMLInputElement;
     let value = inputElement.value;
 
-    value = value.replace('%', '').replace(/\D/g, '');
+    value = value.replace(/\D/g, '');
 
     if (value.length > 2) {
       value = value.slice(0, 2);
@@ -759,10 +848,8 @@ Typically within 24 to 48 hours`,
     const number = Number(value);
 
     if (!isNaN(number)) {
-      this.formattedDownPayment = number.toString() + '%';
-      inputElement.value = this.formattedDownPayment;
+      inputElement.value = number.toString();
     } else {
-      this.formattedDownPayment = '';
       inputElement.value = '';
     }
 
@@ -774,9 +861,9 @@ Typically within 24 to 48 hours`,
 
   onDateInput(event: Event, formPath: string): string {
     const input = event.target as HTMLInputElement;
-    let value = input.value.replace(/\D/g, ''); // Sadece rakamlar
+    let value = input.value.replace(/\D/g, ''); 
 
-    if (value.length > 8) value = value.slice(0, 8); // Maksimum 8 hane
+    if (value.length > 8) value = value.slice(0, 8); 
 
     const parts = [];
     if (value.length >= 2) parts.push(value.slice(0, 2));         // MM
@@ -792,26 +879,32 @@ Typically within 24 to 48 hours`,
     return day !== 0 && day !== 6;
   };
 
-  addBusinessDays(startDate: Date, businessDaysToAdd: number): Date {
-    const result = new Date(startDate);
 
-    result.setDate(result.getDate() + businessDaysToAdd);
+  addDynamicDays(
+    startDate: Date,
+    daysToAdd: number,
+    options?: { business?: boolean; asString?: boolean }
+  ): Date | string {
+    let result = new Date(startDate);
 
-    const finalDay = result.getDay();
-    if (finalDay === 6) {
-      result.setDate(result.getDate() + 2);
-    } else if (finalDay === 0) {
-      result.setDate(result.getDate() + 1);
+    result.setDate(result.getDate() + daysToAdd);
+
+    if (options?.business) {
+      const day = result.getDay();
+      if (day === 6) {
+        result.setDate(result.getDate() + 2);
+      } else if (day === 0) {
+        result.setDate(result.getDate() + 1);
+      }
     }
+
+    if (options?.asString) {
+      return result.toISOString();
+    }
+
     return result;
   }
 
-  addDays(startDate: Date, toAdd: number): string {
-    const result = new Date(startDate);
-
-    result.setDate(result.getDate() + toAdd);
-    return result.toDateString();
-  }
 
   patchOfferForm(data: GetOfferDetailResponseModel): FormGroup {
     const offerForm = this.fb.group({
@@ -825,7 +918,7 @@ Typically within 24 to 48 hours`,
         OfferValidityTime: [this.getClosingTime(data.OfferValidityTime)],
         OfferValidityAmPm: [this.getAmPmFromTime(data.OfferValidityTime)],
         PayOptionType: [data.PayOptionTypeKey],
-        DownPayment: [data.DownPayment.toString()+this.formattedDownPayment]
+        DownPayment: [data.DownPayment.toString()]
       }),
       step3: this.fb.group({
         InitialDeposit: [data.InitialDeposit],
@@ -896,6 +989,10 @@ Typically within 24 to 48 hours`,
           IsSameAddressWithBuyer: [data.CoBuyer?.IsSameAddressWithBuyer],
           Address: [data.CoBuyer?.Address]
         })
+      }),
+      step9: this.fb.group({
+        ReferralSource: [null],
+        ReferralSourceOther: [null]
       })
     });
 
@@ -915,54 +1012,100 @@ Typically within 24 to 48 hours`,
     return time.split(' ')[0];
   }
 
-  convertToModel(viewModel: OfferDataForViewModel): OfferRequestModel {
-    const formValue = viewModel;
-
-    return {
-      PropertyAddress: formValue.PropertyAddress,
-      PropertyUsingTypeKey: formValue.PropertyUsingTypeKey,
-      PurchasePrice: this.convertStringPrice(formValue.PurchasePrice),
-      OfferValidityDate: formValue.OfferValidityDate,
-      OfferValidityTime: formValue.OfferValidityTime,
-      PayOptionTypeKey: formValue.PayOptionTypeKey,
-      DownPayment: Number(formValue.DownPaymentPercent),
-      InitialDeposit: this.convertStringPrice(formValue.InitialDeposit),
-      AdditionalDeposit: this.convertStringPrice(formValue.AdditionalDeposit),
-      PSSignDate: formValue.PSSignDate,
-      ClosingDate: formValue.ClosingDate,
-      ClosingTime: formValue.ClosingTime,
-      PreApprovalDocuments: formValue.PreApprovalDocuments,
-      InitialDepositDocuments: formValue.InitialDepositDocuments,
-      ContingencyData: formValue.ContingencyList,
-      EscalationClause: {
-        IsSelect: formValue.EscalationClause?.IsSelect,
-        MaximumOfferPrice: this.convertStringPrice(formValue.EscalationClause?.MaximumOfferPrice),
-        IncrementAmount: this.convertStringPrice(formValue.EscalationClause?.IncrementAmount)
-      },
-      Buyer: formValue.Buyer,
-      CoBuyer: formValue.CoBuyer,
-      ReferralSource: formValue.ReferralSource,
-      ReferralSourceOther: formValue.ReferralSourceOther
-    } as OfferRequestModel;
-  }
-
-   convertToModelForDraft(offerForm: FormGroup,selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferRequestModel {
+  convertToModel(offerForm: FormGroup, selectedPreApprovalFiles: AttachmentModel[] , selectedFiles: AttachmentModel[]): OfferRequestModel {
     const formValue = offerForm.value;
 
     return {
-      PropertyAddress:  formValue.step1.PropertyAddress,
+      PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
+      PropertyAddress: formValue.step1.PropertyAddress,
+      PurchasePrice: formValue.step2.PurchasePrice,
+      OfferValidityDate: formValue.step2.OfferValidityDate,
+      OfferValidityTime: formValue.step2.OfferValidityTime,
+      PayOptionTypeKey: formValue.step2.PayOptionType,
+      DownPayment: formValue.step2.DownPayment,
+      InitialDeposit: formValue.step3.InitialDeposit,
+      AdditionalDeposit: formValue.step3.AdditionalDeposit,
+      PSSignDate: formValue.step4.PSSignDate,
+      ClosingDate: formValue.step4.ClosingDate,
+      ClosingTime: formValue.step4.ClosingTime,
+      PreApprovalDocuments: selectedPreApprovalFiles,
+      InitialDepositDocuments: selectedFiles,
+      ContingencyData: {
+        Mortgage: {
+          IsSelect: formValue.step6.Mortgage.IsSelect || false,
+          FromDate: formValue.step6.Mortgage.FromDate,
+          ToDate: formValue.step6.Mortgage.ToDate
+        },
+        Inspection: {
+          IsSelect: formValue.step6.Inspection.IsSelect || false,
+          FromDate: formValue.step6.Inspection.FromDate,
+          ToDate: formValue.step6.Inspection.ToDate,
+          IsDefectAllowance: formValue.step6.Inspection.IsDefectAllowance || false,
+          DefectAllowance: formValue.step6.Inspection.DefectAllowance
+        },
+        Pest: {
+          IsSelect: formValue.step6.Pest.IsSelect || false,
+          FromDate: formValue.step6.Pest.FromDate,
+          ToDate: formValue.step6.Pest.ToDate
+        },
+        Radon: {
+          IsSelect: formValue.step6.Radon.IsSelect || false,
+          FromDate: formValue.step6.Radon.FromDate,
+          ToDate: formValue.step6.Radon.ToDate
+        },
+        LeadPaint: {
+          IsSelect: formValue.step6.LeadPaint.IsSelect || false
+        },
+        CustomContingency: {
+          IsSelect: formValue.step7.CustomContingency.IsSelect || false,
+          Address: formValue.step7.CustomContingency.Address,
+        }
+      },
+       EscalationClause: {
+        IsSelect: formValue.step7.EscalationClause.IsSelect,
+        MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
+        IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
+      },
+      Buyer: {
+        WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
+        FirstName: formValue.step8.FirstName,
+        LastName: formValue.step8.LastName,
+        Email: formValue.step8.Email,
+        PhoneNumber: formValue.step8.PhoneNumber,
+        Address: formValue.step8.Address,
+        FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`,
+        SignatureImage: formValue.step8.SignatureImage,
+        SignedAt: formValue.step8.PSSignDate
+      },
+      CoBuyer: {
+        FirstName: formValue.step8.CoBuyer.FirstName,
+        LastName: formValue.step8.CoBuyer.LastName,
+        Email: formValue.step8.CoBuyer.Email,
+        PhoneNumber: formValue.step8.CoBuyer.PhoneNumber,
+        IsSameAddressWithBuyer: formValue.step8.CoBuyer.IsSameAddressWithBuyer,
+        Address: formValue.step8.CoBuyer.Address,
+        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`
+      }
+    }  as OfferRequestModel;
+  }
+
+  convertToModelForDraft(offerForm: FormGroup, selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferRequestModel {
+    const formValue = offerForm.value;
+
+    return {
+      PropertyAddress: formValue.step1.PropertyAddress,
       PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
       PurchasePrice: this.convertStringPrice(formValue.step2.PurchasePrice?.toString()),
       OfferValidityDate: formValue.step2.OfferValidityDate,
       OfferValidityTime: formValue.step2.OfferValidityTime + formValue.step2.OfferValidityAmPm,
       PayOptionTypeKey: formValue.step2.PayOptionType,
-      DownPayment: Number(this.formattedDownPayment != null ? this.formattedDownPayment.replace('%', '') : null),
+      DownPayment: formValue.step2.DownPayment,
       InitialDeposit: this.convertStringPrice(formValue.step3.InitialDeposit?.toString()),
       AdditionalDeposit: this.convertStringPrice(formValue.step3.AdditionalDeposit?.toString()),
       PSSignDate: formValue.step4.PSSignDate,
       ClosingDate: formValue.step4.ClosingDate,
       ClosingTime: formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
-      PreApprovalDocuments:selectedPreApprovalFiles,
+      PreApprovalDocuments: selectedPreApprovalFiles,
       InitialDepositDocuments: selectedFiles,
       ContingencyData: {
         Mortgage: {
@@ -997,10 +1140,10 @@ Typically within 24 to 48 hours`,
       },
       EscalationClause: {
         IsSelect: formValue.step7.EscalationClause.IsSelect,
-        MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
-        IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
+        MaximumOfferPrice: this.convertStringPrice(formValue.step7.EscalationClause.MaximumOfferPrice?.toString()),
+        IncrementAmount: this.convertStringPrice(formValue.step7.EscalationClause.IncrementAmount?.toString()),
       },
-       Buyer: {
+      Buyer: {
         WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
         FirstName: formValue.step8.FirstName,
         LastName: formValue.step8.LastName,
@@ -1023,6 +1166,4 @@ Typically within 24 to 48 hours`,
       ReferralSourceOther: formValue.ReferralSourceOther
     } as OfferRequestModel;
   }
-
-
 }

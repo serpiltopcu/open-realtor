@@ -6,8 +6,11 @@
     <div class="mb-3 mt-50">
         <select class="form-select" formControlName="StatusKey">
             <option value="" disabled selected>Choose status</option>
-            <option value="open">Open</option>
-            <option value="done">Done</option>
+            <option value="P">Pending</option>
+            <option value="IP">In Progress</option>
+            <option value="OH">On Hold</option>
+            <option value="CNC">Cancelled</option>
+            <option value="CMD">Completed</option>
         </select>
         <div *ngIf="form.get('documentType')?.touched && form.get('documentType')?.invalid"
             class="text-danger small mt-1">

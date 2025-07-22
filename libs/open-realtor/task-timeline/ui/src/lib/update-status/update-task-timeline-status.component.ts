@@ -21,7 +21,7 @@ export class UpdateTaskTimelineStatusComponent {
         public alertService: AlertService
     ) {
         this.form = this.fb.group({
-            StatusKey: ['']
+            StatusKey: [data.StatusKey, Validators.required]
         });
     }
 

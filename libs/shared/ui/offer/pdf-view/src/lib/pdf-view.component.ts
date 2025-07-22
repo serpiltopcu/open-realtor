@@ -1,0 +1,264 @@
+import { AfterViewInit, Component, ElementRef, EventEmitter, Inject, numberAttribute, OnInit, Output, ViewChild } from '@angular/core';
+import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { OfferDataForViewModel, OfferRequestModel } from '@open-realtor/form/data-access';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { PDFDocument, PDFImage, PDFPage, rgb, StandardFonts } from 'pdf-lib';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { formatCurrency } from '@angular/common';
+import fontkit from '@pdf-lib/fontkit';
+
+@Component({
+  selector: 'app-pdf-view',
+  template: `
+    <div class="dialog-header">
+      <button (click)="close()" class="back-btn">← Back to Form</button>
+      <span class="title">OpenRealtor3</span>
+      <div class="actions">
+    <button (click)="download()" class="download-btn">
+      <i class="fa fa-download" aria-hidden="true"></i>
+    </button>
+    <button (click)="submit()" class="download-btn">Submit</button>
+  </div>
+    </div>
+
+    <div class="pdf-container">
+      <ng-container *ngIf="pdfUrl; else loading">
+        <iframe [src]="pdfUrl" width="100%" height="100%" style="border: none;"></iframe>
+      </ng-container>
+      <ng-template #loading><p class="text-center pt-50">PDF hazırlanıyor...</p></ng-template>
+    </div>
+  `,
+  styles: [`
+   .dialog-header{display:flex;justify-content:space-between;align-items:center;background-color:#1f1f1f;color:#fff;padding:10px}.back-btn,.download-btn{padding:12px;border-radius:4px;color:#343c6a;background-color:#dadef3;border:0;outline:0;font-size:14px;display:flex;align-items:center;cursor:pointer;box-shadow:none;transition:background-color .2s}.pdf-container{height:calc(100vh - 50px);background:#444}.actions{display:flex;gap:8px}
+  `]
+
+})
+
+export class PdfViewComponent implements OnInit {
+  @ViewChild('pdfContent', { static: false }) pdfContent: any;
+
+  pdfUrl?: SafeResourceUrl;
+  blobUrl!: string;
+  nullData: string = 'N/A';
+  owner: string = "Owner(s) of Record";
+
+  constructor(
+    @Inject(DIALOG_DATA) public data: OfferDataForViewModel,
+    private http: HttpClient,
+    private sanitizer: DomSanitizer,
+    public dialog: Dialog,
+    public dialogRef: DialogRef
+  ) { }
+
+  async ngOnInit() {
+    console.log('FormViewComponent initialized with data:', this.data);
+    const filledPdf = await this.fillForm();
+    const blob = new Blob([filledPdf], { type: 'application/pdf' });
+    this.blobUrl = URL.createObjectURL(blob);
+
+    this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.blobUrl);
+  }
+
+
+  async fillForm(signatureDataUrl?: string): Promise<Uint8Array> {
+
+    const pdfBytes = await firstValueFrom(this.http.get('assets/forms/real-estate-purchase.pdf', { responseType: 'arraybuffer' }));
+    const pdfDoc = await PDFDocument.load(pdfBytes);
+    pdfDoc.registerFontkit(fontkit);
+    const fontBytes = await fetch('/assets/fonts/OpenSans-Regular.ttf').then(res => res.arrayBuffer());
+
+    const font = await pdfDoc.embedFont(fontBytes);
+
+    const pages = pdfDoc.getPages();
+    const page1 = pages[0];
+    const page2 = pages[1];
+
+    page1.drawText(this.owner, { x: 120, y: 718, size: 10, font });
+    page1.drawText(new Date().toLocaleDateString(), { x: 480, y: 715, size: 11, font });
+    page1.drawText(this.data.PropertyAddress, { x: 70, y: 700, size: 9, font });
+    if (this.data.Buyer.WillBuyWithSomeoneElse) {
+      page1.drawText(this.data.Buyer.FullName + ' & ' + this.data.CoBuyer.FullName, { x: 425, y: 700, size: 9, font });
+    } else {
+      page1.drawText(this.data.Buyer.FullName, { x: 425, y: 700, size: 10, font });
+    }
+
+
+
+    if (this.data.PayOptionTypeKey === 'Cash') {
+      page1.drawText('X', { x: 370, y: 555, size: 13, font, color: rgb(0, 0, 0) });
+    }
+    else {
+      page1.drawText('X', { x: 370, y: 570, size: 13, font, color: rgb(0, 0, 0) });
+    }
+
+    page1.drawText('(represent ourself)', { x: 425, y: 690, size: 10, font });
+    page1.drawText(this.data.PropertyAddress, { x: 230, y: 667, size: 10, font });
+    page1.drawText(formatCurrency(this.data.PurchasePrice, 'en-US', '', 'USD', '1.0-0'), { x: 115, y: 571, size: 10, font });
+    page1.drawText(formatCurrency(this.data.InitialDeposit, 'en-US', '', 'USD', '1.0-0'), { x: 70, y: 556, size: 10, font });
+    page1.drawText(formatCurrency(this.data.AdditionalDeposit, 'en-US', '', 'USD', '1.0-0'), { x: 70, y: 540, size: 10, font });
+    page1.drawText(formatCurrency(this.data.PurchasePrice, 'en-US', '', 'USD', '1.0-0'), { x: 70, y: 478, size: 10, font });
+    page1.drawText(formatCurrency(this.calculateToBePaidAmount(), 'en-US', '', 'USD', '1.0-0'), { x: 70, y: 523, size: 10, font });
+
+    page1.drawText(this.data.OfferValidityTime, { x: 145, y: 468, size: 10, font });
+    page1.drawText(new Date(this.data.OfferValidityDate).toLocaleDateString('en-US'), { x: 300, y: 468, size: 10, font });
+    page1.drawText(new Date(this.data.OfferValidityDate).getFullYear().toString().slice(2), { x: 410, y: 468, size: 10, font });
+    page1.drawText(new Date(this.data.PSSignDate).toLocaleDateString('en-US'), { x: 280, y: 435, size: 10, font });
+    page1.drawText(new Date(this.data.PSSignDate).getFullYear().toString().slice(2), { x: 390, y: 435, size: 10, font });
+    page1.drawText(new Date(this.data.ClosingDate).toLocaleDateString('en-US'), { x: 480, y: 403, size: 10, font });
+    page1.drawText(new Date(this.data.ClosingDate).getFullYear().toString().slice(2), { x: 555, y: 403, size: 10, font });
+    page1.drawText("Listing Brokerage", { x: 150, y: 371, size: 10, font });
+    page1.drawText("Buyer agrees to pay $[Increment] more than any bona fide competing offer, not to exceed $[Max Price]. Seller must ", { x: 33, y: 293, size: 8, font });
+    page1.drawText("provide a copy of the competing offer. If no competing offer exists, the purchase price remains $[Initial Offer].", { x: 33, y: 278, size: 8, font });
+
+    const addImage = async (imageUrl: string, x: number, y: number, pdfPage: PDFPage) => {
+      if (imageUrl) {
+        pdfPage.drawImage(await this.embedPhoto(imageUrl, pdfDoc), { x, y, width: 100, height: 40 });
+      }
+    }
+
+    page1.drawText(this.data.Buyer.FullName, { x: 50, y: 235, size: 7, font });
+    page1.drawText(this.data.Buyer.Address, { x: 20, y: 223, size: 10, font });
+
+    if (this.data.Buyer.WillBuyWithSomeoneElse) {
+      page1.drawText(this.data.CoBuyer.FullName, { x: 340, y: 235, size: 7, font });
+      page1.drawText(this.data.CoBuyer.Address, { x: 310, y: 223, size: 10, font });
+      //   page1.drawText(this.data.CoBuyer.PhoneNumber, { x: 400, y: 163, size: 10, font });
+    }
+
+
+    //  page1.drawText(this.data.Buyer.PhoneNumber, { x: 120, y: 163, size: 10, font });
+
+    if (this.data.Buyer.WillBuyWithSomeoneElse) {
+      page1.drawText(this.data.Buyer.FullName + ', ' + this.data.CoBuyer.FullName, { x: 75, y: 100, size: 8, font });
+    } else {
+      page1.drawText(this.data.Buyer.FullName, { x: 75, y: 100, size: 8, font });
+    }
+
+    page1.drawText(formatCurrency(this.calculateDepositAmount(), 'en-US', '', 'USD', '1.0-0'), { x: 425, y: 100, size: 8, font });
+
+
+    const checkBox = (x: number, y: number) => {
+      page2.drawText('X', { x, y, size: 13, font, color: rgb(0, 0, 0) });
+    };
+
+
+
+    if (this.data.Buyer.SignatureImage !== null) {
+      page1.drawText('Signed at:', { x: 217, y: 252, size: 7, font, color: rgb(0, 0, 1) });
+      page1.drawText(new Date(this.data.Buyer.SignedAt).toLocaleDateString('en-US'), { x: 217, y: 246, size: 7, font, color: rgb(0, 0, 1) });
+      await addImage(this.data.Buyer.SignatureImage, 80, 188, page1);
+
+      page2.drawText('Signed at:', { x: 220, y: 132, size: 7, font, color: rgb(0, 0, 1) });
+      page2.drawText(new Date(this.data.Buyer.SignedAt).toLocaleDateString('en-US'), { x: 220, y: 125, size: 7, font, color: rgb(0, 0, 1) });
+      await addImage(this.data.Buyer.SignatureImage, 155, 130, page2);
+    }
+
+    if (this.data.Buyer.WillBuyWithSomeoneElse) {
+      page2.drawText(this.data.CoBuyer.FullName, { x: 342, y: 125, size: 10, font });
+    }
+
+    page2.drawText(this.data.Buyer.FullName, { x: 55, y: 125, size: 10, font });
+
+    var mortgage = this.data.ContingencyList?.Mortgage;
+    if (mortgage?.IsSelect) {
+      checkBox(5, 650);
+
+      page2.drawText(this.calculateMortgageAmount(), { x: 150, y: 627, size: 10, font });
+      page2.drawText(new Date(mortgage.FromDate).toLocaleDateString('en-US'), { x: 320, y: 615, size: 10, font });
+      page2.drawText(new Date(mortgage.ToDate).toLocaleDateString('en-US'), { x: 295, y: 555, size: 10, font });
+    }
+
+
+    var inspection = this.data.ContingencyList?.Inspection;
+    if (inspection?.IsSelect) {
+      checkBox(5, 538);
+      page2.drawText(new Date(inspection.FromDate).toLocaleDateString('en-US'), { x: 370, y: 527, size: 10, font });
+      page2.drawText(new Date(inspection.ToDate).toLocaleDateString('en-US'), { x: 90, y: 466, size: 10, font });
+
+      if (inspection.IsDefectAllowance)
+        page2.drawText(inspection.DefectAllowance, { x: 260, y: 490, size: 10, font });
+    }
+
+    var radon = this.data.ContingencyList?.Radon;
+    if (radon?.IsSelect) {
+      checkBox(5, 452);
+      page2.drawText(new Date(radon.FromDate).toLocaleDateString('en-US'), { x: 100, y: 393, size: 10, font });
+    }
+
+    var pest = this.data.ContingencyList?.Pest;
+    if (pest?.IsSelect) {
+      checkBox(5, 378);
+      page2.drawText(new Date(pest.FromDate).toLocaleDateString('en-US'), { x: 350, y: 368, size: 10, font });
+      page2.drawText(new Date(pest.ToDate).toLocaleDateString('en-US'), { x: 100, y: 318, size: 10, font });
+    }
+
+    var leadPaint = this.data.ContingencyList?.LeadPaint;
+    if (leadPaint?.IsSelect) {
+      checkBox(5, 303);
+    }
+
+
+    if (signatureDataUrl) {
+      const signatureImageBytes = await fetch(signatureDataUrl).then(res => res.arrayBuffer());
+      const signatureImage = await pdfDoc.embedPng(signatureImageBytes);
+      // page.drawImage(signatureImage, {
+      //     x: 120,
+      //     y: 480,
+      //     width: 100,
+      //     height: 40,
+      // });
+    }
+    return await pdfDoc.save();
+  }
+
+  async embedPhoto(url: string, pdfDoc: PDFDocument): Promise<PDFImage> {
+    if (url) {
+      const signatureImageBytes = await fetch(url).then(res => res.arrayBuffer());
+      return await pdfDoc.embedPng(signatureImageBytes);
+    }
+    return pdfDoc.embedPng(''); // Return an empty image if no URL is provided
+  }
+
+  async generatePreview() {
+    const filledPdf = await this.fillForm();
+    const blob = new Blob([filledPdf], { type: 'application/pdf' });
+    this.pdfUrl = URL.createObjectURL(blob);
+  }
+
+  calculateToBePaidAmount(): number {
+    const purchasePrice = this.data.PurchasePrice || 0;
+    const initialDeposit = this.data.InitialDeposit || 0;
+    const additionalDeposit = numberAttribute(this.data.AdditionalDeposit) || 0;
+    return purchasePrice - initialDeposit - additionalDeposit;
+  }
+
+  calculateDepositAmount(): number {
+    const purchasePrice = this.data.PurchasePrice || 0;
+    return purchasePrice - purchasePrice * this.data.DownPayment / 100;
+  }
+
+  calculateMortgageAmount(): string {
+    const purchasePrice = this.data.PurchasePrice || 0;
+    const downPayment = this.data.DownPayment || 0;
+    return formatCurrency(purchasePrice * (1 - downPayment), 'en-US', '', 'USD', '1.0-0');
+  }
+
+  download() {
+    const link = document.createElement('a');
+    link.href = this.blobUrl;
+    link.download = 'offer.pdf';
+    link.click();
+  }
+
+  close() {
+    this.dialogRef.close(true)
+  }
+
+  submit(): void {
+    this.dialogRef.close('submit');
+  }
+
+}
+
+

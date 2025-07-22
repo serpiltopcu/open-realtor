@@ -12167,6 +12167,11 @@ iframe {
   color: #B5A367;
 }
 
+.dashboard-body .property-list-table td .property-status.blue {
+  background: var(--blue);
+  color: white;
+}
+
 .dashboard-body .property-list-table td .property-status.submitted {
   background-color: var(--status-submitted);
   color:black;
@@ -12180,9 +12185,6 @@ iframe {
   background-color: var(--status-rejected);  color: #D06767;
 }
 
-.dashboard-body .property-list-table td .property-status.counter-offer {
-  background-color: var(--status-counter-offer);
-}
 
 .dashboard-body .property-list-table tbody tr:last-child td {
   border: none;
@@ -16442,4 +16444,5 @@ input .ng-invalid {
   --status-accepted: #D4F8D4;
   --status-rejected: #FFE5E5;
   --status-counter-offer: #FFF7DB;
+  --blue: #0082E6;
 }
