@@ -20,6 +20,11 @@ jobs:
           submodules: true
           lfs: false
 
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'   # Angular 16 uyumlu Node
+
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
@@ -32,7 +37,7 @@ jobs:
           app_location: "/"                     # repo root'ta çalıştır
           api_location: ""                      # API yoksa boş bırak
           output_location: "dist/apps/open-realtor"  # build sonrası çıkan klasör
-          app_build_command: "npm run build:open-realtor"  # monorepo için doğru build komutu
+          app_build_command: "npm ci && npm run build:open-realtor"  # monorepo için doğru build komutu
           ###### ✅ ######
           
   close_pull_request_job:
