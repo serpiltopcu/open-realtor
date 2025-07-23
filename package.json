@@ -5,8 +5,8 @@
   "scripts": {
     "start:open-realtor": "nx serve open-realtor",
     "start:admin": "nx serve admin",
-    "build:open-realtor": "nx build open-realtor",
-    "build:admin": "nx build admin"
+    "build:open-realtor": "npx nx build open-realtor",
+    "build:admin": "npx nx build admin"
   },
   "dependencies": {
     "@angular-material-components/datetime-picker": "^16.0.1",
