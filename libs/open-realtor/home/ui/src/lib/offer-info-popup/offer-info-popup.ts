@@ -19,7 +19,6 @@ export class OfferInfoDialogComponent {
     ) {}
 
       goTo(link: string) {
-        debugger
       this.dialogRef.close();
        this.router.navigateByUrl(link);
     }

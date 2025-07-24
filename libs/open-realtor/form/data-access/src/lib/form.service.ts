@@ -3,9 +3,9 @@ import { CustomHttpResponse } from "@open-realtor/shared/http-client";
 import { Observable, of, Subject, takeUntil, tap } from "rxjs";
 import { AddDraftRequestModel, AddPhoneVerificationRequestModel, OfferRequestModel } from "./form.request";
 import { FormApiService } from "./form.api.service";
-import { GetDraftDetailResponseModel } from "./form.response";
+import { CheckHasOfferPreparationResponse, GetDraftDetailResponseModel } from "./form.response";
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class FormService {
     destroy$: Subject<boolean> = new Subject<boolean>();
 
@@ -20,8 +20,7 @@ export class FormService {
     }
 
 
-    getDraft(): Observable<CustomHttpResponse<GetDraftDetailResponseModel>> {
-        let draftId = localStorage.getItem('draft_id');
+    getDraft(draftId:string): Observable<CustomHttpResponse<GetDraftDetailResponseModel>> {
         if (draftId == null)
             return new Observable<CustomHttpResponse<GetDraftDetailResponseModel>>();
 
@@ -35,14 +34,11 @@ export class FormService {
     ): Observable<CustomHttpResponse<string>> {
         return this.formApiService.addDraft(model)
             .pipe(
-                takeUntil(this.destroy$),
-                tap((res) => {
-                    if (res.Result != '0') { localStorage.setItem('draft_id', res.Result); }
-                })
+                takeUntil(this.destroy$)
             );
     }
 
-    checkHasOfferPreparation(): Observable<CustomHttpResponse<boolean>> {
+    checkHasOfferPreparation(): Observable<CustomHttpResponse<CheckHasOfferPreparationResponse>> {
         return this.formApiService.checkHasOfferPreparation()
             .pipe(takeUntil(this.destroy$));
     }
@@ -63,9 +59,9 @@ export class FormService {
     }
 
     getUploadedDocuments() {
-    return of([
-      { Id: '1', FileName: 'ID.pdf', UploadDate: new Date('2024-01-01') },
-      { Id: '2', FileName: 'Bill.jpg', UploadDate: new Date('2024-02-01') },
-    ]);
-  }
+        return of([
+            { Id: '1', FileName: 'ID.pdf', UploadDate: new Date('2024-01-01') },
+            { Id: '2', FileName: 'Bill.jpg', UploadDate: new Date('2024-02-01') },
+        ]);
+    }
 }

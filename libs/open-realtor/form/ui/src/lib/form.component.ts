@@ -44,6 +44,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   offerForm!: FormGroup;
   currentStep = 0;
   totalSteps = 9;
+  draftId?: string;
   isReviewPdf: boolean = false;
   selectedPreApprovalFiles: AttachmentModel[] | null = [];
   selectedFiles: AttachmentModel[] | null = [];
@@ -102,7 +103,6 @@ export class FormComponent implements OnInit, AfterViewInit {
 
 
   patchOfferForm(data: GetDraftDetailResponseModel): void {
-    debugger
     this.offerForm = this.offerCommonMethodService.patchOfferForm(data);
 
     this.selectedFiles = data.InitialDepositDocuments ?? [];
@@ -111,7 +111,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   onBuyerSignatureChanged(signatureBase64: string | null) {
     this.offerForm.get('step8.SignatureImage')?.setValue(signatureBase64);
-    this.offerForm.get('step8.SignedAt')?.setValue(new Date());
+    this.offerForm.get('step8.SignedAt')?.setValue(new Date().toISOString());
   }
 
   autoCompleteAddress(): void {
@@ -153,7 +153,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     if (!this.currentFormGroup.valid || !this.stepNavigationService.validateStep(this.offerForm, this.currentStep)) { this.currentFormGroup.markAllAsTouched(); return; }
 
     if (this.currentStep === this.totalSteps || this.currentStep === 100) {
-      this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm);
+      this.viewModel = this.offerCommonMethodService.convertToModel(this.offerForm, [], []);
       this.dialogService.openPdfForm(this.viewModel, () => { this.submit() });
     } else {
       if (this.currentStep === 0) {
@@ -193,7 +193,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   openDraftDialog() {
-    if (localStorage.getItem('draft_id') && localStorage.getItem('draft_id') != '0' && this.checkHasPhoneVerification) {
+    if (this.draftId != '0' && this.checkHasPhoneVerification) {
       this.confirmService
         .confirm("Do you want to continue with draft offer?")
         .subscribe((response) => {
@@ -259,7 +259,9 @@ export class FormComponent implements OnInit, AfterViewInit {
 
         if (!phoneVerified) return;
 
-        this.checkHasPreparation = res.Result;
+        this.checkHasPreparation = res.Result.HasPreparation;
+        this.draftId = res.Result.DraftId;
+
         this.currentStep++;
         this.openDraftDialog();
       }
@@ -309,7 +311,6 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.formService.addForm(model).pipe(this.loader.save.track()).subscribe((res) => {
 
           if (res.Success) {
-            this.removeLocaleStorage('draft_id');
             this.dialogService.openThankYou();
             this.offerForm.reset();
           } else {
@@ -323,9 +324,6 @@ export class FormComponent implements OnInit, AfterViewInit {
     }
   }
 
-  removeLocaleStorage(key: string) {
-    localStorage.removeItem(key);
-  }
 
   saveDraft() {
     this.currentFormGroup = this.stepNavigationService.getStepGroup(this.offerForm, this.currentStep)!;
@@ -334,7 +332,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
     const model: AddDraftRequestModel = {
       CurrentStep: this.currentStep,
-      DraftId: localStorage.getItem('draft_id'),
+      DraftId: this.draftId,
       IsDraft: true,
       ...this.offerCommonMethodService.convertToModel(this.offerForm, this.selectedPreApprovalFiles ?? [], this.selectedFiles ?? [])
     };
@@ -368,7 +366,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   getDraft() {
-    this.formService.getDraft().pipe(this.loader.save.track()).subscribe((res) => {
+    this.formService.getDraft(this.draftId ?? '').pipe(this.loader.save.track()).subscribe((res) => {
       if (res.Success && res.Result && res.Result.CurrentStep > 0) {
         this.offerForm = this.offerCommonMethodService.patchOfferForm(res.Result);
         this.currentStep = res.Result.CurrentStep;

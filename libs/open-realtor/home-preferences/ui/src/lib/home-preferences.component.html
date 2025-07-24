@@ -34,15 +34,9 @@
                                 <span></span>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === x }">
-                                 <li><a class="dropdown-item" href="javascript:void(0);" (click)="getDetail(item)"><img
-                                            src="assets/dashboard-images/icon/icon_18.svg" alt="" class="lazy-img">
-                                        Detail</a></li>
                                  <li><a class="dropdown-item" href="javascript:void(0);" (click)="delete(item.Id)"><img
                                             src="assets/dashboard-images/icon/icon_21.svg" alt="" class="lazy-img">
                                         Edit</a></li>
-                                <li><a class="dropdown-item" href="javascript:void(0);" (click)="delete(item.Id)"><img
-                                            src="assets/dashboard-images/icon/icon_21.svg" alt="" class="lazy-img">
-                                        Delete</a></li>
                             </ul>
                         </div>
                     </td>

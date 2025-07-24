@@ -1,4 +1,4 @@
-import { AttachmentModel, BuyerModel, CoBuyerModel, ContingencyModel } from "./form.request";
+import { AttachmentModel, BuyerModel, CoBuyerModel, ContingencyModel, OfferRequestModel } from "./form.request";
 
 export interface TooltipContent {
   text: string;
@@ -7,27 +7,7 @@ export interface TooltipContent {
 }
 
 
-export interface OfferDataForViewModel {
-  PropertyAddress: string;
-  PropertyUsingTypeKey: string;
-  PurchasePrice: number;
-  OfferValidityDate: string;
-  OfferValidityTime: string;
-  PayOptionTypeKey: string;
-  DownPayment: number;
-  InitialDeposit: number;
-  AdditionalDeposit: number;
-  PSSignDate: string;
-  ClosingDate: string;
-  ClosingTime: string;
-  PreApprovalDocuments: AttachmentModel[];
-  InitialDepositDocuments: AttachmentModel[];
-  ContingencyList?: ContingencyModel | null ;
-  EscalationClause: { IsSelect: boolean, MaximumOfferPrice: string, IncrementAmount: string }
-  Buyer: BuyerModel;
-  CoBuyer: CoBuyerModel;
-  ReferralSource: string;
-  ReferralSourceOther: string;
+export interface OfferDataForViewModel extends OfferRequestModel {
 }
 
 export interface DocumentItem {

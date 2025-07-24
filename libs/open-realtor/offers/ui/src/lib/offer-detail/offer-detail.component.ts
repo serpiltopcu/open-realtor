@@ -102,7 +102,6 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
 
 
     patchOfferForm(): void {
-        debugger
         this.offerForm = this.offerCommonMethodService.patchOfferForm(this.data);
 
         this.selectedFiles = this.data.InitialDepositDocuments ?? [];
@@ -111,7 +110,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
 
     onBuyerSignatureChanged(signatureBase64: string | null) {
         this.offerForm.get('step8.SignatureImage')?.setValue(signatureBase64);
-        this.offerForm.get('step8.SignedAt')?.setValue(new Date());
+        this.offerForm.get('step8.SignedAt')?.setValue(new Date().toISOString());
     }
 
     autoCompleteAddress(): void {
@@ -181,8 +180,9 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     }
 
     openPdfForm() {
-        this.viewModel = this.offerCommonMethodService.convertToViewModel(this.offerForm);
-        this.dialogService.openPdfForm(this.viewModel, () => { this.submit() });
+        this.isReviewPdf =true;
+        let dat = this.offerCommonMethodService.convertToModel(this.offerForm, [],[]) ;
+        this.dialogService.openPdfForm(dat, () => {  this.submit() });
     }
 
     submit() {

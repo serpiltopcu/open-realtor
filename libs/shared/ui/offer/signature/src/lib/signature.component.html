@@ -1,8 +1,20 @@
-<div class="mb-5 canvas-container border">
-  <canvas #canvas  (mousedown)="onMouseDown($event)"
-  (mousemove)="onMouseMove($event)"></canvas>
-  <button type="button"
-          class="btn btn-sm btn-primary btn-clear" (click)="clear()">
+<div class="mb-5 canvas-container border position-relative">
+  <canvas #canvas 
+          (mousedown)="onMouseDown($event)" 
+          (mousemove)="onMouseMove($event)">
+  </canvas>
+
+  <!-- Sol altta Clear -->
+  <button type="button" 
+          class="btn btn-sm btn-one position-absolute bottom-0 start-0 m-2"
+          (click)="clear()">
     Clear
+  </button>
+
+  <!-- Sağ altta Save -->
+  <button type="button"
+          class="btn btn-sm btn-two position-absolute bottom-0 end-0 m-2"
+          (click)="save()">
+    Save
   </button>
 </div>

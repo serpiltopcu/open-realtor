@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HeaderComponent } from './header.component';
 import { RouterModule } from '@angular/router';
-import {  LoginModule } from '@open-realtor/open-realtor/login/ui/src';
+import {  LoginModule } from '@open-realtor/login/ui';
 
 @NgModule({
   imports: [

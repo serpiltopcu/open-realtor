@@ -17,7 +17,6 @@ import { DialogModule } from '@angular/cdk/dialog';
 import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-format';
 import { CustomTooltipModule } from '@open-realtor/shared/services/tooltip';
 import { HttpClientModule } from '@angular/common/http';
-import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { MatIconModule } from '@angular/material/icon';
 import { OfferCommonMethodService } from '@shared/common-methods';
 import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader';
@@ -48,15 +47,13 @@ const routes: Routes = [
     MatInputModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    NgxMaskDirective,
-    NgxMaskPipe,
     MatIconModule,
     DashboardLoaderModule,
     RouterModule.forChild(routes),
     SignatureModule,
     OfferPdfViewModule
   ],
-  providers: [OffersService, provideNgxMask(), OfferCommonMethodService],
+  providers: [OffersService,  OfferCommonMethodService],
   declarations: [DashboardOffersComponent, DashboardOfferDetailComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

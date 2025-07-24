@@ -6,6 +6,7 @@ import { PhoneVerificationComponent } from '@open-realtor/form/ui';
 import { OfferUserDocumentListComponent } from '@open-realtor/shared/ui/offer/document/src/lib/offer-user-document-list.component';
 import { DocumentItem, AttachmentModel } from '@open-realtor/form/data-access';
 import { ThankYouFormComponent } from '@open-realtor/open-realtor/form/ui/src/lib/thank-you-form/thank-you-form.component';
+import { SignatureComponent } from '@open-realtor/shared/ui/offer/signature/src/lib/signature.component';
 
 @Injectable({ providedIn: 'root' })
 export class DialogService {
@@ -14,9 +15,9 @@ export class DialogService {
 
     openPdfForm(data: any, onSubmit: () => void) {
         const dialogRef = this.dialog.open(PdfViewComponent, {
-            width: '80%',
-            height: '90%',
-            disableClose: false,
+            width: '100%',
+            height: '1000%',
+            disableClose: true,
             data
         });
 
@@ -44,6 +45,22 @@ export class DialogService {
             if (result === 'success') onSuccess();
         });
     }
+
+
+    openSignature(onSuccess: (imageUrl: string) => void) {
+        const dialogRef = this.dialog.open(SignatureComponent, {
+            width: '650px',
+            disableClose: true
+        });
+
+        dialogRef.closed.subscribe((result: any) => {
+            if (result) {
+                console.log("İmza Image URL:", result);
+                onSuccess(result);
+            }
+        });
+    }
+
 
     openPhoneVerification(onSuccess: () => void) {
         const dialogRef = this.dialog.open(PhoneVerificationComponent, {

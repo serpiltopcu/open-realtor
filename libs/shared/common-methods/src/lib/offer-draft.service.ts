@@ -6,17 +6,15 @@ import { AddDraftRequestModel, GetDraftDetailResponseModel, AttachmentModel } fr
 @Injectable({ providedIn: 'root' })
 export class DraftService {
 
-  constructor(private formService: FormService) {}
+  constructor(private formService: FormService) { }
 
-  /** Taslak kaydetme */
   saveDraft(model: AddDraftRequestModel): Observable<any> {
     return this.formService.addDraft(model);
   }
 
-  /** Taslak yükleme */
-  loadDraft(): Observable<GetDraftDetailResponseModel | null> {
+  loadDraft(draftId: string): Observable<GetDraftDetailResponseModel | null> {
     return new Observable((observer) => {
-      this.formService.getDraft().subscribe((res) => {
+      this.formService.getDraft(draftId).subscribe((res) => {
         if (res.Success && res.Result && res.Result.CurrentStep > 0) {
           observer.next(res.Result);
         } else {
@@ -27,7 +25,6 @@ export class DraftService {
     });
   }
 
-  /** Teklif hazırlığı ekleme */
   addPreparation(): Observable<boolean> {
     return new Observable((observer) => {
       this.formService.addPreparation().subscribe(res => {
@@ -36,18 +33,4 @@ export class DraftService {
       });
     });
   }
-
-  /** Hazırlık var mı kontrolü */
-  hasPreparation(): Observable<boolean> {
-    return new Observable((observer) => {
-      this.formService.checkHasOfferPreparation().subscribe(res => {
-        observer.next(res.Success && res.Result);
-        observer.complete();
-      });
-    });
-  }
-
-  removeLocaleStorage(key: string) {
-  localStorage.removeItem(key);
-}
 }

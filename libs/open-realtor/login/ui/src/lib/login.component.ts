@@ -23,7 +23,6 @@ export class LoginComponent implements AfterViewInit {
 
   loginForm!: any;
   registerForm!: any;
-  forgotPasswordForm!: FormGroup;
 
   isEyeSlashActiveForConfirm = false;
   isEyeSlashActiveForLoginPassword = false;
@@ -44,9 +43,6 @@ export class LoginComponent implements AfterViewInit {
     this.authService.clear();
     this.loginFormInit();
     this.registerFormInit();
-    this.forgotPasswordForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]]
-    });
   }
 
   ngAfterViewInit(): void {
@@ -89,13 +85,15 @@ export class LoginComponent implements AfterViewInit {
     this.registerForm = this.fb.group({
       name: [null, Validators.required],
       email: [null, [Validators.required, Validators.email]],
+      phoneNumber: [null, [Validators.required]],
       password: [null, [
         Validators.required,
         Validators.minLength(8),
         Validators.pattern(/^(?=.*[A-Z])(?=.*\d).+$/),
       ]
       ],
-      confirmPassword: [null, Validators.required]
+      confirmPassword: [null, Validators.required],
+      rememberRegister:[null, Validators.required ]
     }, { validator: this.passwordMatchValidator });
   }
 
@@ -169,6 +167,10 @@ export class LoginComponent implements AfterViewInit {
       return;
     }
 
+    if(!this.registerForm.value.RegisterRequest){
+      this.registerForm.controls['registerForm'].markAsTouched();
+    }
+
     const user: RegisterRequest = {
       name: this.registerForm.value.name,
       email: this.registerForm.value.email,
@@ -189,29 +191,7 @@ export class LoginComponent implements AfterViewInit {
     });
   }
 
-  sendResetLink() {
-    if (this.forgotPasswordForm.invalid) {
-      this.forgotPasswordForm.markAllAsTouched();
-      return;
-    }
 
-    const email = this.forgotPasswordForm.value.email;
-
-    this.loginService.sendPasswordReset(email).subscribe((res) => {
-      if (res.Success) {
-        this.alertService.open({
-          message: 'Password reset link sent to your email.',
-          type: 'success',
-        });
-        this.dialogRef.close();
-      } else {
-        this.alertService.open({
-          message: res.ResultText,
-          type: 'danger',
-        });
-      }
-    });
-  }
 
   markFormFieldsInvalid(form: any): void {
     Object.keys(form.controls).forEach(field => {
