@@ -1,6 +1,4 @@
 import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { DialogRef } from '@angular/cdk/dialog';
 
 @Component({
   selector: 'app-thank-you-form',
@@ -9,12 +7,11 @@ import { DialogRef } from '@angular/cdk/dialog';
 `]
 })
 export class ThankYouFormComponent {
-  stars = Array.from({ length: 10 }, (_, i) => i + 1); // [1, 2, ..., 10]
+  stars = Array.from({ length: 10 }, (_, i) => i + 1); 
   rating = 0;
   hoverRating = 0;
   comment = '';
 
-  constructor(private dialogRef: DialogRef<ThankYouFormComponent>) { }
   closeDialog(): void {
     window.location.href = window.location.origin;
   }

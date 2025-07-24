@@ -1,0 +1,38 @@
+<div class="modal show d-block" tabindex="-1" aria-labelledby="draftModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Drafts</h5>
+                <button type="button" class="btn-close" (click)="close()" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div *ngIf="drafts.length === 0">
+                    <p>No drafts</p>
+                </div>
+                <div class="list-group">
+                    <label *ngFor="let doc of drafts"
+                        class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+
+                        <!-- ✅ Sol kısım (checkbox + adres) -->
+                        <div class="d-flex align-items-center">
+                            <input class="form-check-input me-2" type="checkbox" [checked]="selectedDraft === doc"
+                                (change)="selectOnlyThis(doc)" />
+                            <span>{{ doc.Address }}</span>
+                        </div>
+
+                        <!-- ✅ Sağ kısım (tarih) -->
+                        <small class="text-muted">{{ doc.CreatedDate | date:'short' }}</small>
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" (click)="close()" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary" (click)="confirmSelection()">Select</button>
+            </div>
+        </div>
+    </div>
+</div>

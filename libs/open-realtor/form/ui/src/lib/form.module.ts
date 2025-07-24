@@ -26,6 +26,7 @@ import { SignatureModule } from '@open-realtor/shared/ui/offer/signature';
 import { FirebaseService } from '@open-realtor/shared/common-methods/src';
 import { OfferUserDocumentListModule } from '@open-realtor/shared/ui/offer/document';
 import { OfferPdfViewModule } from '@open-realtor/shared/ui/offer/pdf-view';
+import { DraftListComponent } from './draft-list/draft-list.component';
 
 const routes: Routes = [
   {
@@ -33,9 +34,6 @@ const routes: Routes = [
     component: FormComponent,
   },
 ];
-
-import * as loginUi from '@open-realtor/login/ui';
-console.log(loginUi);
 
 @NgModule({
   imports: [
@@ -66,8 +64,8 @@ console.log(loginUi);
     FormService,
     FirebaseService
   ],
-  exports: [FormComponent,  ThankYouFormComponent, PhoneVerificationComponent],
-  declarations: [FormComponent, ThankYouFormComponent, PhoneVerificationComponent],
+  exports: [FormComponent,  ThankYouFormComponent, PhoneVerificationComponent, DraftListComponent],
+  declarations: [FormComponent, ThankYouFormComponent, PhoneVerificationComponent, DraftListComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FormModule { }

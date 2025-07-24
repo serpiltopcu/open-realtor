@@ -4,7 +4,6 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormService } from '@open-realtor/form/data-access';
 import { FirebaseService } from '@open-realtor/shared/common-methods/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
-import { values } from 'pdf-lib';
 
 @Component({
   selector: 'app-phone-verification',

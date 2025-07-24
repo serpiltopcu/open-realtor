@@ -16,7 +16,7 @@ import {
 import { Dialog } from '@angular/cdk/dialog';
 import moment from 'moment';
 import { loadingFor } from '@ngneat/loadoff';
-import { AddDraftRequestModel, AttachmentModel, FormService, GetDraftDetailResponseModel, OfferDataForViewModel } from '@open-realtor/form/data-access';
+import { AddDraftRequestModel, AttachmentModel, DocumentItem, DraftItem, FormService, GetDraftDetailResponseModel, OfferDataForViewModel } from '@open-realtor/form/data-access';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { DialogService, FileService, GoogleMapsLoaderService, OfferCommonMethodService, StepNavigationService } from '@shared/common-methods';
@@ -192,16 +192,31 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   }
 
-  openDraftDialog() {
-    if (this.draftId != '0' && this.checkHasPhoneVerification) {
-      this.confirmService
-        .confirm("Do you want to continue with draft offer?")
-        .subscribe((response) => {
-          if (response) {
-            this.getDraft();
-          }
-        })
+  openDraftDialog(drafts?: DraftItem[]) {
+    if (drafts == null || drafts.length === 0)
+      return;
+    if (drafts.length > 1) {
+      this.dialogService.openDraftList(drafts, (draft) => {
+        this.draftId = draft.DraftId;
+        this.getDraft();
+      })
+    } else if (drafts.length === 1) {
+
+      this.draftId = drafts[0].DraftId;
+      this.confirmDraftSelection();
     }
+  }
+
+  confirmDraftSelection() {
+    if (!this.draftId) return;
+
+    this.confirmService
+      .confirm("Do you want to continue with draft offer?")
+      .subscribe((response) => {
+        if (response) {
+          this.getDraft();
+        }
+      });
   }
 
   openPhoneVerification() {
@@ -260,10 +275,9 @@ export class FormComponent implements OnInit, AfterViewInit {
         if (!phoneVerified) return;
 
         this.checkHasPreparation = res.Result.HasPreparation;
-        this.draftId = res.Result.DraftId;
 
         this.currentStep++;
-        this.openDraftDialog();
+        this.openDraftDialog(res.Result.Drafts);
       }
     });
   }

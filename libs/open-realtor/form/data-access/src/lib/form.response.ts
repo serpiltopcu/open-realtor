@@ -16,5 +16,11 @@ export interface GetDocumentResponseModel {
 
 export interface CheckHasOfferPreparationResponse{
     HasPreparation: boolean;
-    DraftId: string;
+    Drafts: DraftItem[];
+}
+
+export interface DraftItem{
+     DraftId: string;
+     Address:string;
+     CreatedDate:string;
 }

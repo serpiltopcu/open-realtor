@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
 import { PdfViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-view.component';
-import { LoginComponent } from '@open-realtor/login/ui';
 import { PhoneVerificationComponent } from '@open-realtor/form/ui';
 import { OfferUserDocumentListComponent } from '@open-realtor/shared/ui/offer/document/src/lib/offer-user-document-list.component';
-import { DocumentItem, AttachmentModel } from '@open-realtor/form/data-access';
+import { DocumentItem, AttachmentModel, DraftItem } from '@open-realtor/form/data-access';
 import { ThankYouFormComponent } from '@open-realtor/open-realtor/form/ui/src/lib/thank-you-form/thank-you-form.component';
 import { SignatureComponent } from '@open-realtor/shared/ui/offer/signature/src/lib/signature.component';
+import { DraftListComponent } from '@open-realtor/open-realtor/form/ui/src/lib/draft-list/draft-list.component';
 
 @Injectable({ providedIn: 'root' })
 export class DialogService {
@@ -55,7 +55,21 @@ export class DialogService {
 
         dialogRef.closed.subscribe((result: any) => {
             if (result) {
-                console.log("İmza Image URL:", result);
+                onSuccess(result);
+            }
+        });
+    }
+
+    
+    openDraftList(drafts: DraftItem[], onSuccess: (draft: DraftItem) => void) {
+        const dialogRef = this.dialog.open(DraftListComponent, {
+            width: '650px',
+            disableClose: true,
+            data: drafts
+        });
+
+        dialogRef.closed.subscribe((result: any) => {
+            if (result) {
                 onSuccess(result);
             }
         });
