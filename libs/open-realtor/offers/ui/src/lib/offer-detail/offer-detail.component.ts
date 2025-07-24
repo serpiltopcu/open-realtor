@@ -180,8 +180,9 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     }
 
     openPdfForm() {
+        this.isReviewPdf =true;
         let dat = this.offerCommonMethodService.convertToModel(this.offerForm, [],[]) ;
-        this.dialogService.openPdfForm(dat, () => { this.submit() });
+        this.dialogService.openPdfForm(dat, () => {  this.submit() });
     }
 
     submit() {

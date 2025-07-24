@@ -7,6 +7,7 @@ import { PDFDocument, PDFImage, PDFPage, rgb, StandardFonts } from 'pdf-lib';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { formatCurrency } from '@angular/common';
 import fontkit from '@pdf-lib/fontkit';
+import { DialogService } from '@shared/common-methods';
 
 @Component({
   selector: 'app-pdf-view',
@@ -24,13 +25,24 @@ import fontkit from '@pdf-lib/fontkit';
 
     <div class="pdf-container">
       <ng-container *ngIf="pdfUrl; else loading">
-        <iframe [src]="pdfUrl" width="100%" height="100%" style="border: none;"></iframe>
+        <iframe  [src]="pdfUrl" width="100%" height="100%" style="border: none;"></iframe>
       </ng-container>
       <ng-template #loading><p class="text-center pt-50">PDF hazırlanıyor...</p></ng-template>
+      <button class="sign-overlay-btn" (click)="openSignature()" >
+   Sign
+  </button>
     </div>
   `,
-  styles: [`
-   .dialog-header{display:flex;justify-content:space-between;align-items:center;background-color:#1f1f1f;color:#fff;padding:10px}.back-btn,.download-btn{padding:12px;border-radius:4px;color:#343c6a;background-color:#dadef3;border:0;outline:0;font-size:14px;display:flex;align-items:center;cursor:pointer;box-shadow:none;transition:background-color .2s}.pdf-container{height:calc(100vh - 50px);background:#444}.actions{display:flex;gap:8px}
+  styles: [`.sign-overlay-btn {
+  position: absolute;
+bottom: 2%;
+    right: 16%;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}   .dialog-header{display:flex;justify-content:space-between;align-items:center;background-color:#1f1f1f;color:#fff;padding:10px}.back-btn,.download-btn{padding:12px;border-radius:4px;color:#343c6a;background-color:#dadef3;border:0;outline:0;font-size:14px;display:flex;align-items:center;cursor:pointer;box-shadow:none;transition:background-color .2s}.pdf-container{height:calc(100vh - 50px);background:#444}.actions{display:flex;gap:8px}
   `]
 
 })
@@ -42,11 +54,14 @@ export class PdfViewComponent implements OnInit {
   blobUrl!: string;
   nullData: string = 'N/A';
   owner: string = "Owner(s) of Record";
+  signatureBase64!: string;
+signDate? : string;
 
   constructor(
     @Inject(DIALOG_DATA) public data: OfferDataForViewModel,
     private http: HttpClient,
     private sanitizer: DomSanitizer,
+    public dialogService: DialogService,
     public dialog: Dialog,
     public dialogRef: DialogRef
   ) { }
@@ -57,7 +72,9 @@ export class PdfViewComponent implements OnInit {
     const blob = new Blob([filledPdf], { type: 'application/pdf' });
     this.blobUrl = URL.createObjectURL(blob);
 
-    this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.blobUrl);
+    this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+      this.blobUrl + '#toolbar=0&navpanes=0&scrollbar=0'
+    );
   }
 
 
@@ -77,7 +94,7 @@ export class PdfViewComponent implements OnInit {
     page1.drawText(this.owner, { x: 120, y: 718, size: 10, font });
     page1.drawText(new Date().toLocaleDateString(), { x: 480, y: 715, size: 11, font });
     page1.drawText(this.data.PropertyAddress, { x: 70, y: 700, size: 9, font });
-    
+
     if (this.data.Buyer?.WillBuyWithSomeoneElse) {
       page1.drawText(this.data.Buyer.FullName + ' & ' + this.data.CoBuyer?.FullName, { x: 425, y: 700, size: 9, font });
     } else {
@@ -141,14 +158,15 @@ export class PdfViewComponent implements OnInit {
 
 
 
-    if (this.data.Buyer?.SignatureImage !== null && this.data.Buyer?.SignatureImage !== '') {
+    if (this.signatureBase64) {
+      console.log("signature", this.signatureBase64)
       page1.drawText('Signed at:', { x: 217, y: 252, size: 7, font, color: rgb(0, 0, 1) });
-      page1.drawText(new Date(this.data.Buyer?.SignedAt ?? '').toLocaleDateString('en-US'), { x: 217, y: 246, size: 7, font, color: rgb(0, 0, 1) });
-      await addImage(this.data.Buyer?.SignatureImage ?? '', 80, 188, page1);
+      page1.drawText(this.signDate ?? '', { x: 217, y: 246, size: 7, font, color: rgb(0, 0, 1) });
+      await addImage(this.signatureBase64 ?? '', 80, 188, page1);
 
       page2.drawText('Signed at:', { x: 220, y: 132, size: 7, font, color: rgb(0, 0, 1) });
-      page2.drawText(new Date(this.data.Buyer?.SignedAt ?? '').toLocaleDateString('en-US'), { x: 220, y: 125, size: 7, font, color: rgb(0, 0, 1) });
-      await addImage(this.data.Buyer?.SignatureImage ?? '', 155, 130, page2);
+      page2.drawText(this.signDate ?? '', { x: 220, y: 125, size: 7, font, color: rgb(0, 0, 1) });
+      await addImage(this.signatureBase64 ?? '', 155, 130, page2);
     }
 
     if (this.data.Buyer?.WillBuyWithSomeoneElse) {
@@ -196,8 +214,8 @@ export class PdfViewComponent implements OnInit {
     }
 
 
-    if (signatureDataUrl) {
-      const signatureImageBytes = await fetch(signatureDataUrl).then(res => res.arrayBuffer());
+    if (this.signatureBase64) {
+      const signatureImageBytes = await fetch(this.signatureBase64).then(res => res.arrayBuffer());
       const signatureImage = await pdfDoc.embedPng(signatureImageBytes);
       // page.drawImage(signatureImage, {
       //     x: 120,
@@ -254,6 +272,15 @@ export class PdfViewComponent implements OnInit {
 
   submit(): void {
     this.dialogRef.close('submit');
+  }
+
+ async openSignature() {
+    this.dialogService.openSignature(async (res) => {
+      this.signatureBase64 = res;
+      this.signDate = new Date().toLocaleDateString('en-US');
+      console.log("pdf imza", res);
+     await this.fillForm()
+    })
   }
 
 }

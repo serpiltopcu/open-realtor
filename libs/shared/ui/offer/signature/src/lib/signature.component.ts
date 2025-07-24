@@ -23,10 +23,11 @@ import { DialogRef } from '@angular/cdk/dialog';
   bottom: 10px;
   right: 10px;
   z-index: 10;
-}
+} .btn{height:30px} .btn-one{    align-items: center;
+    justify-content: center;display: inline-flex;}
 `],
 })
-export class SignatureComponent implements OnInit , AfterViewInit{
+export class SignatureComponent implements OnInit, AfterViewInit {
   @ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
   @Output() signatureImage = new EventEmitter<string | null>();
 
@@ -35,6 +36,7 @@ export class SignatureComponent implements OnInit , AfterViewInit{
   sigPadElement: any;
   ctx!: CanvasRenderingContext2D;
 
+  constructor(public dialogRef: DialogRef){}
 
   ngOnInit() {
     this.sigPadElement = this.canvasRef.nativeElement;
@@ -43,24 +45,24 @@ export class SignatureComponent implements OnInit , AfterViewInit{
   }
 
   ngAfterViewInit() {
-  this.resizeCanvas();
-  window.addEventListener('resize', () => this.resizeCanvas());
-}
+    this.resizeCanvas();
+    window.addEventListener('resize', () => this.resizeCanvas());
+  }
 
-resizeCanvas() {
-  const canvas = this.canvasRef.nativeElement;
-  const container = canvas.parentElement!;
-  
-  // Container'ın gerçek boyutunu al
-  const rect = container.getBoundingClientRect();
-  
-  // Canvas’ın piksel boyutunu container boyutuna ayarla
-  canvas.width = rect.width;
-  canvas.height = rect.height;
+  resizeCanvas() {
+    const canvas = this.canvasRef.nativeElement;
+    const container = canvas.parentElement!;
 
-  // Context’i yeniden al (resize sonrası gerekir)
-  this.ctx = canvas.getContext('2d')!;
-}
+    // Container'ın gerçek boyutunu al
+    const rect = container.getBoundingClientRect();
+
+    // Canvas’ın piksel boyutunu container boyutuna ayarla
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+
+    // Context’i yeniden al (resize sonrası gerekir)
+    this.ctx = canvas.getContext('2d')!;
+  }
 
   @HostListener('document:mouseup', ['$event'])
   onMouseUp(e: any) {
@@ -100,5 +102,9 @@ resizeCanvas() {
   private emitSignature() {
     const dataUrl = this.sigPadElement.toDataURL('image/png');
     this.signatureImage.emit(dataUrl); // çizim bittiğinde otomatik emit et
+  }
+
+  save(){
+         this.dialogRef.close(this.sigPadElement.toDataURL('image/png'));
   }
 }
