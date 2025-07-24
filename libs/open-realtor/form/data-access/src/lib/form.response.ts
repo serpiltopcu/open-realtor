@@ -13,3 +13,8 @@ export interface GetDocumentResponseModel {
     ContentType: string;
     Date: Date;
 }
+
+export interface CheckHasOfferPreparationResponse{
+    HasPreparation: boolean;
+    DraftId: string;
+}

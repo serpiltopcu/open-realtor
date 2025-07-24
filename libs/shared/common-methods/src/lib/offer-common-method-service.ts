@@ -587,80 +587,6 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     ];
   }
 
-  convertToViewModel(offerForm: FormGroup): OfferDataForViewModel {
-    const formValue = offerForm.value;
-    console.log('convertToViewModel', formValue);
-    return {
-      PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
-      PropertyAddress: formValue.step1.PropertyAddress,
-      PurchasePrice: formValue.step2.PurchasePrice,
-      OfferValidityDate: formValue.step2.OfferValidityDate,
-      OfferValidityTime: formValue.step2.OfferValidityTime,
-      PayOptionTypeKey: formValue.step2.PayOptionType,
-      DownPayment: formValue.step2.DownPayment,
-      InitialDeposit: formValue.step3.InitialDeposit,
-      AdditionalDeposit: formValue.step3.AdditionalDeposit,
-      PSSignDate: formValue.step4.PSSignDate,
-      ClosingDate: formValue.step4.ClosingDate,
-      ClosingTime:formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
-      ContingencyList: {
-        Mortgage: {
-          IsSelect: formValue.step6.Mortgage.IsSelect || false,
-          FromDate: formValue.step6.Mortgage.FromDate,
-          ToDate: formValue.step6.Mortgage.ToDate,
-        },
-        Inspection: {
-          IsSelect: formValue.step6.Inspection.IsSelect || false,
-          FromDate: formValue.step6.Inspection.FromDate,
-          ToDate: formValue.step6.Inspection.ToDate,
-          IsDefectAllowance: formValue.step6.Inspection.IsDefectAllowance,
-          DefectAllowance: formValue.step6.Inspection.DefectAllowance,
-        },
-        Pest: {
-          IsSelect: formValue.step6.Pest.IsSelect || false,
-          FromDate: formValue.step6.Pest.FromDate,
-          ToDate: formValue.step6.Pest.ToDate,
-        },
-        Radon: {
-          IsSelect: formValue.step6.Radon.IsSelect || false,
-          FromDate: formValue.step6.Radon.FromDate,
-          ToDate: formValue.step6.Radon.ToDate,
-        },
-        LeadPaint: {
-          IsSelect: formValue.step6.LeadPaint.IsSelect || false,
-        },
-        CustomContingency: {
-          IsSelect: formValue.step7.CustomContingency.IsSelect,
-          Address: formValue.step7.CustomContingency.Address,
-        }
-      },
-      EscalationClause: {
-        IsSelect: formValue.step7.EscalationClause.IsSelect,
-        MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
-        IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
-      },
-      Buyer: {
-        WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
-        FirstName: formValue.step8.FirstName,
-        LastName: formValue.step8.LastName,
-        Email: formValue.step8.Email,
-        PhoneNumber: formValue.step8.PhoneNumber,
-        Address: formValue.step8.Address,
-        FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`,
-        SignatureImage: formValue.step8.SignatureImage
-      },
-      CoBuyer: {
-        FirstName: formValue.step8.CoBuyer.FirstName,
-        LastName: formValue.step8.CoBuyer.LastName,
-        Email: formValue.step8.CoBuyer.Email,
-        PhoneNumber: formValue.step8.CoBuyer.PhoneNumber,
-        IsSameAddressWithBuyer: formValue.step8.CoBuyer.IsSameAddressWithBuyer,
-        Address: formValue.step8.CoBuyer.Address,
-        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`
-      }
-    } as OfferDataForViewModel;
-  }
-
   initForm(): FormGroup {
     const form = this.fb.group({
       step0: this.fb.group({
@@ -1008,6 +934,12 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return 'PM';
   }
 
+ convertPriceToNumber(price?:string):number {
+    if(price=== null)
+      return 0;
+   return Number( price?.replace(/[^0-9]/g, ''));
+  }
+
   getClosingTime(time: string) {
     return time.split(' ')[0];
   }
@@ -1018,40 +950,40 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return {
       PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
       PropertyAddress: formValue.step1.PropertyAddress,
-      PurchasePrice: formValue.step2.PurchasePrice,
-      OfferValidityDate: formValue.step2.OfferValidityDate,
-      OfferValidityTime: formValue.step2.OfferValidityTime,
+      PurchasePrice: this.convertPriceToNumber(formValue.step2.PurchasePrice),
+      OfferValidityDate: new Date(formValue.step2.OfferValidityDate).toISOString(),
+      OfferValidityTime: formValue.step2.OfferValidityTime+ " "+formValue.step2.OfferValidityAmPm,
       PayOptionTypeKey: formValue.step2.PayOptionType,
       DownPayment: formValue.step2.DownPayment,
-      InitialDeposit: formValue.step3.InitialDeposit,
-      AdditionalDeposit: formValue.step3.AdditionalDeposit,
-      PSSignDate: formValue.step4.PSSignDate,
-      ClosingDate: formValue.step4.ClosingDate,
-      ClosingTime: formValue.step4.ClosingTime,
+      InitialDeposit: this.convertPriceToNumber(formValue.step3.InitialDeposit),
+      AdditionalDeposit: this.convertPriceToNumber(formValue.step3.AdditionalDeposit),
+      PSSignDate: new Date(formValue.step4.PSSignDate).toISOString(),
+      ClosingDate: new Date(formValue.step4.ClosingDate).toISOString(),
+      ClosingTime: formValue.step4.ClosingTime+ " "+formValue.step4.ClosingAmPm,
       PreApprovalDocuments: selectedPreApprovalFiles,
       InitialDepositDocuments: selectedFiles,
       ContingencyData: {
         Mortgage: {
           IsSelect: formValue.step6.Mortgage.IsSelect || false,
-          FromDate: formValue.step6.Mortgage.FromDate,
-          ToDate: formValue.step6.Mortgage.ToDate
+        FromDate: new Date(formValue.step6.Mortgage.FromDate).toISOString(),
+          ToDate: new Date(formValue.step6.Mortgage.ToDate).toISOString()
         },
         Inspection: {
           IsSelect: formValue.step6.Inspection.IsSelect || false,
-          FromDate: formValue.step6.Inspection.FromDate,
-          ToDate: formValue.step6.Inspection.ToDate,
+          FromDate: new Date(formValue.step6.Inspection.FromDate).toISOString(),
+          ToDate: new Date(formValue.step6.Inspection.ToDate).toISOString(),
           IsDefectAllowance: formValue.step6.Inspection.IsDefectAllowance || false,
           DefectAllowance: formValue.step6.Inspection.DefectAllowance
         },
         Pest: {
           IsSelect: formValue.step6.Pest.IsSelect || false,
-          FromDate: formValue.step6.Pest.FromDate,
-          ToDate: formValue.step6.Pest.ToDate
+          FromDate: new Date(formValue.step6.Pest.FromDate).toISOString(),
+          ToDate: new Date(formValue.step6.Pest.ToDate).toISOString()
         },
         Radon: {
           IsSelect: formValue.step6.Radon.IsSelect || false,
-          FromDate: formValue.step6.Radon.FromDate,
-          ToDate: formValue.step6.Radon.ToDate
+          FromDate: new Date(formValue.step6.Radon.FromDate).toISOString(),
+          ToDate: new Date(formValue.step6.Radon.ToDate).toISOString()
         },
         LeadPaint: {
           IsSelect: formValue.step6.LeadPaint.IsSelect || false
@@ -1063,8 +995,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       },
        EscalationClause: {
         IsSelect: formValue.step7.EscalationClause.IsSelect,
-        MaximumOfferPrice: formValue.step7.EscalationClause.MaximumOfferPrice,
-        IncrementAmount: formValue.step7.EscalationClause.IncrementAmount,
+        MaximumOfferPrice: this.convertPriceToNumber(formValue.step7.EscalationClause.MaximumOfferPrice),
+        IncrementAmount: this.convertPriceToNumber(formValue.step7.EscalationClause.IncrementAmount),
       },
       Buyer: {
         WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
@@ -1075,7 +1007,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         Address: formValue.step8.Address,
         FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`,
         SignatureImage: formValue.step8.SignatureImage,
-        SignedAt: formValue.step8.PSSignDate
+        SignedAt: new Date(formValue.step8.PSSignDate ?? null).toISOString()
       },
       CoBuyer: {
         FirstName: formValue.step8.CoBuyer.FirstName,

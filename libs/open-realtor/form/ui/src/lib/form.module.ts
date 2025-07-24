@@ -34,6 +34,8 @@ const routes: Routes = [
   },
 ];
 
+import * as loginUi from '@open-realtor/login/ui';
+console.log(loginUi);
 
 @NgModule({
   imports: [
@@ -55,14 +57,12 @@ const routes: Routes = [
     NgxMaskPipe,
     MatIconModule,
     RouterModule.forChild(routes),
-    //LoginModule,
     SignatureModule,
     OfferUserDocumentListModule,
     OfferPdfViewModule
   ],
   providers: [
     AlertService,
-    provideNgxMask(),
     FormService,
     FirebaseService
   ],

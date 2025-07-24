@@ -15,7 +15,7 @@ import { environment } from '@open-realtor/shared/environments';
     BrowserModule,
     RouterModule,
     OpenRealtorShellModule,
-       provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
+    provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
     provideAuth(() => getAuth())
   ],
   providers: [],
