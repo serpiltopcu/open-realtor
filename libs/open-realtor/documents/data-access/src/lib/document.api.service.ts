@@ -20,7 +20,7 @@ export class DocumentApiService {
     return this.http.post('/api/Document/Delete', model);
   }
 
-  add(model: AddDocumentRequestModel): Observable<CustomHttpResponse> {
+  add(model: AddDocumentRequestModel): Observable<CustomHttpResponse<string>> {
     return this.http.post('/api/Document/Add', model);
   }
 

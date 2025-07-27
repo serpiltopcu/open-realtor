@@ -17,6 +17,12 @@ export class LoginApiService {
       LoginRequest>('/api/User/Login', model);
   }
 
+  logout(): Observable<CustomHttpResponse> {
+     return this.http.post<
+      CustomHttpResponse<LoginResponse>,
+      null>('/api/User/Logout');
+  }
+
   loginWithProvider(model: LoginWithProviderRequest): Observable<CustomHttpResponse<LoginResponse>> {
      return this.http.post<
       CustomHttpResponse<LoginResponse>,

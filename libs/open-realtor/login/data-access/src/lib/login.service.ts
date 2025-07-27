@@ -24,6 +24,11 @@ export class LoginService {
             .pipe(takeUntil(this.destroy$));
     }
 
+    logout(): Observable<CustomHttpResponse> {
+        return this.loginApiService.logout()
+            .pipe(takeUntil(this.destroy$));
+    }
+
     loginWithProvider(
         params: LoginWithProviderRequest
     ): Observable<CustomHttpResponse<LoginResponse>> {

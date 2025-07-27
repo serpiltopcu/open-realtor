@@ -21,7 +21,7 @@ export interface OfferDataModel {
   ClosingDate: string;
   ClosingTime: string;
   PreApprovalDocuments?: AttachmentModel[] | null;
-  InitialDepositDocuments?: AttachmentModel[] | null;
+  CheckDocuments?: AttachmentModel[] | null;
   ContingencyData?: ContingencyModel | null;
   EscalationClause?: { IsSelect: boolean, MaximumOfferPrice: number, IncrementAmount: number } | null;
   Buyer?: BuyerModel | null;
@@ -67,6 +67,7 @@ export interface ContingencyInfoModel {
 
 export interface AttachmentModel {
   Id?:string;
+  DocumentId?:string;
   File?: string;
   ContentType?: string;
   FileName?: string;

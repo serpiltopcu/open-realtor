@@ -113,7 +113,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   patchOfferForm(data: GetDraftDetailResponseModel): void {
     this.offerForm = this.offerCommonMethodService.patchOfferForm(data);
 
-    this.selectedFiles = data.InitialDepositDocuments ?? [];
+    this.selectedFiles = data.CheckDocuments ?? [];
     this.selectedPreApprovalFiles = data.PreApprovalDocuments ?? [];
     this.offerValidityDateValueChanges();   
   }
@@ -373,7 +373,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
     if (this.currentStep < 5) {
       model.PreApprovalDocuments = null;
-      model.InitialDepositDocuments = null;
+      model.CheckDocuments = null;
     }
 
     this.formService.addDraft(model).pipe(this.loader.save.track()).subscribe((res) => {

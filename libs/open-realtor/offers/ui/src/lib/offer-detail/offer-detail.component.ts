@@ -3,26 +3,23 @@ import {
     Component,
     ElementRef,
     Inject,
-    numberAttribute,
     OnInit,
     QueryList,
     ViewChild,
     ViewChildren
 } from '@angular/core';
 import {
-    FormBuilder,
     FormControl,
     FormGroup
 } from '@angular/forms';
-import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import moment from 'moment';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { loadingFor } from '@ngneat/loadoff';
-import { AddDraftRequestModel, AttachmentModel, DocumentTypeModel, FormService, GetDraftDetailResponseModel, OfferDataForViewModel } from '@open-realtor/form/data-access';
+import { AttachmentModel, DocumentTypeModel, GetDraftDetailResponseModel, OfferDataForViewModel } from '@open-realtor/form/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { DialogService, FileService, GoogleMapsLoaderService, OfferCommonMethodService, StepNavigationService } from '@shared/common-methods';
-import { ConfirmService } from '@open-realtor/shared/services/confirm';
-import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
-import { GetOfferDetailResponseModel, OffersService, UpdateOfferRequest } from '@open-realtor/open-realtor/offers/data-access/src';
+import { GetOfferDetailResponseModel, OffersService, UpdateOfferRequest } from '@open-realtor/offers/data-access';
+import { DocumentService } from '@open-realtor/documents/data-access';
+import { forkJoin } from 'rxjs';
 
 declare const google: any;
 
@@ -46,16 +43,12 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     isReviewPdf: boolean = false;
     selectedPreApprovalFiles: AttachmentModel[] | null = [];
     selectedFiles: AttachmentModel[] | null = [];
-    checkHasPreparation: boolean = false;
-    checkHasPhoneVerification: boolean = false;
-    isSavedPreparation: boolean = false;
-    currentFormGroup!: FormGroup;
     tooltipFields: any[] = [];
     addressFields = ['', '', ''];
     addressControls = ['step1.PropertyAddress', 'step8.Address', 'step8.CoBuyer.Address'];
     @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
-  preAppovalDocument:string = DocumentTypeModel.PreApproval;
-  checkDocument:string = DocumentTypeModel.Check;
+    preAppovalDocument: string = DocumentTypeModel.PreApproval;
+    checkDocument: string = DocumentTypeModel.Check;
     constructor(
         @Inject(DIALOG_DATA) public data: GetOfferDetailResponseModel,
         private offersService: OffersService,
@@ -104,10 +97,14 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
 
 
     patchOfferForm(): void {
-        this.offerForm = this.offerCommonMethodService.patchOfferForm(this.data);
+        this.offerForm = this.offerCommonMethodService.patchOfferForm(this.data, true);
 
-        this.selectedFiles = this.data.InitialDepositDocuments ?? [];
+        this.selectedFiles = this.data.CheckDocuments ?? [];
         this.selectedPreApprovalFiles = this.data.PreApprovalDocuments ?? [];
+        this.setFormDocuments('step5.PreApprovalDocuments', this.selectedPreApprovalFiles ?? []);
+        this.setFormDocuments('step5.CheckDocuments', this.selectedFiles ?? []);
+
+
     }
 
     onBuyerSignatureChanged(signatureBase64: string | null) {
@@ -151,37 +148,50 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
 
     openExistDocuments(type: string): void {
         this.dialogService.openDocumentSelector(type, (files) => {
-            if (type ===  this.preAppovalDocument) {
+            if (type === this.preAppovalDocument) {
                 this.selectedPreApprovalFiles?.push(...files);
+                this.setFormDocuments('step5.PreApprovalDocuments', this.selectedPreApprovalFiles ?? []);
             } else {
                 this.selectedFiles?.push(...files);
+                this.setFormDocuments('step5.CheckDocuments', this.selectedFiles ?? []);
             }
         });
     }
 
+    setFormDocuments(type: string, files: AttachmentModel[]) {
+        this.offerForm.get(type)?.setValue((files ?? []).map(f => f.Id ? { ...f, file: null } : f));
+
+    }
 
     // -------------------- File Handling --------------------
-  removeFile(index: number, type: any): void {
-    if (type === this.preAppovalDocument)
-      this.selectedPreApprovalFiles = this.fileService.removeFile(index, this.selectedPreApprovalFiles ?? []);
-    else
-      this.selectedFiles = this.fileService.removeFile(index, this.selectedFiles ?? []);
-  }
+    removeFile(index: number, type: any): void {
+        if (type === this.preAppovalDocument)
+            this.selectedPreApprovalFiles = this.fileService.removeFile(index, this.selectedPreApprovalFiles ?? []);
+        else
+            this.selectedFiles = this.fileService.removeFile(index, this.selectedFiles ?? []);
+    }
 
     async onFilesSelected(event: Event, type: string): Promise<void> {
         const validFiles = await this.fileService.handleFileSelection(event);
 
         Promise.all(validFiles).then((fileModels: AttachmentModel[]) => {
-            if (type ===  this.preAppovalDocument) {
+            if (type === this.preAppovalDocument) {
                 this.selectedPreApprovalFiles?.push(...fileModels);
+                this.offerForm.get('step5.PreApprovalDocuments')?.setValue(this.selectedPreApprovalFiles);
             } else {
                 this.selectedFiles?.push(...fileModels);
+                this.offerForm.get('step5.CheckDocuments')?.setValue(this.selectedFiles);
             }
         }).catch(error => {
         });
     }
 
     openPdfForm() {
+        if (!this.offerForm.valid) {
+            this.offerForm.markAllAsTouched();
+            return;
+        }
+
         this.isReviewPdf = true;
         console.log(this.offerForm)
         let dat = this.offerCommonMethodService.convertToModel(this.offerForm, [], []);
@@ -192,30 +202,49 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
         this.dialogRef.close();
     }
 
-    submit() {
-        if (this.offerForm.valid) {
-            {
-                let model = this.offerCommonMethodService.convertToModel(this.offerForm, this.selectedPreApprovalFiles ?? [], this.selectedFiles ?? []);
-                let requestModel: UpdateOfferRequest = {
-                    id: this.data.Id,
-                    ...model
-                };
-                this.offersService.updateOffer(requestModel).pipe(this.loader.save.track()).subscribe((res) => {
 
-                    if (res.Success) {
-                        this.alertService.open({
-                            message: 'Offer updated successfully',
-                            type: 'success',
-                        });
-                    } else {
-                        this.alertService.open({
-                            message: res.ResultText,
-                            type: 'warning',
-                        });
-                    }
-                })
-            }
+
+    submit() {
+        if (!this.offerForm.valid) {
+            this.offerForm.markAllAsTouched();
+            return;
         }
+
+        const checkFiles$ = this.offerCommonMethodService.uploadNewAttachments(
+            this.selectedFiles ?? [],
+            DocumentTypeModel.Check
+        );
+
+        const preApprovalFiles$ = this.offerCommonMethodService.uploadNewAttachments(
+            this.selectedPreApprovalFiles ?? [],
+            DocumentTypeModel.PreApproval
+        );
+
+        forkJoin([checkFiles$, preApprovalFiles$]).subscribe(([updatedCheckFiles, updatedPreApprovalIds]) => {
+            this.selectedFiles = updatedCheckFiles;
+            this.selectedPreApprovalFiles = updatedPreApprovalIds;
+
+            let model = this.offerCommonMethodService.convertToModel(
+                this.offerForm,
+                this.selectedPreApprovalFiles ?? [],
+                this.selectedFiles ?? []
+            );
+
+            let requestModel: UpdateOfferRequest = {
+                id: this.data.Id,
+                ...model
+            };
+
+            this.offersService.updateOffer(requestModel)
+                .pipe(this.loader.save.track())
+                .subscribe(res => {
+                    if (res.Success) {
+                        this.alertService.open({ message: 'Offer updated successfully', type: 'success', isOpenDialog: true });
+                    } else {
+                        this.alertService.open({ message: res.ResultText, type: 'warning' });
+                    }
+                });
+        });
     }
 
 }

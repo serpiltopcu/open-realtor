@@ -145,7 +145,6 @@ export class LoginComponent implements AfterViewInit {
       this.markFormFieldsInvalid(this.loginForm);
       return;
     }
-
     const user = {
       email: this.loginForm.controls['email'].value,
       password: this.loginForm.controls['password'].value,

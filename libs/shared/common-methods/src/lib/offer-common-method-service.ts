@@ -8,13 +8,17 @@ import {
 } from '@angular/forms';
 import { AttachmentModel, FormService, OfferDataForViewModel, OfferRequestModel } from '@open-realtor/form/data-access';
 import { GetOfferDetailResponseModel, OfferListInfoResponseModel, OffersService, UpdateOfferRequest } from '@open-realtor/offers/data-access';
+import { AddDocumentRequestModel, DocumentService } from "@open-realtor/documents/data-access";
+import { catchError, forkJoin, map, of } from "rxjs";
 
 @Injectable({
   providedIn: 'root'
 })
 export class OfferCommonMethodService {
 
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder,
+    private documentService: DocumentService
+  ) { }
 
   getTooltipField(): any[] {
     return [
@@ -617,7 +621,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       }),
       step5: this.fb.group({
         PreApprovalDocuments: this.fb.array([]),
-        InitialDepositDocuments: this.fb.array([]),
+        CheckDocuments: this.fb.array([]),
       }),
       step6: this.fb.group({
         Inspection: this.fb.group({
@@ -693,18 +697,26 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   /** --------------------------------
  *  DYNAMIC VALIDATION
  *--------------------------------*/
-  private setupDynamicValidations(form: FormGroup) {
+  private setupDynamicValidations(form: FormGroup, isDetail: boolean = false) {
     const step9 = form.get('step9') as FormGroup;
     const referralSource = step9.get('ReferralSource');
     const referralOther = step9.get('ReferralSourceOther');
-    referralSource?.valueChanges.subscribe(value => {
-      if (value === 'other') {
-        referralOther?.setValidators([Validators.required]);
-      } else {
-        referralOther?.clearValidators();
-      }
-      referralOther?.updateValueAndValidity();
-    });
+    if (isDetail) {
+      referralSource?.clearValidators();
+      referralOther?.clearValidators();
+
+    } else {
+
+
+      referralSource?.valueChanges.subscribe(value => {
+        if (value === 'other') {
+          referralOther?.setValidators([Validators.required]);
+        } else {
+          referralOther?.clearValidators();
+        }
+        referralOther?.updateValueAndValidity();
+      });
+    }
 
     const configs = [
       { path: 'step6.Inspection', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
@@ -832,7 +844,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   }
 
 
-  patchOfferForm(data: GetOfferDetailResponseModel): FormGroup {
+  patchOfferForm(data: GetOfferDetailResponseModel, isDetail: boolean = false): FormGroup {
     const offerForm = this.fb.group({
       step1: this.fb.group({
         PropertyAddress: [data.PropertyAddress, Validators.required],
@@ -858,7 +870,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       }),
       step5: this.fb.group({
         PreApprovalDocuments: [data.PreApprovalDocuments, Validators.required],
-        InitialDepositDocuments: [data.InitialDepositDocuments, Validators.required]
+        CheckDocuments: [data.CheckDocuments, Validators.required]
       }),
       step6: this.fb.group({
         Inspection: this.fb.group({
@@ -893,7 +905,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           Address: [data.ContingencyData?.CustomContingency?.Address]
         }),
         EscalationClause: this.fb.group({
-          IsSelect: [data.EscalationClause?.IsSelect, Validators.required],
+          IsSelect: [data.EscalationClause?.IsSelect ?? false, Validators.required],
           MaximumOfferPrice: [data.EscalationClause?.MaximumOfferPrice],
           IncrementAmount: [data.EscalationClause?.IncrementAmount]
         })
@@ -921,7 +933,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         ReferralSourceOther: [null]
       })
     });
-    this.setupDynamicValidations(offerForm);
+
+    this.setupDynamicValidations(offerForm, isDetail);
     return offerForm;
   }
 
@@ -961,7 +974,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       ClosingDate: new Date(formValue.step4.ClosingDate).toISOString(),
       ClosingTime: formValue.step4.ClosingTime + " " + formValue.step4.ClosingAmPm,
       PreApprovalDocuments: selectedPreApprovalFiles,
-      InitialDepositDocuments: selectedFiles,
+      CheckDocuments: selectedFiles,
       ContingencyData: {
         Mortgage: {
           IsSelect: formValue.step6.Mortgage.IsSelect || false,
@@ -1038,7 +1051,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       ClosingDate: formValue.step4.ClosingDate,
       ClosingTime: formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
       PreApprovalDocuments: selectedPreApprovalFiles,
-      InitialDepositDocuments: selectedFiles,
+      CheckDocuments: selectedFiles,
       ContingencyData: {
         Mortgage: {
           IsSelect: formValue.step6.Mortgage.IsSelect || false,
@@ -1098,4 +1111,43 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       ReferralSourceOther: formValue.ReferralSourceOther
     } as OfferRequestModel;
   }
+
+uploadNewAttachments(attachments: AttachmentModel[], type: string) {
+  const alreadyUploaded = attachments.filter(x => !!x.Id);
+
+  const newFiles = attachments.filter(x => !x.Id);
+
+  if (newFiles.length === 0) {
+    return of(attachments);
+  }
+
+  const uploadRequests = newFiles.map(f => {
+    const payload: AddDocumentRequestModel = {
+      File: f.File ?? '',
+      FileName: f.FileName ?? '',
+      ContentType: f.ContentType,
+      TypeKey: type
+    };
+
+    return this.documentService.add(payload).pipe(
+      map(res => {
+        if (res.Success) {
+          return { ...f, DocumentId: res.Result, File: '' } as AttachmentModel;
+        } else {
+          return f;
+        }
+      }),
+      catchError(() => of(f)) 
+    );
+  });
+
+  return forkJoin(uploadRequests).pipe(
+    map(uploadedNewFiles => {
+      return [...alreadyUploaded, ...uploadedNewFiles];
+    })
+  );
+}
+
+
+
 }

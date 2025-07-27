@@ -7,7 +7,7 @@
                     aria-label="Close"></button>
             </div>
 
-            <div class="modal-body">
+            <div class="modal-body" *ngIf="documents; else loadingTemplate">
                 <div *ngIf="documents.length === 0">
                     <p>No documents found.</p>
                 </div>
@@ -20,6 +20,11 @@
                     </label>
                 </div>
             </div>
+
+
+            <ng-template #loadingTemplate>
+                <app-loader></app-loader>
+            </ng-template>
 
             <div class="modal-footer">
                 <button class="btn btn-secondary" (click)="close()" data-bs-dismiss="modal">Cancel</button>

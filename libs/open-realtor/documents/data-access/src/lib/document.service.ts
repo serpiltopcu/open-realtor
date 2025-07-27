@@ -24,7 +24,7 @@ export class DocumentService {
     }
 
     add(model: AddDocumentRequestModel
-    ): Observable<CustomHttpResponse> {
+    ): Observable<CustomHttpResponse<string>> {
         return this.documentApiService.add(model)
             .pipe(takeUntil(this.destroy$));
     }

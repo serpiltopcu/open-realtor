@@ -15,7 +15,7 @@
     </div>
 
 
-    <form [formGroup]="offerForm" class="dashboard-form">
+    <form [formGroup]="offerForm" class="dashboard-form"  *ngIf="offerForm; else loadingTemplate">
         <div class="bg-white card-box m-2p  border-20 mt-40" formGroupName="step1">
             <h4 class="dash-title-three">
                 What is the property address you would like to make an offer ?
@@ -302,10 +302,7 @@
                             Upload File
                             <input type="file" id="uploadPreApproval" name="uploadPreApproval" multiple placeholder=""
                                 accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, preAppovalDocument)" />
-                            <div *ngIf="offerForm.get('step5.PreApprovalDocuments')?.invalid && offerForm.get('step5.PreApprovalDocuments')?.touched"
-                                class="text-danger small">
-                                * Required field
-                            </div>
+
                         </div>
                         <div class="upload-btn d-inline-block position-relative me-4 right">
                             <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font"
@@ -324,6 +321,11 @@
                         </button>
                     </div>
                 </div>
+            </div>
+
+            <div *ngIf="offerForm.get('step5.PreApprovalDocuments')?.invalid && offerForm.get('step5.PreApprovalDocuments')?.touched"
+                class="text-danger small">
+                * Required field
             </div>
             <small class="text-muted d-block footnote">
                 Please upload your pre-approval document ( make sure pre-approval is amount equal or more than offer
@@ -346,10 +348,7 @@
                             <input type="file" id="uploadPictureOfCheck" name="uploadPictureOfCheck" multiple
                                 placeholder="" accept=".pdf, .jpeg, .jpg"
                                 (change)="onFilesSelected($event, checkDocument)" />
-                            <div *ngIf="offerForm.get('step5.CheckDocuments')?.invalid && offerForm.get('step5.CheckDocuments')?.touched"
-                                class="text-danger small">
-                                * Required field
-                            </div>
+
                         </div>
                         <div class="upload-btn d-inline-block position-relative me-4 right">
                             <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font"
@@ -366,6 +365,10 @@
                             <i class="bi bi-x"></i>
                         </button>
                     </div>
+                </div>
+                <div *ngIf="offerForm.get('step5.CheckDocuments')?.invalid && offerForm.get('step5.CheckDocuments')?.touched"
+                    class="text-danger small">
+                    * Required field
                 </div>
                 <small class="text-muted d-block footnote">
                     Please write a check for the earnest money, payable to the listing agent's broker firm, and upload a
@@ -1009,7 +1012,7 @@
                     </label>
                     <input type="text" #autoInput class="address-autocomplete" formControlName="Address"
                         placeholder="e.g. 16 River Road, Newton, MA 01778" />
-                    <div *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true && offerForm.get('step8.CoBuyer.IsSameAddressWithBuyer')?.value === true && offerForm.get('step8.CoBuyer.Address')?.invalid && offerForm.get('step8.CoBuyer.Address')?.touched"
+                    <div *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true && offerForm.get('step8.CoBuyer.IsSameAddressWithBuyer')?.value === false && offerForm.get('step8.CoBuyer.Address')?.invalid && offerForm.get('step8.CoBuyer.Address')?.touched"
                         class="text-danger small">
                         * Required field
                     </div>
@@ -1021,7 +1024,8 @@
             <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s me-3 right">
                 <span>Preview Pdf</span>
             </button>
-            <div *ngIf="this.isReviewPdf">
+            <div >
+                <!-- *ngIf="this.isReviewPdf" -->
                 <button type="button" (click)="submit()" class="dash-btn-two tran3s me-3 right">Update
                 </button>
             </div>
@@ -1030,3 +1034,7 @@
 
     </form>
 </div>
+
+<ng-template #loadingTemplate>
+    <app-loader></app-loader>
+</ng-template>

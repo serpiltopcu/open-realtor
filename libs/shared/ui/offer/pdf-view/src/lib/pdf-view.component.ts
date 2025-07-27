@@ -14,43 +14,35 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
   selector: 'app-pdf-view',
   template: `
     <div class="dialog-header">
-      <button (click)="close()" class="back-btn">← Back to Form</button>
-      <span class="title">OpenRealtor3</span>
-      <div class="actions">
-                                 <button class="download-btn" (click)="openSignature()" >Sign</button>
-    <button (click)="download()" class="download-btn">
-      <i class="fa fa-download" aria-hidden="true"></i>
-    </button>
-    <button (click)="submit()"  class="download-btn">Submit</button>
-  </div>
-    </div>
-
-    <div class="pdf-container">
-      <ng-container *ngIf="pdfUrl; else loading">
-        <iframe  [src]="pdfUrl" width="100%" height="100%" style="border: none;"></iframe>
-      </ng-container>
-      <ng-template #loading><p class="text-center pt-50">PDF hazırlanıyor...</p></ng-template>
-     
+   <button (click)="close()" class="back-btn">← Back to Form</button>
+   <span class="title">OpenRealtor3</span>
+   <div class="actions">
+     <button class="download-btn" (click)="openSignature()"> Click to Sign</button>
+     <button (click)="download()" class="download-btn">
+       <i class="fa fa-download" aria-hidden="true"></i>
+     </button>
+     <button (click)="submit()" class="download-btn">Submit</button>
+   </div>
+ </div>
+ <div class="pdf-container">
+   <ng-container *ngIf="pdfUrl; else loading">
+     <iframe [src]="pdfUrl" width="100%" height="100%" style="border: none;"></iframe>
+   </ng-container>
+   <ng-template #loading>
+     <p class="text-center pt-50">PDF hazırlanıyor...</p>
+   </ng-template>
    <div class="d-flex justify-content-center align-items-center mt-4">
-                           <button class="sign-overlay-btn" (click)="openSignature()" >Sign</button>
-                        </div>
-    </div>
+     <button class="sign-overlay-btn" (click)="openSignature()"> 👉 Click to Sign</button>
+   </div>
+ </div>
   `,
-  styles: [`.sign-overlay-btn {
-  position: absolute;
-bottom: 2%;
-  background: rgba(0,0,0,0.6);
-  color: white;
-  padding: 8px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-}   .dialog-header{display:flex;justify-content:space-between;align-items:center;background-color:#1f1f1f;color:#fff;padding:10px}.back-btn,.download-btn{padding:12px;border-radius:4px;color:#343c6a;background-color:#dadef3;border:0;outline:0;font-size:14px;display:flex;align-items:center;cursor:pointer;box-shadow:none;transition:background-color .2s}.pdf-container{height:calc(100vh - 50px);background:#444}.actions{display:flex;gap:8px}
-  `]
+  styles: [`.sign-overlay-btn{position:absolute;bottom:2%;background:rgb(0 0 0 / .6);color:#fff;padding:8px 12px;border-radius:4px;cursor:pointer}.dialog-header{display:flex;justify-content:space-between;align-items:center;background-color:#1f1f1f;color:#fff;padding:10px}.back-btn,.download-btn{padding:12px;border-radius:4px;color:#343c6a;background-color:#dadef3;border:0;outline:0;font-size:14px;display:flex;align-items:center;cursor:pointer;box-shadow:none;transition:background-color .2s}.pdf-container{height:calc(100vh - 50px);background:#444}.actions{display:flex;gap:8px}`]
 
 })
 
 export class PdfViewComponent implements OnInit {
   @ViewChild('pdfContent', { static: false }) pdfContent: any;
+    @Output() pdfData = new EventEmitter<string[]>();
 
   pdfUrl?: SafeResourceUrl;
   blobUrl!: string;
@@ -70,7 +62,6 @@ export class PdfViewComponent implements OnInit {
   ) { }
 
   async ngOnInit() {
-    console.log('FormViewComponent initialized with data:', this.data);
     await this.initPdf();
   }
 
@@ -80,8 +71,9 @@ export class PdfViewComponent implements OnInit {
     this.blobUrl = URL.createObjectURL(blob);
 
     this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-      this.blobUrl + '#toolbar=0&navpanes=0&scrollbar=0'
+      this.blobUrl + '#toolbar=0&scrollbar=0'
     );
+  
   }
 
   async fillForm(): Promise<Uint8Array> {
@@ -243,12 +235,6 @@ export class PdfViewComponent implements OnInit {
       return await pdfDoc.embedPng(signatureImageBytes);
     }
     return pdfDoc.embedPng(''); // Return an empty image if no URL is provided
-  }
-
-  async generatePreview() {
-    const filledPdf = await this.fillForm();
-    const blob = new Blob([filledPdf], { type: 'application/pdf' });
-    this.pdfUrl = URL.createObjectURL(blob);
   }
 
   calculateToBePaidAmount(): number {

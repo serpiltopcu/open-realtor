@@ -99,7 +99,7 @@ export class DialogService {
             if (!docs || docs.length === 0) return;
 
             const attachments: AttachmentModel[] = docs.map(doc => ({
-                Id: doc.Id,
+                DocumentId: doc.Id,
                 FileName: doc.FileName,
                 ContentType: doc.ContentType
             }));

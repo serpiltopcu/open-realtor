@@ -4,13 +4,15 @@ import { JwtHelperService } from '@auth0/angular-jwt';
 import { LoginResponse } from "./login.response";
 import moment from 'moment';
 import { Router } from "@angular/router";
+import { LoginService } from "./login.service";
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   constructor(
     private cookieService: CookieService,
-    private router: Router
+    private router: Router,
+    private loginService: LoginService
   ) { }
 
   setCookies(data: LoginResponse) {
@@ -60,9 +62,10 @@ export class AuthService {
   }
 
   logout() {
+    this.loginService.logout().subscribe();
+    this.router.navigate(['/']); 
     this.clear();
 
-    this.router.navigate(['/']);
   }
 
 
