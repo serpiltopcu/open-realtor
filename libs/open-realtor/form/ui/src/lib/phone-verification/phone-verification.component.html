@@ -29,8 +29,7 @@
 
           <div id="codeGroup" *ngIf="isSentSms">
             <h5>Enter verification code</h5>
-            <small>One Time Password (OTP) has been sent via SMS to <b>+1
-                {{this.phoneForm.get('phoneNumber').value}}</b></small>
+            <small>One Time Password (OTP) has been sent via SMS to <b>{{formatUSPhone()}}</b></small>
 
             <div class="mb-3 mt-20">
               <input type="text" id="code" class="form-control" formControlName="code" maxlength="6">

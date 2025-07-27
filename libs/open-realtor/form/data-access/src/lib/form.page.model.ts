@@ -1,4 +1,4 @@
-import { AttachmentModel, BuyerModel, CoBuyerModel, ContingencyModel, OfferRequestModel } from "./form.request";
+import {  OfferRequestModel } from "./form.request";
 
 export interface TooltipContent {
   text: string;
@@ -15,6 +15,11 @@ export interface DocumentItem {
   File: string;
   ContentType: string;
   FileName: string;
-  UploadDate: Date;
+  Date: string;
   Selected: boolean;
+}
+
+export enum DocumentTypeModel{
+  PreApproval ='PreApproval',
+  Check = 'Check'
 }

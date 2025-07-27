@@ -690,9 +690,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return this.getTooltipField().find(t => t.name === type)?.tooltip;
   }
 
-    /** --------------------------------
-   *  DYNAMIC VALIDATION
-   *--------------------------------*/
+  /** --------------------------------
+ *  DYNAMIC VALIDATION
+ *--------------------------------*/
   private setupDynamicValidations(form: FormGroup) {
     const step9 = form.get('step9') as FormGroup;
     const referralSource = step9.get('ReferralSource');
@@ -787,9 +787,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
   onDateInput(event: Event, formPath: string): string {
     const input = event.target as HTMLInputElement;
-    let value = input.value.replace(/\D/g, ''); 
+    let value = input.value.replace(/\D/g, '');
 
-    if (value.length > 8) value = value.slice(0, 8); 
+    if (value.length > 8) value = value.slice(0, 8);
 
     const parts = [];
     if (value.length >= 2) parts.push(value.slice(0, 2));         // MM
@@ -835,76 +835,76 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   patchOfferForm(data: GetOfferDetailResponseModel): FormGroup {
     const offerForm = this.fb.group({
       step1: this.fb.group({
-        PropertyAddress: [data.PropertyAddress],
-        PropertyUsingType: [data.PropertyUsingTypeKey]
+        PropertyAddress: [data.PropertyAddress, Validators.required],
+        PropertyUsingType: [data.PropertyUsingTypeKey, Validators.required]
       }),
       step2: this.fb.group({
-        PurchasePrice: [data.PurchasePrice],
-        OfferValidityDate: [data.OfferValidityDate],
-        OfferValidityTime: [this.getClosingTime(data.OfferValidityTime)],
-        OfferValidityAmPm: [this.getAmPmFromTime(data.OfferValidityTime)],
-        PayOptionType: [data.PayOptionTypeKey],
+        PurchasePrice: [data.PurchasePrice, Validators.required],
+        OfferValidityDate: [data.OfferValidityDate, Validators.required],
+        OfferValidityTime: [this.getClosingTime(data.OfferValidityTime), Validators.required],
+        OfferValidityAmPm: [this.getAmPmFromTime(data.OfferValidityTime), Validators.required],
+        PayOptionType: [data.PayOptionTypeKey, Validators.required],
         DownPayment: [data.DownPayment.toString()]
       }),
       step3: this.fb.group({
-        InitialDeposit: [data.InitialDeposit],
-        AdditionalDeposit: [data.AdditionalDeposit]
+        InitialDeposit: [data.InitialDeposit, Validators.required],
+        AdditionalDeposit: [data.AdditionalDeposit, Validators.required]
       }),
       step4: this.fb.group({
-        PSSignDate: [data.PSSignDate],
-        ClosingDate: [data.ClosingDate],
-        ClosingTime: [this.getClosingTime(data.ClosingTime)],
-        ClosingAmPm: [this.getAmPmFromTime(data.ClosingTime)]
+        PSSignDate: [data.PSSignDate, Validators.required],
+        ClosingDate: [data.ClosingDate, Validators.required],
+        ClosingTime: [this.getClosingTime(data.ClosingTime), Validators.required],
+        ClosingAmPm: [this.getAmPmFromTime(data.ClosingTime), Validators.required]
       }),
       step5: this.fb.group({
-        PreApprovalDocuments: [data.PreApprovalDocuments],
-        InitialDepositDocuments: [data.InitialDepositDocuments]
+        PreApprovalDocuments: [data.PreApprovalDocuments, Validators.required],
+        InitialDepositDocuments: [data.InitialDepositDocuments, Validators.required]
       }),
       step6: this.fb.group({
         Inspection: this.fb.group({
-          IsSelect: [data.ContingencyData?.Inspection?.IsSelect],
+          IsSelect: [data.ContingencyData?.Inspection?.IsSelect, Validators.required],
           FromDate: [data.ContingencyData?.Inspection?.FromDate],
           ToDate: [data.ContingencyData?.Inspection?.ToDate],
           IsDefectAllowance: [data.ContingencyData?.Inspection?.IsDefectAllowance],
           DefectAllowance: [data.ContingencyData?.Inspection?.DefectAllowance]
         }),
         Mortgage: this.fb.group({
-          IsSelect: [data.ContingencyData?.Mortgage?.IsSelect],
+          IsSelect: [data.ContingencyData?.Mortgage?.IsSelect, Validators.required],
           FromDate: [data.ContingencyData?.Mortgage?.FromDate],
           ToDate: [data.ContingencyData?.Mortgage?.ToDate]
         }),
         Pest: this.fb.group({
-          IsSelect: [data.ContingencyData?.Pest?.IsSelect],
+          IsSelect: [data.ContingencyData?.Pest?.IsSelect, Validators.required],
           FromDate: [data.ContingencyData?.Pest?.FromDate],
           ToDate: [data.ContingencyData?.Pest?.ToDate]
         }),
         Radon: this.fb.group({
-          IsSelect: [data.ContingencyData?.Radon?.IsSelect],
+          IsSelect: [data.ContingencyData?.Radon?.IsSelect, Validators.required],
           FromDate: [data.ContingencyData?.Radon?.FromDate],
           ToDate: [data.ContingencyData?.Radon?.ToDate]
         }),
         LeadPaint: this.fb.group({
-          IsSelect: [data.ContingencyData?.LeadPaint?.IsSelect]
+          IsSelect: [data.ContingencyData?.LeadPaint?.IsSelect, Validators.required]
         })
       }),
       step7: this.fb.group({
         CustomContingency: this.fb.group({
-          IsSelect: [data.ContingencyData?.CustomContingency?.IsSelect],
+          IsSelect: [data.ContingencyData?.CustomContingency?.IsSelect, Validators.required],
           Address: [data.ContingencyData?.CustomContingency?.Address]
         }),
         EscalationClause: this.fb.group({
-          IsSelect: [data.EscalationClause?.IsSelect],
+          IsSelect: [data.EscalationClause?.IsSelect, Validators.required],
           MaximumOfferPrice: [data.EscalationClause?.MaximumOfferPrice],
           IncrementAmount: [data.EscalationClause?.IncrementAmount]
         })
       }),
       step8: this.fb.group({
-        FirstName: [data.Buyer?.FirstName],
-        LastName: [data.Buyer?.LastName],
-        Email: [data.Buyer?.Email],
-        PhoneNumber: [data.Buyer?.PhoneNumber],
-        WillBuyWithSomeoneElse: [data.Buyer?.WillBuyWithSomeoneElse],
-        Address: [data.Buyer?.Address],
+        FirstName: [data.Buyer?.FirstName, Validators.required],
+        LastName: [data.Buyer?.LastName, Validators.required],
+        Email: [data.Buyer?.Email, Validators.required],
+        PhoneNumber: [data.Buyer?.PhoneNumber, Validators.required],
+        WillBuyWithSomeoneElse: [data.Buyer?.WillBuyWithSomeoneElse, Validators.required],
+        Address: [data.Buyer?.Address, Validators.required],
         SignatureImage: [data.Buyer?.SignatureImage],
         SignedAt: [data.Buyer?.SignedAt],
         CoBuyer: this.fb.group({
@@ -917,11 +917,11 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         })
       }),
       step9: this.fb.group({
-        ReferralSource: [null],
+        ReferralSource: [null, Validators.required],
         ReferralSourceOther: [null]
       })
     });
-
+    this.setupDynamicValidations(offerForm);
     return offerForm;
   }
 
@@ -934,17 +934,17 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return 'PM';
   }
 
- convertPriceToNumber(price?:string):number {
-    if(price=== null)
+  convertPriceToNumber(price?: string): number {
+    if (price === null)
       return 0;
-   return Number( price?.replace(/[^0-9]/g, ''));
+    return Number(price?.toString()?.replace(/[^0-9]/g, ''));
   }
 
   getClosingTime(time: string) {
     return time.split(' ')[0];
   }
 
-  convertToModel(offerForm: FormGroup, selectedPreApprovalFiles: AttachmentModel[] , selectedFiles: AttachmentModel[]): OfferRequestModel {
+  convertToModel(offerForm: FormGroup, selectedPreApprovalFiles: AttachmentModel[], selectedFiles: AttachmentModel[]): OfferRequestModel {
     const formValue = offerForm.value;
 
     return {
@@ -952,20 +952,20 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       PropertyAddress: formValue.step1.PropertyAddress,
       PurchasePrice: this.convertPriceToNumber(formValue.step2.PurchasePrice),
       OfferValidityDate: new Date(formValue.step2.OfferValidityDate).toISOString(),
-      OfferValidityTime: formValue.step2.OfferValidityTime+ " "+formValue.step2.OfferValidityAmPm,
+      OfferValidityTime: formValue.step2.OfferValidityTime + " " + formValue.step2.OfferValidityAmPm,
       PayOptionTypeKey: formValue.step2.PayOptionType,
       DownPayment: formValue.step2.DownPayment,
       InitialDeposit: this.convertPriceToNumber(formValue.step3.InitialDeposit),
       AdditionalDeposit: this.convertPriceToNumber(formValue.step3.AdditionalDeposit),
       PSSignDate: new Date(formValue.step4.PSSignDate).toISOString(),
       ClosingDate: new Date(formValue.step4.ClosingDate).toISOString(),
-      ClosingTime: formValue.step4.ClosingTime+ " "+formValue.step4.ClosingAmPm,
+      ClosingTime: formValue.step4.ClosingTime + " " + formValue.step4.ClosingAmPm,
       PreApprovalDocuments: selectedPreApprovalFiles,
       InitialDepositDocuments: selectedFiles,
       ContingencyData: {
         Mortgage: {
           IsSelect: formValue.step6.Mortgage.IsSelect || false,
-        FromDate: new Date(formValue.step6.Mortgage.FromDate).toISOString(),
+          FromDate: new Date(formValue.step6.Mortgage.FromDate).toISOString(),
           ToDate: new Date(formValue.step6.Mortgage.ToDate).toISOString()
         },
         Inspection: {
@@ -993,7 +993,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           Address: formValue.step7.CustomContingency.Address,
         }
       },
-       EscalationClause: {
+      EscalationClause: {
         IsSelect: formValue.step7.EscalationClause.IsSelect,
         MaximumOfferPrice: this.convertPriceToNumber(formValue.step7.EscalationClause.MaximumOfferPrice),
         IncrementAmount: this.convertPriceToNumber(formValue.step7.EscalationClause.IncrementAmount),
@@ -1018,7 +1018,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         Address: formValue.step8.CoBuyer.Address,
         FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`
       }
-    }  as OfferRequestModel;
+    } as OfferRequestModel;
   }
 
   convertToModelForDraft(offerForm: FormGroup, selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferRequestModel {

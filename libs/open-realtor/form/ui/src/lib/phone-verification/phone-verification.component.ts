@@ -2,6 +2,7 @@ import { DialogRef } from '@angular/cdk/dialog';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormService } from '@open-realtor/form/data-access';
+import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
 import { FirebaseService } from '@open-realtor/shared/common-methods/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 
@@ -16,9 +17,11 @@ export class PhoneVerificationComponent implements OnInit {
   countdown = 0;
   countdownInterval: any;
   submitted = false;
+  phoneNumber: string = '';
 
   constructor(private fb: FormBuilder,
     private dialogRef: DialogRef,
+    private authService: AuthService,
     private formService: FormService,
     private firebaseService: FirebaseService,
     public alertService: AlertService) { }
@@ -26,9 +29,10 @@ export class PhoneVerificationComponent implements OnInit {
   ngOnInit(): void {
     this.firebaseService.initRecaptcha();
     this.phoneForm = this.fb.group({
-      phoneNumber: ['', [Validators.required, Validators.pattern(/^\(\d{3}\) \d{3}-\d{4}$/)]],
       code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]]
     });
+    this.phoneNumber = this.authService.getPhoneNumber();
+    this.sendVerificationCode();
   }
 
   closeDialog(): void { this.dialogRef.close() }
@@ -37,11 +41,11 @@ export class PhoneVerificationComponent implements OnInit {
   async verify() {
     if (this.phoneForm.get('code')?.valid) {
 
-      const { phoneNumber, code } = this.phoneForm.value;
+      const { code } = this.phoneForm.value;
 
       let isVerified = await this.firebaseService.verifyCode(code);
       if (isVerified) {
-        this.formService.addPhoneVerification({ PhoneNumber: this.getPhoneNumber(phoneNumber) }).subscribe((res) => {
+        this.formService.addPhoneVerification({ PhoneNumber: this.phoneNumber }).subscribe((res) => {
           this.alertService.open({
             message: `Verification success!`,
             type: 'success',
@@ -57,16 +61,29 @@ export class PhoneVerificationComponent implements OnInit {
     }
   }
 
-  getPhoneNumber(phone: string): string {
-    return phone.replace(/\D/g, '');
-  }
+  formatUSPhone(): string {
+    const digits = this.phoneNumber.replace(/\D/g, "");
+    let countryCode = "+1";
+    let mainNumber = digits;
+    if (digits.startsWith("1") && digits.length === 11) {
+      countryCode = "+1 ";
+      mainNumber = digits.slice(1);
+    }
+    const match = mainNumber.match(/^(\d{3})(\d{3})(\d{4})$/);
+    if (!match) return this.phoneNumber;
 
+    const area = match[1];
+    const prefix = match[2];
+    const line = match[3];
+
+    return `${countryCode}(${area}) ${prefix}-${line}`;
+  }
 
   startCountdown(seconds: number): void {
     this.resendDisabled = true;
     this.countdown = seconds;
 
-    clearInterval(this.countdownInterval); // varsa temizle
+    clearInterval(this.countdownInterval);
 
     this.countdownInterval = setInterval(() => {
       this.countdown--;
@@ -80,9 +97,10 @@ export class PhoneVerificationComponent implements OnInit {
 
   sendVerificationCode() {
     this.submitted = true;
-    if (this.phoneForm.get('phoneNumber')?.valid && !this.resendDisabled) {
+    if (!this.resendDisabled) {
 
-      const phone = this.getPhoneNumber(this.phoneForm.get('phoneNumber')?.value)
+      const phone = this.phoneNumber;
+
       if (phone) {
         this.firebaseService.sendVerificationCode(phone);
         console.log('Resending code to', phone);
@@ -91,5 +109,4 @@ export class PhoneVerificationComponent implements OnInit {
       this.startCountdown(10);
     }
   }
-
 }

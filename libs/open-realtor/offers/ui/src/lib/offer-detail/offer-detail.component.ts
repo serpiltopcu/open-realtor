@@ -14,10 +14,10 @@ import {
     FormControl,
     FormGroup
 } from '@angular/forms';
-import { Dialog, DIALOG_DATA } from '@angular/cdk/dialog';
+import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import moment from 'moment';
 import { loadingFor } from '@ngneat/loadoff';
-import { AddDraftRequestModel, AttachmentModel, FormService, GetDraftDetailResponseModel, OfferDataForViewModel } from '@open-realtor/form/data-access';
+import { AddDraftRequestModel, AttachmentModel, DocumentTypeModel, FormService, GetDraftDetailResponseModel, OfferDataForViewModel } from '@open-realtor/form/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { DialogService, FileService, GoogleMapsLoaderService, OfferCommonMethodService, StepNavigationService } from '@shared/common-methods';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
@@ -29,12 +29,11 @@ declare const google: any;
 @Component({
     selector: 'app-dashboard-offer-detail',
     templateUrl: './offer-detail.component.html',
-  styles: [`.btn-font{ font-size: 15px; letter-spacing: -.15px; font-weight: 500;}.upload-btn input{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;line-height:40px;height:42px;text-align:center;border-radius:7px;color: #0082E6;border:1px solid  #0082E6;cursor:pointer}.form-field{display:flex;flex-direction:column}.time-section{max-width:220px}.time-input-wrapper{display:flex;gap:8px;align-items:center}.hint{font-size:12px;color:gray;margin-top:4px}::ng-deep .mat-mdc-form-field-subscript-wrapper{display:none}.pt-100{padding-top:70px}`]
+    styles: [`.m-2p{margin:2%}.btn-font{ font-size: 15px; letter-spacing: -.15px; font-weight: 500;}.upload-btn input{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;line-height:40px;height:42px;text-align:center;border-radius:7px;color: #0082E6;border:1px solid  #0082E6;cursor:pointer}.form-field{display:flex;flex-direction:column}.time-section{max-width:220px}.time-input-wrapper{display:flex;gap:8px;align-items:center}.hint{font-size:12px;color:gray;margin-top:4px}::ng-deep .mat-mdc-form-field-subscript-wrapper{display:none}.pt-100{padding-top:70px}`]
 })
 export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     @ViewChild('picker') picker: any;
     loader = loadingFor('save');
-    public date = moment();
     public dateControl = new FormControl(null);
     public minDate = new Date();
     public maxDate = new Date(2030, 11, 31);
@@ -53,9 +52,10 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     currentFormGroup!: FormGroup;
     tooltipFields: any[] = [];
     addressFields = ['', '', ''];
-    addressControls = ['step1.PropertyAddress', 'step8.Buyer.Address', 'step8.CoBuyer.Address'];
+    addressControls = ['step1.PropertyAddress', 'step8.Address', 'step8.CoBuyer.Address'];
     @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
-
+  preAppovalDocument:string = DocumentTypeModel.PreApproval;
+  checkDocument:string = DocumentTypeModel.Check;
     constructor(
         @Inject(DIALOG_DATA) public data: GetOfferDetailResponseModel,
         private offersService: OffersService,
@@ -64,13 +64,15 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
         private fileService: FileService,
         public stepNavigationService: StepNavigationService,
         public offerCommonMethodService: OfferCommonMethodService,
-        public dialog: Dialog,
+        public dialogRef: DialogRef,
         public alertService: AlertService) { }
 
     ngOnInit(): void {
-        this.date = moment(new Date());
-        this.offerForm = this.offerCommonMethodService.initForm();
         this.patchOfferForm();
+        this.offerValidityDateValueChanges();
+    }
+
+    offerValidityDateValueChanges() {
         this.offerForm.get('step2.OfferValidityDate')?.valueChanges.subscribe((offerDate: Date) => {
 
             if (offerDate && offerDate.getFullYear() >= (new Date()).getFullYear()) {
@@ -149,7 +151,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
 
     openExistDocuments(type: string): void {
         this.dialogService.openDocumentSelector(type, (files) => {
-            if (type === 'PreApprovalDocuments') {
+            if (type ===  this.preAppovalDocument) {
                 this.selectedPreApprovalFiles?.push(...files);
             } else {
                 this.selectedFiles?.push(...files);
@@ -159,18 +161,18 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
 
 
     // -------------------- File Handling --------------------
-    removeFile(index: number, type: 'PreApprovalDocuments' | 'CheckDocuments'): void {
-        if (type === 'PreApprovalDocuments')
-            this.selectedPreApprovalFiles = this.fileService.removeFile(index, this.selectedPreApprovalFiles ?? []);
-        else
-            this.selectedFiles = this.fileService.removeFile(index, this.selectedFiles ?? []);
-    }
+  removeFile(index: number, type: any): void {
+    if (type === this.preAppovalDocument)
+      this.selectedPreApprovalFiles = this.fileService.removeFile(index, this.selectedPreApprovalFiles ?? []);
+    else
+      this.selectedFiles = this.fileService.removeFile(index, this.selectedFiles ?? []);
+  }
 
     async onFilesSelected(event: Event, type: string): Promise<void> {
         const validFiles = await this.fileService.handleFileSelection(event);
 
         Promise.all(validFiles).then((fileModels: AttachmentModel[]) => {
-            if (type === 'PreApprovalDocuments') {
+            if (type ===  this.preAppovalDocument) {
                 this.selectedPreApprovalFiles?.push(...fileModels);
             } else {
                 this.selectedFiles?.push(...fileModels);
@@ -180,9 +182,14 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     }
 
     openPdfForm() {
-        this.isReviewPdf =true;
-        let dat = this.offerCommonMethodService.convertToModel(this.offerForm, [],[]) ;
-        this.dialogService.openPdfForm(dat, () => {  this.submit() });
+        this.isReviewPdf = true;
+        console.log(this.offerForm)
+        let dat = this.offerCommonMethodService.convertToModel(this.offerForm, [], []);
+        this.dialogService.openPdfForm(dat, () => { this.submit() });
+    }
+
+    close() {
+        this.dialogRef.close();
     }
 
     submit() {

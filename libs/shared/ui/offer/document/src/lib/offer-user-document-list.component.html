@@ -1,10 +1,10 @@
-<div class="modal show d-block" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+<div class="modal show d-block" tabindex="-1" aria-labelledby="draftModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="documentModalLabel">Previously Uploaded Documents</h5>
-                <button type="button" class="btn-close" (click)="close()" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" (click)="close()" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
             </div>
 
             <div class="modal-body">
@@ -16,7 +16,7 @@
                         class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                         <input class="form-check-input me-1" type="checkbox" [value]="doc" [(ngModel)]="doc.Selected" />
                         <span>{{ doc.FileName }}</span>
-                        <small class="text-muted">{{ doc.UploadDate | date:'short' }}</small>
+                        <small class="text-muted">{{ doc.Date | date:'short' }}</small>
                     </label>
                 </div>
             </div>

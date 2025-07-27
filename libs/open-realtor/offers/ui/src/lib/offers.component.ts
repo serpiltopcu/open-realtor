@@ -62,7 +62,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
         this.dialog.open(DashboardOfferDetailComponent, {
           width: '80%',
           height: '90%',
-          disableClose: false,
+          disableClose: true,
           data: this.data,
         });
       } else {

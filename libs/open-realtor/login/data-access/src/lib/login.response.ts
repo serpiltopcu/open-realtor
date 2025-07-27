@@ -4,6 +4,7 @@ export interface UserModel {
         Id: number;
         Name: string;
         Email: string;
+        PhoneNumber:string;
     };
 }  
 

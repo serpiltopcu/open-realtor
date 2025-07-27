@@ -3,12 +3,14 @@ import { CookieService } from "ngx-cookie-service";
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { LoginResponse } from "./login.response";
 import moment from 'moment';
+import { Router } from "@angular/router";
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   constructor(
-    private cookieService: CookieService
+    private cookieService: CookieService,
+    private router: Router
   ) { }
 
   setCookies(data: LoginResponse) {
@@ -17,12 +19,13 @@ export class AuthService {
     this.cookieService.set('userId', data.User.Id.toString(), 365, '/');
     this.cookieService.set('access_token', data.Token, 365, '/');
     this.cookieService.set('NameSurname', data.User.Name, 365, '/');
+    this.cookieService.set('PhoneNumber', data.User.PhoneNumber, 365, '/');
     this.cookieService.set(
       'session_start_time',
       moment().toISOString(true),
       365
     );
-     this.cookieService.set(
+    this.cookieService.set(
       'session_end_time',
       moment().add(180, 'm').toISOString(true),
       365
@@ -42,6 +45,9 @@ export class AuthService {
     return this.cookieService.get('NameSurname');
   }
 
+  getPhoneNumber(): string {
+    return this.cookieService.get('PhoneNumber');
+  }
 
   isAuthenticated(): boolean {
     if (!this.cookieService.get('access_token')) return false;
@@ -55,8 +61,8 @@ export class AuthService {
 
   logout() {
     this.clear();
-    localStorage.removeItem('user');
-    localStorage.removeItem('token');
+
+    this.router.navigate(['/']);
   }
 
 

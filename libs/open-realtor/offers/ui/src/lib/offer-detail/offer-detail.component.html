@@ -1,15 +1,22 @@
-<div class="dashboard-body margin-0">
-    <div class="title-one mb-30 md-mb-20">
-        <h4>
+<div class="dashboard-body margin-0 p0">
+
+    <div class="title-one mb-30 md-mb-20 d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 mt-50 m-2p">
             Update Your
             <span>Offer
-                <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" /></span>
+                <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" />
+            </span>
         </h4>
+        <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s me-3 right">
+            <span>Preview Pdf</span>
+        </button>
+        <button type="button" class="btn-close m-2p" data-bs-dismiss="modal" aria-label="Close"
+            (click)="close()"></button>
     </div>
 
 
     <form [formGroup]="offerForm" class="dashboard-form">
-        <div class="bg-white card-box border-20 mt-40" formGroupName="step1">
+        <div class="bg-white card-box m-2p  border-20 mt-40" formGroupName="step1">
             <h4 class="dash-title-three">
                 What is the property address you would like to make an offer ?
             </h4>
@@ -56,7 +63,7 @@
             </div>
         </div>
 
-        <div class="bg-white card-box border-20 mt-40" formGroupName="step2">
+        <div class="bg-white card-box m-2p  border-20 mt-40" formGroupName="step2">
             <h4 class="dash-title-three">What Price would you like to offer ?</h4>
             <div class="row">
                 <div class="col-md-6">
@@ -152,12 +159,14 @@
           offerForm.get('step2.PayOptionType')?.value=== 'Loan'      ">
                 <p>
                     Based on your entry: Down payment: {{
-                    (offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','') *
+                    ( offerCommonMethodService.convertStringPrice (offerForm.get('step2.PurchasePrice')?.value) *
                     offerForm.get('step2.DownPayment')?.value/100)|
                     currency:'USD':'symbol':'1.0-0'
                     }}
                     Loan Amount: {{
-                    offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','')-(offerForm.get('step2.PurchasePrice')?.value.slice(1).replace(',','')
+                    offerCommonMethodService.convertStringPrice
+                    (offerForm.get('step2.PurchasePrice')?.value)-(offerCommonMethodService.convertStringPrice
+                    (offerForm.get('step2.PurchasePrice')?.value)
                     *
                     offerForm.get('step2.DownPayment')?.value/100) | currency:'USD':'symbol':'1.0-0'
                     }}
@@ -165,7 +174,7 @@
             </div>
         </div>
 
-        <div class="bg-white card-box border-20 mt-40" formGroupName="step3">
+        <div class="bg-white card-box m-2p  border-20 mt-40" formGroupName="step3">
             <h4 class="dash-title-three">Deposits</h4>
             <div class="row">
                 <div class="col-md-6">
@@ -197,7 +206,7 @@
             </div>
         </div>
 
-        <div class="bg-white card-box border-20 mt-40" formGroupName="step4">
+        <div class="bg-white card-box m-2p  border-20 mt-40" formGroupName="step4">
             <h4 class="dash-title-three">Purchase & Sales Agreement Dates</h4>
             <div class="row">
                 <div class="col-md-6">
@@ -277,7 +286,7 @@
             </div>
         </div>
 
-        <div class="bg-white card-box border-20 mt-40" formGroupName="step5">
+        <div class="bg-white card-box m-2p  border-20 mt-40" formGroupName="step5">
             <h4 class="dash-title-three">Attach pre-approval and initial deposit</h4>
             <div class="dash-input-wrapper mb-20">
                 <div class="row mb-3">
@@ -292,7 +301,7 @@
                             class="upload-btn d-inline-block position-relative me-4 right px-2 px-sm-3 px-md-4 px-lg-5">
                             Upload File
                             <input type="file" id="uploadPreApproval" name="uploadPreApproval" multiple placeholder=""
-                                accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, 'PreApprovalDocuments')" />
+                                accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, preAppovalDocument)" />
                             <div *ngIf="offerForm.get('step5.PreApprovalDocuments')?.invalid && offerForm.get('step5.PreApprovalDocuments')?.touched"
                                 class="text-danger small">
                                 * Required field
@@ -300,7 +309,7 @@
                         </div>
                         <div class="upload-btn d-inline-block position-relative me-4 right">
                             <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font"
-                                (click)="openExistDocuments('PreApprovalDocuments')">Select
+                                (click)="openExistDocuments(preAppovalDocument)">Select
                                 from previously uploaded</button>
                         </div>
 
@@ -310,7 +319,7 @@
                 <div *ngFor="let file of selectedPreApprovalFiles; let i = index">
                     <div class="attached-file d-flex align-items-center justify-content-between mb-15">
                         <span> {{ file.FileName }}</span>
-                        <button class="remove-btn" (click)="removeFile(i, 'PreApprovalDocuments')">
+                        <button class="remove-btn" (click)="removeFile(i, preAppovalDocument)">
                             <i class="bi bi-x"></i>
                         </button>
                     </div>
@@ -336,7 +345,7 @@
                             Upload File
                             <input type="file" id="uploadPictureOfCheck" name="uploadPictureOfCheck" multiple
                                 placeholder="" accept=".pdf, .jpeg, .jpg"
-                                (change)="onFilesSelected($event, 'CheckDocuments')" />
+                                (change)="onFilesSelected($event, checkDocument)" />
                             <div *ngIf="offerForm.get('step5.CheckDocuments')?.invalid && offerForm.get('step5.CheckDocuments')?.touched"
                                 class="text-danger small">
                                 * Required field
@@ -344,7 +353,7 @@
                         </div>
                         <div class="upload-btn d-inline-block position-relative me-4 right">
                             <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font"
-                                (click)="openExistDocuments('CheckDocuments')">Select from
+                                (click)="openExistDocuments(checkDocument)">Select from
                                 previously uploaded</button>
                         </div>
                     </div>
@@ -353,7 +362,7 @@
                 <div *ngFor="let file of selectedFiles; let i = index">
                     <div class="attached-file d-flex align-items-center justify-content-between mb-15">
                         <span> {{ file.FileName }}</span>
-                        <button class="remove-btn" (click)="removeFile(i, 'CheckDocuments')">
+                        <button class="remove-btn" (click)="removeFile(i, checkDocument)">
                             <i class="bi bi-x"></i>
                         </button>
                     </div>
@@ -365,7 +374,7 @@
             </div>
         </div>
 
-        <div class="bg-white card-box border-20 mt-40" formGroupName="step6">
+        <div class="bg-white card-box m-2p  border-20 mt-40" formGroupName="step6">
             <div>
                 <h4 class="dash-title-three">Contingencies</h4>
                 <div class="dash-input-wrapper mb-30" formGroupName="Mortgage">
@@ -747,7 +756,7 @@
             </div>
         </div>
 
-        <div class="bg-white card-box border-20 mt-40" formGroupName="step7">
+        <div class="bg-white card-box m-2p  border-20 mt-40" formGroupName="step7">
             <h4 class="dash-title-three">
                 Custom Contingency & Escalation Clause
             </h4>
@@ -840,7 +849,7 @@
             </div>
         </div>
 
-        <div class="bg-white card-box border-20 mt-40" formGroupName="step8">
+        <div class="bg-white card-box m-2p  border-20 mt-40" formGroupName="step8">
             <h4 class="dash-title-three">Who is making the offer ?</h4>
             <div class="row">
                 <div class="col-md-6">
@@ -1008,15 +1017,15 @@
             </div>
         </div>
 
-        <div
-            class="form-navigation button-group align-items-center border-top bg-white py-3 px-4 text-end flex-shrink-0">
+        <div class="form-navigation button-group align-items-center py-3 px-4 text-end flex-shrink-0">
             <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s me-3 right">
                 <span>Preview Pdf</span>
             </button>
-            <button type="button" (click)="submit()" class="dash-btn-two tran3s me-3 right"
-                [disabled]="!this.isReviewPdf">
-                <span>Update</span>
-            </button>
+            <div *ngIf="this.isReviewPdf">
+                <button type="button" (click)="submit()" class="dash-btn-two tran3s me-3 right">Update
+                </button>
+            </div>
+
         </div>
 
     </form>

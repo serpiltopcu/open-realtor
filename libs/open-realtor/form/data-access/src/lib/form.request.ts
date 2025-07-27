@@ -75,3 +75,8 @@ export interface AttachmentModel {
 export interface AddPhoneVerificationRequestModel {
   PhoneNumber: string;
 }
+
+export interface AddRatingRequestModel  {
+  Rating: number;
+  Comment: string;
+}

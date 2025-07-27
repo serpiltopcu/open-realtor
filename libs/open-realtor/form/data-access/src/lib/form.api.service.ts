@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
 import { Observable } from "rxjs";
-import { AddDraftRequestModel, AddPhoneVerificationRequestModel, OfferRequestModel } from "./form.request";
+import { AddDraftRequestModel, AddPhoneVerificationRequestModel, AddRatingRequestModel, OfferRequestModel } from "./form.request";
 import { CheckHasOfferPreparationResponse, GetDraftDetailResponseModel } from "./form.response";
 
 @Injectable({ providedIn: 'root' })
@@ -47,6 +47,12 @@ export class FormApiService {
   checkPhoneVerification(): Observable<CustomHttpResponse<boolean>> {
     return this.http.get<
       CustomHttpResponse<boolean>>('/api/User/CheckPhoneVerification');
+  }
+
+  addRating(model: AddRatingRequestModel): Observable<CustomHttpResponse> {
+    return this.http.post<
+      CustomHttpResponse,
+      AddRatingRequestModel>('/api/Offer/AddRating', model);
   }
 
 }

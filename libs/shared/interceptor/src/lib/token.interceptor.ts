@@ -23,6 +23,7 @@ import {
 import { EnvironmentUrlService } from '@open-realtor/shared/environments';
 import { AuthService } from '@open-realtor/login/data-access';
 import { Router } from '@angular/router';
+import { Dialog } from '@angular/cdk/dialog';
 
 @Injectable({
   providedIn: 'root',
@@ -37,7 +38,8 @@ export class TokenInterceptor implements HttpInterceptor {
     private cookie: CookieService,
     private alertService: AlertService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private dialog: Dialog
   ) {
     this.refreshToken();
   }
@@ -100,7 +102,7 @@ export class TokenInterceptor implements HttpInterceptor {
     );
 
     fetch(url, {
-      method: 'GET',
+      method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         // access_token süresi geçmiş olabilir, isteğe opsiyonel ekle
@@ -222,8 +224,8 @@ export class TokenInterceptor implements HttpInterceptor {
       message: 'Session timeout',
       type: 'danger',
     });
+    this.dialog.closeAll();
     this.authService.clear();
-
     this.router.navigate(['/']);
   }
 }

@@ -1,14 +1,11 @@
 <div class="justify-content-end right p-2">
-    <button (click)="closeDialog()">
-        <i class="fa fa-times fs-40"></i>
-    </button>
-    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeDialog()"></button>
 </div>
 <div class="section-one p-5 dialog-background">
     <div class="container">
         <div class="row">
             <div class="col-lg-10 m-auto">
-                <div class="text-center mb-40 lg-mb-30 fadeInUp" data-aos="fade-up">
+                <div class="text-center mb-40 lg-mb-30">
                     <h1>Congratulations!</h1>
                     <b>Your offer has been successfully sent.</b>
                     <label>You can typically expect a response from the seller’s side within 24 hours.</label>
@@ -34,7 +31,9 @@
                             <p>Addition Feedback / Suggestion</p>
                             <textarea class="form-control" matInput rows="3"></textarea>
                         </div>
-                        <button type="button" [disabled]="rating === 0" class="btn-two mt-30">Submit</button>
+                        <div class="d-flex justify-content-center align-items-center mt-4">
+                            <button type="button" class="btn-two" (click)="submitFeedback()" >Submit</button>
+                        </div>
                     </div>
                 </div>
             </div>

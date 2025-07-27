@@ -1,4 +1,7 @@
 import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import { loadingFor } from '@ngneat/loadoff';
+import { AddRatingRequestModel, FormService } from '@open-realtor/open-realtor/form/data-access/src';
+import { AlertService } from '@open-realtor/shared/services/alert/src';
 
 @Component({
   selector: 'app-thank-you-form',
@@ -7,10 +10,15 @@ import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 `]
 })
 export class ThankYouFormComponent {
-  stars = Array.from({ length: 10 }, (_, i) => i + 1); 
+  stars = Array.from({ length: 10 }, (_, i) => i + 1);
   rating = 0;
   hoverRating = 0;
   comment = '';
+  loader = loadingFor('save');
+  constructor(
+    private formService: FormService,
+    private alertService: AlertService
+  ) { }
 
   closeDialog(): void {
     window.location.href = window.location.origin;
@@ -21,12 +29,19 @@ export class ThankYouFormComponent {
   }
 
   submitFeedback() {
-    const feedback = {
-      rating: this.rating,
-      comment: this.comment
+    const feedback: AddRatingRequestModel = {
+      Rating: this.rating,
+      Comment: this.comment
     };
 
     this.rating = 0;
     this.comment = '';
+
+    this.formService.addRating(feedback).pipe(this.loader.save.track()).subscribe((res) => {
+      this.alertService.open({
+        message: 'Thank you!',
+        type: 'success',
+      });
+    })
   }
 }

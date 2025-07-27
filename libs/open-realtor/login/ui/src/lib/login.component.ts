@@ -167,7 +167,7 @@ export class LoginComponent implements AfterViewInit {
       return;
     }
 
-    if(!this.registerForm.value.RegisterRequest){
+    if(!this.registerForm.value.rememberRegister){
       this.registerForm.controls['registerForm'].markAsTouched();
     }
 

@@ -2,7 +2,6 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
-  numberAttribute,
   OnInit,
   QueryList,
   ViewChild,
@@ -16,8 +15,7 @@ import {
 import { Dialog } from '@angular/cdk/dialog';
 import moment from 'moment';
 import { loadingFor } from '@ngneat/loadoff';
-import { AddDraftRequestModel, AttachmentModel, DocumentItem, DraftItem, FormService, GetDraftDetailResponseModel, OfferDataForViewModel } from '@open-realtor/form/data-access';
-import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
+import { AddDraftRequestModel, AttachmentModel, DocumentItem, DocumentTypeModel, DraftItem, FormService, GetDraftDetailResponseModel, OfferDataForViewModel } from '@open-realtor/form/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { DialogService, FileService, GoogleMapsLoaderService, OfferCommonMethodService, StepNavigationService } from '@shared/common-methods';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
@@ -54,41 +52,51 @@ export class FormComponent implements OnInit, AfterViewInit {
   currentFormGroup!: FormGroup;
   tooltipFields: any[] = [];
   addressFields = ['', '', ''];
-  addressControls = ['step1.PropertyAddress', 'step8.Buyer.Address', 'step8.CoBuyer.Address'];
+  addressControls = ['step1.PropertyAddress', 'step8.Address', 'step8.CoBuyer.Address'];
+  preAppovalDocument:string = DocumentTypeModel.PreApproval;
+  checkDocument:string = DocumentTypeModel.Check;
+  
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
 
-  constructor(private fb: FormBuilder, private formService: FormService, private googleMapsLoader: GoogleMapsLoaderService,
+  constructor(
+    private formService: FormService, 
+    private googleMapsLoader: GoogleMapsLoaderService,
     private authService: AuthService,
     private confirmService: ConfirmService,
     private dialogService: DialogService,
     private fileService: FileService,
     public stepNavigationService: StepNavigationService,
     public offerCommonMethodService: OfferCommonMethodService,
-    public dialog: Dialog, public alertService: AlertService) {
+    public dialog: Dialog, 
+    public alertService: AlertService) {
     this.tooltipFields = this.offerCommonMethodService.getTooltipField();
   }
 
   ngOnInit(): void {
     this.date = moment(new Date());
     this.offerForm = this.offerCommonMethodService.initForm();
-    this.offerForm.get('step2.OfferValidityDate')?.valueChanges.subscribe((offerDate: Date) => {
-
-      if (offerDate && offerDate.getFullYear() >= (new Date()).getFullYear()) {
-        this.offerForm.get('step4.PSSignDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 15, { business: true, asString: true }));
-
-        var psDate = new Date(this.offerForm.get('step4.PSSignDate')?.value);
-        this.offerForm.get('step4.ClosingDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 30, { business: true, asString: true }));
-        this.offerForm.get('step6.Mortgage.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 7, { asString: true }));
-        this.offerForm.get('step6.Mortgage.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 21, { asString: true }));
-        this.offerForm.get('step6.Inspection.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
-        this.offerForm.get('step6.Inspection.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 13, { asString: true }));
-        this.offerForm.get('step6.Pest.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
-        this.offerForm.get('step6.Pest.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 13, { asString: true }));
-        this.offerForm.get('step6.Radon.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
-        this.offerForm.get('step6.Radon.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 14, { asString: true }));
-      }
-    });
+    this.offerValidityDateValueChanges();
     this.checkHasOfferPreparation();
+  }
+
+  offerValidityDateValueChanges(){
+     this.offerForm.get('step2.OfferValidityDate')?.valueChanges.subscribe((offerDate: Date) => {
+
+            if (offerDate && offerDate.getFullYear() >= (new Date()).getFullYear()) {
+                this.offerForm.get('step4.PSSignDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 15, { business: true, asString: true }));
+
+                var psDate = new Date(this.offerForm.get('step4.PSSignDate')?.value);
+                this.offerForm.get('step4.ClosingDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 30, { business: true, asString: true }));
+                this.offerForm.get('step6.Mortgage.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 7, { asString: true }));
+                this.offerForm.get('step6.Mortgage.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(psDate, 21, { asString: true }));
+                this.offerForm.get('step6.Inspection.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
+                this.offerForm.get('step6.Inspection.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 13, { asString: true }));
+                this.offerForm.get('step6.Pest.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
+                this.offerForm.get('step6.Pest.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 13, { asString: true }));
+                this.offerForm.get('step6.Radon.FromDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 7, { asString: true }));
+                this.offerForm.get('step6.Radon.ToDate')?.setValue(this.offerCommonMethodService.addDynamicDays(offerDate, 14, { asString: true }));
+            }
+        });
   }
 
   ngAfterViewInit(): void {
@@ -107,6 +115,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
     this.selectedFiles = data.InitialDepositDocuments ?? [];
     this.selectedPreApprovalFiles = data.PreApprovalDocuments ?? [];
+    this.offerValidityDateValueChanges();   
   }
 
   onBuyerSignatureChanged(signatureBase64: string | null) {
@@ -164,19 +173,10 @@ export class FormComponent implements OnInit, AfterViewInit {
         }
         if (!this.authService.isAuthenticated()) {
           this.dialogService.openLogin(() => {
-            this.addOfferPreparation();
 
-            if (this.checkHasPhoneVerification) {
-              this.processOfLogin();
-            } else {
-              this.openPhoneVerification();
-            }
+            this.checkHasOfferPreparation();
           });
-          return;
-        }
 
-        if (!this.checkHasPhoneVerification) {
-          this.openPhoneVerification();
           return;
         }
       }
@@ -231,7 +231,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   openExistDocuments(type: string): void {
     this.dialogService.openDocumentSelector(type, (files) => {
-      if (type === 'PreApprovalDocuments') {
+      if (type === DocumentTypeModel.PreApproval) {
         this.selectedPreApprovalFiles?.push(...files);
       } else {
         this.selectedFiles?.push(...files);
@@ -244,8 +244,8 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   // -------------------- File Handling --------------------
-  removeFile(index: number, type: 'PreApprovalDocuments' | 'CheckDocuments'): void {
-    if (type === 'PreApprovalDocuments')
+  removeFile(index: number, type: any): void {
+    if (type === this.preAppovalDocument)
       this.selectedPreApprovalFiles = this.fileService.removeFile(index, this.selectedPreApprovalFiles ?? []);
     else
       this.selectedFiles = this.fileService.removeFile(index, this.selectedFiles ?? []);
@@ -255,7 +255,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     const validFiles = await this.fileService.handleFileSelection(event);
 
     Promise.all(validFiles).then((fileModels: AttachmentModel[]) => {
-      if (type === 'PreApprovalDocuments') {
+      if (type === this.preAppovalDocument) {
         this.selectedPreApprovalFiles?.push(...fileModels);
       } else {
         this.selectedFiles?.push(...fileModels);
@@ -270,14 +270,21 @@ export class FormComponent implements OnInit, AfterViewInit {
 
     this.formService.checkHasOfferPreparation().subscribe(async (res) => {
       if (res.Success) {
-        const phoneVerified = await this.checkPhoneVerification();
+        if (res.Result.HasPreparation) {
 
-        if (!phoneVerified) return;
 
-        this.checkHasPreparation = res.Result.HasPreparation;
+          const phoneVerified = await this.checkPhoneVerification();
 
-        this.currentStep++;
-        this.openDraftDialog(res.Result.Drafts);
+          if (!phoneVerified) return;
+
+          this.checkHasPreparation = res.Result.HasPreparation;
+
+          this.currentStep++;
+          this.openDraftDialog(res.Result.Drafts);
+        } else {
+          this.addOfferPreparation();
+          this.openPhoneVerification();
+        }
       }
     });
   }

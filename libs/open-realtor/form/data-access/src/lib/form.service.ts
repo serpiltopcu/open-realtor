@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse } from "@open-realtor/shared/http-client";
 import { Observable, of, Subject, takeUntil, tap } from "rxjs";
-import { AddDraftRequestModel, AddPhoneVerificationRequestModel, OfferRequestModel } from "./form.request";
+import { AddDraftRequestModel, AddPhoneVerificationRequestModel, AddRatingRequestModel, OfferRequestModel } from "./form.request";
 import { FormApiService } from "./form.api.service";
 import { CheckHasOfferPreparationResponse, GetDraftDetailResponseModel } from "./form.response";
 
@@ -20,7 +20,7 @@ export class FormService {
     }
 
 
-    getDraft(draftId:string): Observable<CustomHttpResponse<GetDraftDetailResponseModel>> {
+    getDraft(draftId: string): Observable<CustomHttpResponse<GetDraftDetailResponseModel>> {
         if (draftId == null)
             return new Observable<CustomHttpResponse<GetDraftDetailResponseModel>>();
 
@@ -58,10 +58,9 @@ export class FormService {
             .pipe(takeUntil(this.destroy$));
     }
 
-    getUploadedDocuments() {
-        return of([
-            { Id: '1', FileName: 'ID.pdf', UploadDate: new Date('2024-01-01') },
-            { Id: '2', FileName: 'Bill.jpg', UploadDate: new Date('2024-02-01') },
-        ]);
+    addRating(model: AddRatingRequestModel): Observable<CustomHttpResponse> {
+        return this.formApiService.addRating(model)
+            .pipe(takeUntil(this.destroy$));
     }
+
 }

@@ -1,6 +1,9 @@
-import {  Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
-import { DialogRef } from '@angular/cdk/dialog';
+import { Component, ElementRef, EventEmitter, Inject, OnInit, Output, ViewChild } from '@angular/core';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { DocumentItem, FormService } from '@open-realtor/form/data-access';
+import { DocumentService } from '@open-realtor/documents/data-access';
+import { map } from 'rxjs/operators';
+
 
 @Component({
     selector: 'app-offer-user-document-list',
@@ -13,15 +16,20 @@ export class OfferUserDocumentListComponent implements OnInit {
     modalInstance: any;
     @Output() documentsSelected = new EventEmitter<DocumentItem[]>();
 
-    constructor(private formService: FormService,
+    constructor(
+          @Inject(DIALOG_DATA) public data: string,
+          private documentService: DocumentService,
         public dialogRef: DialogRef) { }
 
     ngOnInit() {
-        this.formService.getUploadedDocuments().subscribe(docs => {
-            this.documents= docs as DocumentItem[];
+        this.documentService.getList(this.data).subscribe(docs => {
+            this.documents = docs.Result.map(doc => ({
+                ...doc,
+                Selected: false
+            }));
         });
     }
-    
+
     close() {
         this.dialogRef.close();
     }
