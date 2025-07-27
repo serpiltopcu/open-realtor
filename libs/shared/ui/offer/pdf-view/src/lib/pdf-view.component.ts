@@ -21,7 +21,7 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
     <button (click)="download()" class="download-btn">
       <i class="fa fa-download" aria-hidden="true"></i>
     </button>
-    <button (click)="submit()" [disabled]="this.signatureBase64!=null" class="download-btn">Submit</button>
+    <button (click)="submit()"  class="download-btn">Submit</button>
   </div>
     </div>
 
@@ -254,7 +254,7 @@ export class PdfViewComponent implements OnInit {
   calculateToBePaidAmount(): number {
     const purchasePrice = this.data.PurchasePrice || 0;
     const initialDeposit = this.data.InitialDeposit || 0;
-    const additionalDeposit = numberAttribute(this.data.AdditionalDeposit) || 0;
+    const additionalDeposit = Number(this.data.AdditionalDeposit) || 0;
     return purchasePrice - initialDeposit - additionalDeposit;
   }
 
