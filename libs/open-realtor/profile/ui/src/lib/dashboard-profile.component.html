@@ -2,6 +2,18 @@
 
 <h2 class="main-title d-block d-lg-none">Profile</h2>
 
+
+
+<div *ngIf="!IsPhoneVerification && showPhoneAlert" class="alert alert-warning alert-dismissible fade show" role="alert">
+ Please verify your phone number to create an offer!
+  <button type="button" class="btn-close" aria-label="Close" (click)="closeAlert('phone')"></button>
+</div>
+
+<div *ngIf="!IsMailVerification && showMailAlert" class="alert alert-warning alert-dismissible fade show" role="alert">
+Please verify your mail to create an offer!
+  <button type="button" class="btn-close" aria-label="Close" (click)="closeAlert('mail')"></button>
+</div>
+
 <div class="bg-white card-box border-20">
     <form [formGroup]="form">
         <div class="row">
@@ -19,14 +31,25 @@
             </div>
             <div class="col-sm-6">
                 <div class="dash-input-wrapper mb-30">
-                    <label for="email">Email*</label>
+                    <label for="email">Email
+                        <i *ngIf="IsMailVerification" class="fa fa-check-circle fa-green"></i>
+                    </label>
                     <input type="email" formControlName="Email" placeholder="companyinc@mail.com" name="email" />
+                    <div *ngIf="form.get('Email')?.touched && form.get('Email')?.invalid">
+                        <small class="error-text" *ngIf="form.get('Email')?.errors?.['required']">Email is
+                            required.</small>
+                        <small class="error-text" *ngIf="form.get('Email')?.errors?.['email']">Invalid email
+                            format.</small>
+                    </div>
                 </div>
             </div>
             <div class="col-sm-6">
                 <div class="dash-input-wrapper mb-30">
-                    <label for="">Phone Number*</label>
-                    <input type="text" formControlName="PhoneNumber"mask="(000) 000-0000" placeholder="e.g. (000) 000-0000"  name="phoneNumber" />
+                    <label for="">Phone Number
+                        <i *ngIf="IsPhoneVerification" class="fa fa-check-circle fa-green"></i>
+                    </label>
+                    <input type="text" formControlName="PhoneNumber" mask="(000) 000-0000"
+                        placeholder="e.g. (000) 000-0000" name="phoneNumber" />
                 </div>
             </div>
         </div>

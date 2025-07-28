@@ -1034,3 +1034,7 @@
 <ng-template #loadingTemplate>
     <app-loader></app-loader>
 </ng-template>
+
+<div class="overlay" *ngIf="isLoading">
+  <div class="spinner"></div>
+</div>

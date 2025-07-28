@@ -18,7 +18,6 @@ import { AttachmentModel, DocumentTypeModel, GetDraftDetailResponseModel, OfferD
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { DialogService, FileService, GoogleMapsLoaderService, OfferCommonMethodService, StepNavigationService } from '@shared/common-methods';
 import { GetOfferDetailResponseModel, OffersService, UpdateOfferRequest } from '@open-realtor/offers/data-access';
-import { DocumentService } from '@open-realtor/documents/data-access';
 import { forkJoin } from 'rxjs';
 
 declare const google: any;
@@ -26,7 +25,34 @@ declare const google: any;
 @Component({
     selector: 'app-dashboard-offer-detail',
     templateUrl: './offer-detail.component.html',
-    styles: [`.m-2p{margin:2%}.btn-font{ font-size: 15px; letter-spacing: -.15px; font-weight: 500;}.upload-btn input{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;line-height:40px;height:42px;text-align:center;border-radius:7px;color: #0082E6;border:1px solid  #0082E6;cursor:pointer}.form-field{display:flex;flex-direction:column}.time-section{max-width:220px}.time-input-wrapper{display:flex;gap:8px;align-items:center}.hint{font-size:12px;color:gray;margin-top:4px}::ng-deep .mat-mdc-form-field-subscript-wrapper{display:none}.pt-100{padding-top:70px}`]
+    styles: [`/* styles.css veya component stiline */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.spinner {
+  border: 5px solid #eee;
+  border-top: 5px solid #3742fa;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.m-2p{margin:2%}.btn-font{ font-size: 15px; letter-spacing: -.15px; font-weight: 500;}.upload-btn input{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;line-height:40px;height:42px;text-align:center;border-radius:7px;color: #0082E6;border:1px solid  #0082E6;cursor:pointer}.form-field{display:flex;flex-direction:column}.time-section{max-width:220px}.time-input-wrapper{display:flex;gap:8px;align-items:center}.hint{font-size:12px;color:gray;margin-top:4px}::ng-deep .mat-mdc-form-field-subscript-wrapper{display:none}.pt-100{padding-top:70px}`]
 })
 export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     @ViewChild('picker') picker: any;
@@ -46,6 +72,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     selectedFiles: AttachmentModel[] | null = [];
     tooltipFields: any[] = [];
     addressFields = ['', '', ''];
+    isLoading: boolean = false;
     addressControls = ['step1.PropertyAddress', 'step8.Address', 'step8.CoBuyer.Address'];
     @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
     preAppovalDocument: string = DocumentTypeModel.PreApproval;
@@ -219,6 +246,8 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
             return;
         }
 
+        this.isLoading = true;
+
         const checkFiles$ = this.offerCommonMethodService.uploadNewAttachments(
             this.selectedFiles ?? [],
             DocumentTypeModel.Check
@@ -249,6 +278,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
             this.offersService.updateOffer(requestModel)
                 .pipe(this.loader.save.track())
                 .subscribe(res => {
+                    this.isLoading = false;
                     if (res.Success) {
                         this.alertService.open({ message: 'Offer updated successfully', type: 'success', isOpenDialog: true });
                     } else {
@@ -256,6 +286,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
                     }
                 });
         });
+
     }
 
 }

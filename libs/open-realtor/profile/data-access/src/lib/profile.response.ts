@@ -3,6 +3,8 @@ export interface ProfileModel {
     LastName: string;
     Email: string;
     PhoneNumber: string;
+    IsMailVerification:boolean;
+    IsPhoneVerification:boolean;
 }
 
 export interface GetProfileResponse extends ProfileModel {
