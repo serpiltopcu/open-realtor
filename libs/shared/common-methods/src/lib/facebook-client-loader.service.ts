@@ -9,17 +9,19 @@ export class FacebookClientLoaderService implements OnInit, OnDestroy {
     constructor(
         private router: Router,
         private environmentUrlService: EnvironmentUrlService,
-        private authService:AuthService
+        private authService: AuthService
     ) { }
-         
 
-    facebookAppId = this.environmentUrlService.getFacebookClientId();
-    redirectUri =  this.environmentUrlService.getEnvironmentURL('/facebook-popup-callback.html');
+    facebookAppId!: string;
+    redirectUri!: string;
     popupWindow: Window | null = null;
     messageListener = this.handleMessage.bind(this);
 
     ngOnInit() {
+        this.facebookAppId = this.environmentUrlService.getFacebookClientId();
+        this.redirectUri = this.environmentUrlService.getEnvironmentURL('/facebook-popup-callback.html');
         window.addEventListener('message', this.messageListener, false);
+
     }
 
     ngOnDestroy() {
@@ -32,7 +34,7 @@ export class FacebookClientLoaderService implements OnInit, OnDestroy {
 
         if (event.data && event.data.accessToken) {
             console.log('Access Token:', event.data.accessToken);
-         
+
             // Login sonrası işlemler burada
 
             // Popup kapanabilir zaten redirect sayfası kapatıyor
@@ -59,7 +61,7 @@ export class FacebookClientLoaderService implements OnInit, OnDestroy {
         const user = event.data?.user;
         if (user) {
             localStorage.setItem('fb_user', JSON.stringify(user));
-            this.router.navigate(['/#']); 
+            this.router.navigate(['/#']);
         }
     }
 

@@ -4,24 +4,25 @@ import { CookieService } from 'ngx-cookie-service';
 @Injectable({ providedIn: 'root' })
 export class EnvironmentUrlService {
   constructor(private cookie: CookieService) { }
+  localhost: string = 'https://localhost:7148';
+  api: string = 'https://opentrue-api-drd5dnbzdmexbucq.canadacentral-01.azurewebsites.net';
+
+  isLocalhost: boolean = false;
 
   getEnvironmentURL(url: string) {
-    const localhost = false;
 
-    if (localhost) {
-      return 'https://localhost:7148' + url;
+    if (this.isLocalhost) {
+      return this.localhost + url;
     } else {
-      return 'https://opentrue-api-drd5dnbzdmexbucq.canadacentral-01.azurewebsites.net' + url;
+      return this.api + url;
     }
   }
 
   getBaseEnvironmentURL() {
-    const localhost = false;
-
-    if (localhost) {
-      return 'https://localhost:7148';
+    if (this.isLocalhost) {
+      return this.localhost;
     } else {
-      return 'https://opentrue-api-drd5dnbzdmexbucq.canadacentral-01.azurewebsites.net';
+      return this.api;
     }
   }
 
@@ -29,11 +30,11 @@ export class EnvironmentUrlService {
     return '24477297945228692'
   }
 
-  getGoogleClientId(){
+  getGoogleClientId() {
     return '198665873069-uo86qr3b69vvqtr5nnf3cgl0s6jr7upl.apps.googleusercontent.com'
   }
 
-  getGoogleMapsKey(){
+  getGoogleMapsKey() {
     return 'AIzaSyBMmFDnBLvK1YCH6zQ8FMmSHZCW5iUETb0';
   }
 }
