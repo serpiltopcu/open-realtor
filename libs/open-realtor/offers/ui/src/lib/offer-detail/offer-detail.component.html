@@ -7,9 +7,6 @@
                 <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" />
             </span>
         </h4>
-        <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s me-3 right">
-            <span>Preview Pdf</span>
-        </button>
         <button type="button" class="btn-close m-2p" data-bs-dismiss="modal" aria-label="Close"
             (click)="close()"></button>
     </div>
@@ -1024,8 +1021,7 @@
             <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s me-3 right">
                 <span>Preview Pdf</span>
             </button>
-            <div >
-                <!-- *ngIf="this.isReviewPdf" -->
+            <div  *ngIf="isReviewPdf && pdfAttachment">
                 <button type="button" (click)="submit()" class="dash-btn-two tran3s me-3 right">Update
                 </button>
             </div>

@@ -13,7 +13,7 @@ export class DialogService {
 
     constructor(private dialog: Dialog) { }
 
-    openPdfForm(data: any, onSubmit: () => void) {
+    openPdfForm(data: any, onSubmit: (res: any) => void) {
         const dialogRef = this.dialog.open(PdfViewComponent, {
             width: '100%',
             height: '1000%',
@@ -21,8 +21,10 @@ export class DialogService {
             data
         });
 
-        dialogRef.closed.subscribe(result => {
-            if (result === 'submit') onSubmit();
+        dialogRef.closed.subscribe((result: any) => {
+            if (result) {
+                onSubmit(result);
+            }
         });
     }
 

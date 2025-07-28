@@ -41,6 +41,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     currentStep = 0;
     totalSteps = 9;
     isReviewPdf: boolean = false;
+    pdfAttachment?: string;
     selectedPreApprovalFiles: AttachmentModel[] | null = [];
     selectedFiles: AttachmentModel[] | null = [];
     tooltipFields: any[] = [];
@@ -195,7 +196,10 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
         this.isReviewPdf = true;
         console.log(this.offerForm)
         let dat = this.offerCommonMethodService.convertToModel(this.offerForm, [], []);
-        this.dialogService.openPdfForm(dat, () => { this.submit() });
+        this.dialogService.openPdfForm(dat, (pdf: any) => {
+            this.pdfAttachment = pdf;
+            this.submit()
+        });
     }
 
     close() {
@@ -207,6 +211,11 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     submit() {
         if (!this.offerForm.valid) {
             this.offerForm.markAllAsTouched();
+            return;
+        }
+
+        if (!this.pdfAttachment) {
+            this.alertService.open({ message: 'Please, review your pdf!', type: 'warning' });
             return;
         }
 
@@ -229,6 +238,8 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
                 this.selectedPreApprovalFiles ?? [],
                 this.selectedFiles ?? []
             );
+
+            model.PdfAttachment = this.pdfAttachment;
 
             let requestModel: UpdateOfferRequest = {
                 id: this.data.Id,

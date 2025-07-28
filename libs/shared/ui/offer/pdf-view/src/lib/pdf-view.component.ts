@@ -42,7 +42,7 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
 
 export class PdfViewComponent implements OnInit {
   @ViewChild('pdfContent', { static: false }) pdfContent: any;
-    @Output() pdfData = new EventEmitter<string[]>();
+  @Output() pdfBase64 = new EventEmitter<string>();
 
   pdfUrl?: SafeResourceUrl;
   blobUrl!: string;
@@ -50,7 +50,7 @@ export class PdfViewComponent implements OnInit {
   owner: string = "Owner(s) of Record";
   signatureBase64?: string;
   signDate?: string;
-
+  pdfBase64Data?: string;
   constructor(
     @Inject(DIALOG_DATA) public data: OfferDataForViewModel,
     private http: HttpClient,
@@ -73,7 +73,14 @@ export class PdfViewComponent implements OnInit {
     this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
       this.blobUrl + '#toolbar=0&scrollbar=0'
     );
-  
+
+    const reader = new FileReader();
+    reader.readAsDataURL(blob);
+    reader.onloadend = () => {
+      let ppdfBase64Data = reader.result as string;
+      this.pdfBase64.emit(ppdfBase64Data);
+      this.pdfBase64Data = ppdfBase64Data.split(',')[1]
+    };
   }
 
   async fillForm(): Promise<Uint8Array> {
@@ -258,12 +265,15 @@ export class PdfViewComponent implements OnInit {
   download() {
     const link = document.createElement('a');
     link.href = this.blobUrl;
-    link.download = 'offer.pdf';
+    link.download = 'opentrue-real-estate.pdf';
     link.click();
   }
 
   close() {
-    this.dialogRef.close(true)
+    if (this.signatureBase64)
+      this.dialogRef.close(this.pdfBase64Data);
+    else
+      this.dialogRef.close('');
   }
 
   submit(): void {
@@ -274,7 +284,7 @@ export class PdfViewComponent implements OnInit {
       });
     }
     else {
-      this.dialogRef.close('submit');
+      this.close();
     }
 
   }

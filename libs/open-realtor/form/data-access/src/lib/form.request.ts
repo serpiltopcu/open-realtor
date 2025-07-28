@@ -28,6 +28,7 @@ export interface OfferDataModel {
   CoBuyer?: CoBuyerModel | null;
   ReferralSource: string;
   ReferralSourceOther: string;
+  PdfAttachment?: string;
 }
 
 
