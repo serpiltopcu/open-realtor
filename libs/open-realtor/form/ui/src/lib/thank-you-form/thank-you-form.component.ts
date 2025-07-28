@@ -41,6 +41,7 @@ export class ThankYouFormComponent {
       this.alertService.open({
         message: 'Thank you!',
         type: 'success',
+        isOpenDialog:true
       });
     })
   }

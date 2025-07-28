@@ -374,11 +374,7 @@
               Upload File
               <input type="file" id="uploadPictureOfCheck" name="uploadPictureOfCheck" multiple placeholder=""
                 accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, checkDocument)" />
-              <div
-                *ngIf="offerForm.get('step5.CheckDocuments')?.invalid && offerForm.get('step5.CheckDocuments')?.touched"
-                class="text-danger small">
-                * Required field
-              </div>
+              
             </div>
             <div class="upload-btn d-inline-block position-relative me-4 right">
               <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font" (click)="openExistDocuments(checkDocument)">Select
@@ -396,6 +392,11 @@
             </button>
           </div>
         </div>
+        <div
+                *ngIf="offerForm.get('step5.CheckDocuments')?.invalid && offerForm.get('step5.CheckDocuments')?.touched"
+                class="text-danger small">
+                * Required field
+              </div>
         <small class="text-muted d-block footnote">
           Please write a check for the earnest money, payable to the listing agent's broker firm, and upload a picture
           of your pre-approval document. </small>
@@ -1084,4 +1085,8 @@
       </button>
     </div>
   </form>
+</div>
+
+<div class="overlay-spinner" *ngIf="isLoading">
+  <div class="spinner"></div>
 </div>

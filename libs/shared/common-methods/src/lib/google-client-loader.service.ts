@@ -1,11 +1,14 @@
-import { Injectable, Inject } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { Injectable } from '@angular/core';
+import { EnvironmentUrlService } from '@open-realtor/shared/environments/src';
 
 @Injectable({ providedIn: 'root' })
 export class GoogleClientLoaderService {
+
+constructor(private environmentUrlService: EnvironmentUrlService){}
+
   load(): Promise<void> {
   return new Promise((resolve, reject) => {
-    const scriptId = '198665873069-uo86qr3b69vvqtr5nnf3cgl0s6jr7upl.apps.googleusercontent.com';
+    const scriptId = this.environmentUrlService.getGoogleClientId();
     if (document.getElementById(scriptId)) {
       resolve();
       return;

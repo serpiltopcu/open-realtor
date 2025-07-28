@@ -4,12 +4,10 @@ import { FormGroup } from '@angular/forms';
 @Injectable({ providedIn: 'root' })
 export class StepNavigationService {
 
-  /** Mevcut step için FormGroup’u döner */
   getStepGroup(form: FormGroup, step: number): FormGroup | null {
     return form.get(`step${step}`) as FormGroup;
   }
 
-  /** Mevcut step formunu ve fiyat validasyonlarını kontrol eder */
   validateStep(form: FormGroup, step: number): boolean {
     const stepGroup = this.getStepGroup(form, step);
     if (!stepGroup) return false;
@@ -22,7 +20,6 @@ export class StepNavigationService {
     return this.checkStepPriceValidations(form, step);
   }
 
-  /** Step bazlı fiyat validasyonlarını kontrol eder */
   private checkStepPriceValidations(form: FormGroup, step: number): boolean {
     const priceInvalid = (path: string) => {
       const val = form.get(path)?.value;
@@ -55,18 +52,15 @@ export class StepNavigationService {
     }
   }
 
-  /** Progress bar hesaplama */
   getProgress(currentStep: number, totalSteps: number): number {
     return ((currentStep) / totalSteps) * 100;
   }
 
-  /** Step ileri gitme */
   goNextStep(currentStep: number, totalSteps: number): number {
     if (currentStep >= totalSteps) return currentStep; 
     return currentStep + 1;
   }
 
-  /** Step geri gitme */
   goPrevStep(currentStep: number): number {
     return currentStep > 0 ? currentStep - 1 : 0;
   }

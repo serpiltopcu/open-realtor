@@ -1,13 +1,11 @@
 import { Injectable } from "@angular/core";
 import {
-  AbstractControl,
   FormBuilder,
-  FormControl,
   FormGroup,
   Validators
 } from '@angular/forms';
-import { AttachmentModel, FormService, OfferDataForViewModel, OfferRequestModel } from '@open-realtor/form/data-access';
-import { GetOfferDetailResponseModel, OfferListInfoResponseModel, OffersService, UpdateOfferRequest } from '@open-realtor/offers/data-access';
+import { AttachmentModel,  OfferRequestModel } from '@open-realtor/form/data-access';
+import { GetOfferDetailResponseModel } from '@open-realtor/offers/data-access';
 import { AddDocumentRequestModel, DocumentService } from "@open-realtor/documents/data-access";
 import { catchError, forkJoin, map, of } from "rxjs";
 
@@ -620,8 +618,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         ClosingAmPm: ['PM', Validators.required],
       }),
       step5: this.fb.group({
-        PreApprovalDocuments: this.fb.array([]),
-        CheckDocuments: this.fb.array([]),
+        PreApprovalDocuments: this.fb.array([], Validators.required),
+        CheckDocuments: this.fb.array([], Validators.required),
       }),
       step6: this.fb.group({
         Inspection: this.fb.group({

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult, Auth, User } from '@angular/fire/auth';
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult, Auth } from '@angular/fire/auth';
 import { getApp } from 'firebase/app';
 import { Analytics, getAnalytics, logEvent } from 'firebase/analytics';
 
@@ -10,7 +10,7 @@ export class FirebaseService {
   appVerifier!: RecaptchaVerifier;
   analytics: Analytics;
 
-  constructor(private auth: Auth) {
+  constructor(private auth: Auth  ) {
     this.analytics = getAnalytics(getApp());
   }
 
@@ -21,19 +21,20 @@ export class FirebaseService {
       this.appVerifier = new RecaptchaVerifier(containerId, {
         size: 'invisible'
       }, auth);
-      this.appVerifier.render(); // sadece 1 kere render
+      this.appVerifier.render(); 
     }
   }
 
 
   sendVerificationCode(phoneNumber: string) {
-    let formattedPhoneNumber = '+90' + phoneNumber;
+    debugger;
+    let formattedPhoneNumber = '+1' + phoneNumber;
     signInWithPhoneNumber(this.auth, formattedPhoneNumber, this.appVerifier)
       .then((confirmationResult) => {
         this.confirmationResult = confirmationResult;
         console.log('Code sent!');
         logEvent(this.analytics, 'sms_code_sent', {
-          phone: formattedPhoneNumber, // örn: +90********12
+          phone: formattedPhoneNumber, 
         });
       })
       .catch((error) => {

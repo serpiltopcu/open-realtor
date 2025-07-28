@@ -26,32 +26,8 @@ declare const google: any;
     selector: 'app-dashboard-offer-detail',
     templateUrl: './offer-detail.component.html',
     styles: [`/* styles.css veya component stiline */
-.overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-}
 
-.spinner {
-  border: 5px solid #eee;
-  border-top: 5px solid #3742fa;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  animation: spin 0.8s linear infinite;
-}
 
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
 .m-2p{margin:2%}.btn-font{ font-size: 15px; letter-spacing: -.15px; font-weight: 500;}.upload-btn input{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;line-height:40px;height:42px;text-align:center;border-radius:7px;color: #0082E6;border:1px solid  #0082E6;cursor:pointer}.form-field{display:flex;flex-direction:column}.time-section{max-width:220px}.time-input-wrapper{display:flex;gap:8px;align-items:center}.hint{font-size:12px;color:gray;margin-top:4px}::ng-deep .mat-mdc-form-field-subscript-wrapper{display:none}.pt-100{padding-top:70px}`]
 })
 export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
@@ -217,6 +193,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     openPdfForm() {
         if (!this.offerForm.valid) {
             this.offerForm.markAllAsTouched();
+            this.alertService.open({ message: 'Please, fill in all required fields!', type: 'warning' });
             return;
         }
 
@@ -238,6 +215,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     submit() {
         if (!this.offerForm.valid) {
             this.offerForm.markAllAsTouched();
+            this.alertService.open({ message: 'Please, fill in all required fields!', type: 'warning' });
             return;
         }
 

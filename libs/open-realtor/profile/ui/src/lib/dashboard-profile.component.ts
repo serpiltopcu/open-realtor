@@ -38,7 +38,7 @@ export class DashboardProfileComponent implements OnInit {
       Email: ['', [Validators.required, Validators.email]],
       PhoneNumber: [
         { value: '', disabled: this.IsPhoneVerification },
-        [Validators.required, Validators.pattern(/^\(\d{3}\) \d{3}-\d{4}$/)]
+        [Validators.required, Validators.pattern(/^\d{10}$/)]
       ]
     });
   }
@@ -64,7 +64,9 @@ export class DashboardProfileComponent implements OnInit {
           const userModel = {
             User: {
               Name: `${model.FirstName ?? ''} ${model.LastName ?? ''}`.trim(),
-              Id: Number(this.authService.getUserId())
+              Id: Number(this.authService.getUserId()),
+              Email : model.Email,
+              PhoneNumber : model.PhoneNumber
             },
             Token: this.authService.getAccessToken()
           }  as UserModel;

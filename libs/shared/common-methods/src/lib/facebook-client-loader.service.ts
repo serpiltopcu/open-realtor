@@ -1,12 +1,21 @@
 import { Injectable, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
+import { EnvironmentUrlService } from '@open-realtor/shared/environments/src';
 
 @Injectable({ providedIn: 'root' })
 export class FacebookClientLoaderService implements OnInit, OnDestroy {
-    facebookAppId = '24477297945228692';
-    redirectUri = 'http://localhost:4300/facebook-popup-callback.html';
+    facebookAppId = this.environmentUrlService.getFacebookClientId();
+    redirectUri =  this.environmentUrlService.getEnvironmentURL('/facebook-popup-callback.html');
 
-    constructor(private router: Router) { }
+    constructor(
+        private router: Router,
+        private environmentUrlService: EnvironmentUrlService,
+        private authService:AuthService
+
+    ) { }
+         
+
     popupWindow: Window | null = null;
     messageListener = this.handleMessage.bind(this);
 
@@ -24,6 +33,7 @@ export class FacebookClientLoaderService implements OnInit, OnDestroy {
 
         if (event.data && event.data.accessToken) {
             console.log('Access Token:', event.data.accessToken);
+         
             // Login sonrası işlemler burada
 
             // Popup kapanabilir zaten redirect sayfası kapatıyor
@@ -45,31 +55,24 @@ export class FacebookClientLoaderService implements OnInit, OnDestroy {
     }
 
     handleFacebookLoginResponse(event: MessageEvent) {
-        if (event.origin !== 'http://localhost:4300') return;
+        if (event.origin !== this.environmentUrlService.getBaseEnvironmentURL()) return;
 
         const user = event.data?.user;
         if (user) {
-            console.log('Facebook kullanıcısı:', user);
             localStorage.setItem('fb_user', JSON.stringify(user));
-            this.router.navigate(['/dashboard']); // veya login sonrası yönlendirilecek başka bir sayfa
+            this.router.navigate(['/#']); 
         }
     }
 
     handleFbLoginMessage(event: MessageEvent) {
-        // event.origin kontrol et: sadece güvenilir originlerden kabul et
-        if (event.origin !== 'http://localhost:4300') return;
+        if (event.origin !== this.environmentUrlService.getBaseEnvironmentURL()) return;
 
-        // event.data içindeki access token ve user bilgilerini al
         const { accessToken, user } = event.data;
 
         if (accessToken) {
-            // Token varsa kullanıcı bilgilerini alıp işle
-            console.log('Facebook login başarılı:', user);
 
-            // Event listener'ı kaldır
             window.removeEventListener('message', this.handleFbLoginMessage);
 
-            // Popup kapanmış olmalı, devam et
         }
     }
 }
