@@ -5,17 +5,16 @@ import { EnvironmentUrlService } from '@open-realtor/shared/environments/src';
 
 @Injectable({ providedIn: 'root' })
 export class FacebookClientLoaderService implements OnInit, OnDestroy {
-    facebookAppId = this.environmentUrlService.getFacebookClientId();
-    redirectUri =  this.environmentUrlService.getEnvironmentURL('/facebook-popup-callback.html');
 
     constructor(
         private router: Router,
         private environmentUrlService: EnvironmentUrlService,
         private authService:AuthService
-
     ) { }
          
 
+    facebookAppId = this.environmentUrlService.getFacebookClientId();
+    redirectUri =  this.environmentUrlService.getEnvironmentURL('/facebook-popup-callback.html');
     popupWindow: Window | null = null;
     messageListener = this.handleMessage.bind(this);
 
