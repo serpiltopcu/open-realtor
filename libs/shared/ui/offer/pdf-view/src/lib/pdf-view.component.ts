@@ -138,7 +138,7 @@ export class PdfViewComponent implements OnInit {
 
     const addImage = async (imageUrl: string, x: number, y: number, pdfPage: PDFPage) => {
       if (imageUrl) {
-        pdfPage.drawImage(await this.embedPhoto(imageUrl, pdfDoc), { x, y, width: 100, height: 40 });
+        pdfPage.drawImage(await this.embedPhoto(imageUrl, pdfDoc), { x, y, width: 120, height: 50 });
       }
     }
 

@@ -7,9 +7,9 @@ import { DialogRef } from '@angular/cdk/dialog';
   templateUrl: './signature.component.html',
   styles: [`.canvas-container {
   position: relative;
-   width: 100%;      /* parent genişliğine uyar */
-  aspect-ratio: 4 / 1;  /* oran koruma */
-  aspect-ratio: 300 / 114; /* 4.39:1 oranı */
+   width: 100%;     
+  aspect-ratio: 4 / 1;  
+  aspect-ratio: 300 / 114; 
 }
 .canvas-container canvas {
   position: absolute;
@@ -31,17 +31,14 @@ export class SignatureComponent implements OnInit, AfterViewInit {
   @ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
   @Output() signatureImage = new EventEmitter<string | null>();
 
-  context!: CanvasRenderingContext2D;
   isDrawing: boolean = false;
   sigPadElement: any;
   ctx!: CanvasRenderingContext2D;
 
-  constructor(public dialogRef: DialogRef){}
+  constructor(public dialogRef: DialogRef) { }
 
   ngOnInit() {
     this.sigPadElement = this.canvasRef.nativeElement;
-    this.context = this.sigPadElement.getContext('2d');
-    this.context.strokeStyle = '#3742fa';
   }
 
   ngAfterViewInit() {
@@ -62,6 +59,9 @@ export class SignatureComponent implements OnInit, AfterViewInit {
 
     // Context’i yeniden al (resize sonrası gerekir)
     this.ctx = canvas.getContext('2d')!;
+    this.ctx.lineWidth = 4;
+    this.ctx.lineCap = 'round';
+    this.ctx.lineJoin = 'round';
   }
 
   @HostListener('document:mouseup', ['$event'])
@@ -75,14 +75,14 @@ export class SignatureComponent implements OnInit, AfterViewInit {
   onMouseDown(e: any) {
     this.isDrawing = true;
     const coords = this.relativeCoords(e);
-    this.context.moveTo(coords.x, coords.y);
+    this.ctx.moveTo(coords.x, coords.y);
   }
 
   onMouseMove(e: any) {
     if (this.isDrawing) {
       const coords = this.relativeCoords(e);
-      this.context.lineTo(coords.x, coords.y);
-      this.context.stroke();
+      this.ctx.lineTo(coords.x, coords.y);
+      this.ctx.stroke();
     }
   }
 
@@ -94,17 +94,17 @@ export class SignatureComponent implements OnInit, AfterViewInit {
   }
 
   clear() {
-    this.context.clearRect(0, 0, this.sigPadElement.width, this.sigPadElement.height);
-    this.context.beginPath();
+    this.ctx.clearRect(0, 0, this.sigPadElement.width, this.sigPadElement.height);
+    this.ctx.beginPath();
     this.signatureImage.emit(null);
   }
 
   private emitSignature() {
     const dataUrl = this.sigPadElement.toDataURL('image/png');
-    this.signatureImage.emit(dataUrl); // çizim bittiğinde otomatik emit et
+    this.signatureImage.emit(dataUrl);
   }
 
-  save(){
-         this.dialogRef.close(this.sigPadElement.toDataURL('image/png'));
+  save() {
+    this.dialogRef.close(this.sigPadElement.toDataURL('image/png'));
   }
 }
