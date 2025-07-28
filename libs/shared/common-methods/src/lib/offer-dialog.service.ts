@@ -31,7 +31,6 @@ export class DialogService {
     openThankYou() {
         this.dialog.open(ThankYouFormComponent, {
             width: '80%',
-            height: '90%',
             disableClose: false
         });
     }
