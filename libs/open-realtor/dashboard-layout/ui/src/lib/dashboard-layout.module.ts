@@ -26,6 +26,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'offers/detail/:offerId',
+        loadChildren: () =>
+          import('@open-realtor/offers/ui').then(
+            (m) => m.DashboardOffersModule
+          ),
+      },
+       {
         path: 'offers',
         loadChildren: () =>
           import('@open-realtor/offers/ui').then(
@@ -46,13 +53,13 @@ const routes: Routes = [
             (m) => m.DashboardDocumentsModule
           ),
       },
-        {
+      {
         path: 'task-timeline',
         loadChildren: () =>
           import('@open-realtor/task-timeline/ui').then(
             (m) => m.DashboardTaskTimelineModule
           ),
-      } 
+      }
     ],
   }
 ];
@@ -66,8 +73,8 @@ const routes: Routes = [
     RouterModule.forChild(routes)
   ],
   exports: [RouterModule],
-  declarations: [DashboardLayoutComponent,ConfirmComponent],
-  providers:[DashboardCommonMethodService],
+  declarations: [DashboardLayoutComponent, ConfirmComponent],
+  providers: [DashboardCommonMethodService],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 

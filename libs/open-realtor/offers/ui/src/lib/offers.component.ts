@@ -7,6 +7,7 @@ import { DashboardOfferDetailComponent } from './offer-detail/offer-detail.compo
 import { DashboardCommonMethodService, DialogService, OfferCommonMethodService } from '@shared/common-methods';
 import { Subscription } from 'rxjs';
 import { OfferRequestModel } from '@open-realtor/open-realtor/form/data-access/src';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-offers',
@@ -16,6 +17,7 @@ import { OfferRequestModel } from '@open-realtor/open-realtor/form/data-access/s
   background-color: var(--soft-blue);
 }`]
 })
+
 export class DashboardOffersComponent implements OnInit, OnDestroy {
   dropdownIndex: number | null = null;
   expandedItemId: string | null = null;
@@ -32,6 +34,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     private renderer: Renderer2,
     private refreshService: DashboardCommonMethodService,
     private dialogService: DialogService,
+    private route: ActivatedRoute,
     private offerCommonMethodService: OfferCommonMethodService,
     public dialog: Dialog
   ) { }
@@ -44,6 +47,16 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     this.sub = this.refreshService.refresh$.subscribe(() => {
       this.getList();
     });
+  }
+
+  getOfferIdFromRoute(){
+ this.route.params.subscribe(params => {
+  debugger
+    const offerId = params['offerId']; 
+    if (offerId) {
+      this.getPdfForCoBuyer(offerId);
+    }
+  });
   }
 
   ngOnDestroy(): void {
@@ -149,6 +162,8 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
         } else {
           this.expandedItemId = null;
         }
+        
+    this.getOfferIdFromRoute();
       } else {
         this.list = [];
         this.alertService.open({
