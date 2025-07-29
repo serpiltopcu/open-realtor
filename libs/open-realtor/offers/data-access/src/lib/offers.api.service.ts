@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
-import { GetOfferListRequest, UpdateOfferRequest } from "./offers.request";
+import { AddPdfDocumentRequestModel, GetOfferListRequest, UpdateOfferRequest } from "./offers.request";
 import { Observable } from "rxjs";
-import { GetOfferDetailResponseModel, GetOfferListResponseModel } from "./offers.response";
+import { GetOfferDetailResponseModel, GetOfferListResponseModel, GetPdfDocumentResponseModel } from "./offers.response";
 
 
 
@@ -31,5 +31,16 @@ export class OffersApiService {
     return this.http.post<
       CustomHttpResponse,
       UpdateOfferRequest>('/api/Offer/UpdateOffer', model);
+  }
+
+  getPdfDocumentByOfferId(model: { OfferId: string }) {
+    return this.http.get<CustomHttpResponse<GetPdfDocumentResponseModel>>(
+      '/api/Offer/GetPdfDocumentByOfferId',
+      model
+    );
+  }
+
+  addPdfDocument(model: AddPdfDocumentRequestModel): Observable<CustomHttpResponse> {
+    return this.http.post('/api/Offer/AddPdfDocument', model);
   }
 }

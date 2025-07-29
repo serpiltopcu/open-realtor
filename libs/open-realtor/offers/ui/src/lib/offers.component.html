@@ -44,8 +44,9 @@
                                 data-id={{property.List[0].Id}}></i>
                         </td>
                     </tr>
-                    <ng-container *ngFor="let item of property.List; let x = index" >
-                        <tr *ngIf="property.List.length>1 && expandedItemId === property.List[0].Id" class="accordion-row">
+                    <ng-container *ngFor="let item of property.List; let x = index">
+                        <tr *ngIf="property.List.length>1 && expandedItemId === property.List[0].Id"
+                            class="accordion-row">
                             <td class="text-end">Offer {{x+1}}</td>
                             <td class="accordion-content">
                                 <div class=" d-lg-flex position-relative">
@@ -72,11 +73,16 @@
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end"
                                         [ngClass]="{ 'show': dropdownIndex === x }">
-                                        <li><a class="dropdown-item" href="javascript:void(0);"
+                                        <li *ngIf="!item.IsCoBuyer"><a class="dropdown-item" href="javascript:void(0);"
                                                 (click)="getDetail(item.Id)"><img
                                                     src="assets/dashboard-images/icon/icon_20.svg" alt=""
                                                     class="lazy-img"> Edit</a></li>
-                                        <li><a class="dropdown-item" href="javascript:void(0);"
+                                        <li *ngIf="item.IsCoBuyer"><a class="dropdown-item" href="javascript:void(0);"
+                                                (click)="getPdfForCoBuyer(item.Id)"><img
+                                                    src="assets/dashboard-images/icon/icon_20.svg" alt=""
+                                                    class="lazy-img">
+                                                Preview&Sign</a></li>
+                                        <li *ngIf="!item.IsCoBuyer"><a class="dropdown-item" href="javascript:void(0);"
                                                 (click)="removeOffer(item.Id)"><img
                                                     src="assets/dashboard-images/icon/icon_21.svg" alt=""
                                                     class="lazy-img"> Delete</a></li>
@@ -114,7 +120,7 @@
                                 [ngClass]="{'property-status': true, 'submitted': property.List[0].StatusKey === 'S', 'accepted': property.List[0].StatusKey === 'A', 'rejected': (property.List[0].StatusKey === 'R' || property.List[0].StatusKey === 'D'), 'counter-offer': property.List[0].StatusKey === 'CO'}">
                                 {{ property.List[0].Status }}
                             </div><br>
-                             <small *ngIf="property.List[0].StatusReason"> {{ property.List[0].StatusReason
+                            <small *ngIf="property.List[0].StatusReason"> {{ property.List[0].StatusReason
                                 }}</small>
                         </td>
                         <td>
@@ -124,12 +130,17 @@
                                     <span></span>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === x }">
-                                    <li><a class="dropdown-item" href="javascript:void(0);"
-                                            (click)="getDetail(property.List[0].Id)"><img
+                                    <li *ngIf="!property.List[0].IsCoBuyer"><a class="dropdown-item"
+                                            href="javascript:void(0);" (click)="getDetail(property.List[0].Id)"><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
                                             Edit</a></li>
-                                    <li><a class="dropdown-item" href="javascript:void(0);"
-                                            (click)="removeOffer(property.List[0].Id)"><img
+                                    <li *ngIf="property.List[0].IsCoBuyer"><a class="dropdown-item"
+                                            href="javascript:void(0);"
+                                            (click)="getPdfForCoBuyer(property.List[0].Id)"><img
+                                                src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
+                                            Preview&Sign</a></li>
+                                    <li *ngIf="!property.List[0].IsCoBuyer"><a class="dropdown-item"
+                                            href="javascript:void(0);" (click)="removeOffer(property.List[0].Id)"><img
                                                 src="assets/dashboard-images/icon/icon_21.svg" alt="" class="lazy-img">
                                             Delete</a></li>
                                 </ul>
@@ -152,3 +163,7 @@
 <ng-template #loadingTemplate>
     <app-loader></app-loader>
 </ng-template>
+
+<div class="overlay-spinner" *ngIf="isLoading">
+    <div class="spinner"></div>
+</div>

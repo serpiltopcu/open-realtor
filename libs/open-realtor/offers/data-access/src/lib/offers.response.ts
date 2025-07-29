@@ -14,8 +14,13 @@ export interface OfferListInfoResponseModel {
     StatusKey: string;
     StatusReason: string;
     IsDraft:boolean;
+    IsCoBuyer:boolean;
 }
 
 export interface GetOfferDetailResponseModel extends OfferDataModel{
     Id:string
+}
+
+export interface GetPdfDocumentResponseModel{
+    File:string;
 }

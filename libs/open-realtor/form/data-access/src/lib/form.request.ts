@@ -47,8 +47,6 @@ export interface CoBuyerModel extends BuyerInfoModel {
 
 export interface BuyerModel extends BuyerInfoModel {
   WillBuyWithSomeoneElse: boolean;
-  SignatureImage: string;
-  SignedAt: string;
 }
 
 export interface BuyerInfoModel {

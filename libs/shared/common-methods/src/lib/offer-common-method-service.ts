@@ -915,8 +915,6 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         PhoneNumber: [data.Buyer?.PhoneNumber, Validators.required],
         WillBuyWithSomeoneElse: [data.Buyer?.WillBuyWithSomeoneElse, Validators.required],
         Address: [data.Buyer?.Address, Validators.required],
-        SignatureImage: [data.Buyer?.SignatureImage],
-        SignedAt: [data.Buyer?.SignedAt],
         CoBuyer: this.fb.group({
           FirstName: [data.CoBuyer?.FirstName],
           LastName: [data.CoBuyer?.LastName],
@@ -1016,9 +1014,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         Email: formValue.step8.Email,
         PhoneNumber: formValue.step8.PhoneNumber,
         Address: formValue.step8.Address,
-        FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`,
-        SignatureImage: formValue.step8.SignatureImage,
-        SignedAt: new Date(formValue.step8.PSSignDate ?? null).toISOString()
+        FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`
       },
       CoBuyer: {
         FirstName: formValue.step8.CoBuyer.FirstName,

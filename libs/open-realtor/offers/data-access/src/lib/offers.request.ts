@@ -7,6 +7,12 @@ export interface GetOfferListRequest {
     search: string;
 }
 
-export interface UpdateOfferRequest extends OfferRequestModel{
-    id:string
+export interface UpdateOfferRequest extends OfferRequestModel {
+    id: string
+}
+
+export interface AddPdfDocumentRequestModel {
+    File: string;
+    OfferId: string;
+    TypeKey: string;
 }

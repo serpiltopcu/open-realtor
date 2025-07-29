@@ -15,7 +15,7 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
   template: `
     <div class="dialog-header">
    <button (click)="close()" class="back-btn">← Back to Form</button>
-   <span class="title">OpenRealtor3</span>
+   <span class="title">Opentrue</span>
    <div class="actions">
      <button class="download-btn" (click)="openSignature()"> Click to Sign</button>
      <button (click)="download()" class="download-btn">
@@ -29,7 +29,7 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
      <iframe [src]="pdfUrl" width="100%" height="100%" style="border: none;"></iframe>
    </ng-container>
    <ng-template #loading>
-     <p class="text-center pt-50">PDF hazırlanıyor...</p>
+     <p class="text-center pt-50">Please wait, preparing your PDF...</p>
    </ng-template>
    <div class="d-flex justify-content-center align-items-center mt-4">
      <button class="sign-overlay-btn" (click)="openSignature()"> 👉 Click to Sign</button>
@@ -126,7 +126,7 @@ export class PdfViewComponent implements OnInit {
     page1.drawText(new Date(this.data.OfferValidityDate).getFullYear().toString().slice(2), { x: 410, y: 468, size: 10, font });
     page1.drawText(new Date(this.data.PSSignDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }), { x: 280, y: 435, size: 10, font });
     page1.drawText(new Date(this.data.PSSignDate).getFullYear().toString().slice(2), { x: 390, y: 435, size: 10, font });
-    page1.drawText(new Date(this.data.ClosingDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }), { x: 480, y: 403, size: 10, font });
+    page1.drawText(new Date(this.data.ClosingDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }), { x: 475, y: 403, size: 10, font });
     page1.drawText(new Date(this.data.ClosingDate).getFullYear().toString().slice(2), { x: 555, y: 403, size: 10, font });
 
     page1.drawText("Listing Brokerage", { x: 150, y: 371, size: 10, font });
@@ -270,9 +270,6 @@ export class PdfViewComponent implements OnInit {
   }
 
   close() {
-    if (this.signatureBase64)
-      this.dialogRef.close(this.pdfBase64Data);
-    else
       this.dialogRef.close('');
   }
 
@@ -284,7 +281,7 @@ export class PdfViewComponent implements OnInit {
       });
     }
     else {
-      this.close();
+      this.dialogRef.close(this.pdfBase64Data);
     }
 
   }

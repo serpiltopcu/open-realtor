@@ -1,11 +1,12 @@
 import { Component, HostListener, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
-import { GetOfferDetailResponseModel, GetOfferListRequest, GetOfferListResponseModel, OffersService } from '@open-realtor/offers/data-access';
+import { AddPdfDocumentRequestModel, DocumentTypeKeyModel, GetOfferDetailResponseModel, GetOfferListRequest, GetOfferListResponseModel, GetPdfDocumentResponseModel, OffersService } from '@open-realtor/offers/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { Dialog } from '@angular/cdk/dialog';
 import { DashboardOfferDetailComponent } from './offer-detail/offer-detail.component';
-import { DashboardCommonMethodService } from '@shared/common-methods';
+import { DashboardCommonMethodService, DialogService, OfferCommonMethodService } from '@shared/common-methods';
 import { Subscription } from 'rxjs';
+import { OfferRequestModel } from '@open-realtor/open-realtor/form/data-access/src';
 
 @Component({
   selector: 'app-offers',
@@ -22,12 +23,16 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   list!: GetOfferListResponseModel[];
   data?: GetOfferDetailResponseModel;
   sub = new Subscription();
+  isLoading: boolean = false;
+
   constructor(
     private confirmService: ConfirmService,
     private offersService: OffersService,
     private alertService: AlertService,
     private renderer: Renderer2,
     private refreshService: DashboardCommonMethodService,
+    private dialogService: DialogService,
+    private offerCommonMethodService: OfferCommonMethodService,
     public dialog: Dialog
   ) { }
 
@@ -55,6 +60,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   }
 
   getDetail(id: string) {
+    this.isLoading = true;
     this.offersService.getDetail({ Id: id }).subscribe((res) => {
       if (res.Success) {
         this.data = res.Result;
@@ -71,8 +77,46 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
           type: 'warning',
         });
       }
+      this.isLoading = false;
     }
     );
+  }
+
+  getPdfForCoBuyer(id: string) {
+    this.isLoading = true;
+    this.offersService.getPdfDocumentByOfferId({ OfferId: id }).subscribe((res) => {
+      if (res.Success) {
+        let pdfResponse = res.Result as GetPdfDocumentResponseModel;
+        this.dialogService.openCoBuyerPdfForm(pdfResponse.File, (pdf: any) => {
+          this.submitForCoBuyer(id, pdf);
+        });
+      } else {
+        this.alertService.open({
+          message: res.ResultText,
+          type: 'warning',
+        });
+      }
+      this.isLoading = false;
+    }
+    );
+  }
+
+  submitForCoBuyer(id: string, pdf: string) {
+    this.isLoading = true;
+    var model = {
+      OfferId: id,
+      File: pdf,
+      TypeKey: DocumentTypeKeyModel.CoBuyerPdfDocument
+    } as AddPdfDocumentRequestModel;
+
+    this.offersService.addPdfDocument(model).subscribe((res) => {
+      this.isLoading = false;
+      if (res.Success) {
+        this.alertService.open({ message: 'Offer updated successfully', type: 'success', isOpenDialog: true });
+      } else {
+        this.alertService.open({ message: res.ResultText, type: 'warning' });
+      }
+    });
   }
 
   handleOutsideClick(event: MouseEvent): void {
@@ -100,11 +144,11 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
       if (res.Success) {
         this.list = res.Result;
 
-          if (this.list.length > 0 && this.list[0].List.length > 0) {
-        this.expandedItemId = this.list[0].List[0].Id;
-      } else {
-        this.expandedItemId = null;
-      }
+        if (this.list.length > 0 && this.list[0].List.length > 0) {
+          this.expandedItemId = this.list[0].List[0].Id;
+        } else {
+          this.expandedItemId = null;
+        }
       } else {
         this.list = [];
         this.alertService.open({

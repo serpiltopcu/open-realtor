@@ -7,6 +7,7 @@ import { DocumentItem, AttachmentModel, DraftItem } from '@open-realtor/form/dat
 import { ThankYouFormComponent } from '@open-realtor/open-realtor/form/ui/src/lib/thank-you-form/thank-you-form.component';
 import { SignatureComponent } from '@open-realtor/shared/ui/offer/signature/src/lib/signature.component';
 import { DraftListComponent } from '@open-realtor/open-realtor/form/ui/src/lib/draft-list/draft-list.component';
+import { PdfCoBuyerViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-cobuyer-view.component';
 
 @Injectable({ providedIn: 'root' })
 export class DialogService {
@@ -15,6 +16,21 @@ export class DialogService {
 
     openPdfForm(data: any, onSubmit: (res: any) => void) {
         const dialogRef = this.dialog.open(PdfViewComponent, {
+            width: '100%',
+            height: '1000%',
+            disableClose: true,
+            data
+        });
+
+        dialogRef.closed.subscribe((result: any) => {
+            if (result) {
+                onSubmit(result);
+            }
+        });
+    }
+
+    openCoBuyerPdfForm(data: any, onSubmit: (res: any) => void) {
+        const dialogRef = this.dialog.open(PdfCoBuyerViewComponent, {
             width: '100%',
             height: '1000%',
             disableClose: true,
@@ -61,7 +77,7 @@ export class DialogService {
         });
     }
 
-    
+
     openDraftList(drafts: DraftItem[], onSuccess: (draft: DraftItem) => void) {
         const dialogRef = this.dialog.open(DraftListComponent, {
             width: '650px',

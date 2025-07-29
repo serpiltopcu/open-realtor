@@ -2,8 +2,8 @@ import { Injectable } from "@angular/core";
 import { CustomHttpResponse } from "@open-realtor/shared/http-client";
 import { Observable, Subject, takeUntil } from "rxjs";
 import { OffersApiService } from "./offers.api.service";
-import { GetOfferListRequest, UpdateOfferRequest } from "./offers.request";
-import { GetOfferListResponseModel } from "./offers.response";
+import { AddPdfDocumentRequestModel, GetOfferListRequest, UpdateOfferRequest } from "./offers.request";
+import { GetOfferDetailResponseModel, GetOfferListResponseModel, GetPdfDocumentResponseModel } from "./offers.response";
 
 @Injectable()
 export class OffersService {
@@ -20,7 +20,7 @@ export class OffersService {
     }
 
     getDetail(model: { Id: string }
-    ): Observable<CustomHttpResponse> {
+    ): Observable<CustomHttpResponse<GetOfferDetailResponseModel>> {
         return this.offersApiService.getDetail(model)
             .pipe(takeUntil(this.destroy$));
     }
@@ -34,6 +34,16 @@ export class OffersService {
     updateOffer(model: UpdateOfferRequest
     ): Observable<CustomHttpResponse> {
         return this.offersApiService.updateOffer(model)
+            .pipe(takeUntil(this.destroy$));
+    }
+
+    getPdfDocumentByOfferId(model: { OfferId: string }): Observable<CustomHttpResponse<GetPdfDocumentResponseModel>> {
+        return this.offersApiService.getPdfDocumentByOfferId(model)
+            .pipe(takeUntil(this.destroy$));
+    }
+
+    addPdfDocument(model: AddPdfDocumentRequestModel): Observable<CustomHttpResponse> {
+        return this.offersApiService.addPdfDocument(model)
             .pipe(takeUntil(this.destroy$));
     }
 
