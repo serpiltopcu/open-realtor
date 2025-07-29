@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators, AbstractControl, FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DialogRef } from '@angular/cdk/dialog';
 import { loadingFor } from '@ngneat/loadoff';
 import {
@@ -33,9 +33,10 @@ export class LoginComponent implements AfterViewInit {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    public loginService: LoginService,
     private dialogRef: DialogRef,
+    private router: Router,
     public route: ActivatedRoute,
+    public loginService: LoginService,
     private alertService: AlertService,
     private googleClientLoaderService: GoogleClientLoaderService,
     public facebookClientLoaderService: FacebookClientLoaderService
@@ -93,7 +94,7 @@ export class LoginComponent implements AfterViewInit {
       ]
       ],
       confirmPassword: [null, Validators.required],
-      rememberRegister:[null, Validators.required ]
+      rememberRegister: [null, Validators.required]
     }, { validator: this.passwordMatchValidator });
   }
 
@@ -154,6 +155,8 @@ export class LoginComponent implements AfterViewInit {
       if (response.Success) {
         this.authService.setCookies(response.Result);
         this.dialogRef.close('success');
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/dashboard';
+        this.router.navigateByUrl(returnUrl);
       } else {
         this.alertService.open({ message: 'Wrong username or password!', type: 'danger' });
       }
@@ -166,7 +169,7 @@ export class LoginComponent implements AfterViewInit {
       return;
     }
 
-    if(!this.registerForm.value.rememberRegister){
+    if (!this.registerForm.value.rememberRegister) {
       this.registerForm.controls['registerForm'].markAsTouched();
     }
 

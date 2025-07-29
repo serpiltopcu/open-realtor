@@ -7,7 +7,7 @@ import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar'
 import { DashboardLayoutComponent } from './dashboard-layout.component';
 import { ConfirmComponent } from '@open-realtor/shared/services/confirm/src/lib/confirm/confirm.component';
 import { DashboardCommonMethodService } from '@shared/common-methods';
-
+import { AuthGuard } from '@open-realtor/shared/guards';
 const routes: Routes = [
   {
     path: '',
@@ -24,6 +24,7 @@ const routes: Routes = [
           import('@open-realtor/profile/ui').then(
             (m) => m.DashboardProfileModule
           ),
+        canActivate: [AuthGuard]
       },
       {
         path: 'offers/detail/:offerId',
@@ -31,13 +32,15 @@ const routes: Routes = [
           import('@open-realtor/offers/ui').then(
             (m) => m.DashboardOffersModule
           ),
+        canActivate: [AuthGuard]
       },
-       {
+      {
         path: 'offers',
         loadChildren: () =>
           import('@open-realtor/offers/ui').then(
             (m) => m.DashboardOffersModule
           ),
+        canActivate: [AuthGuard]
       },
       {
         path: 'home-preferences',
@@ -45,6 +48,7 @@ const routes: Routes = [
           import('@open-realtor/home-preferences/ui').then(
             (m) => m.DashboardHomePreferencesModule
           ),
+        canActivate: [AuthGuard]
       },
       {
         path: 'documents',
@@ -52,6 +56,7 @@ const routes: Routes = [
           import('@open-realtor/documents/ui').then(
             (m) => m.DashboardDocumentsModule
           ),
+        canActivate: [AuthGuard]
       },
       {
         path: 'task-timeline',
@@ -59,6 +64,7 @@ const routes: Routes = [
           import('@open-realtor/task-timeline/ui').then(
             (m) => m.DashboardTaskTimelineModule
           ),
+        canActivate: [AuthGuard]
       }
     ],
   }
@@ -74,7 +80,7 @@ const routes: Routes = [
   ],
   exports: [RouterModule],
   declarations: [DashboardLayoutComponent, ConfirmComponent],
-  providers: [DashboardCommonMethodService],
+  providers: [DashboardCommonMethodService, AuthGuard],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 

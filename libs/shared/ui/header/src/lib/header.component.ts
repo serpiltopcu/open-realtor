@@ -31,6 +31,7 @@ export class HeaderComponent {
       width: '650px'
     });
   }
+  
   logout() {
     this.authService.logout();
   }

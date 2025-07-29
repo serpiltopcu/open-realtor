@@ -8,6 +8,8 @@ import { Options } from '@angular-slider/ngx-slider';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Dialog } from '@angular/cdk/dialog';
 import { OfferInfoDialogComponent } from './offer-info-popup/offer-info-popup';
+import { ActivatedRoute } from '@angular/router';
+import { LoginComponent } from '@open-realtor/login/ui';
 
 @Component({
   selector: 'app-home',
@@ -114,14 +116,25 @@ export class HomeComponent implements AfterViewInit, OnInit {
     @Inject(PLATFORM_ID) private platformId: Object,
     private lightbox: Lightbox,
     private sanitizer: DomSanitizer,
+    private route: ActivatedRoute,
     public dialog: Dialog,
     private swiperService: SwiperService,
     public authService: AuthService) { }
 
   ngOnInit() {
+     const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+
+    if (returnUrl) {
+      this.openLoginModal();
+    }
     this.calculate();
     if (isPlatformBrowser(this.platformId)) Aos.init({ duration: 800, easing: 'ease', once: true });
 
+  }
+  openLoginModal() {
+     this.dialog.open(LoginComponent, {
+      width: '650px'
+    });
   }
 
   toggle(index: number) {
