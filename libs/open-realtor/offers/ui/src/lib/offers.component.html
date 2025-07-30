@@ -97,11 +97,14 @@
                         <td>
                             <div class=" d-lg-flex align-items-center position-relative">
                                 <div class="text-center">
-                                    <button (click)="getDetail(property.List[0].Id)"
+                                    <button *ngIf="!property.List[0].IsCoBuyer" (click)="getDetail(property.List[0].Id)"
                                         class="property-name tran3s color-dark fw-500 stretched-link">
                                         {{ property.PropertyAddress }}
                                     </button>
-                                    <div class="address"></div>
+                                      <button *ngIf="property.List[0].IsCoBuyer" (click)="getPdfForCoBuyer(property.List[0].Id)"
+                                        class="property-name tran3s color-dark fw-500 stretched-link">
+                                        {{ property.PropertyAddress }}
+                                    </button>
                                 </div>
                             </div>
                         </td>

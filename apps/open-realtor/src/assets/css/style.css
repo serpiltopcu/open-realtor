@@ -11117,12 +11117,6 @@ iframe {
   z-index: 1;
 }
 
-.user-data-form .nav {
-  background: #FFF8F4;
-  border-radius: 40px;
-  border: 1px solid  #0082E6;
-}
-
 .user-data-form .nav .nav-item {
   width: 50%;
 }
@@ -11132,7 +11126,7 @@ iframe {
   display: block;
   width: 100%;
   border: none;
-  color: #000;
+  color: rgba(0, 0, 0, 0.38);
   margin: 0;
   padding: 13px 5px;
 }
@@ -11140,15 +11134,7 @@ iframe {
 .user-data-form .nav .nav-item .nav-link.active {
   color:  #0082E6;
   background: #fff;
-}
-
-.user-data-form .nav .nav-item:first-child .nav-link {
-  border-radius: 40px 0 0 40px;
-  border-right: 1px solid  #0082E6;
-}
-
-.user-data-form .nav .nav-item:last-child .nav-link {
-  border-radius: 0 40px 40px 0;
+  border-bottom: 1px solid #0082E6;
 }
 
 .dash-aside-navbar {

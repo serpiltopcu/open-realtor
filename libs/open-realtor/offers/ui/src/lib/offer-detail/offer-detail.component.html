@@ -12,7 +12,7 @@
     </div>
 
 
-    <form [formGroup]="offerForm" class="dashboard-form"  *ngIf="offerForm; else loadingTemplate">
+    <form [formGroup]="offerForm" class="dashboard-form" *ngIf="offerForm; else loadingTemplate">
         <div class="bg-white card-box m-2p  border-20 mt-40" formGroupName="step1">
             <h4 class="dash-title-three">
                 What is the property address you would like to make an offer ?
@@ -1017,17 +1017,17 @@
             </div>
         </div>
 
-        <div class="form-navigation button-group align-items-center py-3 px-4 text-end flex-shrink-0">
-            <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s me-3 right">
+        <div class="form-navigation button-group py-3 px-4 sticky-bottom d-flex justify-content-end gap-2">
+            <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s">
                 <span>Preview Pdf</span>
             </button>
-            <div  *ngIf="isReviewPdf && pdfAttachment">
-                <button type="button" (click)="submit()" class="dash-btn-two tran3s me-3 right">Update
+
+            <div *ngIf="isReviewPdf && pdfAttachment">
+                <button type="button" (click)="submit()" class="dash-btn-two tran3s">
+                    Update
                 </button>
             </div>
-
         </div>
-
     </form>
 </div>
 
@@ -1036,5 +1036,5 @@
 </ng-template>
 
 <div class="overlay-spinner" *ngIf="isLoading">
-  <div class="spinner"></div>
+    <div class="spinner"></div>
 </div>

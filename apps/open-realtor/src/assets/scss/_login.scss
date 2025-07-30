@@ -151,9 +151,6 @@
         z-index: 1;
     }
     .nav {
-        background: #FFF8F4;
-        border-radius: 40px;
-        border: 1px solid $color-one;
         .nav-item {
             width: 50%;
             .nav-link {
@@ -167,12 +164,7 @@
                 &.active {
                     color: $color-one;
                     background: #fff;
-                }
-            }
-            &:first-child {
-                .nav-link {
-                    border-radius: 40px 0 0 40px;
-                    border-right: 1px solid $color-one;
+                    border-bottom: 1px solid $color-one;
                 }
             }
             &:last-child {

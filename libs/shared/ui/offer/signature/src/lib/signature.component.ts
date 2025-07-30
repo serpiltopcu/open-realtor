@@ -5,26 +5,7 @@ import { DialogRef } from '@angular/cdk/dialog';
 @Component({
   selector: 'app-signature',
   templateUrl: './signature.component.html',
-  styles: [`.canvas-container {
-  position: relative;
-   width: 100%;     
-  aspect-ratio: 4 / 1;  
-  aspect-ratio: 300 / 114; 
-}
-.canvas-container canvas {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%;
-  height: 100%;
-  padding:5px
-}
-.canvas-container .btn-clear {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  z-index: 10;
-} .btn{height:30px} .btn-one{    align-items: center;
-    justify-content: center;display: inline-flex;}
+  styles: [`.btn-close{z-index:100}.canvas-container{position:relative;width:100%;aspect-ratio:4 / 1;aspect-ratio:300 / 114}.canvas-container canvas{position:absolute;top:0;left:0;width:100%;height:100%;padding:5px}.canvas-container .btn-clear{position:absolute;bottom:10px;right:10px;z-index:10}.btn{height:30px}.btn-one{align-items:center;justify-content:center;display:inline-flex}
 `],
 })
 export class SignatureComponent implements OnInit, AfterViewInit {
@@ -50,14 +31,11 @@ export class SignatureComponent implements OnInit, AfterViewInit {
     const canvas = this.canvasRef.nativeElement;
     const container = canvas.parentElement!;
 
-    // Container'ın gerçek boyutunu al
     const rect = container.getBoundingClientRect();
 
-    // Canvas’ın piksel boyutunu container boyutuna ayarla
     canvas.width = rect.width;
     canvas.height = rect.height;
 
-    // Context’i yeniden al (resize sonrası gerekir)
     this.ctx = canvas.getContext('2d')!;
     this.ctx.lineWidth = 4;
     this.ctx.lineCap = 'round';
@@ -105,6 +83,21 @@ export class SignatureComponent implements OnInit, AfterViewInit {
   }
 
   save() {
-    this.dialogRef.close(this.sigPadElement.toDataURL('image/png'));
+    if (this.isCanvasBlank(this.sigPadElement)) {
+      this.signatureImage.emit(null);
+      this.dialogRef.close(null);
+    } else {
+      const dataUrl = this.sigPadElement.toDataURL('image/png');
+      this.signatureImage.emit(dataUrl);
+      this.dialogRef.close(dataUrl);
+    }
+  }
+
+  isCanvasBlank(canvas: HTMLCanvasElement): boolean {
+    const blank = document.createElement('canvas');
+    blank.width = canvas.width;
+    blank.height = canvas.height;
+
+    return canvas.toDataURL() === blank.toDataURL();
   }
 }

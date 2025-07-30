@@ -1,17 +1,25 @@
 <div class="mb-5 canvas-container border position-relative">
+  <!-- Close button -->
+  <button type="button"
+          class="btn-close position-absolute top-0 end-0 m-2"
+          aria-label="Close"
+          (click)="dialogRef.close()">
+  </button>
+
+  <!-- Signature Canvas -->
   <canvas #canvas 
           (mousedown)="onMouseDown($event)" 
           (mousemove)="onMouseMove($event)">
   </canvas>
 
-  <!-- Sol altta Clear -->
+  <!-- Clear button -->
   <button type="button" 
           class="btn btn-sm btn-one position-absolute bottom-0 start-0 m-2"
           (click)="clear()">
     Clear
   </button>
 
-  <!-- Sağ altta Save -->
+  <!-- Save button -->
   <button type="button"
           class="btn btn-sm btn-two position-absolute bottom-0 end-0 m-2"
           (click)="save()">
