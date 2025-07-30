@@ -27,8 +27,8 @@ export class LoginComponent implements AfterViewInit {
   isEyeSlashActiveForConfirm = false;
   isEyeSlashActiveForLoginPassword = false;
   isEyeSlashActiveForPassword = false;
-  loader = loadingFor('register', 'login', 'forgot');
-  activeTab: 'login' | 'signup' | 'forgot' = 'login';
+  loader = loadingFor('register', 'login', 'forgot', 'facebook');
+  activeTab: 'login' | 'signup' | 'forgot'  = 'login';
 
   constructor(
     private fb: FormBuilder,
@@ -158,9 +158,13 @@ export class LoginComponent implements AfterViewInit {
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/dashboard';
         this.router.navigateByUrl(returnUrl);
       } else {
-        this.alertService.open({ message: 'Wrong username or password!', type: 'danger' });
+        this.alertService.open({ message: response.ResultText, type: 'danger' });
       }
     });
+  }
+
+  facebook(){
+    this.facebookClientLoaderService.login().pipe(this.loader.facebook.track()).subscribe();
   }
 
   register(): void {

@@ -35,20 +35,20 @@ export class AuthService {
 
   }
 
-  getUserId(): string {
+  getUserId(): string | null{
     return this.cookieService.get('userId');
   }
 
-  getAccessToken(): string {
+  getAccessToken(): string| null {
     return this.cookieService.get('access_token');
   }
 
-  getUserName(): string {
+  getUserName(): string | null{
     return this.cookieService.get('NameSurname');
   }
 
-  getPhoneNumber(): string {
-    return this.cookieService.get('PhoneNumber');
+  getPhoneNumber(): string | null {
+    return this.cookieService.get('PhoneNumber') ==="null" ? null : this.cookieService.get('PhoneNumber');
   }
 
   isAuthenticated(): boolean {

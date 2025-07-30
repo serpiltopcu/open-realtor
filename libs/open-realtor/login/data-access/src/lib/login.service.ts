@@ -1,6 +1,6 @@
 import { CustomHttpResponse } from "@open-realtor/shared/http-client";
 import { LoginApiService } from "./login.api.service";
-import { LoginRequest, LoginWithProviderRequest, RegisterRequest, SendPasswordResetRequest} from "./login.request";
+import { FacebookLoginRequest, LoginRequest, LoginWithProviderRequest, RegisterRequest, SendPasswordResetRequest } from "./login.request";
 import { AfterViewInit, Injectable } from "@angular/core";
 import { jwtDecode } from "jwt-decode";
 import { LoginResponse, RequestResponse, UserModel } from "./login.response";
@@ -13,7 +13,7 @@ import { GoogleClientLoaderService } from '@shared/common-methods';
 export class LoginService {
     destroy$: Subject<boolean> = new Subject<boolean>();
     public clientId = '198665873069-uo86qr3b69vvqtr5nnf3cgl0s6jr7upl.apps.googleusercontent.com';
-    
+
     constructor(
         private loginApiService: LoginApiService) { }
 
@@ -21,6 +21,13 @@ export class LoginService {
         params: LoginRequest
     ): Observable<CustomHttpResponse<LoginResponse>> {
         return this.loginApiService.login(params)
+            .pipe(takeUntil(this.destroy$));
+    }
+
+    facebookLogin(
+        params: FacebookLoginRequest
+    ): Observable<CustomHttpResponse<LoginResponse>> {
+        return this.loginApiService.facebookLogin(params)
             .pipe(takeUntil(this.destroy$));
     }
 
@@ -43,7 +50,7 @@ export class LoginService {
             .pipe(takeUntil(this.destroy$));
     }
 
-    sendPasswordReset(model:SendPasswordResetRequest
+    sendPasswordReset(model: SendPasswordResetRequest
     ): Observable<CustomHttpResponse> {
         return this.loginApiService.sendPasswordReset(model)
             .pipe(takeUntil(this.destroy$));

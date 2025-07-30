@@ -43,7 +43,7 @@ const routes: Routes = [
     NgxMaskPipe,
     //NotFoundModule,
     RouterModule.forRoot(routes, {
-      useHash: true,
+      useHash: false,
       onSameUrlNavigation: 'reload',
       scrollPositionRestoration: 'enabled',
     })

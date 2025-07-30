@@ -17,7 +17,7 @@ export class PhoneVerificationComponent implements OnInit {
   countdown = 0;
   countdownInterval: any;
   submitted = false;
-  phoneNumber: string = '';
+  phoneNumber: string | null = null;
 
   constructor(private fb: FormBuilder,
     private dialogRef: DialogRef,
@@ -32,7 +32,8 @@ export class PhoneVerificationComponent implements OnInit {
       code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]]
     });
     this.phoneNumber = this.authService.getPhoneNumber();
-    this.sendVerificationCode();
+    if (this.phoneNumber)
+      this.sendVerificationCode();
   }
 
   closeDialog(): void { this.dialogRef.close() }

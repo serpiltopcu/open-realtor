@@ -1,79 +1,68 @@
-import { Injectable, OnDestroy, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
-import { EnvironmentUrlService } from '@open-realtor/shared/environments/src';
+import { Injectable } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { environment } from '@open-realtor/shared/environments';
+import { AuthService, LoginService } from '@open-realtor/open-realtor/login/data-access/src';
+import { AlertService } from '@open-realtor/shared/services/alert/src';
+import { Observable, of } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
-export class FacebookClientLoaderService implements OnInit, OnDestroy {
+export class FacebookClientLoaderService {
+    private facebookAppId = environment.facebookConfig.clientId;
+    private redirectUri = environment.facebookConfig.ReturnUri;
 
     constructor(
         private router: Router,
-        private environmentUrlService: EnvironmentUrlService,
-        private authService: AuthService
+        private authService: AuthService,
+        private loginService: LoginService,
+        private alertService: AlertService,
+        public route: ActivatedRoute,
     ) { }
 
-    facebookAppId!: string;
-    redirectUri!: string;
-    popupWindow: Window | null = null;
-    messageListener = this.handleMessage.bind(this);
 
-    ngOnInit() {
-        this.facebookAppId = this.environmentUrlService.getFacebookClientId();
-        this.redirectUri = this.environmentUrlService.getEnvironmentURL('/facebook-popup-callback.html');
-        window.addEventListener('message', this.messageListener, false);
+    login(): Observable<void> {
+  const state = crypto.randomUUID(); // CSRF koruması
+        sessionStorage.setItem('fb_oauth_state', state);
 
-    }
+        const authUrl = `https://www.facebook.com/v19.0/dialog/oauth?client_id=${this.facebookAppId}` +
+            `&redirect_uri=${encodeURIComponent(this.redirectUri)}` +
+            `&response_type=code` +
+            `&scope=email,public_profile` +
+            `&state=${state}`;
 
-    ngOnDestroy() {
-        window.removeEventListener('message', this.messageListener, false);
-    }
+        window.location.href = authUrl;
+    return of(void 0); // Observable<void> döndür
+  }
 
-    handleMessage(event: MessageEvent) {
-        // Gerekirse burada event.origin kontrolü yap
-        console.log('Message received from popup:', event);
+    handleLoginRedirect(): void {
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const state = urlParams.get('state');
 
-        if (event.data && event.data.accessToken) {
-            console.log('Access Token:', event.data.accessToken);
+        const storedState = sessionStorage.getItem('fb_oauth_state');
 
-            // Login sonrası işlemler burada
-
-            // Popup kapanabilir zaten redirect sayfası kapatıyor
-            // Burada popupWindow.close() çağırmak genellikle gereksiz veya hata verir
+        if (!code || !state || state !== storedState) {
+            this.router.navigate(['/']);
+            this.alertService.open({ message: 'Invalid state or missing code', type: 'danger' });
+            return;
         }
-    }
-    login() {
-        const authUrl = `https://www.facebook.com/v19.0/dialog/oauth?client_id=${this.facebookAppId}&redirect_uri=${encodeURIComponent(this.redirectUri)}&response_type=token&scope=email,public_profile`;
-        // const popup = window.open('', 'fbPopup', 'width=500,height=600');
 
-        const popup = window.open(
-            authUrl,
-            'fbLogin',
-            'width=600,height=600'
-        );
+        sessionStorage.removeItem('fb_oauth_state');
 
-        // popup'dan mesaj dinle
-        window.addEventListener('message', this.handleFbLoginMessage.bind(this), false);
-    }
-
-    handleFacebookLoginResponse(event: MessageEvent) {
-        if (event.origin !== this.environmentUrlService.getBaseEnvironmentURL()) return;
-
-        const user = event.data?.user;
-        if (user) {
-            localStorage.setItem('fb_user', JSON.stringify(user));
-            this.router.navigate(['/#']);
-        }
-    }
-
-    handleFbLoginMessage(event: MessageEvent) {
-        if (event.origin !== this.environmentUrlService.getBaseEnvironmentURL()) return;
-
-        const { accessToken, user } = event.data;
-
-        if (accessToken) {
-
-            window.removeEventListener('message', this.handleFbLoginMessage);
-
-        }
+        this.loginService.facebookLogin({ Code: code }).subscribe({
+            next: (response) => {
+                if (response.Success) {
+                    this.authService.setCookies(response.Result);
+                    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/dashboard';
+                    this.router.navigateByUrl(returnUrl);
+                } else {
+                    this.alertService.open({ message: response.ResultText, type: 'danger' });
+                }
+                this.router.navigate(['/'])
+            },
+            error: (err) => {
+                this.alertService.open({ message: 'Facebook login failed', type: 'danger' });
+                this.router.navigate(['/']);
+            }
+        });
     }
 }

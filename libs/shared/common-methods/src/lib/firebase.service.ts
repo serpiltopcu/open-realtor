@@ -27,7 +27,6 @@ export class FirebaseService {
 
 
   sendVerificationCode(phoneNumber: string) {
-    debugger;
     let formattedPhoneNumber = '+1' + phoneNumber;
     signInWithPhoneNumber(this.auth, formattedPhoneNumber, this.appVerifier)
       .then((confirmationResult) => {

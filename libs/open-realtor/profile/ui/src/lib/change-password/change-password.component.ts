@@ -78,7 +78,7 @@ export class DashboardChangePasswordComponent {
                         type: 'success',
                     });
                     setTimeout(() => {
-                        window.location.href = window.location.origin + '/#/home';
+                        window.location.href = window.location.origin + '/home';
                     }, 4000);
                 } else {
                     this.alertService.open({

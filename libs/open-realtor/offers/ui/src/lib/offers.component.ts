@@ -51,7 +51,6 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
 
   getOfferIdFromRoute(){
  this.route.params.subscribe(params => {
-  debugger
     const offerId = params['offerId']; 
     if (offerId) {
       this.getPdfForCoBuyer(offerId);

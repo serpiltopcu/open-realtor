@@ -22,3 +22,7 @@ export enum ProviderTypeKeyModel{
 export interface SendPasswordResetRequest{
   Email: string;
 }
+
+export interface FacebookLoginRequest{
+  Code: string;
+}

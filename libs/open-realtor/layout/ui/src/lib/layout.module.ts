@@ -7,6 +7,7 @@ import { FooterModule } from '@open-realtor/shared/ui/footer';
 import { RouterModule, Routes } from '@angular/router';
 import { SidenavModule } from '@open-realtor/shared/ui/sidenav';
 import { AiModule } from '@open-realtor/services/ai';
+import { FacebookCallbackComponent } from './facebook-callback/facebook-callback.component';
 
 
 const routes: Routes = [
@@ -96,13 +97,17 @@ const routes: Routes = [
             (m) => m.ConfirmEmailModule
           ),
       },
-       {
+      {
         path: 'reset-password',
         loadChildren: () =>
           import('@open-realtor/reset-password/ui').then(
             (m) => m.ResetPasswordModule
           ),
       },
+      {
+        path: 'facebook-callback',
+        component: FacebookCallbackComponent
+      }
     ],
   }
 ];
@@ -118,7 +123,9 @@ const routes: Routes = [
     AiModule
   ],
   exports: [RouterModule],
-  declarations: [LayoutComponent],
+  declarations: [LayoutComponent,
+    FacebookCallbackComponent
+  ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 

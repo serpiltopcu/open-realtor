@@ -86,7 +86,7 @@ export class ResetPasswordComponent implements OnInit {
           this.success = true;
           this.statusMessage = '✅ Your password has been successfully reset!';
           setTimeout(() => {
-            this.router.navigate(['/#']); 
+            this.router.navigate(['/']); 
           }, 2000);
         } else {
           this.statusMessage = '❌ Failed to reset password. Link may have expired.';
