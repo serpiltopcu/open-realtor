@@ -27,19 +27,20 @@
         Do you have everything you need to make and offer ?
       </h4>
       <div>
-        <input type="checkbox" formControlName="IHavePreApproval" id="IHavePreApproval" />
+        <input type="checkbox" formControlName="IHavePreApproval"  class="form-check-input mt-1"  id="IHavePreApproval" />
         <label class="radio-label ml-10" for="IHavePreApproval">I have pre-approval
           <app-custom-tooltip
             [data]="offerCommonMethodService.findTooltipData('IHavePreApproval')"></app-custom-tooltip>
         </label>
       </div>
-      <div>
-        <input type="checkbox" formControlName="IHaveEnoughFund" id="IHaveEnoughFund" />
-        <label class="radio-label ml-10" for="IHaveEnoughFund">I have enough fund in my bank to make initial deposit
-          ($1k-$5k or more )
-          <app-custom-tooltip [data]="offerCommonMethodService.findTooltipData('IHaveEnoughFund')"></app-custom-tooltip>
-        </label>
-      </div>
+  <div class="d-flex align-items-start mb-3">
+  <input type="checkbox" formControlName="IHaveEnoughFund" id="IHaveEnoughFund" class="form-check-input mt-1" />
+  <label for="IHaveEnoughFund" class="form-check-label ms-2">
+    I have enough fund in my bank to make initial deposit ($1k-$5k or more )
+    <app-custom-tooltip [data]="offerCommonMethodService.findTooltipData('IHaveEnoughFund')"></app-custom-tooltip>
+  </label>
+</div>
+
       <small *ngIf="HasAnError" class="required-star">*{{errorMessage}}</small>
     </div>
 

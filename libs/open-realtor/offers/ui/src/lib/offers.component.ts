@@ -6,7 +6,6 @@ import { Dialog } from '@angular/cdk/dialog';
 import { DashboardOfferDetailComponent } from './offer-detail/offer-detail.component';
 import { DashboardCommonMethodService, DialogService, OfferCommonMethodService } from '@shared/common-methods';
 import { Subscription } from 'rxjs';
-import { OfferRequestModel } from '@open-realtor/open-realtor/form/data-access/src';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -35,7 +34,6 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     private refreshService: DashboardCommonMethodService,
     private dialogService: DialogService,
     private route: ActivatedRoute,
-    private offerCommonMethodService: OfferCommonMethodService,
     public dialog: Dialog
   ) { }
 

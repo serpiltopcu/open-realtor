@@ -1,14 +1,16 @@
 import { DialogRef } from "@angular/cdk/dialog";
 import { Component, Optional } from "@angular/core";
 import { NgControl } from "@angular/forms";
+import { OfferCommonMethodService } from "@open-realtor/shared/common-methods/src";
 
 @Component({
   selector: 'app-mortgage-payment-calculator',
   templateUrl: './mortgage-payment-calculator.component.html'
 })
 export class MortgagePaymentCalculatorComponent {
-  constructor(private dialogRef: DialogRef<MortgagePaymentCalculatorComponent>) { }
-
+  constructor(private dialogRef: DialogRef<MortgagePaymentCalculatorComponent>,
+    private offerCommonMethodService: OfferCommonMethodService
+  ) { }
 
   loanAmount: string = '';
   annualInterest?: number = undefined;
@@ -21,8 +23,10 @@ export class MortgagePaymentCalculatorComponent {
       return;
     }
 
-    const cleanedLoanAmount = this.loanAmount.slice(1);
-    const principal = parseFloat(cleanedLoanAmount);
+    let principal = this.offerCommonMethodService.convertStringPrice(this.loanAmount);
+    if (principal === null)
+      return;
+
     const monthlyInterestRate = this.annualInterest / 12 / 100;
     const totalPayments = this.loanDuration * 12;
 

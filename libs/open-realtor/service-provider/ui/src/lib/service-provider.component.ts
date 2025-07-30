@@ -449,11 +449,11 @@ export class ServiceProviderComponent implements AfterViewInit {
 
     currentFilter: string = 'mortgage';
     categories = [
-        { label: 'MORTGAGE', value: 'mortgage', description: 'Choosing the right lender is crucial for long-term financing. They provide loans and valuable guidance to help you make informed decisions. We survey all applicants, regardless of loan status, for the lenders listed below.' },
-        { label: 'INSPECTION', value: 'inspection', description: `Acquire comprehensive knowledge about the home. An inspector provides an accurate assessment of the property's condition, empowering you to negotiate and finalize the deal with confidence.` },
-        { label: 'ATTORNEY', value: 'attorney', description: 'Ensure a seamless and punctual completion of your transaction. A real estate attorney guarantees all necessary arrangements are in place prior to the transfer of ownership. In select states, they also oversee the finalization of home purchases.' },
-        { label: 'TITLE', value: 'title', description: 'Avoid title complications when purchasing a home. A title company conducts thorough title searches, verifies legal status, and offers title insurance to safeguard against potential future losses.' },
-        { label: 'ESCROW', value: 'escrow', description: 'nsure a seamless and timely closure of your home purchase. An escrow company oversees the exchange of funds and documents—including loans, property taxes, titles, and HUD-1 settlements—to finalize the deal within the designated timeframe.' },
+        { label: 'MORTGAGE', value: 'mortgage', description: `Choosing the right lender is crucial for long-term financing.&nbsp;They provide loans and valuable guidance to help you make informed decisions.&nbsp;We survey all applicants, regardless of loan status, for the lenders listed below.` },
+        { label: 'INSPECTION', value: 'inspection', description: `Acquire comprehensive knowledge about the home.&nbsp;An inspector provides an accurate assessment of the property's condition, empowering you to negotiate and finalize the deal with confidence.` },
+        { label: 'ATTORNEY', value: 'attorney', description: `Ensure a seamless and punctual completion of your transaction.&nbsp;A real estate attorney guarantees all necessary arrangements are in place prior to the transfer of ownership.&nbsp;In select states, they also oversee the finalization of home purchases.` },
+        { label: 'TITLE', value: 'title', description: `Avoid title complications when purchasing a home.&nbsp;A title company conducts thorough title searches, verifies legal status, and offers title insurance to safeguard against potential future losses.` },
+        { label: 'ESCROW', value: 'escrow', description: `Ensure a seamless and timely closure of your home purchase.&nbsp;An escrow company oversees the exchange of funds and documents—including loans, property taxes, titles, and HUD-1 settlements—to finalize the deal within the designated timeframe.` },
     ];
 
     filteredItems = [...this.mortgageList, ...this.inspectorList, ...this.attorneyList, ...this.titleList, ...this.escrowList];

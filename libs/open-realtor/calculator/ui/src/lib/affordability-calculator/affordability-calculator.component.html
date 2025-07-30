@@ -32,6 +32,7 @@
                         <label for="HomeAffordability">Home Affordability</label>
                         <input id="HomeAffordability" disabled [value]="homeAffordability" />
                     </div>
+                    <b *ngIf="calculated"><small> Results are estimates only. Consult a lender for personalized advice.</small></b>
                 </div>
             </div>
         </div>

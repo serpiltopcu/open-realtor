@@ -8,43 +8,7 @@ import { UpdateTaskTimelineStatusComponent } from "./update-status/update-task-t
 @Component({
     selector: 'app-task-timeline',
     templateUrl: './task-timeline.component.html',
-    styles: [`.offer-card {
-  background: white;
-  border: 1px solid #e5e7eb; /* gri kenarlık */
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-}
-
-.offer-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
-}
-
-.offer-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.offer-table th,
-.offer-table td {
-  text-align: left;
-  padding: 0.5rem;
-  border-top: 1px solid #f0f0f0;
-}
-
-.color-red{
- color:red;
-}
-
-.color-green{
- color:green;
-}
-
-.p-4{padding:4%}
-
+    styles: [`.offer-card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:1rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(0,0,0,.1)}.offer-header{display:flex;justify-content:space-between;margin-bottom:.5rem}.offer-table{width:100%;border-collapse:collapse}.offer-table td,.offer-table th{text-align:left;padding:.5rem;border-top:1px solid #f0f0f0}.color-red{color:red}.color-green{color:green}.p-4{padding:4%}
 `]
 })
 export class DashboardTaskTimelineComponent implements OnInit, OnDestroy {

@@ -1,6 +1,6 @@
 import { DialogRef } from "@angular/cdk/dialog";
 import { Component, Optional } from "@angular/core";
-import { NgControl } from "@angular/forms";
+import { OfferCommonMethodService } from '@shared/common-methods';
 
 @Component({
   selector: 'app-saving-calculator',
@@ -8,16 +8,20 @@ import { NgControl } from "@angular/forms";
 })
 export class SavingCalculatorComponent {
   purchasePrice: any;
-  openRealtorSaving: string = '';
-  constructor(private dialogRef: DialogRef<SavingCalculatorComponent>) { }
+  opentrueSaving: string = '';
+  constructor(private dialogRef: DialogRef<SavingCalculatorComponent>,
+    private offerCommonMethodService: OfferCommonMethodService,
+  ) { }
 
   calculateSaving() {
-    let numericValue = this.purchasePrice.slice(1);
+    let numericValue = this.offerCommonMethodService.convertStringPrice(this.purchasePrice);
+    if (numericValue === null)
+      return;
 
     if (!isNaN(numericValue)) {
-      this.openRealtorSaving = '$' + (numericValue * 0.03).toFixed(2);
+      this.opentrueSaving = '$' + (numericValue * 0.03).toFixed(2);
     } else {
-      this.openRealtorSaving = '0';
+      this.opentrueSaving = '0';
     }
   }
 

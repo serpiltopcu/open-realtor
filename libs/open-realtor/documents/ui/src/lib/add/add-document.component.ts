@@ -9,69 +9,7 @@ import { AlertService } from '@open-realtor/shared/services/alert';
 @Component({
   selector: 'app-add-document',
   templateUrl: './add-document.component.html',
-  styles: [`.add-document-body {
-
-    background: #f9f3ef;
-    padding: 80px 40px 30px;
-
-      }
-
-      .add-dashboard-body .dash-btn-two {
-    font-weight: 500;
-    color: #fff;
-    min-width: 125px;
-    font-size: 16px;
-    text-align: center;
-    padding: 0 25px;
-    line-height: 45px;
-    border-radius: 10px;
-    background:  #0082E6;
-}
-    .add-dashboard-body .card-box {
-    padding: 45px 60px 50px;
-}
-    .upload-btn input:not([type="radio"]):not([matInput]) {
-    width: 100%;
-    height: 55px;
-    letter-spacing: -0.16px;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-    padding: 0 20px;
-    font-size: 16px;
-    position: absolute;
-    opacity: 0;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-}
-    .upload-btn{
-    font-size: 15px;
-    letter-spacing: -.15px;
-    font-weight: 500;
-    width: 175px;
-    line-height: 40px;
-    height: 42px;
-    text-align: center;
-    border-radius: 7px;
-    color: #0082E6;
-    border: 1px solid #0082E6;
-    cursor: pointer;
-}
-    .upload-box {
-  border: 2px dashed #0d6efd;
-  border-radius: 0.75rem;
-  padding: 1.25rem;
-  text-align: center;
-  color: #0d6efd;
-  cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
-}
-
-.upload-box:hover {
-  background-color: rgba(13,110,253,0.05);
-  border-color: #0a58ca;
-}
+  styles: [`.upload-box,.upload-btn{text-align:center;cursor:pointer}.add-document-body{background:#f9f3ef;padding:80px 40px 30px}.add-dashboard-body .dash-btn-two{font-weight:500;color:#fff;min-width:125px;font-size:16px;text-align:center;padding:0 25px;line-height:45px;border-radius:10px;background:#0082e6}.add-dashboard-body .card-box{padding:45px 60px 50px}.upload-btn input:not([type=radio]):not([matInput]){letter-spacing:-.16px;border:1px solid #e5e5e5;border-radius:8px;padding:0 20px;font-size:16px;position:absolute;opacity:0;width:100%;height:100%;top:0;left:0}.upload-btn{font-size:15px;letter-spacing:-.15px;font-weight:500;width:175px;line-height:40px;height:42px;border-radius:7px;color:#0082e6;border:1px solid #0082e6}.upload-box{border:2px dashed #0d6efd;border-radius:.75rem;padding:1.25rem;color:#0d6efd;transition:background-color .2s,border-color .2s}.upload-box:hover{background-color:rgba(13,110,253,.05);border-color:#0a58ca}
 `],
 })
 
@@ -87,7 +25,7 @@ export class AddDocumentComponent {
     public alertService: AlertService
   ) {
     this.form = this.fb.group({
-      documentType: [null, Validators.required],
+      documentType: ['', Validators.required],
       fileName: [''],
       file: ['', Validators.required],
     });

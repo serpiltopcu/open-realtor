@@ -50,4 +50,4 @@ const routes: Routes = [
   ],
   providers:[ provideNgxMask()]
 })
-export class OpenRealtorShellModule { }
+export class OpentrueShellModule { }

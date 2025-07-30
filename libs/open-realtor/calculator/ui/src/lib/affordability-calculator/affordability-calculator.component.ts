@@ -1,44 +1,44 @@
 import { Component, Optional } from "@angular/core";
 import { DialogRef } from '@angular/cdk/dialog';
+import { OfferCommonMethodService } from "@open-realtor/shared/common-methods/src";
 @Component({
     selector: 'app-affordability-calculator',
     templateUrl: './affordability-calculator.component.html'
 })
 export class AffordabilityCalculatorComponent {
-    constructor(private dialogRef: DialogRef<AffordabilityCalculatorComponent>){}
+    constructor(private dialogRef: DialogRef<AffordabilityCalculatorComponent>,
+        private offerCommonMethodService: OfferCommonMethodService
+    ) { }
 
     annualIncome: string = '';
     monthlyDebts: string = '';
     downPayment: string = '';
     homeAffordability: string = '';
+    calculated: boolean = false;
 
     calculatePayment() {
-        const incomeStr = this.annualIncome.slice(1);
-        const annualIncomeNum = parseFloat(incomeStr);
 
-        if (!annualIncomeNum || !this.downPayment || !this.monthlyDebts) {
+        if (this.annualIncome === '$' || this.downPayment === '$' || this.monthlyDebts === '$') {
             this.homeAffordability = '';
             return;
         }
 
-        const monthlyIncome = annualIncomeNum / 12;
+        let annualIncomeNum = this.offerCommonMethodService.convertStringPrice(this.annualIncome);
+        let monthlyDebtsNum = this.offerCommonMethodService.convertStringPrice(this.monthlyDebts);
+        let downPaymentNum = this.offerCommonMethodService.convertStringPrice(this.downPayment);
 
-        // Max mortgage ödemesi ayda (36% kuralı - diğer borçlar)
-        const maxMortgagePayment = monthlyIncome * 0.36 - parseFloat( this.monthlyDebts.slice(1));
+        const monthlyIncome = annualIncomeNum! / 12;
+
+        const maxMortgagePayment = monthlyIncome * 0.36 - monthlyDebtsNum!;
 
         if (maxMortgagePayment <= 0) {
             this.homeAffordability = '$0';
             return;
         }
 
-        // Mortgage hesaplama varsayımı: 30 yıl, %6 faiz
-        const rate = 0.06 / 12;
-        const months = 30 * 12;
-        const factor = (Math.pow(1 + rate, months) - 1) / (rate * Math.pow(1 + rate, months));
-
-        const maxLoanAmount = maxMortgagePayment * factor;
-        const affordableHome = maxLoanAmount + parseFloat( this.downPayment.slice(1));
-
+        const maxLoanAmount = Math.floor(maxMortgagePayment / (7.5) * 1000);
+        const affordableHome = maxLoanAmount + downPaymentNum!;
+        this.calculated = true;
         this.homeAffordability = affordableHome.toLocaleString('en-US', {
             style: 'currency',
             currency: 'USD',
@@ -48,5 +48,5 @@ export class AffordabilityCalculatorComponent {
 
     closeDialog(): void {
         this.dialogRef.close();
-      }
+    }
 }

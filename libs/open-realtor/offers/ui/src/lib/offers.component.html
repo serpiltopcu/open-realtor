@@ -13,11 +13,11 @@
             <thead>
                 <tr>
                     <th scope="col">Property</th>
-                    <th scope="col">Price</th>
-                    <th scope="col">Offer Validity Date</th>
-                    <th scope="col">Created Date</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Action</th>
+                    <th scope="col" class="text-center">Price</th>
+                    <th scope="col" class="text-center">Offer Validity Date</th>
+                    <th scope="col" class="text-center">Created Date</th>
+                    <th scope="col" class="text-center">Status</th>
+                    <th scope="col" class="text-center">Action</th>
                 </tr>
             </thead>
             <tbody class="border-0">
@@ -25,9 +25,9 @@
                     <tr (click)="toggleAccordion(property.List[0].Id)" *ngIf="property.List.length>1"
                         class="accordion-style-three" style="cursor: pointer;">
                         <td>
-                            <div class=" d-lg-flex align-items-center position-relative">
+                            <div class="d-lg-flex align-items-center position-relative">
                                 <div class="ps-lg-4 md-pt-10">
-                                    <a href="javascript:void(0);"
+                                    <a href="javascript:void(0);" (click)="getDetail(item.Id)"
                                         class="property-name tran3s color-dark fw-500 stretched-link">
                                         {{ property.PropertyAddress }}
                                     </a>
@@ -49,15 +49,15 @@
                             class="accordion-row">
                             <td class="text-end">Offer {{x+1}}</td>
                             <td class="accordion-content">
-                                <div class=" d-lg-flex position-relative">
-                                    <div class="ps-lg-4 md-pt-10">
+                                <div class="position-relative">
+                                    <div class="text-center">
 
                                         <strong>${{ item.PurchasePrice | number:'1.0-0'}}</strong>
                                     </div>
                                 </div>
                             </td>
-                            <td>{{ item.OfferValidityDate }}</td>
-                            <td>{{ item.CreatedDate }}</td>
+                            <td class="text-center">{{ item.OfferValidityDate }}</td>
+                            <td class="text-center">{{ item.CreatedDate }}</td>
                             <td>
                                 <div
                                     [ngClass]="{'property-status': true, 'submitted': item.StatusKey === 'S', 'accepted': item.StatusKey === 'A', 'rejected': item.StatusKey === 'R', 'counter-offer': item.StatusKey === 'CO'}">
@@ -96,26 +96,26 @@
                     <tr *ngIf="property.List.length === 1">
                         <td>
                             <div class=" d-lg-flex align-items-center position-relative">
-                                <div class="ps-lg-4 md-pt-10">
-                                    <a href="javascript:void(0);"
+                                <div class="text-center">
+                                    <button (click)="getDetail(property.List[0].Id)"
                                         class="property-name tran3s color-dark fw-500 stretched-link">
                                         {{ property.PropertyAddress }}
-                                    </a>
+                                    </button>
                                     <div class="address"></div>
                                 </div>
                             </div>
                         </td>
                         <td class="accordion-content">
-                            <div class=" d-lg-flex position-relative">
-                                <div class="ps-lg-4 md-pt-10">
+                            <div class="position-relative">
+                                <div class="text-center">
 
                                     <strong>${{ property.List[0].PurchasePrice | number:'1.0-0'}}</strong>
                                 </div>
                             </div>
                         </td>
-                        <td>{{ property.List[0].OfferValidityDate }}</td>
-                        <td>{{ property.List[0].CreatedDate }}</td>
-                        <td>
+                        <td class="text-center">{{ property.List[0].OfferValidityDate }}</td>
+                        <td class="text-center">{{ property.List[0].CreatedDate }}</td>
+                        <td class="text-center">
                             <div
                                 [ngClass]="{'property-status': true, 'submitted': property.List[0].StatusKey === 'S', 'accepted': property.List[0].StatusKey === 'A', 'rejected': (property.List[0].StatusKey === 'R' || property.List[0].StatusKey === 'D'), 'counter-offer': property.List[0].StatusKey === 'CO'}">
                                 {{ property.List[0].Status }}

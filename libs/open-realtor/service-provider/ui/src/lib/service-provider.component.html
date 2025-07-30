@@ -22,7 +22,7 @@
                 </li>
             </ul>
         </div>
-        <p class="text-center mt-40">{{getDescription()}}</p>
+        <p class="text-center mt-40" [innerHTML]="getDescription()"></p>
         <div id="isotop-gallery-wrapper" class="row g-lg-5 ">
             <div class="grid-sizer"></div>
             <div class="isotop-item col-lg-4 col-sm-6 mt-15" *ngFor="let item of filteredItems">

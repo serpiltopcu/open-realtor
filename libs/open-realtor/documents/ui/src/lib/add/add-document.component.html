@@ -8,7 +8,8 @@
     <select class="form-select" formControlName="documentType">
       <option value="" disabled selected>Choose document type</option>
       <option value="PreApproval">Pre-Approval</option>
-      <option value="PictureOfCheck">Initial-Deposit</option>
+      <option value="Check">Initial-Deposit</option>
+      <option value="Others">Others</option>
     </select>
     <div *ngIf="form.get('documentType')?.touched && form.get('documentType')?.invalid" class="text-danger small mt-1">
       Please select a document type.
