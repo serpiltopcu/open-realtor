@@ -1,5 +1,7 @@
 export const environment = {
   production: true,
+  baseUrl:'https://opentrue-api-drd5dnbzdmexbucq.canadacentral-01.azurewebsites.net',
+  localhost:'https://localhost:7148',
   firebaseConfig: {
     apiKey: "AIzaSyDduOwpkaovsi4l8nvbp8HLUk4_PI2DM20",
     authDomain: "opentrue-3ab62.firebaseapp.com",
@@ -11,6 +13,6 @@ export const environment = {
   },
   facebookConfig:{
     clientId: '24477297945228692',
-    ReturnUri: 'http://localhost:4300/facebook-callback'
+    ReturnUri: 'https://victorious-grass-0ebc3dd0f.1.azurestaticapps.net/facebook-callback'
   }
 };

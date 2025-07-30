@@ -5,8 +5,8 @@ import { environment } from './environment';
 @Injectable({ providedIn: 'root' })
 export class EnvironmentUrlService {
   constructor(private cookie: CookieService) { }
-  localhost: string = 'https://localhost:7148';
-  api: string = 'https://opentrue-api-drd5dnbzdmexbucq.canadacentral-01.azurewebsites.net';
+  localhost: string = environment.localhost;
+  api: string = environment.baseUrl;
 
   isProduction: boolean = environment.production;
 
