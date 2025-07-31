@@ -39,7 +39,8 @@ export class DashboardProfileComponent implements OnInit {
       PhoneNumber: [
         { value: '', disabled: this.IsPhoneVerification },
         [Validators.required, Validators.pattern(/^\d{10}$/)]
-      ]
+      ],
+       Address: ['', [Validators.maxLength(100)]],
     });
   }
 
@@ -54,7 +55,8 @@ export class DashboardProfileComponent implements OnInit {
       FirstName: this.form.get('Name')?.value,
       LastName: this.form.get('LastName')?.value,
       Email: this.form.get('Email')?.value,
-      PhoneNumber: this.form.get('PhoneNumber')?.value
+      PhoneNumber: this.form.get('PhoneNumber')?.value,
+      Address: this.form.get('Address')?.value,
     } as UpdateProfileRequest;
 
     this.profileService.updateProfile(model)
@@ -72,7 +74,7 @@ export class DashboardProfileComponent implements OnInit {
           }  as UserModel;
 
           this.authService.setCookies(userModel);
-          this.alertService.open({ message: 'Profile updated successfully', type: 'success' });
+          this.alertService.open({ message: 'Profile updated successfully', type: 'success' ,isOpenDialog:true });
         } else {
           this.alertService.open({ message: res.ResultText, type: 'warning' });
         }
@@ -87,7 +89,6 @@ export class DashboardProfileComponent implements OnInit {
         this.IsMailVerification = res.Result.IsMailVerification;
         this.IsPhoneVerification = res.Result.IsPhoneVerification;
 
-        // PhoneNumber alanının durumunu dinamik olarak ayarla
         const phoneControl = this.form.get('PhoneNumber');
         if (this.IsPhoneVerification) {
           phoneControl?.disable();

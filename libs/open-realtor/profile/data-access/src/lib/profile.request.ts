@@ -3,6 +3,7 @@ export interface UpdateProfileRequest {
     LastName: string;
     Email: string;
     PhoneNumber: string;
+    Address: string;
     Id: number;
 }
 

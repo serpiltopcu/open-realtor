@@ -53,6 +53,15 @@
                         placeholder="e.g. (000) 000-0000" name="phoneNumber" />
                 </div>
             </div>
+
+             <div class="col-sm-6">
+                <div class="dash-input-wrapper mb-30">
+                    <label for="">Address
+                        <i *ngIf="IsPhoneVerification" class="fa fa-check-circle fa-green"></i>
+                    </label>
+                    <input type="text" formControlName="Address"  name="address" />
+                </div>
+            </div>
         </div>
 
 
