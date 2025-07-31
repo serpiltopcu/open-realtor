@@ -4,14 +4,15 @@
 
 
 
-<div *ngIf="!IsPhoneVerification && showPhoneAlert" class="alert alert-warning alert-dismissible fade show" role="alert">
- Please verify your phone number to create an offer!
-  <button type="button" class="btn-close" aria-label="Close" (click)="closeAlert('phone')"></button>
+<div *ngIf="!IsPhoneVerification && showPhoneAlert" class="alert alert-warning alert-dismissible fade show"
+    role="alert">
+    Please verify your phone number to create an offer!
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeAlert('phone')"></button>
 </div>
 
 <div *ngIf="!IsMailVerification && showMailAlert" class="alert alert-warning alert-dismissible fade show" role="alert">
-Please verify your mail to create an offer!
-  <button type="button" class="btn-close" aria-label="Close" (click)="closeAlert('mail')"></button>
+    Please verify your email to ensure uninterrupted access to Opentrue.
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeAlert('mail')"></button>
 </div>
 
 <div class="bg-white card-box border-20">

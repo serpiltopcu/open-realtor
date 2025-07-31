@@ -6,6 +6,8 @@ import { ThankYouFindHomeComponent } from './thank-you-find-home/thank-you-find-
 import { Dialog } from '@angular/cdk/dialog';
 import { FindFormHouseRequest, FindFormHouseService } from '@open-realtor/find-house-form/data-access';
 import { loadingFor } from '@ngneat/loadoff';
+import { StepNavigationService } from '@shared/common-methods';
+
 @Component({
   selector: 'app-find-house-form',
   templateUrl: './find-house-form.component.html',
@@ -122,7 +124,8 @@ export class FindHouseFormComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private findFormHouseService: FindFormHouseService,
     public alertService: AlertService,
-    public dialog: Dialog
+    public dialog: Dialog,
+    public stepNavigationService: StepNavigationService,
   ) {
   }
 
@@ -166,25 +169,25 @@ export class FindHouseFormComponent implements OnInit {
         maxPrice: [this.convertFormatToString(this.maxValue.toString()), Validators.required],
       }),
       step2: this.fb.group({
-        HomeTypes: [''],
+        HomeTypes: ['', Validators.required],
       }),
       step3: this.fb.group({
         BuyingTimeframe: ['', Validators.required],
       }),
       step4: this.fb.group({
-        WantToLiveIn: [''],
+        WantToLiveIn: ['', Validators.required],
       }),
       step5: this.fb.group({
-        Bedrooms: [''],
-        Bathrooms: [''],
+        Bedrooms: ['', Validators.required],
+        Bathrooms: ['', Validators.required],
       }),
       step6: this.fb.group({
-        MustToHaves: [[]],
-        NewMustOptions: []
+        MustToHaves: [[], Validators.required],
+        NewMustOptions: [],
       }),
       step7: this.fb.group({
-        NiceToHaves: [[]],
-        NewNiceOptions: []
+        NiceToHaves: [[], Validators.required],
+        NewNiceOptions: [],
       }),
       step8: this.fb.group({
         Name: ['', Validators.required],
@@ -212,12 +215,13 @@ export class FindHouseFormComponent implements OnInit {
   }
 
   nextStep() {
-    // const check = this.check.isFormValid(
-    //   this.offerForm,
-    //   'Please fill all required fields.'
-    // );
-    // if (!check) return;
-    // if (this.form.valid) {
+    let currentFormGroup = this.stepNavigationService.getStepGroup(this.form, this.currentStep)!;
+    if (!currentFormGroup.valid) {
+      currentFormGroup.markAllAsTouched();
+      this.alertService.open({ message: 'Please, fill in all required fields!', type: 'warning' });
+      return;
+    }
+
     if (this.currentStep === this.totalSteps || this.currentStep === 10) {
 
       this.saveForm();
@@ -232,7 +236,6 @@ export class FindHouseFormComponent implements OnInit {
 
       this.currentStep++;
       window.scrollTo({ top: 0, behavior: 'smooth' });
-
     }
   }
 
@@ -302,7 +305,6 @@ export class FindHouseFormComponent implements OnInit {
 
     const input = event.target as HTMLInputElement;
 
-    // '+' varsa ve imleç '+' işaretinden sonra ise: engelle
     const plusIndex = input.value.indexOf('+');
     if (plusIndex !== -1 && input.selectionStart !== null && input.selectionStart > plusIndex) {
       event.preventDefault();
@@ -345,7 +347,7 @@ export class FindHouseFormComponent implements OnInit {
           MaxPrice: Number(this.getFormValue("step1.maxPrice").slice(1).replace(",", '')),
           HomeTypeKeys: this.getFormValue("step2.HomeTypes"),
           BuyingTimeframeKey: this.getFormValue("step3.BuyingTimeframe").toString(),
-          WantToLiveInKeys: this.getFormValue("step4.WantToLiveInKeys").map((x: { value: string; }) => x.value),
+          WantToLiveInKeys: this.getFormValue("step4.WantToLiveIn").map((x: { value: string; }) => x.value),
           BedroomCountKey: this.getFormValue("step5.Bedrooms"),
           BathroomCountKey: this.getFormValue("step5.Bathrooms"),
           MustToHaveKeys: this.getFormValue("step6.MustToHaves"),
