@@ -8,7 +8,6 @@ import {
   ViewChildren
 } from '@angular/core';
 import {
-  FormBuilder,
   FormControl,
   FormGroup
 } from '@angular/forms';
@@ -19,7 +18,7 @@ import { AddDraftRequestModel, AttachmentModel, DocumentItem, DocumentTypeModel,
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { DialogService, FileService, GoogleMapsLoaderService, OfferCommonMethodService, StepNavigationService } from '@shared/common-methods';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
-import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
+import { AuthService } from '@open-realtor/login/data-access';
 import { forkJoin } from 'rxjs';
 
 declare const google: any;
@@ -164,7 +163,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.currentFormGroup = this.stepNavigationService.getStepGroup(this.offerForm, this.currentStep)!;
     if (!this.currentFormGroup.valid || !this.stepNavigationService.validateStep(this.offerForm, this.currentStep)) {
       this.currentFormGroup.markAllAsTouched();
-      this.alertService.open({ message: 'Please, fill in all required fields!', type: 'warning' });
+      this.alertService.openRequiredFieldAlert();
       return;
     }
 
@@ -386,7 +385,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
     if (!this.currentFormGroup.valid || !this.stepNavigationService.validateStep(this.offerForm, this.currentStep)) {
       this.currentFormGroup.markAllAsTouched();
-      this.alertService.open({ message: 'Please, fill in all required fields!', type: 'warning' });
+      this.alertService.openRequiredFieldAlert();
       return;
     }
 

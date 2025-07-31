@@ -7,6 +7,7 @@ import { Dialog } from '@angular/cdk/dialog';
 import { FindFormHouseRequest, FindFormHouseService } from '@open-realtor/find-house-form/data-access';
 import { loadingFor } from '@ngneat/loadoff';
 import { StepNavigationService } from '@shared/common-methods';
+import { AuthService } from '@open-realtor/login/data-access';
 
 @Component({
   selector: 'app-find-house-form',
@@ -122,6 +123,7 @@ export class FindHouseFormComponent implements OnInit {
 
   constructor(private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
+    private authService: AuthService,
     private findFormHouseService: FindFormHouseService,
     public alertService: AlertService,
     public dialog: Dialog,
@@ -190,9 +192,9 @@ export class FindHouseFormComponent implements OnInit {
         NewNiceOptions: [],
       }),
       step8: this.fb.group({
-        Name: ['', Validators.required],
-        PhoneNumber: ['', Validators.required],
-        Email: ['', [Validators.required, Validators.email]],
+        Name: [this.authService.getUserName(), Validators.required],
+        PhoneNumber: [this.authService.getPhoneNumber(), Validators.required],
+        Email: [this.authService.getEmail(), [Validators.required, Validators.email]],
         ReferralSource: ['', Validators.required],
         ReferralSourceOther: [''],
         ProvidedRegister: [Boolean]
@@ -218,7 +220,7 @@ export class FindHouseFormComponent implements OnInit {
     let currentFormGroup = this.stepNavigationService.getStepGroup(this.form, this.currentStep)!;
     if (!currentFormGroup.valid) {
       currentFormGroup.markAllAsTouched();
-      this.alertService.open({ message: 'Please, fill in all required fields!', type: 'warning' });
+      this.alertService.openRequiredFieldAlert();
       return;
     }
 

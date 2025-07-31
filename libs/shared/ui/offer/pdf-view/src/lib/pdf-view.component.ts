@@ -180,7 +180,7 @@ export class PdfViewComponent implements OnInit {
         borderWidth: 2,
         color: undefined
       });
-      page1.drawText('Sign Here', { x: 80, y: 248, size: 9, font, color: rgb(0, 0, 0) });
+      page1.drawText('Signature required', { x: 80, y: 248, size: 7, font, color: rgb(0, 0, 0) });
 
       page2.drawRectangle({
         x: 110,
@@ -191,7 +191,7 @@ export class PdfViewComponent implements OnInit {
         borderWidth: 2,
         color: undefined
       });
-      page2.drawText('Sign Here', { x: 140, y: 165, size: 9, font, color: rgb(0, 0, 0) });
+      page2.drawText('Signature required', { x: 140, y: 165, size: 7, font, color: rgb(0, 0, 0) });
 
     }
 

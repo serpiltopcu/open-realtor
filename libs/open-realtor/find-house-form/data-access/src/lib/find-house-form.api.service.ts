@@ -13,7 +13,7 @@ export class FindFormHouseApiService {
   addFindHouseForm(model: FindFormHouseRequest): Observable<CustomHttpResponse> {
     return this.http.post<
       CustomHttpResponse,
-      FindFormHouseRequest>('/api/Form/AddHomePreference', model);
+      FindFormHouseRequest>('/api/HomePreference/AddHomePreference', model);
   }
 
 }

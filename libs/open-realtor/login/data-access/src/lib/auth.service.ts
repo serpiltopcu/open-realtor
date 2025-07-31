@@ -22,6 +22,7 @@ export class AuthService {
     this.cookieService.set('access_token', data.Token, 365, '/');
     this.cookieService.set('NameSurname', data.User.Name, 365, '/');
     this.cookieService.set('PhoneNumber', data.User.PhoneNumber, 365, '/');
+    this.cookieService.set('Email', data.User.Email, 365, '/');
     this.cookieService.set(
       'session_start_time',
       moment().toISOString(true),
@@ -50,6 +51,11 @@ export class AuthService {
   getPhoneNumber(): string | null {
     return this.cookieService.get('PhoneNumber') ==="null" ? null : this.cookieService.get('PhoneNumber');
   }
+
+  getEmail(): string | null {
+    return this.cookieService.get('Email') ==="null" ? null : this.cookieService.get('Email');
+  }
+
 
   isAuthenticated(): boolean {
     if (!this.cookieService.get('access_token')) return false;

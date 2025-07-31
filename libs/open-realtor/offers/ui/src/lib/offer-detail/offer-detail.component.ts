@@ -193,7 +193,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     openPdfForm() {
         if (!this.offerForm.valid) {
             this.offerForm.markAllAsTouched();
-            this.alertService.open({ message: 'Please, fill in all required fields!', type: 'warning' });
+            this.alertService.openRequiredFieldAlert();
             return;
         }
 
@@ -215,7 +215,7 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     submit() {
         if (!this.offerForm.valid) {
             this.offerForm.markAllAsTouched();
-            this.alertService.open({ message: 'Please, fill in all required fields!', type: 'warning' });
+            this.alertService.openRequiredFieldAlert();
             return;
         }
 

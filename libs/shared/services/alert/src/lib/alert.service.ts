@@ -37,6 +37,12 @@ export class AlertService {
     }
   }
 
+  openRequiredFieldAlert(){
+    const config ={ message: '<b>Oops!</b> Looks like you missed some required info. Please fill in all highlighted fields.', type: 'warning' } as MatSnackBarData;
+
+    this.open(config);
+  }
+
   openSnackBar(config: MatSnackBarData) {
     const message = typeof config.message === 'string' ? config.message : '';
     this.snackBarRef = this.snackBar.open(

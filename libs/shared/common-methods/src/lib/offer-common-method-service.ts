@@ -4,10 +4,11 @@ import {
   FormGroup,
   Validators
 } from '@angular/forms';
-import { AttachmentModel,  OfferRequestModel } from '@open-realtor/form/data-access';
+import { AttachmentModel, OfferRequestModel } from '@open-realtor/form/data-access';
 import { GetOfferDetailResponseModel } from '@open-realtor/offers/data-access';
 import { AddDocumentRequestModel, DocumentService } from "@open-realtor/documents/data-access";
 import { catchError, forkJoin, map, of } from "rxjs";
+import { AuthService } from "@open-realtor/open-realtor/login/data-access/src";
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +16,8 @@ import { catchError, forkJoin, map, of } from "rxjs";
 export class OfferCommonMethodService {
 
   constructor(private fb: FormBuilder,
-    private documentService: DocumentService
+    private documentService: DocumentService,
+    private authService: AuthService
   ) { }
 
   getTooltipField(): any[] {
@@ -24,13 +26,13 @@ export class OfferCommonMethodService {
         name: 'IHaveEnoughFund',
         tooltip: {
           text: 'This means you have some money saved to show you’re serious about buying. It’s called a “deposit” and it goes toward the home.',
-          more: `<p>A pre-approval letter is a short document from a bank or mortgage company that says you're financially qualified to buy a home.</p>
-<p>It shows the seller that:</p>
-<p>You've already talked to a lender</p>
-<p>The lender has looked at your income, credit, and savings</p>
-<p>You can likely borrow the money you need to buy the home</p>
+          more: `<p"When your offer is accepted, you’ll be asked to send in a small amount of money—usually $1,000 to $5,000—to show you’re committed to buying the home. This is called an initial deposit or earnest money.</p>
+<p>📌 What happens to it?</p>
+<p>It’s held safely by a third party (not the seller).</p>
+<p>It goes toward your final payment when the sale is finished.</p>
+<p>If the deal falls through for a good reason (like the inspection finds a serious issue), you will get it back.</p>
 <p>📌 Why it matters:</p>
-<p>Sellers trust buyers with pre-approval letters more because they know you’re serious and can likely finish the purchase. Without one, sellers might not consider your offer—especially if others are bidding too.</p>`,
+<p>Having this money ready now makes the process faster and shows sellers you're ready to move forward."</p>`,
         }
       },
       {
@@ -660,10 +662,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         }),
       }),
       step8: this.fb.group({
-        FirstName: ['', Validators.required],
-        LastName: ['', Validators.required],
-        Email: ['', Validators.required],
-        PhoneNumber: ['', Validators.required],
+        FirstName: [this.splitFullName(this.authService.getUserName()!, true), Validators.required],
+        LastName: [this.splitFullName(this.authService.getUserName()!, false), Validators.required],
+        Email: [this.authService.getEmail(), Validators.required],
+        PhoneNumber: [this.authService.getPhoneNumber(), Validators.required],
         WillBuyWithSomeoneElse: [null, Validators.required],
         Address: ['', Validators.required],
         SignatureImage: [''],
@@ -690,6 +692,19 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
   findTooltipData(type: string) {
     return this.getTooltipField().find(t => t.name === type)?.tooltip;
+  }
+
+  splitFullName(fullName: string, isReturnName: boolean): string {
+
+    const parts = fullName.trim().split(' ');
+
+    if (parts.length === 1) {
+      if (isReturnName) return parts[0];
+      else return '';
+    } else {
+      if (isReturnName) return parts.slice(0, -1).join(' ');
+      else return parts[parts.length - 1];
+    }
   }
 
   /** --------------------------------
@@ -1106,41 +1121,41 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     } as OfferRequestModel;
   }
 
-uploadNewAttachments(attachments: AttachmentModel[], type: string) {
-  const alreadyUploaded = attachments.filter(x => !!x.Id);
+  uploadNewAttachments(attachments: AttachmentModel[], type: string) {
+    const alreadyUploaded = attachments.filter(x => !!x.Id);
 
-  const newFiles = attachments.filter(x => !x.Id);
+    const newFiles = attachments.filter(x => !x.Id);
 
-  if (newFiles.length === 0) {
-    return of(attachments);
-  }
+    if (newFiles.length === 0) {
+      return of(attachments);
+    }
 
-  const uploadRequests = newFiles.map(f => {
-    const payload: AddDocumentRequestModel = {
-      File: f.File ?? '',
-      FileName: f.FileName ?? '',
-      ContentType: f.ContentType,
-      TypeKey: type
-    };
+    const uploadRequests = newFiles.map(f => {
+      const payload: AddDocumentRequestModel = {
+        File: f.File ?? '',
+        FileName: f.FileName ?? '',
+        ContentType: f.ContentType,
+        TypeKey: type
+      };
 
-    return this.documentService.add(payload).pipe(
-      map(res => {
-        if (res.Success) {
-          return { ...f, DocumentId: res.Result, File: '' } as AttachmentModel;
-        } else {
-          return f;
-        }
-      }),
-      catchError(() => of(f)) 
+      return this.documentService.add(payload).pipe(
+        map(res => {
+          if (res.Success) {
+            return { ...f, DocumentId: res.Result, File: '' } as AttachmentModel;
+          } else {
+            return f;
+          }
+        }),
+        catchError(() => of(f))
+      );
+    });
+
+    return forkJoin(uploadRequests).pipe(
+      map(uploadedNewFiles => {
+        return [...alreadyUploaded, ...uploadedNewFiles];
+      })
     );
-  });
-
-  return forkJoin(uploadRequests).pipe(
-    map(uploadedNewFiles => {
-      return [...alreadyUploaded, ...uploadedNewFiles];
-    })
-  );
-}
+  }
 
 
 

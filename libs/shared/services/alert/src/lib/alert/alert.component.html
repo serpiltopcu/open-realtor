@@ -1,7 +1,12 @@
 
 <div class="error-dialog">
-  <div class="icon-section" *ngIf="data.type != 'success'">
+  <div class="icon-section" *ngIf="data.type === 'error'">
     <div class="error-icon" >✖</div>
+  </div>
+   <div class="icon-section w-25" *ngIf="data.type === 'warning'">
+<div class="error-icon">
+  <img src="assets/images/icon/warning.png" alt="Warning Icon" class="img-fluid" />
+</div>
   </div>
   <div class="icon-section-success" *ngIf="data.type === 'success'">
     <div class="success-icon" >&#10003;</div>
@@ -10,15 +15,13 @@
     <h2>{{
       data.type === 'error'
         ? 'Error'
-        : data.type === 'warning'
-        ? 'Warning'
         : data.type === 'success'
         ? 'Success'
         : data.type === 'info'
         ? 'Info'
         : ''
   }}</h2>
-    <p class="fs-16">{{data.message}}</p>
+    <p class="fs-16" [innerHtml]="data.message"></p>
     <button class="ok-button"  (click)="dialogRef.close()">OK</button>
   </div>
 </div>

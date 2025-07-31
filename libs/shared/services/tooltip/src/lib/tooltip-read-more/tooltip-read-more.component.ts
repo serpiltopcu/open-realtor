@@ -7,8 +7,7 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
     <div class="container mat-dialog-title" >
 
         <div style="display: flex; justify-content: flex-end;">
-            <button mat-icon-button (click)="close()">
-<mat-icon>X</mat-icon>         </button>
+            <button  type="button" class="btn-close"  (click)="close()"> </button>
         </div>
         <div class="row">
             <div class="col-lg-10 m-auto">
