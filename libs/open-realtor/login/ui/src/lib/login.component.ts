@@ -59,10 +59,11 @@ export class LoginComponent implements AfterViewInit {
     google.accounts.id.initialize({
       client_id: this.loginService.clientId,
       callback: (response: any) => {
+        debugger
         const decoded: any = jwtDecode(response.credential);
         let model: LoginWithProviderRequest = {
-          IdToken: decoded.id,
-          ProviderTypeKey: ProviderTypeKeyModel.Gmail
+          Code: response.credential,
+          Type: ProviderTypeKeyModel.Gmail
         };
 
         this.loginService.loginWithProvider(model).pipe(this.loader.register.track()).subscribe(response => {

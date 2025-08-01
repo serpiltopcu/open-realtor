@@ -1,10 +1,16 @@
-import { Injectable, inject } from '@angular/core';
 import {
-  HttpRequest,
-  HttpHandler,
   HttpEvent,
+  HttpHandler,
   HttpInterceptor,
+  HttpRequest,
 } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { JwtHelperService } from '@auth0/angular-jwt';
+import { EnvironmentUrlService } from '@open-realtor/shared/environments/src';
+import { DISABLE_AUTHORIZATION, DISABLE_INTERCEPTOR } from '@open-realtor/shared/http-client/src';
+import { AlertService } from '@open-realtor/shared/services/alert/src';
+import moment from 'moment';
+import { CookieService } from 'ngx-cookie-service';
 import {
   BehaviorSubject,
   Observable,
@@ -12,18 +18,7 @@ import {
   filter,
   switchMap,
 } from 'rxjs';
-import { CookieService } from 'ngx-cookie-service';
-import { AlertService } from '@open-realtor/shared/services/alert';
-import moment from 'moment';
-import { JwtHelperService } from '@auth0/angular-jwt';
-import {
-  DISABLE_AUTHORIZATION,
-  DISABLE_INTERCEPTOR,
-} from '@open-realtor/shared/http-client';
-import { EnvironmentUrlService } from '@open-realtor/shared/environments';
 import { AuthService } from '@open-realtor/login/data-access';
-import { Router } from '@angular/router';
-import { Dialog } from '@angular/cdk/dialog';
 
 @Injectable({
   providedIn: 'root',
@@ -37,9 +32,7 @@ export class TokenInterceptor implements HttpInterceptor {
   constructor(
     private cookie: CookieService,
     private alertService: AlertService,
-    private authService: AuthService,
-    private router: Router,
-    private dialog: Dialog
+    private authService: AuthService
   ) {
     this.refreshToken();
   }
@@ -49,6 +42,7 @@ export class TokenInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
     const accessToken = this.cookie.get('access_token');
+
     if (accessToken && !request.context.get(DISABLE_AUTHORIZATION)) {
       request = request.clone({
         setHeaders: {
@@ -86,7 +80,26 @@ export class TokenInterceptor implements HttpInterceptor {
           this.sessionControl();
           this.completeSession = false;
         } else {
-          this.handleLogout();
+          if (!this.completeSession) {
+            const url = this.environmentUrlService.getEnvironmentURL(
+              '/api/user/logout'
+            );
+            fetch(url, {
+              method: 'GET',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${this.cookie.get('access_token')}`,
+              },
+            })
+              .then((res) => res.json())
+              .then((res) => {
+                if (res.Success) {
+                  this.logout();
+                }
+              });
+          }
+
+          this.completeSession = true;
         }
       } else {
         this.logout();
@@ -96,54 +109,33 @@ export class TokenInterceptor implements HttpInterceptor {
     return request;
   }
 
-  private handleLogout() {
-    const url = this.environmentUrlService.getEnvironmentURL(
-      '/api/user/logout'
-    );
-
-    fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        // access_token süresi geçmiş olabilir, isteğe opsiyonel ekle
-        Authorization: this.cookie.check('access_token')
-          ? `Bearer ${this.cookie.get('access_token')}`
-          : '',
-        body: JSON.stringify({})
-      },
-    })
-      .then((r) => (r.ok ? r.json() : { Success: r.status === 401 }))
-      .then(() => this.logout())
-      .catch(() => this.logout()); // ağ hatası vs.
-
-    this.completeSession = true;
-  }
-
-
   private setTimeCookies(): void {
-    const newStartTime = moment().toISOString(true);
-    const newEndTime = moment().add(15, 'minutes').toISOString(true);
+    const newStartTime = moment().startOf('minute').toISOString(true);
+    const newEndTime = moment()
+      .add(180, 'minutes')
+      .startOf('minute')
+      .toISOString(true);
+
+    const existingStartTime = this.cookie.get('session_start_time');
+    const existingEndTime = this.cookie.get('session_end_time');
+
+    if (existingStartTime === newStartTime && existingEndTime === newEndTime) {
+      return;
+    }
 
     this.cookie.delete('session_start_time', '/');
     this.cookie.delete('session_end_time', '/');
+    this.cookie.delete('session_start_time', window.location.pathname);
+    this.cookie.delete('session_end_time', window.location.pathname);
 
-    const currentStartTime = this.cookie.get('session_start_time');
-    const currentEndTime = this.cookie.get('session_end_time');
-
-    // Güncel cookie’leri kontrol eder ve mevcut değilse veya değişmişse yeni değerlerle set et.
-    if (!currentStartTime || currentStartTime !== newStartTime) {
-      this.cookie.set('session_start_time', newStartTime, {
-        expires: 365,
-        path: '/',
-      });
-    }
-
-    if (!currentEndTime || currentEndTime !== newEndTime) {
-      this.cookie.set('session_end_time', newEndTime, {
-        expires: 365,
-        path: '/',
-      });
-    }
+    this.cookie.set('session_start_time', newStartTime, {
+      expires: 365,
+      path: '/',
+    });
+    this.cookie.set('session_end_time', newEndTime, {
+      expires: 365,
+      path: '/',
+    });
   }
 
   private sessionControl(): void {
@@ -208,12 +200,13 @@ export class TokenInterceptor implements HttpInterceptor {
 
   private setToken(token: string, refreshToken: string) {
     this.cookie.set('access_token', token, 365, '/');
+    this.cookie.set('refresh_token', refreshToken, 365, '/');
   }
 
   private getToken(): void {
-    const refreshToken = this.cookie.get('access_token');
+    const refreshToken = this.cookie.get('refresh_token');
     if (refreshToken) {
-      this.refreshToken$.next(this.cookie.get('access_token'));
+      this.refreshToken$.next(this.cookie.get('refresh_token'));
     } else {
       this.logout();
     }
@@ -224,8 +217,9 @@ export class TokenInterceptor implements HttpInterceptor {
       message: 'Session timeout',
       type: 'danger',
     });
-    this.dialog.closeAll();
     this.authService.clear();
-    this.router.navigate(['/']);
+
+    window.location.href =
+      window.location.origin;
   }
 }

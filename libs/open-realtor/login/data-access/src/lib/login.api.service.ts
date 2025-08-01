@@ -16,17 +16,9 @@ export class LoginApiService {
       CustomHttpResponse<LoginResponse>,
       LoginRequest>('/api/User/Login', model);
   }
-
-  facebookLogin(model: FacebookLoginRequest): Observable<CustomHttpResponse<LoginResponse>> {
-    return this.http.post<
-      CustomHttpResponse<LoginResponse>,
-      FacebookLoginRequest>('/api/User/FacebookLogin', model);
-  }
-
-  logout(): Observable<CustomHttpResponse> {
-    return this.http.post<
-      CustomHttpResponse<LoginResponse>,
-      null>('/api/User/Logout');
+  
+  logout() {
+    return this.http.get<CustomHttpResponse<LoginResponse>>('/api/User/Logout');
   }
 
   loginWithProvider(model: LoginWithProviderRequest): Observable<CustomHttpResponse<LoginResponse>> {

@@ -1,5 +1,6 @@
 export interface UserModel {
     Token: string;
+    RefreshToken: string;
     User: {
         Id: number;
         Name: string;

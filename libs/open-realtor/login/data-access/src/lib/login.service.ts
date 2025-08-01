@@ -24,13 +24,6 @@ export class LoginService {
             .pipe(takeUntil(this.destroy$));
     }
 
-    facebookLogin(
-        params: FacebookLoginRequest
-    ): Observable<CustomHttpResponse<LoginResponse>> {
-        return this.loginApiService.facebookLogin(params)
-            .pipe(takeUntil(this.destroy$));
-    }
-
     logout(): Observable<CustomHttpResponse> {
         return this.loginApiService.logout()
             .pipe(takeUntil(this.destroy$));

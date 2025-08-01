@@ -4,25 +4,25 @@ export interface LoginRequest {
 }
 
 export interface RegisterRequest {
-    password: string;
-    email: string;
-    name: string;
+  password: string;
+  email: string;
+  name: string;
 }
 
 export interface LoginWithProviderRequest {
-    IdToken:string;
-ProviderTypeKey:string;
+  Code: string;
+  Type: string;
 }
 
-export enum ProviderTypeKeyModel{
-  Gmail='Gmail',
-  Facebook='Facebook'
+export enum ProviderTypeKeyModel {
+  Gmail = 'Gmail',
+  Facebook = 'Facebook'
 }
 
-export interface SendPasswordResetRequest{
+export interface SendPasswordResetRequest {
   Email: string;
 }
 
-export interface FacebookLoginRequest{
+export interface FacebookLoginRequest {
   Code: string;
 }

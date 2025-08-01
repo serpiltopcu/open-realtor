@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { environment } from '@open-realtor/shared/environments';
-import { AuthService, LoginService } from '@open-realtor/open-realtor/login/data-access/src';
+import { AuthService, LoginService, ProviderTypeKeyModel } from '@open-realtor/open-realtor/login/data-access/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { Observable, of } from 'rxjs';
 
@@ -48,7 +48,7 @@ export class FacebookClientLoaderService {
 
         sessionStorage.removeItem('fb_oauth_state');
 
-        this.loginService.facebookLogin({ Code: code }).subscribe({
+        this.loginService.loginWithProvider({ Code: code, Type:ProviderTypeKeyModel.Facebook }).subscribe({
             next: (response) => {
                 if (response.Success) {
                     this.authService.setCookies(response.Result);

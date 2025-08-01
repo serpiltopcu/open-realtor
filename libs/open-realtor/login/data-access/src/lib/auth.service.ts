@@ -20,6 +20,7 @@ export class AuthService {
 
     this.cookieService.set('userId', data.User.Id.toString(), 365, '/');
     this.cookieService.set('access_token', data.Token, 365, '/');
+    this.cookieService.set('refresh_token', data.Token, 365, '/');
     this.cookieService.set('NameSurname', data.User.Name, 365, '/');
     this.cookieService.set('PhoneNumber', data.User.PhoneNumber, 365, '/');
     this.cookieService.set('Email', data.User.Email, 365, '/');
@@ -34,6 +35,36 @@ export class AuthService {
       365
     );
 
+  }
+
+  
+  private setTimeCookies(): void {
+    const newStartTime = moment().startOf('minute').toISOString(true);
+    const newEndTime = moment()
+      .add(180, 'minutes')
+      .startOf('minute')
+      .toISOString(true);
+
+    const existingStartTime = this.cookieService.get('session_start_time');
+    const existingEndTime = this.cookieService.get('session_end_time');
+
+    if (existingStartTime === newStartTime && existingEndTime === newEndTime) {
+      return;
+    }
+
+    this.cookieService.delete('session_start_time', '/');
+    this.cookieService.delete('session_end_time', '/');
+    this.cookieService.delete('session_start_time', window.location.pathname);
+    this.cookieService.delete('session_end_time', window.location.pathname);
+
+    this.cookieService.set('session_start_time', newStartTime, {
+      expires: 365,
+      path: '/',
+    });
+    this.cookieService.set('session_end_time', newEndTime, {
+      expires: 365,
+      path: '/',
+    });
   }
 
   getUserId(): string | null{
