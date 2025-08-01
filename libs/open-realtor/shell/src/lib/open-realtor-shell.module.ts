@@ -6,8 +6,9 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CustomHttpClientModule } from '@open-realtor/shared/http-client';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { DialogModule } from '@angular/cdk/dialog';
-import { NotFoundModule, NotFoundComponent } from '@open-realtor/not-found/ui'
 import { InterceptorModule } from '@open-realtor/shared/interceptor';
+import { ErrorComponent } from '@shared/ui/error';
+import { BlockDirectErrorGuard } from '@open-realtor/shared/guards';
 
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 const routes: Routes = [
@@ -25,8 +26,8 @@ const routes: Routes = [
         (m) => m.DashboardLayoutModule
       ),
   },
-  //{ path: '**', component:NotFoundComponent }
-  { path: '**', redirectTo: '' }
+  { path: 'error', component: ErrorComponent, canActivate: [BlockDirectErrorGuard] },
+  { path: '**', component: ErrorComponent, canActivate: [BlockDirectErrorGuard] }
 ];
 
 
@@ -38,16 +39,15 @@ const routes: Routes = [
     BrowserModule,
     DialogModule,
     MatSnackBarModule,
-    InterceptorModule,    
+    InterceptorModule,
     NgxMaskDirective,
     NgxMaskPipe,
-    //NotFoundModule,
     RouterModule.forRoot(routes, {
       useHash: false,
       onSameUrlNavigation: 'reload',
       scrollPositionRestoration: 'enabled',
     })
   ],
-  providers:[ provideNgxMask()]
+  providers: [provideNgxMask()]
 })
 export class OpentrueShellModule { }

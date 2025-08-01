@@ -49,7 +49,7 @@
       ],
       "@open-realtor/find-house-form/ui": [
         "libs/open-realtor/find-house-form/ui/src/index.ts"
-      ],     
+      ],
       "@open-realtor/form/data-access": [
         "libs/open-realtor/form/data-access/src/index.ts"
       ],
@@ -80,6 +80,12 @@
       "@open-realtor/profile/ui": ["libs/open-realtor/profile/ui/src/index.ts"],
       "@open-realtor/purchase-step/ui": [
         "libs/open-realtor/purchase-step/ui/src/index.ts"
+      ],
+      "@open-realtor/reset-password/data-access": [
+        "libs/open-realtor/reset-password/data-access/src/index.ts"
+      ],
+      "@open-realtor/reset-password/ui": [
+        "libs/open-realtor/reset-password/ui/src/index.ts"
       ],
       "@open-realtor/service-provider/ui": [
         "libs/open-realtor/service-provider/ui/src/index.ts"
@@ -147,12 +153,8 @@
         "libs/open-realtor/task-timeline/ui/src/index.ts"
       ],
       "@shared/common-methods": ["libs/shared/common-methods/src/index.ts"],
-      "@open-realtor/reset-password/data-access": [
-        "libs/open-realtor/reset-password/data-access/src/index.ts"
-      ],
-      "@open-realtor/reset-password/ui": [
-        "libs/open-realtor/reset-password/ui/src/index.ts"
-      ]
+      "@shared/ui/error": ["libs/shared/ui/error/src/index.ts"],
+      "@shared/error-handler": ["libs/shared/error-handling/src/index.ts"]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,
