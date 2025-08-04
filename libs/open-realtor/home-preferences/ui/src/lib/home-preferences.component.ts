@@ -13,9 +13,8 @@ import { Subscription } from 'rxjs';
 export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
   list!: GetHomePreferenceListResponseModel[];
   dropdownIndex: number | null = null;
-  short = [
-    { value: '1', label: 'Price Low' }, { value: '2', label: 'Price High' }
-  ];
+sortDirection: { [key: string]: 'asc' | 'desc' } = {};
+
   sub = new Subscription();
 
   constructor(
@@ -55,6 +54,27 @@ export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
     }
     );
   }
+
+  sortData(field: 'CreatedDate') {
+  const direction = this.sortDirection[field] === 'asc' ? 'desc' : 'asc';
+  this.sortDirection = { [field]: direction };
+
+  this.list.sort((a, b) => {
+    let aValue: any = a[field];
+    let bValue: any = b[field];
+
+    if (field === 'CreatedDate') {
+      aValue = new Date(aValue);
+      bValue = new Date(bValue);
+    }
+
+    const result = typeof aValue === 'number' || aValue instanceof Date
+      ? aValue > bValue ? 1 : -1
+      : aValue?.toString().localeCompare(bValue?.toString());
+
+    return direction === 'asc' ? result : -result;
+  });
+}
 
   getDetail(data: GetHomePreferenceDetailResponseModel) {
     this.dialog.open(DashboardHomePreferenceDetailComponent, {

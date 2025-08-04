@@ -3,7 +3,7 @@ import { Injectable } from "@angular/core";
 import { Observable, Subject, takeUntil } from "rxjs";
 import { ProfileApiService } from "./profile.api.service";
 import { GetProfileResponse } from "./profile.response";
-import { ChangePasswordRequest, UpdateProfileRequest } from "./profile.request";
+import { ChangePasswordRequest, SendConfirmEmailRequest, UpdateProfileRequest } from "./profile.request";
 
 
 @Injectable()
@@ -29,6 +29,11 @@ export class ProfileService {
     changePassword(model: ChangePasswordRequest
     ): Observable<CustomHttpResponse> {
        return this.profileApiService.changePassword(model)
+       .pipe(takeUntil(this.destroy$));
+    }
+
+     sendConfirmEmail(model:SendConfirmEmailRequest): Observable<CustomHttpResponse> {
+       return this.profileApiService.sendConfirmEmail(model)
        .pipe(takeUntil(this.destroy$));
     }
 }

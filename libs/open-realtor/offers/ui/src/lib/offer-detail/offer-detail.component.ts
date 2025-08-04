@@ -169,11 +169,23 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
 
     // -------------------- File Handling --------------------
     removeFile(index: number, type: any): void {
-        if (type === this.preAppovalDocument)
-            this.selectedPreApprovalFiles = this.fileService.removeFile(index, this.selectedPreApprovalFiles ?? []);
-        else
-            this.selectedFiles = this.fileService.removeFile(index, this.selectedFiles ?? []);
+    if (type === this.preAppovalDocument) {
+      this.selectedPreApprovalFiles = this.fileService.removeFile(
+        index,
+        this.selectedPreApprovalFiles ?? []
+      );
+      this.setFormDocuments(
+        'step5.PreApprovalDocuments',
+        this.selectedPreApprovalFiles ?? []
+      );
+    } else {
+      this.selectedFiles = this.fileService.removeFile(
+        index,
+        this.selectedFiles ?? []
+      );
+      this.setFormDocuments('step5.CheckDocuments', this.selectedFiles ?? []);
     }
+  }
 
     async onFilesSelected(event: Event, type: string): Promise<void> {
         const validFiles = await this.fileService.handleFileSelection(event);

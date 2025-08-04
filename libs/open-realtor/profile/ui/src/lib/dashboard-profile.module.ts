@@ -8,6 +8,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { ProfileService } from '@open-realtor/profile/data-access'
 import { DashboardChangePasswordComponent } from './change-password/change-password.component';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
+import { DashboardSpinnerModule} from '@open-realtor/shared/ui/dashboard/spinner';
 
 const routes: Routes = [
   {
@@ -24,7 +25,8 @@ const routes: Routes = [
     ReactiveFormsModule,
     RouterModule.forChild(routes),
     NgxMaskDirective,
-    NgxMaskPipe
+    NgxMaskPipe,
+    DashboardSpinnerModule
   ],
   providers: [ProfileService, provideNgxMask()],
   declarations: [DashboardProfileComponent, DashboardChangePasswordComponent],

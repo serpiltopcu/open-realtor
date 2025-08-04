@@ -36,7 +36,7 @@
                 Code must be 6 digits
               </div>
               <div class="mt-20">
-                <button (click)="sendVerificationCode()"><small>Didn't get a code?</small> </button>
+                <button (click)="sendVerificationCode()"><u><small>Didn't get a code?</small> </u></button>
                 <small *ngIf="resendDisabled">You can resend the OTP in {{ countdown }}s</small>
               </div>
 

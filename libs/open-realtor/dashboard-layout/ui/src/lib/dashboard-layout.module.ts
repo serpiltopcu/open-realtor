@@ -8,6 +8,7 @@ import { DashboardLayoutComponent } from './dashboard-layout.component';
 import { ConfirmComponent } from '@open-realtor/shared/services/confirm/src/lib/confirm/confirm.component';
 import { DashboardCommonMethodService } from '@shared/common-methods';
 import { AuthGuard } from '@open-realtor/shared/guards';
+
 const routes: Routes = [
   {
     path: '',

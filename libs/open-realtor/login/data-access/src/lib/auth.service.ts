@@ -87,7 +87,6 @@ export class AuthService {
     return this.cookieService.get('Email') ==="null" ? null : this.cookieService.get('Email');
   }
 
-
   isAuthenticated(): boolean {
     if (!this.cookieService.get('access_token')) return false;
 
@@ -104,7 +103,6 @@ export class AuthService {
     this.clear();
 
   }
-
 
   clear(): void {
     this.cookieService.deleteAll();

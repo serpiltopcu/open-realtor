@@ -12,7 +12,11 @@
                     <th>Home Types</th>
                     <th>Want to Live In</th>
                     <th>Bedrooms/Bathrooms</th>
-                    <th>Created Date</th>
+                  <th (click)="sortData('CreatedDate')">
+                        Created Date
+                        <span *ngIf="sortDirection['CreatedDate'] === 'asc'">▲</span>
+                        <span *ngIf="sortDirection['CreatedDate'] != 'asc'">▼</span>
+                    </th>
                     <th scope="col">Action</th>
                 </tr>
             </thead>

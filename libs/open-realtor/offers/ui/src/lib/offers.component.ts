@@ -25,6 +25,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   data?: GetOfferDetailResponseModel;
   sub = new Subscription();
   isLoading: boolean = false;
+  sortDirection: { [key: string]: 'asc' | 'desc' } = {};
 
   constructor(
     private confirmService: ConfirmService,
@@ -47,13 +48,13 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     });
   }
 
-  getOfferIdFromRoute(){
- this.route.params.subscribe(params => {
-    const offerId = params['offerId']; 
-    if (offerId) {
-      this.getPdfForCoBuyer(offerId);
-    }
-  });
+  getOfferIdFromRoute() {
+    this.route.params.subscribe(params => {
+      const offerId = params['offerId'];
+      if (offerId) {
+        this.getPdfForCoBuyer(offerId);
+      }
+    });
   }
 
   ngOnDestroy(): void {
@@ -159,8 +160,8 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
         } else {
           this.expandedItemId = null;
         }
-        
-    this.getOfferIdFromRoute();
+
+        this.getOfferIdFromRoute();
       } else {
         this.list = [];
         this.alertService.open({
@@ -171,6 +172,39 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     }
     );
   }
+
+  sortData(field: 'CreatedDate' | 'PurchasePrice' | 'OfferValidityDate' | 'PropertyAddress') {
+    const direction = this.sortDirection[field] === 'asc' ? 'desc' : 'asc';
+    this.sortDirection = { [field]: direction };
+
+    this.list.sort((a, b) => {
+      let aValue: any;
+      let bValue: any;
+
+      if (field === 'PropertyAddress') {
+        aValue = a.PropertyAddress;
+        bValue = b.PropertyAddress;
+      } else {
+        aValue = a.List[0]?.[field];
+        bValue = b.List[0]?.[field];
+      }
+
+      if (!aValue) return 1;
+      if (!bValue) return -1;
+
+      if (field.includes('Date')) {
+        aValue = new Date(aValue);
+        bValue = new Date(bValue);
+      }
+
+      const result = typeof aValue === 'number' || aValue instanceof Date
+        ? aValue > bValue ? 1 : -1
+        : aValue.toString().localeCompare(bValue.toString());
+
+      return direction === 'asc' ? result : -result;
+    });
+  }
+
 
   removeOffer(Id: string) {
     this.confirmService

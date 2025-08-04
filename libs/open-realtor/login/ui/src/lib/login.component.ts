@@ -156,7 +156,9 @@ export class LoginComponent implements AfterViewInit {
       if (response.Success) {
         this.authService.setCookies(response.Result);
         this.dialogRef.close('success');
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/dashboard';
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '';
+
+        if(returnUrl!= '')
         this.router.navigateByUrl(returnUrl);
       } else {
         this.alertService.open({ message: response.ResultText, type: 'danger' });

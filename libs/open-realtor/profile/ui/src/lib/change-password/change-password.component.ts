@@ -12,6 +12,8 @@ export class DashboardChangePasswordComponent {
 
     passwordForm: any;
     loader = loadingFor('update');
+      isLoading: boolean = false;
+
     constructor(
         private fb: FormBuilder,
         public alertService: AlertService,
@@ -67,19 +69,18 @@ export class DashboardChangePasswordComponent {
     }
 
     updatePassword() {
+        this.isLoading =true;
         if (this.passwordForm.valid) {
             this.profileService.changePassword({
                 NewPassword: this.newPassword?.value,
                 CurrentPassword: this.currentPassword?.value
             }).pipe(this.loader.update.track()).subscribe((res) => {
+                this.isLoading=false;
                 if (res.Success) {
                     this.alertService.open({
                         message: "Updated your password",
                         type: 'success',
                     });
-                    setTimeout(() => {
-                        window.location.href = window.location.origin + '/home';
-                    }, 4000);
                 } else {
                     this.alertService.open({
                         message: res.ResultText,

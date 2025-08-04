@@ -27,19 +27,19 @@
         Do you have everything you need to make and offer ?
       </h4>
       <div>
-        <input type="checkbox" formControlName="IHavePreApproval"  class="form-check-input mt-1"  id="IHavePreApproval" />
+        <input type="checkbox" formControlName="IHavePreApproval" class="form-check-input mt-1" id="IHavePreApproval" />
         <label class="radio-label ml-10" for="IHavePreApproval">I have pre-approval
           <app-custom-tooltip
             [data]="offerCommonMethodService.findTooltipData('IHavePreApproval')"></app-custom-tooltip>
         </label>
       </div>
-  <div class="d-flex align-items-start mb-3">
-  <input type="checkbox" formControlName="IHaveEnoughFund" id="IHaveEnoughFund" class="form-check-input mt-1" />
-  <label for="IHaveEnoughFund" class="form-check-label ms-2">
-    I have enough fund in my bank to make initial deposit ($1k-$5k or more )
-    <app-custom-tooltip [data]="offerCommonMethodService.findTooltipData('IHaveEnoughFund')"></app-custom-tooltip>
-  </label>
-</div>
+      <div class="d-flex align-items-start mb-3">
+        <input type="checkbox" formControlName="IHaveEnoughFund" id="IHaveEnoughFund" class="form-check-input mt-1" />
+        <label for="IHaveEnoughFund" class="form-check-label ms-2">
+          I have enough fund in my bank to make initial deposit ($1k-$5k or more )
+          <app-custom-tooltip [data]="offerCommonMethodService.findTooltipData('IHaveEnoughFund')"></app-custom-tooltip>
+        </label>
+      </div>
 
       <small *ngIf="HasAnError" class="required-star">*{{errorMessage}}</small>
     </div>
@@ -375,7 +375,7 @@
               Upload File
               <input type="file" id="uploadPictureOfCheck" name="uploadPictureOfCheck" multiple placeholder=""
                 accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, checkDocument)" />
-              
+
             </div>
             <div class="upload-btn d-inline-block position-relative me-4 right">
               <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font" (click)="openExistDocuments(checkDocument)">Select
@@ -393,11 +393,10 @@
             </button>
           </div>
         </div>
-        <div
-                *ngIf="offerForm.get('step5.CheckDocuments')?.invalid && offerForm.get('step5.CheckDocuments')?.touched"
-                class="text-danger small">
-                * Required field
-              </div>
+        <div *ngIf="offerForm.get('step5.CheckDocuments')?.invalid && offerForm.get('step5.CheckDocuments')?.touched"
+          class="text-danger small">
+          * Required field
+        </div>
         <small class="text-muted d-block footnote">
           Please write a check for the earnest money, payable to the listing agent's broker firm, and upload a picture
           of your pre-approval document. </small>

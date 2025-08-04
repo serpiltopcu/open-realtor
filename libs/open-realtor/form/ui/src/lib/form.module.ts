@@ -20,13 +20,12 @@ import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { ThankYouFormComponent } from './thank-you-form/thank-you-form.component';
 import { MatIconModule } from '@angular/material/icon';
 import { FormService } from '@open-realtor/form/data-access';
-import { LoginModule } from '@open-realtor/login/ui';
-import { PhoneVerificationComponent } from './phone-verification/phone-verification.component';
 import { SignatureModule } from '@open-realtor/shared/ui/offer/signature';
 import { FirebaseService } from '@open-realtor/shared/common-methods/src';
 import { OfferUserDocumentListModule } from '@open-realtor/shared/ui/offer/document';
 import { OfferPdfViewModule } from '@open-realtor/shared/ui/offer/pdf-view';
 import { DraftListComponent } from './draft-list/draft-list.component';
+import { PhoneVerificationModule } from '@open-realtor/shared/ui/phone-verification';
 
 const routes: Routes = [
   {
@@ -57,15 +56,16 @@ const routes: Routes = [
     RouterModule.forChild(routes),
     SignatureModule,
     OfferUserDocumentListModule,
-    OfferPdfViewModule
+    OfferPdfViewModule,
+    PhoneVerificationModule
   ],
   providers: [
     AlertService,
     FormService,
     FirebaseService
   ],
-  exports: [FormComponent,  ThankYouFormComponent, PhoneVerificationComponent, DraftListComponent],
-  declarations: [FormComponent, ThankYouFormComponent, PhoneVerificationComponent, DraftListComponent],
+  exports: [FormComponent,  ThankYouFormComponent,  DraftListComponent],
+  declarations: [FormComponent, ThankYouFormComponent,  DraftListComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FormModule { }

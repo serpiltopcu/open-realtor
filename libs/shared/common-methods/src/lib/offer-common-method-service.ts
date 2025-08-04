@@ -620,8 +620,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         ClosingAmPm: ['PM', Validators.required],
       }),
       step5: this.fb.group({
-        PreApprovalDocuments: this.fb.array([], Validators.required),
-        CheckDocuments: this.fb.array([], Validators.required),
+        PreApprovalDocuments: [null, Validators.required],
+        CheckDocuments: [null, Validators.required],
       }),
       step6: this.fb.group({
         Inspection: this.fb.group({

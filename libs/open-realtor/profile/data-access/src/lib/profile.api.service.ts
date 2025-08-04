@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
 import { GetProfileResponse } from "./profile.response";
 import { Observable } from "rxjs";
-import { ChangePasswordRequest, UpdateProfileRequest } from "./profile.request";
+import { ChangePasswordRequest, SendConfirmEmailRequest, UpdateProfileRequest } from "./profile.request";
 
 @Injectable({ providedIn: 'root' })
 export class ProfileApiService {
@@ -26,5 +26,10 @@ export class ProfileApiService {
     return this.http.post<
       CustomHttpResponse,
       ChangePasswordRequest>('/api/User/changePassword', model);
+  }
+
+  sendConfirmEmail(model:SendConfirmEmailRequest): Observable<CustomHttpResponse> {
+    return this.http.post<
+      CustomHttpResponse, SendConfirmEmailRequest>('/api/User/SendConfirmEmail', model);
   }
 }

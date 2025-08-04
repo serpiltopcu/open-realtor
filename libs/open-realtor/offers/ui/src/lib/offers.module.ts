@@ -22,6 +22,10 @@ import { OfferCommonMethodService } from '@shared/common-methods';
 import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader';
 import { SignatureModule } from '@open-realtor/shared/ui/offer/signature';
 import { OfferPdfViewModule } from '@open-realtor/shared/ui/offer/pdf-view/src';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+
+import { DashboardSpinnerModule} from '@open-realtor/shared/ui/dashboard/spinner';
 
 const routes: Routes = [
   {
@@ -51,9 +55,12 @@ const routes: Routes = [
     DashboardLoaderModule,
     RouterModule.forChild(routes),
     SignatureModule,
-    OfferPdfViewModule
+    OfferPdfViewModule,
+    MatTableModule,
+    MatSortModule,
+    DashboardSpinnerModule
   ],
-  providers: [OffersService,  OfferCommonMethodService],
+  providers: [OffersService, OfferCommonMethodService],
   declarations: [DashboardOffersComponent, DashboardOfferDetailComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

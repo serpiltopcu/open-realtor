@@ -12,11 +12,26 @@
         <table class="table property-list-table">
             <thead>
                 <tr>
-                    <th scope="col">Property</th>
-                    <th scope="col" class="text-center">Price</th>
-                    <th scope="col" class="text-center">Offer Validity Date</th>
-                    <th scope="col" class="text-center">Created Date</th>
-                    <th scope="col" class="text-center">Status</th>
+                    <th scope="col" (click)="sortData('PropertyAddress')">Property
+                        <span *ngIf="sortDirection['PropertyAddress'] === 'asc'">▲</span>
+                        <span *ngIf="sortDirection['PropertyAddress'] != 'asc'">▼</span>
+                    </th>
+                    <th scope="col" class="text-center" (click)="sortData('PurchasePrice')">Price
+                        <span *ngIf="sortDirection['PurchasePrice'] === 'asc'">▲</span>
+                        <span *ngIf="sortDirection['PurchasePrice'] != 'asc'">▼</span>
+                    </th>
+                    <th scope="col" class="text-center" (click)="sortData('OfferValidityDate')">Offer Validity Date
+                        <span *ngIf="sortDirection['OfferValidityDate'] === 'asc'">▲</span>
+                        <span *ngIf="sortDirection['OfferValidityDate'] != 'asc'">▼</span>
+                    </th>
+                    <th scope="col" class="text-center" (click)="sortData('CreatedDate')">Created Date
+                        <span *ngIf="sortDirection['CreatedDate'] === 'asc'">▲</span>
+                        <span *ngIf="sortDirection['CreatedDate'] != 'asc'">▼</span>
+                    </th>
+                    <th scope="col" class="text-center" (click)="sortData('Status')">Status
+                        <span *ngIf="sortDirection['Status'] === 'asc'">▲</span>
+                        <span *ngIf="sortDirection['Status'] != 'asc'">▼</span>
+                    </th>
                     <th scope="col" class="text-center">Action</th>
                 </tr>
             </thead>
@@ -101,7 +116,8 @@
                                         class="property-name tran3s color-dark fw-500 stretched-link">
                                         {{ property.PropertyAddress }}
                                     </button>
-                                      <button *ngIf="property.List[0].IsCoBuyer" (click)="getPdfForCoBuyer(property.List[0].Id)"
+                                    <button *ngIf="property.List[0].IsCoBuyer"
+                                        (click)="getPdfForCoBuyer(property.List[0].Id)"
                                         class="property-name tran3s color-dark fw-500 stretched-link">
                                         {{ property.PropertyAddress }}
                                     </button>
@@ -167,6 +183,4 @@
     <app-loader></app-loader>
 </ng-template>
 
-<div class="overlay-spinner" *ngIf="isLoading">
-    <div class="spinner"></div>
-</div>
+<app-spinner *ngIf="isLoading"></app-spinner>

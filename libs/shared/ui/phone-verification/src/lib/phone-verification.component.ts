@@ -46,7 +46,7 @@ export class PhoneVerificationComponent implements OnInit {
 
       let isVerified = await this.firebaseService.verifyCode(code);
       if (isVerified) {
-        this.formService.addPhoneVerification({ PhoneNumber: this.phoneNumber }).subscribe((res) => {
+        this.formService.addPhoneVerification({ PhoneNumber: this.phoneNumber! }).subscribe((res) => {
           this.alertService.open({
             message: `Verification success!`,
             type: 'success',
@@ -63,6 +63,9 @@ export class PhoneVerificationComponent implements OnInit {
   }
 
   formatUSPhone(): string {
+    if (this.phoneNumber === null)
+      return '';
+
     const digits = this.phoneNumber.replace(/\D/g, "");
     let countryCode = "+1";
     let mainNumber = digits;
@@ -107,7 +110,7 @@ export class PhoneVerificationComponent implements OnInit {
         console.log('Resending code to', phone);
         this.isSentSms = true;
       }
-      this.startCountdown(10);
+      this.startCountdown(120);
     }
   }
 }

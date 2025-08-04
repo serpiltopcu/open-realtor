@@ -11,3 +11,7 @@ export interface ChangePasswordRequest {
     CurrentPassword: string;
     NewPassword: string;
 }
+
+export interface SendConfirmEmailRequest{
+    Email:string;
+}

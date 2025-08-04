@@ -4,7 +4,7 @@ import { LoaderComponent } from './loader.component';
 
 @NgModule({
   imports: [CommonModule],
-    exports: [LoaderComponent],
+  exports: [LoaderComponent],
   declarations: [LoaderComponent],
 })
-export class DashboardLoaderModule {}
+export class DashboardLoaderModule { }

@@ -1,34 +1,44 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { AuthService, UserModel } from '@open-realtor/login/data-access';
 import { ProfileService, UpdateProfileRequest } from '@open-realtor/open-realtor/profile/data-access/src';
 import { loadingFor } from '@ngneat/loadoff';
-
+import { DashboardCommonMethodService, DialogService } from '@open-realtor/shared/common-methods/src';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-profile',
   templateUrl: './dashboard-profile.component.html',
   styles: [`.fa-green { color: green; } .error-text{color:red}`]
 })
-export class DashboardProfileComponent implements OnInit {
-
+export class DashboardProfileComponent implements OnInit, OnDestroy {
+  sub = new Subscription();
   form!: FormGroup;
-  loader = loadingFor('update');
+  loader = loadingFor('update', 'sendConfirmEmail', 'sendConfirmPhone');
   IsPhoneVerification = false;
   IsMailVerification = false;
-  showMailAlert =true;
-  showPhoneAlert =true;
-
+  showMailAlert = true;
+  showPhoneAlert = true;
+  isLoading: boolean = false;
   constructor(
     private fb: FormBuilder,
-    public alertService: AlertService,
     private profileService: ProfileService,
-    private authService: AuthService
-  ) {}
+    private authService: AuthService,
+    private dialogService: DialogService,
+    private refreshService: DashboardCommonMethodService,
+    public alertService: AlertService,
+  ) { }
 
   ngOnInit(): void {
+    this.sub = this.refreshService.refresh$.subscribe(() => {
+      this.getProfile();
+    });
     this.initializeForm();
     this.getProfile();
+  }
+
+  ngOnDestroy() {
+    this.sub.unsubscribe();
   }
 
   initializeForm(): void {
@@ -40,14 +50,16 @@ export class DashboardProfileComponent implements OnInit {
         { value: '', disabled: this.IsPhoneVerification },
         [Validators.required, Validators.pattern(/^\d{10}$/)]
       ],
-       Address: ['', [Validators.maxLength(100)]],
+      Address: ['', [Validators.maxLength(100)]],
     });
   }
 
   update(): void {
+    this.isLoading = true;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       this.alertService.open({ message: 'Please fill in the required fields correctly.', type: 'warning' });
+      this.isLoading = false;
       return;
     }
 
@@ -62,19 +74,20 @@ export class DashboardProfileComponent implements OnInit {
     this.profileService.updateProfile(model)
       .pipe(this.loader.update.track())
       .subscribe((res) => {
+        this.isLoading = false;
         if (res.Success) {
           const userModel = {
             User: {
               Name: `${model.FirstName ?? ''} ${model.LastName ?? ''}`.trim(),
               Id: Number(this.authService.getUserId()),
-              Email : model.Email,
-              PhoneNumber : model.PhoneNumber
+              Email: model.Email,
+              PhoneNumber: model.PhoneNumber
             },
             Token: this.authService.getAccessToken()
-          }  as UserModel;
+          } as UserModel;
 
           this.authService.setCookies(userModel);
-          this.alertService.open({ message: 'Profile updated successfully', type: 'success' ,isOpenDialog:true });
+          this.alertService.open({ message: 'Profile updated successfully', type: 'success', isOpenDialog: true });
         } else {
           this.alertService.open({ message: res.ResultText, type: 'warning' });
         }
@@ -82,7 +95,9 @@ export class DashboardProfileComponent implements OnInit {
   }
 
   getProfile(): void {
+    this.isLoading = true;
     this.profileService.getUserProfile().subscribe((res) => {
+      this.isLoading = false;
       if (res?.Result) {
         this.form.patchValue(res.Result);
 
@@ -99,12 +114,36 @@ export class DashboardProfileComponent implements OnInit {
     });
   }
 
-  closeAlert(type:string) {
-  if(type == 'mail')
-  {
-this.showMailAlert =false;
-  }else{
-this.showPhoneAlert =false;
+  closeAlert(type: string) {
+    if (type == 'mail') {
+      this.showMailAlert = false;
+    } else {
+      this.showPhoneAlert = false;
+    }
   }
-}
+
+  sendEmailVerification() {
+    this.isLoading = true;
+    const email = this.form.get('Email')?.value;
+    this.profileService.sendConfirmEmail({ Email: email })
+      .pipe(this.loader.sendConfirmEmail.track())
+      .subscribe((res) => {
+        this.isLoading = false;
+        if (res.Success) {
+          this.alertService.open({ message: 'Send email. Please check your email.', type: 'success', isOpenDialog: true });
+        } else {
+          this.alertService.open({ message: res.ResultText, type: 'warning' });
+        }
+      });
+  }
+
+  sendPhoneVerification() {
+    this.isLoading = true;
+    const phone = this.form.get('PhoneNumber')?.value;
+    this.isLoading = false
+    this.dialogService.openPhoneVerification(() => {
+      this.alertService.open({ message: 'Send email. Please check your email.', type: 'success', isOpenDialog: true });
+
+    });
+  }
 }
