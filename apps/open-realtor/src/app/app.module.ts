@@ -10,20 +10,19 @@ import { LocationStrategy, PathLocationStrategy } from '@angular/common';
 import { GlobalErrorHandler } from '@shared/error-handler';
 
 @NgModule({
-  declarations: [
-    AppComponent
-  ],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     RouterModule,
     OpentrueShellModule,
     provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
-    provideAuth(() => getAuth())
+    provideAuth(() => getAuth()),
   ],
-  providers: [{ provide: LocationStrategy, useClass: PathLocationStrategy },
-  { provide: ErrorHandler, useClass: GlobalErrorHandler }
+  providers: [
+    { provide: LocationStrategy, useClass: PathLocationStrategy },
+    { provide: ErrorHandler, useClass: GlobalErrorHandler },
   ],
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class AppModule { }
+export class AppModule {}
