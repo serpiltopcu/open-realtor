@@ -621,7 +621,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       }),
       step5: this.fb.group({
         PreApprovalDocuments: [null, Validators.required],
-        CheckDocuments: [null, Validators.required],
+        CheckDocuments: [null],
       }),
       step6: this.fb.group({
         Inspection: this.fb.group({
@@ -883,7 +883,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       }),
       step5: this.fb.group({
         PreApprovalDocuments: [data.PreApprovalDocuments, Validators.required],
-        CheckDocuments: [data.CheckDocuments, Validators.required]
+        CheckDocuments: [data.CheckDocuments]
       }),
       step6: this.fb.group({
         Inspection: this.fb.group({

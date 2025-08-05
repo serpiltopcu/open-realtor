@@ -13,7 +13,7 @@
                 <div class="dash-input-wrapper mb-30 ">
                     <div class="col-md-12">
                         <label for="PurchasePrice">Purchase Price</label>
-                        <input id="PurchasePrice" placeholder="$150,000" [(ngModel)]="purchasePrice"
+                        <input id="PurchasePrice" placeholder="$" [(ngModel)]="purchasePrice"
                             name="purchasePrice" (ngModelChange)="calculateSaving()" appCurrencyFormat />
                     </div>
                     <hr>

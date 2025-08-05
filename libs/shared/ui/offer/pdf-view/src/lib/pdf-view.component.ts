@@ -171,26 +171,8 @@ export class PdfViewComponent implements OnInit {
       page2.drawText(this.signDate ?? new Date().toLocaleString(), { x: 210, y: 160, size: 7, font, color: rgb(0, 0, 1) });
       await addImage(this.signatureBase64 ?? '', 120, 150, page2);
     } else {
-      page1.drawRectangle({
-        x: 30,
-        y: 240,
-        width: 250,
-        height: 20,
-        borderColor: rgb(1, 1, 0),
-        borderWidth: 2,
-        color: undefined
-      });
       page1.drawText('Signature required', { x: 80, y: 248, size: 7, font, color: rgb(0, 0, 0) });
 
-      page2.drawRectangle({
-        x: 110,
-        y: 155,
-        width: 180,
-        height: 20,
-        borderColor: rgb(1, 1, 0),
-        borderWidth: 2,
-        color: undefined
-      });
       page2.drawText('Signature required', { x: 140, y: 165, size: 7, font, color: rgb(0, 0, 0) });
 
     }

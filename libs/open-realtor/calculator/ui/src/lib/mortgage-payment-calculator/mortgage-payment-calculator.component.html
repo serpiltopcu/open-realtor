@@ -13,7 +13,7 @@
                 <div class="dash-input-wrapper mb-30 ">
                     <div class="col-md-12">
                         <label for="LoanAmount">Loan Amount</label>
-                        <input id="LoanAmount" type="text" placeholder="$150,000" [(ngModel)]="loanAmount"
+                        <input id="LoanAmount" type="text" placeholder="$"  [(ngModel)]="loanAmount"
                             name="LoanAmount" (ngModelChange)="calculatePayment()" appCurrencyFormat />
                     </div>
                     <div class="col-md-12 mt-15">
