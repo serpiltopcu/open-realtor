@@ -37,19 +37,6 @@ export class HomeComponent implements AfterViewInit, OnInit {
 
   ];
 
-  properties = [
-    { title: 'Blueberry villa', position: 'FOR RENT', address: 'Mirpur 10, Stadium dhaka 1208', sqft: 1780, beds: 3, baths: 2, price: 34900, link: '/listing_details_04', image: 'assets/images/listing/img_13.jpg' },
-    { title: 'White House villa', position: 'FOR SELL', address: 'California link road, ca, usa', sqft: 2340, beds: 4, baths: 3, price: 28100, link: '/listing_details_04', image: 'assets/images/listing/img_14.jpg' },
-    { title: 'Luxury villa in Dal lake', position: 'FOR SELL', address: 'Mirpur 10, Stadium', sqft: 1857, beds: 3, baths: 1, price: 42500, link: '/listing_details_04', image: 'assets/images/listing/img_15.jpg' },
-    { title: 'South Sun House', position: 'FOR RENT', address: 'Mirpur 10, Stadium', sqft: 2340, beds: 4, baths: 3, price: 55500, link: '/listing_details_04', image: 'assets/images/listing/img_16.jpg' },
-    { title: 'Blueberry villa', position: 'FOR RENT', address: 'Mirpur 10, Stadium dhaka 1208', sqft: 1780, beds: 3, baths: 2, price: 34900, link: '/listing_details_04', image: 'assets/images/listing/img_14.jpg' },
-    { title: 'White House villa', position: 'FOR SELL', address: 'California link road, ca, usa', sqft: 2340, beds: 4, baths: 3, price: 28100, link: '/listing_details_04', image: 'assets/images/listing/img_15.jpg' },
-    { title: 'Luxury villa in Dal lake', position: 'FOR RENT', address: 'Mirpur 10, Stadium', sqft: 1857, beds: 3, baths: 1, price: 42500, link: '/listing_details_04', image: 'assets/images/listing/img_16.jpg' },
-    { title: 'South Sun House', position: 'FOR SELL', address: 'Mirpur 10, Stadium', sqft: 2340, beds: 4, baths: 3, price: 55500, link: '/listing_details_04', image: 'assets/images/listing/img_14.jpg' },
-  ];
-
-
-
   mapPins = [
     { country: 'Massachusetts', address: 'USA', flag: 'assets/images/logo/flag_01.png' }
   ];

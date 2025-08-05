@@ -1,0 +1,42 @@
+  <ul class="style-none">
+             
+                <li>
+                    <div class="nav-title">Profile</div>
+                </li>
+                <li class="plr">
+                    <a routerLink="/dashboard/profile" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/profile' ? 'assets/dashboard-images/icon/icon_3_active.svg' : 'assets/dashboard-images/icon/icon_3.svg'" alt="">
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="plr">
+                    <a routerLink="/dashboard/documents" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/documents' ? 'assets/dashboard-images/icon/document-active.png' : 'assets/dashboard-images/icon/document.png'" alt="">
+                        <span>Documents</span>
+                    </a>
+                </li>
+                <!-- <li class="plr">
+                    <a routerLink="/dashboard/membership" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/membership' ? 'assets/dashboard-images/icon/icon_5_active.svg' : 'assets/dashboard-images/icon/icon_5.svg'" alt="">
+                        <span>Membership</span>
+                    </a>
+                </li> -->
+                <li class="plr">
+                    <a routerLink="/dashboard/home-preferences" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/home-preferences' ? 'assets/dashboard-images/icon/icon_5_active.svg' : 'assets/dashboard-images/icon/icon_5.svg'" alt="">
+                        <span>My Home Preferences</span>
+                    </a>
+                </li>
+                <li class="plr">
+                    <a routerLink="/dashboard/offers" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/offers' ? 'assets/dashboard-images/icon/icon_6_active.svg' : 'assets/dashboard-images/icon/icon_6.svg'" alt="">
+                        <span>My Offers</span>
+                    </a>
+                </li>
+                <li class="plr">
+                    <a routerLink="/dashboard/task-timeline" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/task-timeline' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'" alt="">
+                        <span>My Task & Timeline</span>
+                    </a>
+                </li>
+            </ul>

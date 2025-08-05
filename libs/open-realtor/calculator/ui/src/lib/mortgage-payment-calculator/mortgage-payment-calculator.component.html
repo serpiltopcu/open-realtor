@@ -1,9 +1,8 @@
 <div class="section-one p-5 calculatorDialog ">
     <div class="container">
-        <div style="display: flex; justify-content: flex-end;">
-            <button mat-icon-button (click)="closeDialog()">
-                <mat-icon>X</mat-icon>
-            </button>
+         <div class="justify-content-end right">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                (click)="closeDialog()"></button>
         </div>
         <div class="row">
             <div class="col-lg-10 m-auto">
@@ -14,23 +13,23 @@
                 <div class="dash-input-wrapper mb-30 ">
                     <div class="col-md-12">
                         <label for="LoanAmount">Loan Amount</label>
-                        <input id="LoanAmount" type="text" placeholder="$1,500,000" [(ngModel)]="loanAmount"
+                        <input id="LoanAmount" type="text" placeholder="$150,000" [(ngModel)]="loanAmount"
                             name="LoanAmount" (ngModelChange)="calculatePayment()" appCurrencyFormat />
                     </div>
                     <div class="col-md-12 mt-15">
                         <label for="AnnualInterest">Annual Interest %</label>
-                        <input id="AnnualInterest" type="text"  [(ngModel)]="annualInterest"
+                        <input id="AnnualInterest" type="text" (keypress)="validateNumber($event)"  maxlength="2" [(ngModel)]="annualInterest"
                             name="AnnualInterest" (ngModelChange)="calculatePayment()"  />
                     </div>
                     <div class="col-md-12 mt-15">
                         <label for="LoanDuration">Loan Duration (years) </label>
-                        <input id="LoanDuration" type="number"  [(ngModel)]="loanDuration"
+                        <input id="LoanDuration" type="text" (keypress)="validateNumber($event)"  [(ngModel)]="loanDuration"
                             name="LoanDuration" (ngModelChange)="calculatePayment()"  />
                     </div>
                     <hr>
                     <div class="col-md-12 mt-15">
                         <label for="MonthlyPayment">Monthly Payment</label>
-                        <input id="MonthlyPayment" disabled  [value]="monthlyPayment" />
+                        <input id="MonthlyPayment" disabled  [value]="monthlyPayment"  />
                     </div>
                 </div>
             </div>

@@ -1,50 +1,35 @@
-<header class="dashboard-header">
-    <h4 class="m0 d-none d-lg-block left">{{ Title }}</h4>
-
-    <div class="d-flex align-items-center justify-content-end">
-        <button class="dash-mobile-nav-toggler d-block d-md-none me-auto">
-            <span></span>
-        </button>
-        <!-- <form action="javascript:void(0);" class="search-form ms-auto">
-            <input type="text" placeholder="Search here..">
-            <button><img src="assets/dashboard-images/icon/icon_43.svg" alt="" class="lazy-img m-auto"></button>
-        </form> -->
-        <div class="profile-notification position-relative dropdown-center ms-3 ms-md-5 me-4">
-            <!-- <button class="noti-btn dropdown-toggle" type="button" id="notification-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
-                <img src="assets/dashboard-images/icon/icon_11.svg" alt="" class="lazy-img">
-                <div class="badge-pill"></div>
-            </button> -->
-            <ul class="dropdown-menu" aria-labelledby="notification-dropdown">
-                <li>
-                    <h4>Notification</h4>
-                    <ul class="style-none notify-list">
-                        <li class="d-flex align-items-center unread">
-                            <img src="assets/dashboard-images/icon/icon_36.svg" alt="" class="lazy-img icon">
-                            <div class="flex-fill ps-2">
-                                <h6>You have 3 new mails</h6>
-                                <span class="time">3 hours ago</span>
-                            </div>
-                        </li>
-                        <li class="d-flex align-items-center">
-                            <img src="assets/dashboard-images/icon/icon_37.svg" alt="" class="lazy-img icon">
-                            <div class="flex-fill ps-2">
-                                <h6>Your listing post has been approved</h6>
-                                <span class="time">1 day ago</span>
-                            </div>
-                        </li>
-                        <li class="d-flex align-items-center unread">
-                            <img src="assets/dashboard-images/icon/icon_38.svg" alt="" class="lazy-img icon">
-                            <div class="flex-fill ps-2">
-                                <h6>Your meeting is cancelled</h6>
-                                <span class="time">3 days ago</span>
-                            </div>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-        <div class="d-none d-md-block me-3">
-            <a routerLink="/form" class="btn-two"><span>Create an Offer</span> <i class="fa-thin fa-arrow-up-right"></i></a>
-        </div>
+<header class="dashboard-header container-fluid py-2 border-bottom">
+  <div class="row align-items-center">
+    <!-- Sol taraf: Başlık -->
+    <div class="col-6 col-lg-4">
+      <h4 class="m-0 d-none d-lg-block">{{ Title }}</h4>
     </div>
+
+    <!-- Sağ taraf: Butonlar ve Menü Toggler -->
+    <div class="col-6 col-lg-8 d-flex align-items-center justify-content-end">
+
+      <!-- Mobile Menü Toggler -->
+      <button
+        class="btn btn-outline-secondary d-lg-none"
+        (click)="toggleDashNav()"
+        aria-controls="dashMobileNav"
+        [attr.aria-expanded]="isDashNavOpen"
+        aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- Create Offer -->
+      <a routerLink="/form" class="btn btn-primary d-none d-md-inline-flex align-items-center">
+        <span>Create an Offer</span>
+        <i class="fa-thin fa-arrow-up-right ms-2"></i>
+      </a>
+    </div>
+  </div>
 </header>
+
+<nav class="dash-mobile-nav" [class.open]="isDashNavOpen">
+  <div class="dash-mobile-nav__panel dasboard-main-nav ">
+    <button class="btn-close" (click)="toggleDashNav()"></button>
+       <app-dashboard-menu [activeLink]="activeLink"></app-dashboard-menu>
+  </div>
+</nav>

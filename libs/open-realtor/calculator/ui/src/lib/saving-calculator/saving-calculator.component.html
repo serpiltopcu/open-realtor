@@ -1,9 +1,8 @@
 <div class="section-one p-5 calculatorDialog">
     <div class="container">
-        <div style="display: flex; justify-content: flex-end;">
-            <button mat-icon-button (click)="closeDialog()">
-                <mat-icon>X</mat-icon>
-            </button>
+         <div class="justify-content-end right">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                (click)="closeDialog()"></button>
         </div>
         <div class="row">
             <div class="col-lg-10 m-auto">
@@ -14,7 +13,7 @@
                 <div class="dash-input-wrapper mb-30 ">
                     <div class="col-md-12">
                         <label for="PurchasePrice">Purchase Price</label>
-                        <input id="PurchasePrice" placeholder="$1,500,000" [(ngModel)]="purchasePrice"
+                        <input id="PurchasePrice" placeholder="$150,000" [(ngModel)]="purchasePrice"
                             name="purchasePrice" (ngModelChange)="calculateSaving()" appCurrencyFormat />
                     </div>
                     <hr>

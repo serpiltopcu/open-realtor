@@ -1,10 +1,8 @@
 <div class="section-one p-5 calculatorDialog">
-    <div class="container mat-dialog-title" >
-
-        <div style="display: flex; justify-content: flex-end;">
-            <button mat-icon-button (click)="closeDialog()">
-                <mat-icon>X</mat-icon>
-            </button>
+    <div class="container mat-dialog-title">
+        <div class="justify-content-end right">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                (click)="closeDialog()"></button>
         </div>
         <div class="row">
             <div class="col-lg-10 m-auto">
@@ -14,7 +12,7 @@
                 <div class="dash-input-wrapper mb-30 ">
                     <div class="col-md-12">
                         <label for="AnnualIncome">Annual Income</label>
-                        <input id="AnnualIncome" type="text" placeholder="$1,500,000" [(ngModel)]="annualIncome"
+                        <input id="AnnualIncome" type="text" placeholder="$150,000" [(ngModel)]="annualIncome"
                             name="AnnualIncome" (ngModelChange)="calculatePayment()" appCurrencyFormat />
                     </div>
                     <div class="col-md-12 mt-15">
@@ -32,7 +30,8 @@
                         <label for="HomeAffordability">Home Affordability</label>
                         <input id="HomeAffordability" disabled [value]="homeAffordability" />
                     </div>
-                    <b *ngIf="calculated"><small> Results are estimates only. Consult a lender for personalized advice.</small></b>
+                    <b *ngIf="calculated"><small> Results are estimates only. Consult a lender for personalized
+                            advice.</small></b>
                 </div>
             </div>
         </div>
