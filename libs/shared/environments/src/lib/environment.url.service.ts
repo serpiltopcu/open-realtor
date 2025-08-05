@@ -11,24 +11,17 @@ export class EnvironmentUrlService {
   isProduction: boolean = environment.production;
 
   getEnvironmentURL(url: string) {
-    console.log('isproduction', this.isProduction);
     if (!this.isProduction) {
-      console.log(this.localhost);
       return this.localhost + url;
     } else {
-      console.log(this.api);
-
       return this.api + url;
     }
   }
 
   getBaseEnvironmentURL() {
     if (!this.isProduction) {
-      console.log(this.localhost);
-
       return this.localhost;
     } else {
-      console.log(this.api);
       return this.api;
     }
   }
