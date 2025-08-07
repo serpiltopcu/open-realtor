@@ -10,6 +10,7 @@ import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar'
 import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader';
 import { RouterModule, Routes } from '@angular/router';
 import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
+import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
 const routes: Routes = [
   {
     path: '',
@@ -32,7 +33,7 @@ const routes: Routes = [
     RouterModule.forChild(routes),
   ],
   providers: [AdminOffersService],
-  declarations: [AdminOfferListComponent,UpdateOfferStatusComponent],
+  declarations: [AdminOfferListComponent,UpdateOfferStatusComponent, SendOfferMailComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class AdminOfferListModule {}

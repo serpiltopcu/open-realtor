@@ -1,0 +1,32 @@
+<div class="justify-content-end right p-2">
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeDialog()"></button>
+</div>
+<div [formGroup]="form" class="add-dashboard-body p-4 bg-white rounded-4 shadow-sm">
+    <h5 class="fw-semibold mb-4">Send Mail</h5>
+    <div class="mb-3 mt-50">
+        <label>Status</label>
+        <select class="form-select" formControlName="TypeKey">
+            <option value="" disabled selected>Choose type</option>
+            <option value="PdfSender">Pdf Created</option>
+            <option value="PdfCoBuyerSender">CoBuyer signed pdf</option>
+            <option value="PdfReceive">PDF Sent to Us</option>
+            <option value="CompletedPdfSender">Completed Pdf</option>
+            <option value="PdfCoBuyerNeedSign">Awaiting Co-buyer Signature</option>
+        </select>
+        <div *ngIf="form.get('type')?.touched && form.get('type')?.invalid"
+            class="text-danger small mt-1">
+            Please select a offer type.
+        </div>
+    </div>
+
+    <button class="btn-one  d-block mt-50" (click)="sendMail()" [disabled]="loader.save.inProgress$ | async">
+        <ng-container *ngIf="!(loader.save.inProgress$ | async); else loadingTpl">
+            Send
+        </ng-container>
+
+        <ng-template #loadingTpl>
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Loading...
+        </ng-template>
+    </button>
+</div>

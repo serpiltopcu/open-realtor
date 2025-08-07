@@ -80,13 +80,17 @@
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === x }">
                                     <li ><a class="dropdown-item"
-                                            href="javascript:void(0);" (click)="getDetail(property.Id)"><img
+                                            href="javascript:void(0);" ><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
                                             Edit</a></li>
                                     <li ><a class="dropdown-item"
                                             href="javascript:void(0);" (click)="openUpdateStatus(property.Id, property.StatusKey)"><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
                                             Update Status</a></li>
+                                              <li ><a class="dropdown-item"
+                                            href="javascript:void(0);" (click)="openSendMail(property.Id)"><img
+                                                src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
+                                            Send Mail</a></li>
                                     <li ><a class="dropdown-item"
                                             href="javascript:void(0);" (click)="removeOffer(property.Id)"><img
                                                 src="assets/dashboard-images/icon/icon_21.svg" alt="" class="lazy-img">

@@ -20,6 +20,7 @@ import {
 } from '@open-realtor/admin/offer-list/data-access';
 import { ActivatedRoute } from '@angular/router';
 import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
+import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
 
 @Component({
   selector: 'app-admin-offer-list',
@@ -61,10 +62,8 @@ export class AdminOfferListComponent implements OnInit {
     });
   }
 
-  sortData(type:string, sort:string){
+  sortData(type: string, sort: string) {}
 
-  }
-  
   removeOffer(Id: string) {
     this.confirmService
       .confirm('Are you sure you want to remove this offer?')
@@ -109,20 +108,34 @@ export class AdminOfferListComponent implements OnInit {
     }
   }
 
-    openUpdateStatus(Id:number, statusKey:string) {
-        var dialogRef = this.dialog.open(UpdateOfferStatusComponent, {
-            width: '1000px',
-            disableClose: false,
-            data: {
-                Id: Id,
-                StatusKey: statusKey
-            }
-        });
+  openUpdateStatus(Id: number, statusKey: string) {
+    var dialogRef = this.dialog.open(UpdateOfferStatusComponent, {
+      width: '1000px',
+      disableClose: false,
+      data: {
+        Id: Id,
+        StatusKey: statusKey,
+      },
+    });
 
-        dialogRef.closed.subscribe(result => {
-            if (result === 'submit') {
-                this.getList();
-            }
-        });
-    }
+    dialogRef.closed.subscribe((result) => {
+      if (result === 'submit') {
+        this.getList();
+      }
+    });
+  }
+
+  openSendMail(Id: number) {
+    var dialogRef = this.dialog.open(SendOfferMailComponent, {
+      width: '1000px',
+      disableClose: false,
+      data: Id,
+    });
+
+    dialogRef.closed.subscribe((result) => {
+      if (result === 'submit') {
+        this.getList();
+      }
+    });
+  }
 }
