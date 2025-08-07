@@ -1,0 +1,43 @@
+import { CustomHttpResponse } from '@open-realtor/shared/http-client';
+import { Injectable } from '@angular/core';
+import { Observable, Subject, takeUntil } from 'rxjs';
+import { AdminOffersApiService } from './admin-offers.api.service';
+import { GetOfferListResponseModel } from './admin-offers.response';
+import {
+  GetAdminOfferListRequest,
+  SendOfferMailRequest,
+  UpdateOfferStatusRequest,
+} from './admin-offers.request';
+
+@Injectable({ providedIn: 'root' })
+export class AdminOffersService {
+  destroy$: Subject<boolean> = new Subject<boolean>();
+
+  constructor(private adminOffersApiService: AdminOffersApiService) {}
+
+  getOfferList(
+    model: GetAdminOfferListRequest
+  ): Observable<CustomHttpResponse<GetOfferListResponseModel[]>> {
+    return this.adminOffersApiService
+      .getOfferList(model)
+      .pipe(takeUntil(this.destroy$));
+  }
+
+  delete(model: { Id: string }): Observable<CustomHttpResponse> {
+    return this.adminOffersApiService
+      .delete(model)
+      .pipe(takeUntil(this.destroy$));
+  }
+
+  updateStatus(model: UpdateOfferStatusRequest): Observable<CustomHttpResponse> {
+    return this.adminOffersApiService
+      .updateStatus(model)
+      .pipe(takeUntil(this.destroy$));
+  }
+
+  sendOfferEmail(model: SendOfferMailRequest): Observable<CustomHttpResponse> {
+    return this.adminOffersApiService
+      .sendOfferEmail(model)
+      .pipe(takeUntil(this.destroy$));
+  }
+}

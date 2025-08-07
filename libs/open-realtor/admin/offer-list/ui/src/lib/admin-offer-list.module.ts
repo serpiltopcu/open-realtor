@@ -1,0 +1,38 @@
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { AdminOfferListComponent } from './admin-offer-list.component';
+import { AdminOffersService } from '@open-realtor/admin/offer-list/data-access';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
+import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader';
+import { RouterModule, Routes } from '@angular/router';
+import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
+const routes: Routes = [
+  {
+    path: '',
+    component: AdminOfferListComponent,
+  },
+];
+
+@NgModule({
+  imports: [
+    CommonModule,
+    DashboardNavbarModule,
+    ReactiveFormsModule,
+    NgSelectModule,
+    MatTableModule,
+    MatSortModule,
+    FormsModule,
+    ReactiveFormsModule,
+    DashboardLoaderModule,
+    NgSelectModule,
+    RouterModule.forChild(routes),
+  ],
+  providers: [AdminOffersService],
+  declarations: [AdminOfferListComponent,UpdateOfferStatusComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+export class AdminOfferListModule {}

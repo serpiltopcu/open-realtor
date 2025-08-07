@@ -66,6 +66,22 @@ const routes: Routes = [
             (m) => m.DashboardTaskTimelineModule
           ),
         canActivate: [AuthGuard]
+      },
+      {
+        path: 'offer-list',
+        loadChildren: () =>
+          import('@open-realtor/admin/offer-list/ui').then(
+            (m) => m.AdminOfferListModule
+          ),
+        canActivate: [AuthGuard]
+      },
+       {
+        path: 'user-list',
+        loadChildren: () =>
+          import('@open-realtor/admin/users/ui').then(
+            (m) => m.AdminUserListModule
+          ),
+        canActivate: [AuthGuard]
       }
     ],
   }

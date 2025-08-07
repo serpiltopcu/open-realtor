@@ -125,6 +125,9 @@
       "@open-realtor/shared/ui/dashboard-navbar": [
         "libs/shared/ui/dashboard/dashboard-navbar/src/index.ts"
       ],
+      "@open-realtor/shared/ui/dashboard/dashboard-menu": [
+        "libs/shared/ui/dashboard/dashboard-menu/src/index.ts"
+      ],
       "@open-realtor/shared/ui/dashboard/loader": [
         "libs/shared/ui/dashboard/loader/src/index.ts"
       ],
@@ -161,8 +164,17 @@
       "@shared/common-methods": ["libs/shared/common-methods/src/index.ts"],
       "@shared/error-handler": ["libs/shared/error-handling/src/index.ts"],
       "@shared/ui/error": ["libs/shared/ui/error/src/index.ts"],
-      "@open-realtor/shared/ui/dashboard/dashboard-menu": [
-        "libs/shared/ui/dashboard/dashboard-menu/src/index.ts"
+      "@open-realtor/admin/offer-list/data-access": [
+        "libs/open-realtor/admin/offer-list/data-access/src/index.ts"
+      ],
+      "@open-realtor/admin/offer-list/ui": [
+        "libs/open-realtor/admin/offer-list/ui/src/index.ts"
+      ],
+      "@open-realtor/admin/users/data-access": [
+        "libs/open-realtor/admin/users/data-access/src/index.ts"
+      ],
+      "@open-realtor/admin/users/ui": [
+        "libs/open-realtor/admin/users/ui/src/index.ts"
       ]
     },
     "types": ["node"],

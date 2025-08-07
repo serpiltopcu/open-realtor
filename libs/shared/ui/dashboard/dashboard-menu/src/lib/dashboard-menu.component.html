@@ -39,4 +39,16 @@
                         <span>My Task & Timeline</span>
                     </a>
                 </li>
+                <li class="plr">
+                    <a routerLink="/dashboard/offer-list" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/offer-list' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'" alt="">
+                        <span>Offer List</span>
+                    </a>
+                </li>
+                 <li class="plr">
+                    <a routerLink="/dashboard/user-list" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/user-list' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'" alt="">
+                        <span>User List</span>
+                    </a>
+                </li>
             </ul>
