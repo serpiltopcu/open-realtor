@@ -42,7 +42,6 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     this.getList();
     this.clickListener = this.handleOutsideClick.bind(this);
     document.addEventListener('click', this.clickListener);
-    this.addGoogleMaps();
     this.sub = this.refreshService.refresh$.subscribe(() => {
       this.getList();
     });
@@ -60,14 +59,6 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     document.removeEventListener('click', this.clickListener);
     this.sub.unsubscribe();
-  }
-
-  addGoogleMaps() {
-    const script = this.renderer.createElement('script');
-    script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBMmFDnBLvK1YCH6zQ8FMmSHZCW5iUETb0&libraries=places';
-    script.async = true;
-    script.defer = true;
-    this.renderer.appendChild(document.body, script);
   }
 
   getDetail(id: string) {
