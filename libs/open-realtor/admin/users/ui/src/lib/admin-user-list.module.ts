@@ -10,6 +10,7 @@ import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar'
 import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader';
 import { RouterModule, Routes } from '@angular/router';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
+import { SendSpecialMailComponent } from './send-special-mail/send-special-mail.component';
 const routes: Routes = [
   {
     path: '',
@@ -34,7 +35,7 @@ const routes: Routes = [
     RouterModule.forChild(routes),
   ],
   providers: [AdminUsersService, provideNgxMask()],
-  declarations: [AdminUserListComponent],
+  declarations: [AdminUserListComponent, SendSpecialMailComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class AdminUserListModule {}

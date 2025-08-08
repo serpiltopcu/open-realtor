@@ -19,6 +19,11 @@ export enum ProviderTypeKeyModel {
   Facebook = 'Facebook'
 }
 
+export enum RoleTypeKeyModel {
+  Admin = 'A',
+  Customer = 'C'
+}
+
 export interface SendPasswordResetRequest {
   Email: string;
 }

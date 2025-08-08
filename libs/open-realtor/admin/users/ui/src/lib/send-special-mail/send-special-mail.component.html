@@ -1,0 +1,45 @@
+<div class="justify-content-end right p-2">
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeDialog()"></button>
+</div>
+
+<div [formGroup]="form" class="add-dashboard-body p-4 bg-white rounded-4 shadow-sm">
+    <h5 class="fw-semibold mb-4">Send Mail</h5>
+
+    <!-- Email -->
+    <div class="mb-3">
+        <label>Email</label>
+        <input type="email" formControlName="email" class="form-control" />
+        <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" class="text-danger small mt-1">
+            Valid email is required.
+        </div>
+    </div>
+
+    <!-- Subject -->
+    <div class="mb-3">
+        <label>Subject</label>
+        <input type="text" formControlName="subject" class="form-control" />
+        <div *ngIf="form.get('subject')?.touched && form.get('subject')?.invalid" class="text-danger small mt-1">
+            Subject is required.
+        </div>
+    </div>
+
+    <!-- Body -->
+    <div class="mb-3">
+        <label>Message</label>
+        <textarea formControlName="body" rows="5" class="form-control" placeholder="Enter your message..."></textarea>
+        <div *ngIf="form.get('body')?.touched && form.get('body')?.invalid" class="text-danger small mt-1">
+            Message is required.
+        </div>
+    </div>
+
+    <!-- Submit -->
+    <button class="btn-one d-block mt-4" (click)="sendMail()" [disabled]="loader.save.inProgress$ | async">
+        <ng-container *ngIf="!(loader.save.inProgress$ | async); else loadingTpl">
+            Send
+        </ng-container>
+        <ng-template #loadingTpl>
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Loading...
+        </ng-template>
+    </button>
+</div>

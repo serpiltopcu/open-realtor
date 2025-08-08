@@ -37,6 +37,12 @@
       "@open-realtor/dashboard-layout/ui": [
         "libs/open-realtor/dashboard-layout/ui/src/index.ts"
       ],
+      "@open-realtor/dashboard/ui": [
+        "libs/open-realtor/dashboard/ui/src/index.ts"
+      ],
+       "@open-realtor/dashboard/data-access": [
+        "libs/open-realtor/dashboard/data-access/src/index.ts"
+      ],
       "@open-realtor/documents/data-access": [
         "libs/open-realtor/documents/data-access/src/index.ts"
       ],

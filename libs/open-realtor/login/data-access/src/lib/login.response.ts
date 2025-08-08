@@ -6,6 +6,7 @@ export interface UserModel {
         Name: string;
         Email: string;
         PhoneNumber:string;
+        RoleType:string;
     };
 }  
 

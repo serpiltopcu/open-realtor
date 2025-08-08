@@ -7,8 +7,8 @@
         </div>
         <nav class="dasboard-main-nav pt-30 pb-30 bottom-line">
             <ul class="style-none">
-                <li class="plr">
-                    <a routerLink="/dashboard-index" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                <li class="plr" *ngIf="authService.isAdmin">
+                    <a routerLink="/dashboard/index" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
                         class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard-index' ? 'assets/dashboard-images/icon/icon_1_active.svg' : 'assets/dashboard-images/icon/icon_1.svg'"
                             alt="">
@@ -65,7 +65,7 @@
                         <span>My Task & Timeline</span>
                     </a>
                 </li>
-                <li class="plr">
+                <li class="plr" *ngIf="authService.isAdmin">
                     <a routerLink="/dashboard/offer-list" routerLinkActive="active"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/offer-list' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"
@@ -73,7 +73,7 @@
                         <span>Offer List</span>
                     </a>
                 </li>
-                <li class="plr">
+                <li class="plr" *ngIf="authService.isAdmin">
                     <a routerLink="/dashboard/user-list" routerLinkActive="active"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/user-list' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"

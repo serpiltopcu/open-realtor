@@ -1,5 +1,4 @@
 import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { AddDocumentComponent } from './add/add-document.component';
 import { Dialog } from '@angular/cdk/dialog';

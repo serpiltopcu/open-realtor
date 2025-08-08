@@ -14,10 +14,13 @@ const routes: Routes = [
     path: '',
     component: DashboardLayoutComponent,
     children: [
-      {
-        path: '',
-        redirectTo: 'profile',
-        pathMatch: 'full',
+        {
+        path: 'index',
+        loadChildren: () =>
+          import('@open-realtor/dashboard/ui').then(
+            (m) => m.DashboardModule
+          ),
+        canActivate: [AuthGuard]
       },
       {
         path: 'profile',

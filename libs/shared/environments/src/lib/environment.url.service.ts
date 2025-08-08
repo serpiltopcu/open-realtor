@@ -25,9 +25,4 @@ export class EnvironmentUrlService {
       return this.api;
     }
   }
-
-  getGoogleClientId() {
-    return '198665873069-uo86qr3b69vvqtr5nnf3cgl0s6jr7upl.apps.googleusercontent.com';
-  }
-
 }

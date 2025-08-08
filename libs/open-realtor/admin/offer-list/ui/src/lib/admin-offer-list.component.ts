@@ -48,8 +48,6 @@ export class AdminOfferListComponent implements OnInit {
     private alertService: AlertService,
     private renderer: Renderer2,
     private refreshService: DashboardCommonMethodService,
-    private dialogService: DialogService,
-    private route: ActivatedRoute,
     public dialog: Dialog
   ) {}
 

@@ -6,7 +6,10 @@ import {
 } from '@open-realtor/shared/http-client';
 import { Observable } from 'rxjs';
 import { GetUserListResponse } from './admin-users.response';
-import { GetUserListRequestModel } from './admin-users.request';
+import {
+  GetUserListRequestModel,
+  SendSpecialMailReuqestModel,
+} from './admin-users.request';
 
 @Injectable({ providedIn: 'root' })
 export class AdminUsersApiService {
@@ -18,5 +21,9 @@ export class AdminUsersApiService {
     return this.http.get('/api/Admin/GetUserList', model);
   }
 
-
+  sendSpecialEmail(
+    model: SendSpecialMailReuqestModel
+  ): Observable<CustomHttpResponse> {
+    return this.http.post('/api/Admin/SendSpecialEmail', model);
+  }
 }

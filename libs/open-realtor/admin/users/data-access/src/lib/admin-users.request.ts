@@ -7,3 +7,11 @@ export interface GetUserListRequestModel {
   AllUsers:boolean;
 }
 
+export interface SendSpecialMailReuqestModel {
+  UserId:number;
+  Mail:string;
+  Subject:string;
+  Body:string;
+
+}
+

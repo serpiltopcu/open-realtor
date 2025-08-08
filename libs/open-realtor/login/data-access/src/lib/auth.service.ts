@@ -1,24 +1,27 @@
-import { Injectable } from "@angular/core";
-import { CookieService } from "ngx-cookie-service";
+import { Injectable } from '@angular/core';
+import { CookieService } from 'ngx-cookie-service';
 import { JwtHelperService } from '@auth0/angular-jwt';
-import { LoginResponse } from "./login.response";
+import { LoginResponse } from './login.response';
 import moment from 'moment';
-import { Router } from "@angular/router";
-import { LoginService } from "./login.service";
+import { Router } from '@angular/router';
+import { LoginService } from './login.service';
+import { RoleTypeKeyModel } from './login.request';
+
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AuthService {
+  private jwtHelper = new JwtHelperService();
+
   constructor(
     private cookieService: CookieService,
     private router: Router,
     private loginService: LoginService
-  ) { }
+  ) {}
 
   setCookies(data: LoginResponse) {
     this.clear();
 
-    this.cookieService.set('userId', data.User.Id.toString(), 365, '/');
     this.cookieService.set('access_token', data.Token, 365, '/');
     this.cookieService.set('refresh_token', data.Token, 365, '/');
     this.cookieService.set('NameSurname', data.User.Name, 365, '/');
@@ -34,77 +37,74 @@ export class AuthService {
       moment().add(180, 'm').toISOString(true),
       365
     );
-
   }
 
-  
-  private setTimeCookies(): void {
-    const newStartTime = moment().startOf('minute').toISOString(true);
-    const newEndTime = moment()
-      .add(180, 'minutes')
-      .startOf('minute')
-      .toISOString(true);
+  getDecodedToken(): any {
+    const token = this.getAccessToken();
+    if (!token) return null;
 
-    const existingStartTime = this.cookieService.get('session_start_time');
-    const existingEndTime = this.cookieService.get('session_end_time');
-
-    if (existingStartTime === newStartTime && existingEndTime === newEndTime) {
-      return;
+    try {
+      return this.jwtHelper.decodeToken(token);
+    } catch (e) {
+      console.warn('JWT decode failed', e);
+      return null;
     }
-
-    this.cookieService.delete('session_start_time', '/');
-    this.cookieService.delete('session_end_time', '/');
-    this.cookieService.delete('session_start_time', window.location.pathname);
-    this.cookieService.delete('session_end_time', window.location.pathname);
-
-    this.cookieService.set('session_start_time', newStartTime, {
-      expires: 365,
-      path: '/',
-    });
-    this.cookieService.set('session_end_time', newEndTime, {
-      expires: 365,
-      path: '/',
-    });
   }
 
-  getUserId(): string | null{
-    return this.cookieService.get('userId');
+  getUserId(): string | null {
+    const decoded = this.getDecodedToken();
+    return decoded?.UserId || null;
   }
 
-  getAccessToken(): string| null {
+  getRole(): string | null {
+    const decoded = this.getDecodedToken();
+    const roleClaim =
+      'http://schemas.microsoft.com/ws/2008/06/identity/claims/role';
+    return decoded?.[roleClaim] || null;
+  }
+
+  getAccessToken(): string | null {
     return this.cookieService.get('access_token');
   }
 
-  getUserName(): string | null{
+  getUserName(): string | null {
     return this.cookieService.get('NameSurname');
   }
 
   getPhoneNumber(): string | null {
-    return this.cookieService.get('PhoneNumber') ==="null" ? null : this.cookieService.get('PhoneNumber');
+   return this.cookieService.get('PhoneNumber') || null;
   }
 
   getEmail(): string | null {
-    return this.cookieService.get('Email') ==="null" ? null : this.cookieService.get('Email');
+    return this.cookieService.get('Email') ?? null;
   }
 
   isAuthenticated(): boolean {
     if (!this.cookieService.get('access_token')) return false;
 
-    const helper = new JwtHelperService();
     const token = this.cookieService.get('access_token');
-    const isExpired = helper.isTokenExpired(token);
+    const isExpired = this.jwtHelper.isTokenExpired(token);
 
     return !isExpired;
   }
 
+get isAdmin(): boolean {
+  return this.getRole() === RoleTypeKeyModel.Admin;
+}
+
   logout() {
     this.loginService.logout().subscribe();
-    this.router.navigate(['/']); 
     this.clear();
-
+    this.router.navigate(['/']);
   }
 
   clear(): void {
-    this.cookieService.deleteAll();
+    this.cookieService.delete('access_token');
+    this.cookieService.delete('refresh_token');
+    this.cookieService.delete('NameSurname');
+    this.cookieService.delete('PhoneNumber');
+    this.cookieService.delete('Email');
+    this.cookieService.delete('session_start_time');
+    this.cookieService.delete('session_end_time');
   }
 }

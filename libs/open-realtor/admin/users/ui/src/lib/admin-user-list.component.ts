@@ -12,14 +12,25 @@ import {
   GetUserListResponse,
   AdminUsersService,
   GetUserListRequestModel,
+  SendSpecialMailPageModel,
 } from '@open-realtor/admin/users/data-access';
 import { FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, filter } from 'rxjs';
+import { SendSpecialMailComponent } from './send-special-mail/send-special-mail.component';
 
 @Component({
   selector: 'app-admin-user-list',
   templateUrl: './admin-user-list.component.html',
-  styles:[`.active {  color: green;} .passive {color: red;}`]
+  styles: [
+    `
+      .active {
+        color: green;
+      }
+      .passive {
+        color: red;
+      }
+    `,
+  ],
 })
 export class AdminUserListComponent implements OnInit {
   list!: GetUserListResponse[];
@@ -33,10 +44,11 @@ export class AdminUserListComponent implements OnInit {
   sortField: string = 'Id';
   sortDirection: 'asc' | 'desc' = 'asc';
   dropdownIndex: number | null = null;
-  
+
   constructor(
     private adminUsersService: AdminUsersService,
-    private alertService: AlertService
+    private alertService: AlertService,
+    private dialog: Dialog
   ) {}
 
   ngOnInit(): void {
@@ -102,18 +114,17 @@ export class AdminUserListComponent implements OnInit {
   }
 
   formatPhoneNumber(phone: string | null | undefined): string {
-  if (!phone) return '';
+    if (!phone) return '';
 
-  const cleaned = phone.replace(/\D/g, '');
+    const cleaned = phone.replace(/\D/g, '');
 
-  const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
-  if (match) {
-    return `(${match[1]}) ${match[2]}-${match[3]}`;
+    const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
+    if (match) {
+      return `(${match[1]}) ${match[2]}-${match[3]}`;
+    }
+
+    return phone;
   }
-
-  return phone;
-}
-
 
   toggleDropdown(index: number): void {
     if (this.dropdownIndex === index) {
@@ -130,5 +141,22 @@ export class AdminUserListComponent implements OnInit {
     if (!target.closest('.action-dots')) {
       this.dropdownIndex = null;
     }
+  }
+
+  openSendMail(Id: number, mail: string) {
+    var dialogRef = this.dialog.open(SendSpecialMailComponent, {
+      width: '1000px',
+      disableClose: false,
+      data: {
+        UserId: Id,
+        Mail: mail,
+      } as SendSpecialMailPageModel,
+    });
+
+    dialogRef.closed.subscribe((result) => {
+      if (result === 'submit') {
+        this.getList();
+      }
+    });
   }
 }

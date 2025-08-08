@@ -16,5 +16,6 @@ export const environment = {
     clientId: '24477297945228692',
     ReturnUri: 'https://www.opentrue.ai/facebook-callback',
   },
-  googleApiKey:'AIzaSyB4U29vdkE6KTBw9xQSmxz9GGIMglW_HME'
+  googleApiKey:'AIzaSyB4U29vdkE6KTBw9xQSmxz9GGIMglW_HME',
+  googleClientId:'198665873069-uo86qr3b69vvqtr5nnf3cgl0s6jr7upl.apps.googleusercontent.com'
 };

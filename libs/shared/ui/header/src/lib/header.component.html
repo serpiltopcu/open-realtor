@@ -93,7 +93,8 @@
                                 </ul>
                             </li>
                             <li class="nav-item dropdown  d-block d-lg-none">
-                                <a class="nav-link" routerLink="/dashboard/profile">Dashboard</a>
+                                <a class="nav-link" routerLink="/dashboard/offers" *ngIf="!authService.isAdmin">Dashboard</a>
+                                <a class="nav-link" routerLink="/dashboard/index" *ngIf="authService.isAdmin">Dashboard</a>
                             </li>
                             <li class="nav-item dropdown  d-block d-lg-none logout-btn-li">
                                 <a href="javascript:void(0);" (click)="logout()"

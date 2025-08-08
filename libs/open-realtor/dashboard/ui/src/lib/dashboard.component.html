@@ -1,0 +1,63 @@
+<app-dashboard-navbar [Title]="'Dashboard'"></app-dashboard-navbar>
+
+<h2 class="main-title d-block d-lg-none">Dashboard</h2>
+
+<div class="bg-white border-20">
+    <div class="row">
+        <div class="col-lg-4 col-6">
+            <div class="dash-card-one bg-white border-30 position-relative mb-15 skew-none">
+                <div class="d-sm-flex align-items-center justify-content-between">
+                    <div class="icon rounded-circle d-flex align-items-center justify-content-center order-sm-1"><img src="assets/dashboard-images/icon/icon_12.svg" alt="" class="lazy-img"></div>
+                    <div class="order-sm-0">
+                        <span>All User</span>
+                        <div class="value fw-500">{{data.UserCount}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-6">
+            <div class="dash-card-one bg-white border-30 position-relative mb-15">
+                <div class="d-sm-flex align-items-center justify-content-between">
+                    <div class="icon rounded-circle d-flex align-items-center justify-content-center order-sm-1"><img src="assets/dashboard-images/icon/icon_13.svg" alt="" class="lazy-img"></div>
+                    <div class="order-sm-0">
+                        <span>Total Submitted Offers </span>
+                        <div class="value fw-500">{{data.SubmittedOfferCount}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-6">
+            <div class="dash-card-one bg-white border-30 position-relative mb-15">
+                <div class="d-sm-flex align-items-center justify-content-between">
+                    <div class="icon rounded-circle d-flex align-items-center justify-content-center order-sm-1"><img src="assets/dashboard-images/icon/icon_14.svg" alt="" class="lazy-img"></div>
+                    <div class="order-sm-0">
+                        <span>Total Accepted Offer Counts</span>
+                        <div class="value fw-500">{{data.AcceptedOfferCount}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-6">
+            <div class="dash-card-one bg-white border-30 position-relative mb-15">
+                <div class="d-sm-flex align-items-center justify-content-between">
+                    <div class="icon rounded-circle d-flex align-items-center justify-content-center order-sm-1"><img src="assets/dashboard-images/icon/icon_15.svg" alt="" class="lazy-img"></div>
+                    <div class="order-sm-0">
+                        <span>Total Reject Offer Counts</span>
+                        <div class="value fw-500">{{data.RejectOfferCount}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <div class="col-lg-4 col-6">
+            <div class="dash-card-one bg-white border-30 position-relative mb-15">
+                <div class="d-sm-flex align-items-center justify-content-between">
+                    <div class="icon rounded-circle d-flex align-items-center justify-content-center order-sm-1"><img src="assets/dashboard-images/icon/icon_15.svg" alt="" class="lazy-img"></div>
+                    <div class="order-sm-0">
+                        <span>Total Home Preference Counts</span>
+                        <div class="value fw-500">{{data.HomePreferenceCount}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
