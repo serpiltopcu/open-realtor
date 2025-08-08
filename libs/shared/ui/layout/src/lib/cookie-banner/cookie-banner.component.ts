@@ -17,21 +17,21 @@ import { PrivacyPolicyComponent } from '../privacy-policy/privacy-policy.compone
   justify-content: space-between;
   align-items: center;
   z-index: 9999;
-
-  a {
+  }
+.cookie-banner  a {
     color: #f1c40f;
     text-decoration: underline;
     margin-left: 8px;
   }
 
-  button {
+.cookie-banner  button {
     background-color: #f1c40f;
     color: black;
     border: none;
     padding: 6px 12px;
     border-radius: 4px;
     cursor: pointer;
-  }
+
 }
 `]
 })
