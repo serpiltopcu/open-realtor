@@ -231,11 +231,19 @@
 
           <div class="row" *ngIf="activeTab !== 'forgot'">
             <div class="col-sm-6">
-              <button id="google-button"
+              <button id="google-button" [disabled]="loader.gmail.inProgress$ | async"
                 class="social-use-btn d-flex align-items-center justify-content-center tran3s w-100 mt-10">
-                <img src="assets/images/icon/google.png" alt="">
-                <span class="ps-3">Signup with Google</span>
+
+                <ng-container *ngIf="!(loader.gmail.inProgress$ | async); else gmailLoadingTpl">
+                  <img src="assets/images/icon/google.png" alt="">
+                  <span class="ps-3">Signup with Google</span>
+                </ng-container>
+
+                <ng-template #gmailLoadingTpl>
+                  <span class="spinner-border spinner-border-sm me-2"></span> Loading...
+                </ng-template>
               </button>
+
             </div>
             <div class="col-sm-6">
 
@@ -247,7 +255,7 @@
                   <span class="ps-3">Signup with Facebook</span>
                 </ng-container>
 
-                <ng-template>
+                <ng-template #facLoadingTpl>
                   <span class="spinner-border spinner-border-sm me-2"></span> Loading...
                 </ng-template>
               </button>

@@ -27,7 +27,7 @@ export class LoginComponent implements AfterViewInit {
   isEyeSlashActiveForConfirm = false;
   isEyeSlashActiveForLoginPassword = false;
   isEyeSlashActiveForPassword = false;
-  loader = loadingFor('register', 'login', 'forgot', 'facebook');
+  loader = loadingFor('register', 'login', 'forgot', 'facebook', 'gmail');
   activeTab: 'login' | 'signup' | 'forgot'  = 'login';
 
   constructor(
@@ -66,7 +66,7 @@ export class LoginComponent implements AfterViewInit {
           Type: ProviderTypeKeyModel.Gmail
         };
 
-        this.loginService.loginWithProvider(model).pipe(this.loader.register.track()).subscribe(response => {
+        this.loginService.loginWithProvider(model).pipe(this.loader.gmail.track()).subscribe(response => {
           if (response.Success) {
             this.authService.setCookies(response.Result);
             this.dialogRef.close('success');

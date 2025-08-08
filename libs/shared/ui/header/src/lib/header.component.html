@@ -31,9 +31,10 @@
                             </a>
                             <ul class="dropdown-menu user-dropdown-menu" aria-labelledby="profile-dropdown">
                                 <li>
-                                    <a class="dropdown-item d-flex align-items-center" routerLink="/dashboard/profile">
-                                        <span class="ms-2 ps-1">Dashboard</span>
-                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" routerLink="/dashboard/offers"
+                                        *ngIf="!authService.isAdmin"> <span class="ms-2 ps-1">Dashboard</span></a>
+                                    <a class="dropdown-item d-flex align-items-center" routerLink="/dashboard/index"
+                                        *ngIf="authService.isAdmin"> <span class="ms-2 ps-1">Dashboard</span></a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item d-flex align-items-center" href="javascript:void(0);"
@@ -93,8 +94,10 @@
                                 </ul>
                             </li>
                             <li class="nav-item dropdown  d-block d-lg-none">
-                                <a class="nav-link" routerLink="/dashboard/offers" *ngIf="!authService.isAdmin">Dashboard</a>
-                                <a class="nav-link" routerLink="/dashboard/index" *ngIf="authService.isAdmin">Dashboard</a>
+                                <a class="nav-link" routerLink="/dashboard/offers"
+                                    *ngIf="!authService.isAdmin">Dashboard</a>
+                                <a class="nav-link" routerLink="/dashboard/index"
+                                    *ngIf="authService.isAdmin">Dashboard</a>
                             </li>
                             <li class="nav-item dropdown  d-block d-lg-none logout-btn-li">
                                 <a href="javascript:void(0);" (click)="logout()"
