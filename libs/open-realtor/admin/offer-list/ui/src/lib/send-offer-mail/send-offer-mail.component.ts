@@ -1,6 +1,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {
   AdminOffersService,
+  SendOfferMailPageModel,
   SendOfferMailRequest,
   UpdateOfferStatusRequest,
 } from '@open-realtor/admin/offer-list/data-access';
@@ -17,7 +18,7 @@ export class SendOfferMailComponent {
   form!: FormGroup;
   loader = loadingFor('save');
   constructor(
-    @Inject(DIALOG_DATA) public data: number,
+    @Inject(DIALOG_DATA) public data: SendOfferMailPageModel,
     private adminOffersService: AdminOffersService,
     private dialogRef: DialogRef,
     private fb: FormBuilder,
@@ -39,7 +40,7 @@ export class SendOfferMailComponent {
     }
 
     let model: SendOfferMailRequest = {
-      OfferId: this.data,
+      OfferId: this.data.Id,
       TypeKey: this.form.value.TypeKey
     };
 

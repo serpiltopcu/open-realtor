@@ -1,35 +1,23 @@
-<header class="dashboard-header container-fluid py-2 border-bottom">
-  <div class="row align-items-center">
-    <!-- Sol taraf: Başlık -->
-    <div class="col-6 col-lg-4">
-      <h4 class="m-0 d-none d-lg-block">{{ Title }}</h4>
+<header class="dashboard-header">
+    <div class="d-flex align-items-center justify-content-start ">
+        <h4 class="m0 d-none d-lg-block">{{ Title }}</h4>
+
+
+        <div class="logo d-block d-md-none">
+            <a routerLink="/" class="d-flex align-items-center">
+                <img src="assets/images/logo/opentrue.png" alt="Opentrue Logo" class="img-fluid logo-img">
+            </a>
+        </div>
+             <nav class="theme-main-menu navbar navbar-expand-lg p0 ms-lg-5 order-lg-2 d-block d-md-none ms-auto">
+                    <button class="navbar-toggler " type="button" (click)="toggleSidebar($event)" 
+                        aria-controls="navbarNav" [attr.aria-expanded]="sidebarService.isOpen"
+                        aria-label="Toggle navigation">
+                        <span></span>
+                    </button>
+             </nav>
+        <div class="d-none d-md-block ms-auto ">
+            <a routerLink="/form" class="btn-two"><span>Create an Offer</span> <i
+                    class="fa-thin fa-arrow-up-right"></i></a>
+        </div>
     </div>
-
-    <!-- Sağ taraf: Butonlar ve Menü Toggler -->
-    <div class="col-6 col-lg-8 d-flex align-items-center justify-content-end">
-
-      <!-- Mobile Menü Toggler -->
-      <button
-        class="btn btn-outline-secondary d-lg-none"
-        (click)="toggleDashNav()"
-        aria-controls="dashMobileNav"
-        [attr.aria-expanded]="isDashNavOpen"
-        aria-label="Toggle navigation">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-
-      <!-- Create Offer -->
-      <a routerLink="/form" class="btn btn-primary d-none d-md-inline-flex align-items-center">
-        <span>Create an Offer</span>
-        <i class="fa-thin fa-arrow-up-right ms-2"></i>
-      </a>
-    </div>
-  </div>
 </header>
-
-<nav class="dash-mobile-nav" [class.open]="isDashNavOpen">
-  <div class="dash-mobile-nav__panel dasboard-main-nav ">
-    <button class="btn-close" (click)="toggleDashNav()"></button>
-       <app-dashboard-menu [activeLink]="activeLink"></app-dashboard-menu>
-  </div>
-</nav>

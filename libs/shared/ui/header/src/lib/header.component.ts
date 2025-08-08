@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, ElementRef, HostListener } from '@angular/core';
 import { AuthService } from '@open-realtor/login/data-access';
 import { Dialog } from '@angular/cdk/dialog';
 import { LoginComponent } from '@open-realtor/login/ui';
@@ -12,7 +12,9 @@ import { Router } from '@angular/router';
     inset: 0px 0px auto auto;
     margin: 0px;
     transform: translate3d(0px, 67.3333px, 0px);top: 100%;
-}`]
+} .logout-btn-li{position: absolute;
+    bottom: 2%;
+    left: 1%;}`]
 })
 export class HeaderComponent {
   isNavbarCollapsed = false;
@@ -22,6 +24,7 @@ export class HeaderComponent {
   isResourcesOpen = false;
   constructor(
     private dialog: Dialog,
+        private elementRef: ElementRef,
     public authService: AuthService,
     public router: Router
   ) { }
@@ -46,10 +49,19 @@ export class HeaderComponent {
   }
 
   handleDropdown(isOpen: boolean, type: string) {
-    // Sadece masaüstünde hover aktif olsun
     if (window.innerWidth > 768) {
       if (type === 'R') this.isResourcesOpen = isOpen;
       if (type === 'P') this.isProfileOpen = isOpen;
+    }
+  }
+
+     @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.isNavbarCollapsed) return;
+
+    const clickedInside = this.elementRef.nativeElement.contains(event.target);
+    if (!clickedInside) {
+      this.isNavbarCollapsed = false;
     }
   }
 }

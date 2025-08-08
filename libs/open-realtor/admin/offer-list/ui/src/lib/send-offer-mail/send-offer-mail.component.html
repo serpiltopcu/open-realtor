@@ -8,7 +8,7 @@
         <select class="form-select" formControlName="TypeKey">
             <option value="" disabled selected>Choose type</option>
             <option value="PdfSender">Pdf Created</option>
-            <option value="PdfCoBuyerSender">CoBuyer signed pdf</option>
+            <option value="PdfCoBuyerSender" *ngIf="data.HasCoBuyer">CoBuyer signed pdf</option>
             <option value="PdfReceive">PDF Sent to Us</option>
             <option value="CompletedPdfSender">Completed Pdf</option>
             <option value="PdfCoBuyerNeedSign">Awaiting Co-buyer Signature</option>

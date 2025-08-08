@@ -1,19 +1,94 @@
-<aside class="dash-aside-navbar">
+<aside class="dash-aside-navbar" [class.show]="sidebarOpen">
     <div class="position-relative">
         <div class="dashboard-logo d-md-block d-flex align-items-center justify-content-between plr bottom-line pb-30">
             <a routerLink="/">
-               <img src="assets/images/logo/opentrue.png" alt="Opentrue Logo" class="img-fluid logo-img">
+                <img src="assets/images/logo/opentrue.png" alt="Opentrue Logo" class="img-fluid logo-img">
             </a>
-            <button class="close-btn d-block d-md-none"><i class="fa-light fa-circle-xmark"></i></button>
         </div>
         <nav class="dasboard-main-nav pt-30 pb-30 bottom-line">
-         <app-dashboard-menu [activeLink]="activeLink"></app-dashboard-menu>
+            <ul class="style-none">
+                <li class="plr">
+                    <a routerLink="/dashboard-index" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                        class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard-index' ? 'assets/dashboard-images/icon/icon_1_active.svg' : 'assets/dashboard-images/icon/icon_1.svg'"
+                            alt="">
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="bottom-line pt-30 lg-pt-20 mb-40 lg-mb-30"></li>
+                <li>
+                    <div class="nav-title">Profile</div>
+                </li>
+                <li class="plr">
+                    <a routerLink="/dashboard/profile" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/profile' ? 'assets/dashboard-images/icon/icon_3_active.svg' : 'assets/dashboard-images/icon/icon_3.svg'"
+                            alt="">
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="plr">
+                    <a routerLink="/dashboard/documents" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/documents' ? 'assets/dashboard-images/icon/document-active.png' : 'assets/dashboard-images/icon/document.png'"
+                            alt="">
+                        <span>Documents</span>
+                    </a>
+                </li>
+                <!-- <li class="plr">
+                    <a routerLink="/dashboard/membership" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/membership' ? 'assets/dashboard-images/icon/icon_5_active.svg' : 'assets/dashboard-images/icon/icon_5.svg'" alt="">
+                        <span>Membership</span>
+                    </a>
+                </li> -->
+                <li class="plr">
+                    <a routerLink="/dashboard/home-preferences" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/home-preferences' ? 'assets/dashboard-images/icon/icon_5_active.svg' : 'assets/dashboard-images/icon/icon_5.svg'"
+                            alt="">
+                        <span>My Home Preferences</span>
+                    </a>
+                </li>
+                <li class="plr">
+                    <a routerLink="/dashboard/offers" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/offers' ? 'assets/dashboard-images/icon/icon_6_active.svg' : 'assets/dashboard-images/icon/icon_6.svg'"
+                            alt="">
+                        <span>My Offers</span>
+                    </a>
+                </li>
+                <li class="plr">
+                    <a routerLink="/dashboard/task-timeline" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/task-timeline' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"
+                            alt="">
+                        <span>My Task & Timeline</span>
+                    </a>
+                </li>
+                <li class="plr">
+                    <a routerLink="/dashboard/offer-list" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/offer-list' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"
+                            alt="">
+                        <span>Offer List</span>
+                    </a>
+                </li>
+                <li class="plr">
+                    <a routerLink="/dashboard/user-list" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/user-list' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"
+                            alt="">
+                        <span>User List</span>
+                    </a>
+                </li>
+            </ul>
         </nav>
 
 
         <div class="plr mt-5">
             <a href="javascript:void(0);" (click)="logout()" class="d-flex w-100 align-items-center logout-btn">
-                <div class="icon tran3s d-flex align-items-center justify-content-center rounded-circle"><img src="assets/dashboard-images/icon/icon_41.svg" alt=""></div>
+                <div class="icon tran3s d-flex align-items-center justify-content-center rounded-circle"><img
+                        src="assets/dashboard-images/icon/icon_41.svg" alt=""></div>
                 <span>Logout</span>
             </a>
         </div>

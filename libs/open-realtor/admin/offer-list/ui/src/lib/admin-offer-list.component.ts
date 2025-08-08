@@ -17,10 +17,13 @@ import {
   AdminOffersService,
   GetOfferListResponseModel,
   GetAdminOfferListRequest,
+  SendOfferMailPageModel,
 } from '@open-realtor/admin/offer-list/data-access';
 import { ActivatedRoute } from '@angular/router';
 import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
 import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
+import { FormControl } from '@angular/forms';
+import { debounceTime, distinctUntilChanged, filter } from 'rxjs';
 
 @Component({
   selector: 'app-admin-offer-list',
@@ -29,9 +32,16 @@ import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.compon
 export class AdminOfferListComponent implements OnInit {
   list!: GetOfferListResponseModel[];
   data!: GetOfferListResponseModel;
-  sortDirection: { [key: string]: 'asc' | 'desc' } = {};
   dropdownIndex: number | null = null;
   isLoading: boolean = false;
+  keyword = new FormControl('');
+  statusFilterValue: string ='';
+  sortField: string = 'Id';
+  sortDirection: 'asc' | 'desc' = 'asc';
+  currentPage: number = 1;
+  pageSize: number = 10;
+  totalCount: number = 0;
+
   constructor(
     private confirmService: ConfirmService,
     private adminOffersService: AdminOffersService,
@@ -45,10 +55,50 @@ export class AdminOfferListComponent implements OnInit {
 
   ngOnInit(): void {
     this.getList();
+    this.keyword.valueChanges
+      .pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        filter((value): value is string => !!value && value.length >= 3)
+      )
+      .subscribe((value) => {
+        this.currentPage = 1;
+        this.getList(value);
+      });
   }
 
-  getList() {
-    const model = {} as GetAdminOfferListRequest;
+  onFilterChange(): void {
+    this.currentPage = 1;
+    this.getList(this.keyword.value ?? '');
+  }
+
+  onPageChange(page: number): void {
+    this.currentPage = page;
+    this.getList(this.keyword.value ?? '');
+  }
+
+  onSortChange(field: string): void {
+    if (this.sortField === field) {
+      this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+      this.sortField = field;
+      this.sortDirection = 'asc';
+    }
+    this.getList(this.keyword.value ?? '');
+  }
+
+  getList(search?: string) {
+    const skip = (this.currentPage - 1) * this.pageSize;
+
+    const model = {
+      Keyword: this.keyword.value ?? '',
+      Skip: skip,
+      Take: this.pageSize,
+      Sort: this.sortDirection,
+      Type: this.sortField,
+      StatusKey: this.statusFilterValue ?? '',
+    } as GetAdminOfferListRequest;
+
     this.adminOffersService.getOfferList(model).subscribe((res) => {
       if (res.Success) {
         this.list = res.Result;
@@ -108,13 +158,14 @@ export class AdminOfferListComponent implements OnInit {
     }
   }
 
-  openUpdateStatus(Id: number, statusKey: string) {
+  openUpdateStatus(Id: number, statusKey: string, hasCoBuyer: boolean) {
     var dialogRef = this.dialog.open(UpdateOfferStatusComponent, {
       width: '1000px',
       disableClose: false,
       data: {
         Id: Id,
         StatusKey: statusKey,
+        HasCoBuyer: hasCoBuyer,
       },
     });
 
@@ -125,11 +176,14 @@ export class AdminOfferListComponent implements OnInit {
     });
   }
 
-  openSendMail(Id: number) {
+  openSendMail(Id: number, hasCoBuyer: boolean) {
     var dialogRef = this.dialog.open(SendOfferMailComponent, {
       width: '1000px',
       disableClose: false,
-      data: Id,
+      data: {
+        Id: Id,
+        HasCoBuyer: hasCoBuyer,
+      } as SendOfferMailPageModel,
     });
 
     dialogRef.closed.subscribe((result) => {

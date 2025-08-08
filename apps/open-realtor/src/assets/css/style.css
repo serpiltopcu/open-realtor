@@ -11241,7 +11241,7 @@ iframe {
   color: rgba(36, 64, 52, 0.5);
 }
 
-.dash-aside-navbar .logout-btn {
+.logout-btn {
   font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.16px;
@@ -11249,7 +11249,7 @@ iframe {
   transition: all 0.25s ease-in-out 0s;
 }
 
-.dash-aside-navbar .logout-btn .icon {
+.logout-btn .icon {
   width: 42px;
   height: 42px;
   background: #000;

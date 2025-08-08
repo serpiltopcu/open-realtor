@@ -10,37 +10,39 @@
 
                 <div class="navbar navbar-expand-lg right-widget ms-auto me-3 me-lg-0 order-lg-3 p0">
                     <ul class="d-flex align-items-center style-none navbar-nav">
-                        <li class="d-flex align-items-center login-btn-one ms-3" *ngIf="!authService.isAuthenticated() ">
+                        <li class="d-flex align-items-center login-btn-one ms-3"
+                            *ngIf="!authService.isAuthenticated() ">
                             <i class="fa-regular fa-lock"></i>
                             <a href="javascript:void(0);" (click)="openLogin()" class="fw-500 tran3s">Login <span
                                     class="d-sm-inline-block">/ Sign up</span></a>
                         </li>
                         <!-- Mobil (lg altı): sade Hello -->
-<li class="d-flex align-items-center login-btn-one ms-3 d-block d-lg-none"
-    *ngIf="authService.isAuthenticated()">
-  Hello {{ authService.getUserName() }}
-</li>
+                        <li class="d-flex align-items-center login-btn-one ms-3 d-block d-lg-none"
+                            *ngIf="authService.isAuthenticated()">
+                            Hello {{ authService.getUserName() }}
+                        </li>
 
-<!-- Masaüstü (lg ve üstü): dropdown -->
-<li class="nav-item dropdown user-data position-relative d-none d-lg-inline-block"
-    *ngIf="authService.isAuthenticated()">
-  <a class="nav-link dropdown-toggle right" href="javascript:void(0);" role="button"
-     data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
-    Hello {{ authService.getUserName() }}
-  </a>
-  <ul class="dropdown-menu user-dropdown-menu" aria-labelledby="profile-dropdown">
-    <li>
-      <a class="dropdown-item d-flex align-items-center" routerLink="/dashboard/profile">
-        <span class="ms-2 ps-1">Dashboard</span>
-      </a>
-    </li>
-    <li>
-      <a class="dropdown-item d-flex align-items-center" href="javascript:void(0);" (click)="logout()">
-        <span class="ms-2 ps-1">Log out</span>
-      </a>
-    </li>
-  </ul>
-</li>
+                        <!-- Masaüstü (lg ve üstü): dropdown -->
+                        <li class="nav-item dropdown user-data position-relative d-none d-lg-inline-block"
+                            *ngIf="authService.isAuthenticated()">
+                            <a class="nav-link dropdown-toggle right" href="javascript:void(0);" role="button"
+                                data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                Hello {{ authService.getUserName() }}
+                            </a>
+                            <ul class="dropdown-menu user-dropdown-menu" aria-labelledby="profile-dropdown">
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center" routerLink="/dashboard/profile">
+                                        <span class="ms-2 ps-1">Dashboard</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center" href="javascript:void(0);"
+                                        (click)="logout()">
+                                        <span class="ms-2 ps-1">Log out</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
 
 
                     </ul>
@@ -93,9 +95,15 @@
                             <li class="nav-item dropdown  d-block d-lg-none">
                                 <a class="nav-link" routerLink="/dashboard/profile">Dashboard</a>
                             </li>
-                            <li class="nav-item dropdown  d-block d-lg-none">
-                                <a class="nav-link" href="javascript:void(0);" (click)="logout()"><small>Log
-                                        out</small></a>
+                            <li class="nav-item dropdown  d-block d-lg-none logout-btn-li">
+                                <a href="javascript:void(0);" (click)="logout()"
+                                    class="d-flex w-100 align-items-center logout-btn">
+                                    <div
+                                        class="icon tran3s d-flex align-items-center justify-content-center rounded-circle">
+                                        <img src="assets/dashboard-images/icon/icon_41.svg" alt="">
+                                    </div>
+                                    <span>Logout</span>
+                                </a>
                             </li>
                         </ul>
                     </div>

@@ -30,7 +30,4 @@ export class EnvironmentUrlService {
     return '198665873069-uo86qr3b69vvqtr5nnf3cgl0s6jr7upl.apps.googleusercontent.com';
   }
 
-  getGoogleMapsKey() {
-    return 'AIzaSyBMmFDnBLvK1YCH6zQ8FMmSHZCW5iUETb0';
-  }
 }

@@ -29,7 +29,7 @@ const routes: Routes = [
     ReactiveFormsModule,
     DashboardLoaderModule,
     NgSelectModule,
-        NgxMaskDirective,
+    NgxMaskDirective,
     NgxMaskPipe,
     RouterModule.forChild(routes),
   ],

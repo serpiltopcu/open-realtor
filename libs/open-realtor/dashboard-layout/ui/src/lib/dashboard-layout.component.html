@@ -1,5 +1,5 @@
 <div class="main-page-wrapper">
-    <app-dashboard-header ></app-dashboard-header>
+    <app-dashboard-header (navbarToggled)="toggleSidebar()" ></app-dashboard-header>
     <div class="dashboard-body">
         <div class="position-relative">
             <router-outlet></router-outlet>

@@ -1,14 +1,14 @@
 import { Injectable, Inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { EnvironmentUrlService } from '@open-realtor/shared/environments/src';
+import { environment } from '@open-realtor/shared/environments';
+
 
 @Injectable({ providedIn: 'root' })
 export class GoogleMapsLoaderService {
   private isLoaded = false;
   private loadPromise: Promise<void> | null = null;
 
-  constructor(@Inject(DOCUMENT) private document: Document,
-private environmentUrlService: EnvironmentUrlService) {}
+  constructor(@Inject(DOCUMENT) private document: Document) {}
 
   load(): Promise<void> {
     if (this.isLoaded) return Promise.resolve();
@@ -17,7 +17,7 @@ private environmentUrlService: EnvironmentUrlService) {}
 
     this.loadPromise = new Promise((resolve) => {
       const script = this.document.createElement('script');
-      script.src = 'https://maps.googleapis.com/maps/api/js?key='+this.environmentUrlService.getGoogleMapsKey()+'&libraries=places';
+      script.src = 'https://maps.googleapis.com/maps/api/js?key='+environment.googleApiKey+'&libraries=places';
       script.async = true;
       script.defer = true;
       script.onload = () => {

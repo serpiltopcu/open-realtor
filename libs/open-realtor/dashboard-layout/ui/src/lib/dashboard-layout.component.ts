@@ -8,6 +8,7 @@ import { DashboardCommonMethodService } from '@shared/common-methods';
 })
 export class DashboardLayoutComponent {
   scrollVisible: boolean = false;
+  isSidebarOpen = false;
 
   constructor(private refreshService: DashboardCommonMethodService) {}
 
@@ -19,7 +20,10 @@ export class DashboardLayoutComponent {
       this.scrollVisible = false;
     }
   }
-  
+   toggleSidebar() {
+    this.isSidebarOpen = !this.isSidebarOpen;
+  }
+
   scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

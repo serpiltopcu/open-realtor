@@ -8,3 +8,4 @@ export * from './lib/offer-dialog.service';
 export * from './lib/offer-draft.service';
 export * from './lib/offer-file.service';
 export * from './lib/offer-step-navigation.service';
+export * from './lib/sidebar.service';

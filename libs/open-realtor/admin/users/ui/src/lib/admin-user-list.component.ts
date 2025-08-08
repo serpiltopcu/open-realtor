@@ -9,17 +9,6 @@ import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { Dialog } from '@angular/cdk/dialog';
 import {
-  DashboardCommonMethodService,
-  DialogService,
-  OfferCommonMethodService,
-} from '@shared/common-methods';
-import {
-  AdminOffersService,
-  GetOfferListResponseModel,
-  GetAdminOfferListRequest,
-} from '@open-realtor/admin/offer-list/data-access';
-import { ActivatedRoute } from '@angular/router';
-import {
   GetUserListResponse,
   AdminUsersService,
   GetUserListRequestModel,
@@ -44,6 +33,7 @@ export class AdminUserListComponent implements OnInit {
   sortField: string = 'Id';
   sortDirection: 'asc' | 'desc' = 'asc';
   dropdownIndex: number | null = null;
+  
   constructor(
     private adminUsersService: AdminUsersService,
     private alertService: AlertService
@@ -110,6 +100,20 @@ export class AdminUserListComponent implements OnInit {
       }
     });
   }
+
+  formatPhoneNumber(phone: string | null | undefined): string {
+  if (!phone) return '';
+
+  const cleaned = phone.replace(/\D/g, '');
+
+  const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
+  if (match) {
+    return `(${match[1]}) ${match[2]}-${match[3]}`;
+  }
+
+  return phone;
+}
+
 
   toggleDropdown(index: number): void {
     if (this.dropdownIndex === index) {
