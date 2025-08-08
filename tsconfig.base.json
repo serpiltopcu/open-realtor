@@ -19,6 +19,18 @@
       "@open-realtor/about-us/ui": [
         "libs/open-realtor/about-us/ui/src/index.ts"
       ],
+      "@open-realtor/admin/offer-list/data-access": [
+        "libs/open-realtor/admin/offer-list/data-access/src/index.ts"
+      ],
+      "@open-realtor/admin/offer-list/ui": [
+        "libs/open-realtor/admin/offer-list/ui/src/index.ts"
+      ],
+      "@open-realtor/admin/users/data-access": [
+        "libs/open-realtor/admin/users/data-access/src/index.ts"
+      ],
+      "@open-realtor/admin/users/ui": [
+        "libs/open-realtor/admin/users/ui/src/index.ts"
+      ],
       "@open-realtor/calculator/ui": [
         "libs/open-realtor/calculator/ui/src/index.ts"
       ],
@@ -35,13 +47,13 @@
         "libs/open-realtor/contact-us/ui/src/index.ts"
       ],
       "@open-realtor/dashboard-layout/ui": [
-        "libs/open-realtor/dashboard-layout/ui/src/index.ts"
+        "libs/shared/ui/dashboard/layout/src/index.ts"
+      ],
+      "@open-realtor/dashboard/data-access": [
+        "libs/open-realtor/dashboard/data-access/src/index.ts"
       ],
       "@open-realtor/dashboard/ui": [
         "libs/open-realtor/dashboard/ui/src/index.ts"
-      ],
-       "@open-realtor/dashboard/data-access": [
-        "libs/open-realtor/dashboard/data-access/src/index.ts"
       ],
       "@open-realtor/documents/data-access": [
         "libs/open-realtor/documents/data-access/src/index.ts"
@@ -67,7 +79,7 @@
         "libs/open-realtor/home-preferences/ui/src/index.ts"
       ],
       "@open-realtor/home/ui": ["libs/open-realtor/home/ui/src/index.ts"],
-      "@open-realtor/layout/ui": ["libs/open-realtor/layout/ui/src/index.ts"],
+      "@open-realtor/layout/ui": ["libs/shared/ui/layout/src/index.ts"],
       "@open-realtor/login/data-access": [
         "libs/open-realtor/login/data-access/src/index.ts"
       ],
@@ -169,19 +181,7 @@
       ],
       "@shared/common-methods": ["libs/shared/common-methods/src/index.ts"],
       "@shared/error-handler": ["libs/shared/error-handling/src/index.ts"],
-      "@shared/ui/error": ["libs/shared/ui/error/src/index.ts"],
-      "@open-realtor/admin/offer-list/data-access": [
-        "libs/open-realtor/admin/offer-list/data-access/src/index.ts"
-      ],
-      "@open-realtor/admin/offer-list/ui": [
-        "libs/open-realtor/admin/offer-list/ui/src/index.ts"
-      ],
-      "@open-realtor/admin/users/data-access": [
-        "libs/open-realtor/admin/users/data-access/src/index.ts"
-      ],
-      "@open-realtor/admin/users/ui": [
-        "libs/open-realtor/admin/users/ui/src/index.ts"
-      ]
+      "@shared/ui/error": ["libs/shared/ui/error/src/index.ts"]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,

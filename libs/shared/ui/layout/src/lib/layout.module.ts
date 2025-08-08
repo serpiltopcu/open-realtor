@@ -8,6 +8,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { SidenavModule } from '@open-realtor/shared/ui/sidenav';
 import { AiModule } from '@open-realtor/services/ai';
 import { FacebookCallbackComponent } from './facebook-callback/facebook-callback.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { CookieBannerComponent } from './cookie-banner/cookie-banner.component';
 
 
 const routes: Routes = [
@@ -124,8 +126,12 @@ const routes: Routes = [
   ],
   exports: [RouterModule],
   declarations: [LayoutComponent,
-    FacebookCallbackComponent
+    FacebookCallbackComponent,
+    PrivacyPolicyComponent,
+    CookieBannerComponent
   ],
+  providers:[    PrivacyPolicyComponent,
+    CookieBannerComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 

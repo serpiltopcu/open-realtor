@@ -33,7 +33,7 @@
 								<div class="footer-nav pt-30">
 									<h5 class="footer-title">Legal</h5>
 									<ul class="footer-nav-link style-none">
-										<li><a routerLink="/privacy-policy">Privacy policy</a></li>
+										<li><a class="clickable-link" (click)="openPrivacyPolicy()">Privacy policy</a></li>
 										<li><a routerLink="/faq">Questions & Answers</a></li>
 									</ul>
 								</div>
@@ -60,8 +60,7 @@
 		<div class="bottom-footer">
 			<div class="d-md-flex justify-content-center justify-content-md-between align-items-center">
 				<ul class="style-none bottom-nav d-flex flex-wrap justify-content-center">
-					<li><a routerLink="/privacy-policy">Privacy &amp; Terms</a></li>
-					<li><a routerLink="/cookies">Cookies</a></li>
+					<li><a (click)="openPrivacyPolicy()">Privacy &amp; Terms</a></li>
 					<li><a routerLink="/contact-us">Contact Us</a></li>
 				</ul>
 				<p class="mb-15 text-center text-lg-start order-md-first">Copyright &#64;2025 Opentrue</p>
