@@ -1,0 +1,255 @@
+<div class="dashboard-body margin-0 p0">
+
+    <div class="title-one mb-30 md-mb-20 d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 mt-50 m-2p">
+            Update Your
+            <span>Home Preference
+                <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" />
+            </span>
+        </h4>
+        <button type="button" class="btn-close m-2p" data-bs-dismiss="modal" aria-label="Close"
+            (click)="close()"></button>
+    </div>
+
+    <form [formGroup]="form" class="dashboard-form p-4">
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step1">
+            <div class="row">
+                <div class="col-12 ">
+                    <h4 class="dash-title-three">What price range have you been considering?</h4>
+                    <div class="mt-50">
+                        <ngx-slider [(value)]="minValue" [(highValue)]="maxValue"
+                            [options]="homePreferenceCommonMethodService.sliderOptions"
+                            (userChangeEnd)="onSliderChange()">
+                        </ngx-slider>
+                    </div>
+
+                    <div class="row mt-50">
+                        <div class="col-lg-5 ">
+                            <div class="dash-input-wrapper mb-30">
+                                <label>Min Price</label>
+                                <input type="text" required appCurrencyFormat formControlName="minPrice"
+                                    placeholder="Min Price">
+                                <div class="help-block with-errors"
+                                    *ngIf=" form.get('step1.minPrice').errors?.required ">
+                                    This field is required.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 text-center d-none d-lg-block">
+                            <label></label>
+                            <p class="input-seperator">-</p>
+                        </div>
+                        <div class="col-lg-5 ">
+                            <div class="dash-input-wrapper mb-30">
+                                <label>Max Price</label>
+                                <input type="text" required
+                                    (keydown)="homePreferenceCommonMethodService.onMaxPriceKeyDown($event)"
+                                    (input)="onMaxPriceInput($event)" autocomplete="off" formControlName="maxPrice"
+                                    placeholder="Max Price">
+                                <div class="help-block with-errors"
+                                    *ngIf=" form.get('step1.maxPrice').errors?.required && !form.get('step1.maxPrice')?.hasError('maxLessThanMin') ">
+                                    This field is required.
+                                </div>
+                                <div class="help-block with-errors"
+                                    *ngIf="form.get('step1.maxPrice')?.hasError('maxLessThanMin') && form.get('step1.maxPrice').touched">
+                                    Maximum price must be greater than minimum price.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step2">
+
+            <div class="row">
+                <div class="col-12 ">
+                    <h4 class="dash-title-three">What kind of home are you looking for?</h4>
+
+                    <mat-chip-listbox hideSingleSelectionIndicator multiple="true" formControlName="HomeTypes">
+                        <mat-chip-option *ngFor="let item of homePreferenceCommonMethodService.homeTypeOptions"
+                            [value]="item.value">
+                            <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
+                            {{item.label}}</mat-chip-option>
+                    </mat-chip-listbox>
+                    <div class="text-danger small"
+                        *ngIf="form.get('step2.HomeTypes')?.invalid && form.get('step2.HomeTypes')?.touched">
+                        Please select at least one home type.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step3">
+            <div class="row">
+                <div class="col-12 ">
+                    <h4 class="dash-title-three">When are you planning to buy your home?</h4>
+                    <div class="row justify-content-center gx-xxl-5 planning-part">
+                        <mat-chip-listbox hideSingleSelectionIndicator multiple="false"
+                            formControlName="BuyingTimeframe">
+                            <mat-chip-option [value]="0">I'm just exploring</mat-chip-option>
+                            <mat-chip-option [value]="01">Within a month</mat-chip-option>
+                            <mat-chip-option [value]="02">1-3 months</mat-chip-option>
+                            <mat-chip-option [value]="03">3-6 months</mat-chip-option>
+                            <mat-chip-option [value]="04">6-12 months</mat-chip-option>
+                            <mat-chip-option [value]="05">12+ months</mat-chip-option>
+                        </mat-chip-listbox>
+                        <div class="text-danger small"
+                            *ngIf="form.get('step3.BuyingTimeframe')?.invalid && form.get('step3.BuyingTimeframe')?.touched">
+                            Please select a timeframe.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step4">
+            <div class="row">
+                <div class="col-12 ">
+                    <h4 class="dash-title-three">Where would you like to buy your home?</h4>
+                    <span>We are only operational in Massachusetts right now</span>
+                    <div class="justify-content-center gx-xxl-5 planning-part">
+                        <div class="mt-30 tag-input tag-input-container">
+                            <i class="material-icons search-icon">search</i>
+                            <tag-input class="custom-tag-input" formControlName="WantToLiveIn"
+                                [placeholder]="'Enter city names'" [secondaryPlaceholder]="'Enter city names'"
+                                theme="minimal">
+                                <tag-input-dropdown [autocompleteItems]="homePreferenceCommonMethodService.allTowns"
+                                    [showDropdownIfEmpty]="true" [dynamicUpdate]="false"></tag-input-dropdown>
+                            </tag-input>
+                        </div>
+                        <div class="text-danger small"
+                            *ngIf="form.get('step4.WantToLiveIn')?.invalid && form.get('step4.WantToLiveIn')?.touched">
+                            Please add at least one city.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step5">
+            <div class="row">
+                <div class="col-12 ">
+                    <h4 class="dash-title-three">How many bedrooms and bathrooms will you need?</h4>
+                    <div class="row justify-content-center gx-xxl-5 planning-part">
+                        <b>Bedrooms</b>
+                        <mat-chip-listbox hideSingleSelectionIndicator multiple="false" formControlName="Bedrooms">
+                            <mat-chip-option>Any</mat-chip-option>
+                            <mat-chip-option>1+</mat-chip-option>
+                            <mat-chip-option>2+</mat-chip-option>
+                            <mat-chip-option>3+</mat-chip-option>
+                            <mat-chip-option>4+</mat-chip-option>
+                            <mat-chip-option>5+</mat-chip-option>
+                            <mat-chip-option>6+</mat-chip-option>
+                        </mat-chip-listbox>
+                        <div class="text-danger small"
+                            *ngIf="form.get('step5.Bedrooms')?.invalid && form.get('step5.Bedrooms')?.touched">
+                            Please select bedrooms.
+                        </div>
+                    </div>
+                    <div class=" mt-30 ">
+                        <b>Bathrooms</b>
+                        <mat-chip-listbox hideSingleSelectionIndicator multiple="false" formControlName="Bathrooms">
+                            <mat-chip-option>Any</mat-chip-option>
+                            <mat-chip-option>1+</mat-chip-option>
+                            <mat-chip-option>2+</mat-chip-option>
+                            <mat-chip-option>3+</mat-chip-option>
+                            <mat-chip-option>4+</mat-chip-option>
+                            <mat-chip-option>5+</mat-chip-option>
+                            <mat-chip-option>6+</mat-chip-option>
+                        </mat-chip-listbox>
+                        <div class="text-danger small"
+                            *ngIf="form.get('step5.Bathrooms')?.invalid && form.get('step5.Bathrooms')?.touched">
+                            Please select bathrooms.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step6">
+            <div class="row">
+                <div class="col-12  d-flex flex-column">
+                    <h4 class="dash-title-three">Select the amenities and features you <u>must have</u> in your home.
+                    </h4>
+                    <div class="row justify-content-center gx-xxl-5 dash-input-wrapper">
+                        <mat-chip-listbox #chipList hideSingleSelectionIndicator multiple="true"
+                            formControlName="MustToHaves">
+                            <mat-chip-option *ngFor="let item of homePreferenceCommonMethodService.mustHaveOptions"
+                                [value]="item.value">
+                                <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
+                                {{item.label}}
+                            </mat-chip-option>
+                            <mat-chip-option value="00">
+                                Others <i class="fa fa-plus"></i>
+                            </mat-chip-option>
+                        </mat-chip-listbox>
+                        <div class="text-danger small"
+                            *ngIf="form.get('step6.MustToHaves')?.invalid && form.get('step6.MustToHaves')?.touched">
+                            Please select at least one must-have.
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end mt-4" *ngIf="showMustOtherInput">
+                        <mat-form-field>
+                            <input matInput placeholder="Add option" formControlName="NewMustOptions" />
+                            <button mat-icon-button matSuffix color="primary"
+                                (click)="addHaveOption('step6.MustToHaves')">
+                                <mat-icon>add</mat-icon>
+                            </button>
+                        </mat-form-field>
+                    </div>
+                    <small class="required-star" *ngIf="hasSameOption && showMustOtherInput">This option is already in
+                        the
+                        list.</small>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white card-box border-20 mt-40" formGroupName="step7">
+            <div class="row">
+                <div class="col-12  d-flex flex-column">
+                    <h4 class="dash-title-three">Select the amenities and features that would be <u>nice to have</u> in
+                        your home
+                    </h4>
+                    <div class="row justify-content-center gx-xxl-5 dash-input-wrapper">
+                        <mat-chip-listbox hideSingleSelectionIndicator multiple="true" formControlName="NiceToHaves">
+                            <mat-chip-option
+                                *ngFor="let item of  homePreferenceCommonMethodService.getNiceToHaveOptions(form)"
+                                [value]="item.value"> <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img"
+                                    *ngIf="item.img">
+                                {{item.label}}</mat-chip-option>
+                            <mat-chip-option value="00">
+                                Others <i class="fa fa-plus"></i>
+                            </mat-chip-option>
+                        </mat-chip-listbox>
+                        <div class="text-danger small"
+                            *ngIf="form.get('step7.NiceToHaves')?.invalid && form.get('step7.NiceToHaves')?.touched">
+                            Please select at least one nice-to-have.
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end mt-4" *ngIf="showNiceOtherInput">
+                        <mat-form-field>
+                            <input matInput placeholder="Add option" formControlName="NewNiceOptions" />
+                            <button mat-icon-button matSuffix color="primary"
+                                (click)="addHaveOption('step7.NiceToHaves')">
+                                <mat-icon>add</mat-icon>
+                            </button>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-navigation button-group align-items-center mt-30">
+            <button type="button" (click)="update()" class="dash-btn-two tran3s me-3 right">
+               Update
+            </button>
+        </div>
+    </form>
+</div>
+
+
+<app-spinner *ngIf="isLoading"></app-spinner>

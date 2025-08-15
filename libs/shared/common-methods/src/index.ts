@@ -9,3 +9,4 @@ export * from './lib/offer-draft.service';
 export * from './lib/offer-file.service';
 export * from './lib/offer-step-navigation.service';
 export * from './lib/sidebar.service';
+export * from './lib/home-preference-common-method-service';

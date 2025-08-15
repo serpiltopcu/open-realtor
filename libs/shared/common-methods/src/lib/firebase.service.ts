@@ -1,55 +1,85 @@
 import { Injectable } from '@angular/core';
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult, Auth } from '@angular/fire/auth';
-import { getApp } from 'firebase/app';
-import { Analytics, getAnalytics, logEvent } from 'firebase/analytics';
+import {
+  Auth, RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult
+} from '@angular/fire/auth';
 
 @Injectable({ providedIn: 'root' })
-
 export class FirebaseService {
-  confirmationResult!: ConfirmationResult;
-  appVerifier!: RecaptchaVerifier;
-  analytics: Analytics;
+  private recaptcha: RecaptchaVerifier | null = null;
+  private recaptchaRendered = false;
+  private confirmation?: ConfirmationResult;
 
-  constructor(private auth: Auth  ) {
-    this.analytics = getAnalytics(getApp());
-  }
+  constructor(private auth: Auth) {}
 
-  initRecaptcha(containerId: string = 'recaptcha-container') {
-    const auth = getAuth();
+  async initRecaptcha(containerId: string): Promise<void> {
+    const el = document.getElementById(containerId);
+    if (!el) throw new Error(`reCAPTCHA container not found: #${containerId}`);
 
-    if (!this.appVerifier) {
-      this.appVerifier = new RecaptchaVerifier(containerId, {
-        size: 'invisible'
-      }, auth);
-      this.appVerifier.render(); 
+    if (this.recaptcha && this.recaptchaRendered) return;
+
+    el.innerHTML = '';
+    if (this.recaptcha) {
+      try { (this.recaptcha as any).clear?.(); } catch {}
+      this.recaptcha = null;
+      this.recaptchaRendered = false;
     }
+
+    this.recaptcha = new RecaptchaVerifier(
+      containerId,
+      {
+        size: 'normal',         
+        theme: 'light',         
+        tabindex: 0,
+        callback: () => {
+        },
+        'expired-callback': () => {
+          this.resetRecaptcha(containerId).catch(() => {});
+        },
+      },
+      this.auth
+    );
+
+    await this.recaptcha.render();
+    this.recaptchaRendered = true;
   }
 
-
-  sendVerificationCode(phoneNumber: string) {
-    let formattedPhoneNumber = '+1' + phoneNumber;
-    signInWithPhoneNumber(this.auth, formattedPhoneNumber, this.appVerifier)
-      .then((confirmationResult) => {
-        this.confirmationResult = confirmationResult;
-        console.log('Code sent!');
-        logEvent(this.analytics, 'sms_code_sent', {
-          phone: formattedPhoneNumber, 
-        });
-      })
-      .catch((error) => {
-        console.error('SMS send failed', error);
-      });
+  destroyRecaptcha(containerId: string): void {
+    if (this.recaptcha) {
+      try { (this.recaptcha as any).clear?.(); } catch {}
+      this.recaptcha = null;
+      this.recaptchaRendered = false;
+    }
+    const el = document.getElementById(containerId);
+    if (el) el.innerHTML = '';
   }
 
-  async verifyCode(code: string): Promise<boolean> {
+  private async resetRecaptcha(containerId: string): Promise<void> {
+    this.destroyRecaptcha(containerId);
+    await this.initRecaptcha(containerId);
+  }
+
+  async sendVerificationCode(e164Phone: string): Promise<boolean> {
+    if (!this.recaptcha) {
+      console.error('Recaptcha is not initialized.');
+      return false;
+    }
     try {
-      const result = await this.confirmationResult.confirm(code);
-      console.log('Phone verified', result.user);
+      this.confirmation = await signInWithPhoneNumber(this.auth, e164Phone, this.recaptcha);
       return true;
-    } catch (error) {
-      console.error('Code verification failed', error);
+    } catch (err) {
+      console.error('SMS send failed', err);
       return false;
     }
   }
 
+  async verifyCode(code: string): Promise<boolean> {
+    if (!this.confirmation) return false;
+    try {
+      await this.confirmation.confirm(code);
+      return true;
+    } catch (err) {
+      console.error('Verification failed', err);
+      return false;
+    }
+  }
 }

@@ -130,7 +130,7 @@ export class DashboardProfileComponent implements OnInit, OnDestroy {
       .subscribe((res) => {
         this.isLoading = false;
         if (res.Success) {
-          this.alertService.open({ message: 'Send email. Please check your email.', type: 'success', isOpenDialog: true });
+          this.alertService.open({ message: 'A verification code has been sent to your email address. Check your inbox (and spam folder) to proceed.', type: 'success', isOpenDialog: true });
         } else {
           this.alertService.open({ message: res.ResultText, type: 'warning' });
         }
@@ -142,7 +142,7 @@ export class DashboardProfileComponent implements OnInit, OnDestroy {
     const phone = this.form.get('PhoneNumber')?.value;
     this.isLoading = false
     this.dialogService.openPhoneVerification(() => {
-      this.alertService.open({ message: 'Send email. Please check your email.', type: 'success', isOpenDialog: true });
+      this.alertService.open({ message: 'Verification code has been sent to your phone. Please check your SMS messages and enter the code to continue.', type: 'success', isOpenDialog: true });
 
     });
   }

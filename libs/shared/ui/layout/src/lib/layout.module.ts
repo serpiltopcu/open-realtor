@@ -5,12 +5,10 @@ import { LayoutComponent } from './layout.component';
 import { HeaderModule } from '@open-realtor/shared/ui/header';
 import { FooterModule } from '@open-realtor/shared/ui/footer';
 import { RouterModule, Routes } from '@angular/router';
-import { SidenavModule } from '@open-realtor/shared/ui/sidenav';
 import { AiModule } from '@open-realtor/services/ai';
 import { FacebookCallbackComponent } from './facebook-callback/facebook-callback.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { CookieBannerComponent } from './cookie-banner/cookie-banner.component';
-
 
 const routes: Routes = [
   {
@@ -25,23 +23,17 @@ const routes: Routes = [
       {
         path: 'home',
         loadChildren: () =>
-          import('@open-realtor/home/ui').then(
-            (m) => m.HomeModule
-          ),
+          import('@open-realtor/home/ui').then((m) => m.HomeModule),
       },
       {
         path: 'form',
         loadChildren: () =>
-          import('@open-realtor/form/ui').then(
-            (m) => m.FormModule
-          ),
+          import('@open-realtor/form/ui').then((m) => m.FormModule),
       },
       {
         path: 'about-us',
         loadChildren: () =>
-          import('@open-realtor/about-us/ui').then(
-            (m) => m.AboutUsModule
-          ),
+          import('@open-realtor/about-us/ui').then((m) => m.AboutUsModule),
       },
       {
         path: 'find-house',
@@ -53,30 +45,22 @@ const routes: Routes = [
       {
         path: 'faq',
         loadChildren: () =>
-          import('@open-realtor/faq/ui').then(
-            (m) => m.FaqModule
-          ),
+          import('@open-realtor/faq/ui').then((m) => m.FaqModule),
       },
       {
         path: 'contact-us',
         loadChildren: () =>
-          import('@open-realtor/contact-us/ui').then(
-            (m) => m.ContactUsModule
-          ),
+          import('@open-realtor/contact-us/ui').then((m) => m.ContactUsModule),
       },
       {
         path: 'pricing',
         loadChildren: () =>
-          import('@open-realtor/pricing/ui').then(
-            (m) => m.PricingModule
-          ),
+          import('@open-realtor/pricing/ui').then((m) => m.PricingModule),
       },
       {
         path: 'calculator',
         loadChildren: () =>
-          import('@open-realtor/calculator/ui').then(
-            (m) => m.CalculatorModule
-          ),
+          import('@open-realtor/calculator/ui').then((m) => m.CalculatorModule),
       },
       {
         path: 'service-provider',
@@ -108,10 +92,10 @@ const routes: Routes = [
       },
       {
         path: 'facebook-callback',
-        component: FacebookCallbackComponent
-      }
+        component: FacebookCallbackComponent,
+      },
     ],
-  }
+  },
 ];
 
 @NgModule({
@@ -120,20 +104,17 @@ const routes: Routes = [
     FormsModule,
     HeaderModule,
     FooterModule,
-    SidenavModule,
     RouterModule.forChild(routes),
-    AiModule
+    AiModule,
   ],
   exports: [RouterModule],
-  declarations: [LayoutComponent,
+  declarations: [
+    LayoutComponent,
     FacebookCallbackComponent,
     PrivacyPolicyComponent,
-    CookieBannerComponent
+    CookieBannerComponent,
   ],
-  providers:[    PrivacyPolicyComponent,
-    CookieBannerComponent],
+  providers: [PrivacyPolicyComponent, CookieBannerComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-
-
-export class LayoutModule { }
+export class LayoutModule {}

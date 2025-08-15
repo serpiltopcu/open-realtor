@@ -1,7 +1,7 @@
 export interface FindFormHouseRequest{
     MinPrice: number,
     MaxPrice: number,
-    HomeTypeKeys: string,
+    HomeTypeKeys: string[],
     WantToLiveInKeys: string[],
     BuyingTimeframeKey: string,
     BedroomCountKey: string,

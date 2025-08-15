@@ -7,18 +7,18 @@
       </div>
       <div class="modal-body">
         <form [formGroup]="phoneForm">
-          <div id="recaptcha-container"></div>
-          <div id="phoneGroup" *ngIf="!isSentSms && phoneNumber===null">
+          <div id="phoneGroup" [hidden]="!(!isSentSms && !phoneNumber)">
             <h5>Enter your phone number</h5>
             <span>This is so our home buying specialists can reach you to provide additional support.</span>
             <div class="mb-3 mt-20">
               <input type="tel" class="form-control" formControlName="phoneNumber" mask="(000) 000-0000"
                 placeholder="e.g. (000) 000-0000" [dropSpecialCharacters]="false" />
 
-              <div *ngIf="(submitted  && phoneForm.get('phoneNumber')?.invalid )" class="text-danger small">
+              <div *ngIf="(phoneForm.get('phoneNumber')?.invalid && phoneForm.get('phoneNumber')?.touched )" class="text-danger small">
                 Valid phone number required
               </div>
             </div>
+            <div [id]="recaptchaId"></div>
 
             <div class="d-grid gap-2 mt-50">
               <a javascript="::javascript(0)" type="button" class="btn btn-two" (click)="sendVerificationCode()">Send

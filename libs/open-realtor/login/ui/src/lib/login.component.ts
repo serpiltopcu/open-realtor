@@ -59,7 +59,6 @@ export class LoginComponent implements AfterViewInit {
     google.accounts.id.initialize({
       client_id: this.loginService.clientId,
       callback: (response: any) => {
-        debugger
         const decoded: any = jwtDecode(response.credential);
         let model: LoginWithProviderRequest = {
           Code: response.credential,

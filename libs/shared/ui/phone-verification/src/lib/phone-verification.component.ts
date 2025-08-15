@@ -1,5 +1,5 @@
 import { DialogRef } from '@angular/cdk/dialog';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormService } from '@open-realtor/form/data-access';
 import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
@@ -10,59 +10,111 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
   selector: 'app-phone-verification',
   templateUrl: './phone-verification.component.html'
 })
-export class PhoneVerificationComponent implements OnInit {
+export class PhoneVerificationComponent implements OnInit, AfterViewInit, OnDestroy {
   phoneForm!: FormGroup;
-  isSentSms: boolean = false;
+  isSentSms = false;
   resendDisabled = false;
   countdown = 0;
   countdownInterval: any;
-  submitted = false;
   phoneNumber: string | null = null;
 
-  constructor(private fb: FormBuilder,
+  recaptchaId = `recaptcha-${Date.now()}`;
+  recaptchaReady = false;
+
+  constructor(
+    private fb: FormBuilder,
     private dialogRef: DialogRef,
     private authService: AuthService,
     private formService: FormService,
     private firebaseService: FirebaseService,
-    public alertService: AlertService) { }
+    public alertService: AlertService
+  ) {}
 
   ngOnInit(): void {
-    this.firebaseService.initRecaptcha();
     this.phoneForm = this.fb.group({
-      code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]]
+      phoneNumber: ['', [Validators.required]],
+      code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
     });
     this.phoneNumber = this.authService.getPhoneNumber();
-    if (this.phoneNumber)
-      this.sendVerificationCode();
   }
 
-  closeDialog(): void { this.dialogRef.close() }
+  async ngAfterViewInit(): Promise<void> {
+    await this.firebaseService.initRecaptcha(this.recaptchaId);
+    this.recaptchaReady = true;
 
+    if (this.phoneNumber) this.sendVerificationCode();
+  }
 
-  async verify() {
-    if (this.phoneForm.get('code')?.valid) {
+  ngOnDestroy(): void {
+    clearInterval(this.countdownInterval);
+    this.firebaseService.destroyRecaptcha(this.recaptchaId);
+  }
 
-      const { code } = this.phoneForm.value;
+  closeDialog(): void { this.dialogRef.close(); }
 
-      let isVerified = await this.firebaseService.verifyCode(code);
-      if (isVerified) {
-        this.formService.addPhoneVerification({ PhoneNumber: this.phoneNumber! }).subscribe((res) => {
-          this.alertService.open({
-            message: `Verification success!`,
-            type: 'success',
-          });
-          this.dialogRef.close('success');
-        })
+  sendVerificationCode(): void {
+    if (this.resendDisabled || !this.recaptchaReady) return;
+    this.phoneNumber = this.phoneNumber ?? this.phoneForm.get('phoneNumber')?.value;
+    
+    const raw = this.phoneNumber!;
+    const phone = this.toE164US(raw);
+    if (!phone) return;
+
+    this.firebaseService.sendVerificationCode(phone).then(success => {
+      if (success) {
+        this.isSentSms = true;
+        this.startCountdown(120);
+        this.alertService.open({ message: 'Verification code sent successfully.', type: 'success' });
       } else {
+        this.isSentSms = false;
+        this.phoneNumber = null;
         this.alertService.open({
-          message: `Verification failed!`,
-          type: 'warning',
+          message: 'Failed to send the verification code. Please try again later.',
+          type: 'danger'
         });
       }
+    });
+  }
+
+  async verify(): Promise<void> {
+    if (!this.phoneForm.get('code')?.valid) return;
+    const ok = await this.firebaseService.verifyCode(this.phoneForm.value.code);
+    if (ok) {
+      this.formService.addPhoneVerification({ PhoneNumber: this.phoneNumber! }).subscribe(() => {
+        this.alertService.open({ message: 'Verification successful!', type: 'success' });
+        this.dialogRef.close('success');
+      });
+    } else {
+      this.alertService.open({
+        message: 'Verification failed! Please check the code and try again.',
+        type: 'warning'
+      });
     }
   }
 
-  formatUSPhone(): string {
+  startCountdown(seconds: number): void {
+    this.resendDisabled = true;
+    this.countdown = seconds;
+    clearInterval(this.countdownInterval);
+    this.countdownInterval = setInterval(() => {
+      this.countdown--;
+      if (this.countdown <= 0) {
+        clearInterval(this.countdownInterval);
+        this.resendDisabled = false;
+      }
+    }, 1000);
+  }
+
+  toE164US(input: string): string {
+    if (!input) return '';
+    const digits = input.replace(/\D+/g, '');
+    if (input.trim().startsWith('+')) return `+${digits}`;
+    if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`;
+    if (digits.length === 10) return `+1${digits}`;
+    return `+${digits}`;
+  }
+
+    formatUSPhone(): string {
     if (this.phoneNumber === null)
       return '';
 
@@ -81,36 +133,5 @@ export class PhoneVerificationComponent implements OnInit {
     const line = match[3];
 
     return `${countryCode}(${area}) ${prefix}-${line}`;
-  }
-
-  startCountdown(seconds: number): void {
-    this.resendDisabled = true;
-    this.countdown = seconds;
-
-    clearInterval(this.countdownInterval);
-
-    this.countdownInterval = setInterval(() => {
-      this.countdown--;
-
-      if (this.countdown <= 0) {
-        clearInterval(this.countdownInterval);
-        this.resendDisabled = false;
-      }
-    }, 1000);
-  }
-
-  sendVerificationCode() {
-    this.submitted = true;
-    if (!this.resendDisabled) {
-
-      const phone = this.phoneNumber;
-
-      if (phone) {
-        this.firebaseService.sendVerificationCode(phone);
-        console.log('Resending code to', phone);
-        this.isSentSms = true;
-      }
-      this.startCountdown(120);
-    }
   }
 }

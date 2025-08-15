@@ -366,14 +366,12 @@ export class FormComponent implements OnInit, AfterViewInit {
   openExistDocuments(type: string): void {
     this.dialogService.openDocumentSelector(type, (files) => {
       if (type === DocumentTypeModel.PreApproval) {
-        console.log(this.selectedPreApprovalFiles);
         this.selectedPreApprovalFiles?.push(...files);
         this.setFormDocuments(
           'step5.PreApprovalDocuments',
           this.selectedPreApprovalFiles ?? []
         );
       } else {
-        console.log(this.selectedFiles);
         this.selectedFiles?.push(...files);
         this.setFormDocuments('step5.CheckDocuments', this.selectedFiles ?? []);
       }

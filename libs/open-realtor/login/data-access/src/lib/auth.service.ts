@@ -25,7 +25,8 @@ export class AuthService {
     this.cookieService.set('access_token', data.Token, 365, '/');
     this.cookieService.set('refresh_token', data.Token, 365, '/');
     this.cookieService.set('NameSurname', data.User.Name, 365, '/');
-    this.cookieService.set('PhoneNumber', data.User.PhoneNumber, 365, '/');
+    if (data.User.PhoneNumber)
+      this.cookieService.set('PhoneNumber', data.User.PhoneNumber, 365, '/');
     this.cookieService.set('Email', data.User.Email, 365, '/');
     this.cookieService.set(
       'session_start_time',
@@ -72,7 +73,7 @@ export class AuthService {
   }
 
   getPhoneNumber(): string | null {
-   return this.cookieService.get('PhoneNumber') || null;
+    return this.cookieService.get('PhoneNumber') || null;
   }
 
   getEmail(): string | null {
@@ -88,9 +89,9 @@ export class AuthService {
     return !isExpired;
   }
 
-get isAdmin(): boolean {
-  return this.getRole() === RoleTypeKeyModel.Admin;
-}
+  get isAdmin(): boolean {
+    return this.getRole() === RoleTypeKeyModel.Admin;
+  }
 
   logout() {
     this.loginService.logout().subscribe();

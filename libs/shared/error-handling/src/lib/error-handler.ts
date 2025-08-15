@@ -7,7 +7,6 @@ export class GlobalErrorHandler implements ErrorHandler {
 
   handleError(error: any): void {
     const router = this.injector.get(Router);
-console.log(error);
     router.navigate(['/error'], {
       state: { fromApp: true }
     });

@@ -24,7 +24,6 @@ import { SignatureModule } from '@open-realtor/shared/ui/offer/signature';
 import { OfferPdfViewModule } from '@open-realtor/shared/ui/offer/pdf-view/src';
 import { MatTableModule } from '@angular/material/table';
 import { MatSortModule } from '@angular/material/sort';
-
 import { DashboardSpinnerModule} from '@open-realtor/shared/ui/dashboard/spinner';
 
 const routes: Routes = [

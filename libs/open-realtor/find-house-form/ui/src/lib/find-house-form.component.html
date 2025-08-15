@@ -31,8 +31,8 @@
         <div class="col-12 col-md-6">
           <h4 class="dash-title-three">What price range have you been considering?</h4>
           <div class="mt-50">
-            <ngx-slider [(value)]="minValue" [(highValue)]="maxValue" [options]="sliderOptions"
-              (userChangeEnd)="onSliderChange()">
+            <ngx-slider [(value)]="minValue" [(highValue)]="maxValue"
+              [options]="homePreferenceCommonMethodService.sliderOptions" (userChangeEnd)="onSliderChange()">
             </ngx-slider>
           </div>
 
@@ -53,9 +53,10 @@
             <div class="col-lg-5 col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label>Max Price</label>
-                <input type="text" required (keydown)="onMaxPriceKeyDown($event)" (input)="onMaxPriceInput($event)"
-                  autocomplete="off" formControlName="maxPrice" placeholder="Max Price">
-                  <div class="help-block with-errors"
+                <input type="text" required (keydown)="homePreferenceCommonMethodService.onMaxPriceKeyDown($event)"
+                  (input)="onMaxPriceInput($event)" autocomplete="off" formControlName="maxPrice"
+                  placeholder="Max Price">
+                <div class="help-block with-errors"
                   *ngIf=" form.get('step1.maxPrice').errors?.required && !form.get('step1.maxPrice')?.hasError('maxLessThanMin') ">
                   This field is required.
                 </div>
@@ -83,10 +84,15 @@
           <h4 class="dash-title-three">What kind of home are you looking for?</h4>
 
           <mat-chip-listbox hideSingleSelectionIndicator multiple="true" formControlName="HomeTypes">
-            <mat-chip-option *ngFor="let item of homeTypeOptions" [value]="item.value">
+            <mat-chip-option *ngFor="let item of homePreferenceCommonMethodService.homeTypeOptions"
+              [value]="item.value">
               <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
               {{item.label}}</mat-chip-option>
           </mat-chip-listbox>
+          <div class="text-danger small"
+            *ngIf="form.get('step2.HomeTypes')?.invalid && form.get('step2.HomeTypes')?.touched">
+            Please select at least one home type.
+          </div>
         </div>
       </div>
     </div>
@@ -110,6 +116,10 @@
               <mat-chip-option [value]="04">6-12 months</mat-chip-option>
               <mat-chip-option [value]="05">12+ months</mat-chip-option>
             </mat-chip-listbox>
+            <div class="text-danger small"
+              *ngIf="form.get('step3.BuyingTimeframe')?.invalid && form.get('step3.BuyingTimeframe')?.touched">
+              Please select a timeframe.
+            </div>
           </div>
         </div>
       </div>
@@ -131,9 +141,13 @@
               <i class="material-icons search-icon">search</i>
               <tag-input class="custom-tag-input" formControlName="WantToLiveIn" [placeholder]="'Enter city names'"
                 [secondaryPlaceholder]="'Enter city names'" theme="minimal">
-                <tag-input-dropdown [autocompleteItems]="allTowns" [showDropdownIfEmpty]="true"
-                  [dynamicUpdate]="false"></tag-input-dropdown>
+                <tag-input-dropdown [autocompleteItems]="homePreferenceCommonMethodService.allTowns"
+                  [showDropdownIfEmpty]="true" [dynamicUpdate]="false"></tag-input-dropdown>
               </tag-input>
+            </div>
+            <div class="text-danger small"
+              *ngIf="form.get('step4.WantToLiveIn')?.invalid && form.get('step4.WantToLiveIn')?.touched">
+              Please add at least one city.
             </div>
           </div>
         </div>
@@ -161,6 +175,10 @@
               <mat-chip-option>5+</mat-chip-option>
               <mat-chip-option>6+</mat-chip-option>
             </mat-chip-listbox>
+            <div class="text-danger small"
+              *ngIf="form.get('step5.Bedrooms')?.invalid && form.get('step5.Bedrooms')?.touched">
+              Please select bedrooms.
+            </div>
           </div>
           <div class=" mt-30 ">
             <b>Bathrooms</b>
@@ -173,6 +191,10 @@
               <mat-chip-option>5+</mat-chip-option>
               <mat-chip-option>6+</mat-chip-option>
             </mat-chip-listbox>
+            <div class="text-danger small"
+              *ngIf="form.get('step5.Bathrooms')?.invalid && form.get('step5.Bathrooms')?.touched">
+              Please select bathrooms.
+            </div>
           </div>
         </div>
       </div>
@@ -190,14 +212,19 @@
           <h4 class="dash-title-three">Select the amenities and features you <u>must have</u> in your home.</h4>
           <div class="row justify-content-center gx-xxl-5 dash-input-wrapper">
             <mat-chip-listbox #chipList hideSingleSelectionIndicator multiple="true" formControlName="MustToHaves">
-              <mat-chip-option *ngFor="let item of mustHaveOptions" [value]="item.value">
+              <mat-chip-option *ngFor="let item of homePreferenceCommonMethodService.mustHaveOptions"
+                [value]="item.value">
                 <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
                 {{item.label}}
               </mat-chip-option>
-              <mat-chip-option value="00" >
+              <mat-chip-option value="00">
                 Others <i class="fa fa-plus"></i>
               </mat-chip-option>
             </mat-chip-listbox>
+            <div class="text-danger small"
+              *ngIf="form.get('step6.MustToHaves')?.invalid && form.get('step6.MustToHaves')?.touched">
+              Please select at least one must-have.
+            </div>
           </div>
           <div class="d-flex justify-content-end mt-4" *ngIf="showMustOtherInput">
             <mat-form-field>
@@ -206,8 +233,9 @@
                 <mat-icon>add</mat-icon>
               </button>
             </mat-form-field>
-          </div> 
-          <small  class="required-star" *ngIf="hasSameOption && showMustOtherInput">This option is already in the list.</small>
+          </div>
+          <small class="required-star" *ngIf="hasSameOption && showMustOtherInput">This option is already in the
+            list.</small>
 
         </div>
       </div>
@@ -226,13 +254,17 @@
           </h4>
           <div class="row justify-content-center gx-xxl-5 dash-input-wrapper">
             <mat-chip-listbox hideSingleSelectionIndicator multiple="true" formControlName="NiceToHaves">
-              <mat-chip-option *ngFor="let item of getNiceToHaveOptions()" [value]="item.value"> <img matChipAvatar
-                  src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
+              <mat-chip-option *ngFor="let item of  homePreferenceCommonMethodService.getNiceToHaveOptions(form)"
+                [value]="item.value"> <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
                 {{item.label}}</mat-chip-option>
-                <mat-chip-option value="00">
+              <mat-chip-option value="00">
                 Others <i class="fa fa-plus"></i>
               </mat-chip-option>
             </mat-chip-listbox>
+            <div class="text-danger small"
+              *ngIf="form.get('step7.NiceToHaves')?.invalid && form.get('step7.NiceToHaves')?.touched">
+              Please select at least one nice-to-have.
+            </div>
           </div>
           <div class="d-flex justify-content-end mt-4" *ngIf="showNiceOtherInput">
             <mat-form-field>
@@ -259,15 +291,25 @@
           <div class="dash-input-wrapper mb-30">
             <label>What's your name ?</label>
             <input type="text" formControlName="Name" placeholder="Your Name" />
+            <div class="text-danger small" *ngIf="form.get('step8.Name')?.invalid && form.get('step8.Name')?.touched">
+              Name is required.
+            </div>
           </div>
           <div class="dash-input-wrapper mb-30">
             <label>What’s the best email to send your home matches to?</label>
             <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
+            <div class="text-danger small" *ngIf="form.get('step8.Email')?.invalid && form.get('step8.Email')?.touched">
+              Please enter a valid email.
+            </div>
           </div>
           <div class="dash-input-wrapper mb-30">
             <label>What’s your phone number?</label>
             <input type="tel" formControlName="PhoneNumber" [value]="formattedPhone" (input)="onPhoneInput($event)"
               placeholder="e.g. (000) 000-0000" />
+            <div class="text-danger small"
+              *ngIf="form.get('step8.PhoneNumber')?.invalid && form.get('step8.PhoneNumber')?.touched">
+              Phone number is required.
+            </div>
           </div>
           <div class="dash-input-wrapper mb-30">
             <label>How did you hear about us?</label>
@@ -278,13 +320,17 @@
               <option value="ads">Online Advertisement (Google Ads, Facebook Ads, etc.)</option>
               <option value="other">Other</option>
             </select>
+            <div class="text-danger small"
+              *ngIf="form.get('step8.ReferralSource')?.invalid && form.get('step8.ReferralSource')?.touched">
+              Referral source is required.
+            </div>
             <div *ngIf="form.get('step8.ReferralSource')?.value === 'other'" class="mt-3">
               <textarea class="form-control" formControlName="ReferralSourceOther"
                 placeholder="Please specify..."></textarea>
             </div>
           </div>
           <div class=" mb-30">
-            <input type="checkbox" formControlName="ProvidedRegister"  value="1" checked id="providedRegister" />
+            <input type="checkbox" formControlName="ProvidedRegister" value="1" checked id="providedRegister" />
             <label for="providedRegister" class="ml-10">I agree to register using the information I have
               provided.</label>
           </div>
@@ -304,3 +350,6 @@
     </div>
   </form>
 </div>
+
+
+<app-spinner *ngIf="isLoading"></app-spinner>

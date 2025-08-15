@@ -162,7 +162,6 @@ export class PdfViewComponent implements OnInit {
 
 
     if (this.signatureBase64) {
-      console.log("signature", this.signatureBase64)
       page1.drawText('Signed at:', { x: 217, y: 253, size: 7, font, color: rgb(0, 0, 1) });
       page1.drawText(this.signDate ?? '', { x: 217, y: 245, size: 7, font, color: rgb(0, 0, 1) });
       await addImage(this.signatureBase64 ?? '', 80, 235, page1);

@@ -8,7 +8,9 @@ import { DashboardLayoutComponent } from './dashboard-layout.component';
 import { ConfirmComponent } from '@open-realtor/shared/services/confirm/src/lib/confirm/confirm.component';
 import { DashboardCommonMethodService } from '@shared/common-methods';
 import { AuthGuard } from '@open-realtor/shared/guards';
-
+import { AiModule } from '@open-realtor/services/ai';
+import { HeaderModule } from '@open-realtor/shared/ui/header';
+import { FooterModule } from '@open-realtor/shared/ui/footer';
 const routes: Routes = [
   {
     path: '',
@@ -96,7 +98,10 @@ const routes: Routes = [
     FormsModule,
     DashboardHeaderModule,
     DashboardNavbarModule,
-    RouterModule.forChild(routes)
+    RouterModule.forChild(routes),
+    AiModule,
+      HeaderModule,
+    FooterModule
   ],
   exports: [RouterModule],
   declarations: [DashboardLayoutComponent, ConfirmComponent],

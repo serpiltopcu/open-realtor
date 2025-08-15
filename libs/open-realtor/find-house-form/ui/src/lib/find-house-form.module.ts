@@ -12,8 +12,11 @@ import { NgxSliderModule } from '@angular-slider/ngx-slider';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { TagInputModule } from 'ngx-chips';
-import { FindFormHouseService } from '@open-realtor/open-realtor/find-house-form/data-access/src';
-import { AiModule, AiService } from '@open-realtor/shared/services/ai/src';
+import { FindFormHouseService } from '@open-realtor/find-house-form/data-access';
+import { AiModule } from '@open-realtor/shared/services/ai/src';
+import { DashboardSpinnerModule } from '@open-realtor/shared/ui/dashboard/spinner';
+import { ThankYouFindHomeComponent } from './thank-you-find-home/thank-you-find-home.component';
+
 const routes: Routes = [
   {
     path: '',
@@ -35,11 +38,11 @@ const routes: Routes = [
     MatChipsModule,
     MatAutocompleteModule,
     TagInputModule,
-    AiModule
-  ], 
-   providers: [FindFormHouseService],
-  declarations: [FindHouseFormComponent
+    AiModule,
+    DashboardSpinnerModule,
   ],
+  providers: [FindFormHouseService, ThankYouFindHomeComponent],
+  declarations: [FindHouseFormComponent, ThankYouFindHomeComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FindHouseFormModule {}

@@ -70,7 +70,7 @@ export class ForgotPasswordComponent {
             if (res.Success) {
                 if (this.forgotForm.value.type === 'email') {
                     this.alertService.open({
-                        message: 'Password reset link sent to your email.',
+                        message: 'A verification code has been sent to your email address. Check your inbox (and spam folder) to proceed.',
                         type: 'success',
                     });
                 } else {

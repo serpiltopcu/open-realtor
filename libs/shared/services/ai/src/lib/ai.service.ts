@@ -6,7 +6,8 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root'
 })
 export class AiService {
-  constructor(private http: HttpClient) { }
+ private static _id = Math.random().toString(36).slice(2, 8);
+  constructor(private http: HttpClient) {  }
   private _dialogOpen = new BehaviorSubject<boolean>(false);
   dialogOpen$ = this._dialogOpen.asObservable();
 
