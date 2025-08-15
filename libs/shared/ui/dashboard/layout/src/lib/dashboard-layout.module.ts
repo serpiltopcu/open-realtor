@@ -7,10 +7,11 @@ import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar'
 import { DashboardLayoutComponent } from './dashboard-layout.component';
 import { ConfirmComponent } from '@open-realtor/shared/services/confirm/src/lib/confirm/confirm.component';
 import { DashboardCommonMethodService } from '@shared/common-methods';
-import { AuthGuard } from '@open-realtor/shared/guards';
+import { AdminGuard, AuthGuard } from '@open-realtor/shared/guards';
 import { AiModule } from '@open-realtor/services/ai';
 import { HeaderModule } from '@open-realtor/shared/ui/header';
 import { FooterModule } from '@open-realtor/shared/ui/footer';
+
 const routes: Routes = [
   {
     path: '',
@@ -20,7 +21,7 @@ const routes: Routes = [
         path: 'index',
         loadChildren: () =>
           import('@open-realtor/dashboard/ui').then((m) => m.DashboardModule),
-        canActivate: [AuthGuard],
+        canActivate: [AdminGuard],
       },
       {
         path: 'profile',
@@ -54,6 +55,14 @@ const routes: Routes = [
           ),
         canActivate: [AuthGuard],
       },
+       {
+        path: 'home-preferences/detail/:id',
+        loadChildren: () =>
+          import('@open-realtor/home-preferences/ui').then(
+            (m) => m.DashboardHomePreferencesModule
+          ),
+        canActivate: [AuthGuard],
+      },
       {
         path: 'documents',
         loadChildren: () =>
@@ -76,7 +85,7 @@ const routes: Routes = [
           import('@open-realtor/admin/offer-list/ui').then(
             (m) => m.AdminOfferListModule
           ),
-        canActivate: [AuthGuard],
+        canActivate: [AdminGuard],
       },
       {
         path: 'user-list',
@@ -84,7 +93,7 @@ const routes: Routes = [
           import('@open-realtor/admin/users/ui').then(
             (m) => m.AdminUserListModule
           ),
-        canActivate: [AuthGuard],
+        canActivate: [AdminGuard],
       },
     ],
   },
@@ -99,7 +108,7 @@ const routes: Routes = [
     RouterModule.forChild(routes),
     AiModule,
     HeaderModule,
-    FooterModule,
+    FooterModule
   ],
   exports: [RouterModule],
   declarations: [DashboardLayoutComponent, ConfirmComponent],

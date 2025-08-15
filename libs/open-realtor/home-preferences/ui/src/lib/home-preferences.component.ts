@@ -82,23 +82,6 @@ export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
     });
   }
 
-  getDetail(id: string) {
-    this.homePreferenceService.getDetail({ Id: id }).subscribe((res) => {
-      if (res.Success) {
-        this.dialog.open(DashboardUpdateHomePreferenceComponent, {
-          width: '80%',
-          disableClose: false,
-          data: res.Result,
-        });
-      } else {
-        this.alertService.open({
-          message: res.ResultText,
-          type: 'warning',
-        });
-      }
-    });
-  }
-
   toggleDropdown(index: number): void {
     if (this.dropdownIndex === index) {
       this.dropdownIndex = null;

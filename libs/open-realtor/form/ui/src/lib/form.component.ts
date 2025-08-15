@@ -309,12 +309,20 @@ export class FormComponent implements OnInit, AfterViewInit {
           this.errorMessage =
             'Please select both "I have enough fund" and "I have pre-approval" to proceed.';
           return;
+        } else {
+          this.HasAnError = false;
         }
-        if (!this.authService.isAuthenticated()) {
+
+        if (!this.authService.isAuthenticated) {
           this.dialogService.openLogin(() => {
             this.checkHasOfferPreparation();
           });
 
+          return;
+        }
+
+        if (!this.checkHasPhoneVerification) {
+          this.openPhoneVerification();
           return;
         }
       }
@@ -426,7 +434,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   checkHasOfferPreparation() {
-    if (!this.authService.isAuthenticated()) return;
+    if (!this.authService.isAuthenticated) return;
 
     this.formService.checkHasOfferPreparation().subscribe(async (res) => {
       if (res.Success) {
@@ -449,7 +457,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   checkPhoneVerification(): Promise<boolean> {
     return new Promise((resolve) => {
-      if (!this.authService.isAuthenticated()) {
+      if (!this.authService.isAuthenticated) {
         resolve(false);
         return;
       }

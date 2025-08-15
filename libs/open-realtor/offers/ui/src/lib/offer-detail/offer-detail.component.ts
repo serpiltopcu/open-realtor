@@ -37,7 +37,8 @@ declare const google: any;
   selector: 'app-dashboard-offer-detail',
   templateUrl: './offer-detail.component.html',
   styles: [
-    `.m-2p {
+    `
+      .m-2p {
         margin: 2%;
       }
       .btn-font {

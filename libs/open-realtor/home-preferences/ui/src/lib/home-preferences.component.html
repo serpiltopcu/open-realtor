@@ -38,7 +38,7 @@
                                 <span></span>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === x }">
-                                <li><a class="dropdown-item" href="javascript:void(0);" (click)="getDetail(item.Id)"><img
+                                <li><a class="dropdown-item" href="javascript:void(0);" routerLink="/dashboard/home-preferences/detail/{{item.Id}}"><img
                                             src="assets/dashboard-images/icon/icon_21.svg" alt="" class="lazy-img">
                                         Edit</a></li>
                             </ul>

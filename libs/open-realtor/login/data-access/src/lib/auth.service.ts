@@ -80,7 +80,7 @@ export class AuthService {
     return this.cookieService.get('Email') ?? null;
   }
 
-  isAuthenticated(): boolean {
+  get isAuthenticated(): boolean {
     if (!this.cookieService.get('access_token')) return false;
 
     const token = this.cookieService.get('access_token');

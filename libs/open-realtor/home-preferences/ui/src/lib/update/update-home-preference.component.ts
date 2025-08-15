@@ -1,6 +1,7 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { ChangeDetectorRef, Component, Inject } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { loadingFor } from '@ngneat/loadoff';
 import {
   GetHomePreferenceDataResponseModel,
@@ -15,14 +16,59 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
   templateUrl: './update-home-preference.component.html',
   styles: [
     `
-      .detail-body {
-        padding: 40px 40px 30px;
-        background: #f9f3ef;
+      .icon-animate {
+        transition: transform 0.3s ease;
+      }
+
+      .back-link:hover .icon-animate {
+        transform: translateX(-4px); /* Hover'da sola kayar */
+      }
+      .icon-img {
+        width: 30px;
+        height: 30px;
+      }
+      .tag-input {
+        letter-spacing: -0.16px;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+      }
+      ::ng-deep .ng2-tag-input {
+        border: none;
+      }
+      .tag-input-container {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+      }
+      .search-icon {
+        position: absolute;
+        top: 50%;
+        left: 12px;
+        transform: translateY(-50%);
+        color: #888;
+        font-size: 20px;
+        z-index: 1;
+      }
+      .custom-tag-input ::ng-deep .ng2-tag-input__text-input {
+        padding-left: 36px !important;
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+      }
+      @media (max-width: 600px) {
+        .search-icon {
+          font-size: 18px;
+          left: 10px;
+        }
+        .custom-tag-input ::ng-deep .ng2-tag-input__text-input {
+          font-size: 14px;
+          padding-left: 32px !important;
+        }
       }
     `,
   ],
 })
-export class DashboardUpdateHomePreferenceComponent {
+export class DashboardUpdateHomePreferenceComponent implements OnInit {
   form!: FormGroup;
   formattedPhone = '';
   showMustOtherInput = false;
@@ -37,18 +83,22 @@ export class DashboardUpdateHomePreferenceComponent {
   newAddedMustOptions: string[] = [];
   newAddedNiceOptions: string[] = [];
   isLoading = false;
+  data: GetHomePreferenceDataResponseModel | null = null;
 
   constructor(
-    @Inject(DIALOG_DATA) public data: GetHomePreferenceDataResponseModel,
     private homePreferenceService: HomePreferenceService,
-    private dialogRef: DialogRef<DashboardUpdateHomePreferenceComponent>,
     private cdr: ChangeDetectorRef,
+    private route: ActivatedRoute,
     public homePreferenceCommonMethodService: HomePreferenceCommonMethodService,
     public alertService: AlertService
   ) {}
 
   ngOnInit(): void {
-    this.form = this.homePreferenceCommonMethodService.initPatch(this.data);
+    this.getOfferIdFromRoute();
+  }
+
+  init(): void {
+    this.form = this.homePreferenceCommonMethodService.initPatch(this.data!);
     this.maxValue = this.homePreferenceCommonMethodService.maxValue;
     this.minValue = this.homePreferenceCommonMethodService.minValue;
     this.sliderMaxValue = this.homePreferenceCommonMethodService.sliderMaxValue;
@@ -90,8 +140,31 @@ export class DashboardUpdateHomePreferenceComponent {
         this.hasSameOption = false;
       });
 
-    this.newAddedMustOptions = this.data.OptionMustToHaves;
-    this.newAddedNiceOptions = this.data.OptionNiceToHaves;
+    this.newAddedMustOptions = this.data!.OptionMustToHaves;
+    this.newAddedNiceOptions = this.data!.OptionNiceToHaves;
+  }
+
+  getOfferIdFromRoute() {
+    this.route.params.subscribe((params) => {
+      const homePreferenceId = params['id'];
+      if (homePreferenceId) {
+        this.getDetail(homePreferenceId);
+      }
+    });
+  }
+
+  getDetail(id: string) {
+    this.homePreferenceService.getDetail({ Id: id }).subscribe((res) => {
+      if (res.Success) {
+        this.data = res.Result;
+        this.init();
+      } else {
+        this.alertService.open({
+          message: res.ResultText,
+          type: 'warning',
+        });
+      }
+    });
   }
 
   onPhoneInput(event: any): void {
@@ -161,10 +234,6 @@ export class DashboardUpdateHomePreferenceComponent {
     this.form.get('step1.maxPrice')?.setValue(value, { emitEvent: false });
   }
 
-  close() {
-    this.dialogRef.close();
-  }
-
   update() {
     if (!this.form.valid) {
       this.form.markAllAsTouched();
@@ -180,7 +249,7 @@ export class DashboardUpdateHomePreferenceComponent {
     );
 
     let model: UpdateHomePreferenceRequest = {
-      Id: this.data.Id,
+      Id: this.data!.Id,
       MinPrice: arg.MinPrice,
       MaxPrice: arg.MaxPrice,
       HomeTypeKeys: arg.HomeTypeKeys,
@@ -193,6 +262,7 @@ export class DashboardUpdateHomePreferenceComponent {
       NiceToHaveKeys: arg.NiceToHaveKeys,
       NewNiceOptions: arg.NewNiceOptions,
     };
+    
 
     this.homePreferenceService
       .updateHomePreference(model)

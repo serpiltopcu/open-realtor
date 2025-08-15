@@ -37,7 +37,7 @@ export class PhoneVerificationComponent
 
     this.phoneForm = this.fb.group({
       phoneNumber: [
-        `(${this.phoneNumber?.slice(0, 3)}) ***-${this.phoneNumber?.slice(3)}`,
+        this.phoneNumber ? `(${this.phoneNumber.slice(0, 3)}) ***-${this.phoneNumber.slice(3)}` : '',
         [Validators.required],
       ],
       code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],

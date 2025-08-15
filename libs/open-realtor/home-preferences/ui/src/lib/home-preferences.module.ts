@@ -14,7 +14,6 @@ import { TagInputModule } from 'ngx-chips';
 import { DashboardSpinnerModule } from '@open-realtor/shared/ui/dashboard/spinner';
 import { DashboardHomePreferencesComponent } from './home-preferences.component';
 import { DashboardUpdateHomePreferenceComponent } from './update/update-home-preference.component';
-import { DashboardHomePreferenceDetailComponent } from './detail/home-preference-detail.component';
 import { HomePreferenceService } from '@open-realtor/home-preferences/data-access';
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
 import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader';
@@ -24,6 +23,10 @@ const routes: Routes = [
   {
     path: '',
     component: DashboardHomePreferencesComponent,
+  },
+  {
+    path: 'detail/:id',
+    component: DashboardUpdateHomePreferenceComponent,
   },
 ];
 
@@ -44,10 +47,10 @@ const routes: Routes = [
     MatChipsModule,
     MatAutocompleteModule,
     DashboardSpinnerModule,
+    TagInputModule
   ],
   declarations: [
     DashboardHomePreferencesComponent,
-    DashboardHomePreferenceDetailComponent,
     DashboardUpdateHomePreferenceComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

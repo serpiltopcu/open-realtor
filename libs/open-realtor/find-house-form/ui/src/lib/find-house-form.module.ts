@@ -41,7 +41,7 @@ const routes: Routes = [
     AiModule,
     DashboardSpinnerModule,
   ],
-  providers: [FindFormHouseService, ThankYouFindHomeComponent],
+  providers: [FindFormHouseService],
   declarations: [FindHouseFormComponent, ThankYouFindHomeComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

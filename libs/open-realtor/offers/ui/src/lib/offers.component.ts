@@ -213,6 +213,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
                 this.alertService.open({
                   message: res.ResultText,
                   type: 'success',
+                  isOpenDialog: true
                 });
                 this.getList();
               } else {

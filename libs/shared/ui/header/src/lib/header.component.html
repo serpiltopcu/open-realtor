@@ -11,20 +11,20 @@
                 <div class="navbar navbar-expand-lg right-widget ms-auto me-3 me-lg-0 order-lg-3 p0">
                     <ul class="d-flex align-items-center style-none navbar-nav">
                         <li class="d-flex align-items-center login-btn-one ms-3"
-                            *ngIf="!authService.isAuthenticated() ">
+                            *ngIf="!authService.isAuthenticated">
                             <i class="fa-regular fa-lock"></i>
                             <a href="javascript:void(0);" (click)="openLogin()" class="fw-500 tran3s">Login <span
                                     class="d-sm-inline-block">/ Sign up</span></a>
                         </li>
                         <!-- Mobil (lg altı): sade Hello -->
                         <li class="d-flex align-items-center login-btn-one ms-3 d-block d-lg-none"
-                            *ngIf="authService.isAuthenticated()">
+                            *ngIf="authService.isAuthenticated">
                             Hello {{ authService.getUserName() }}
                         </li>
 
                         <!-- Masaüstü (lg ve üstü): dropdown -->
                         <li class="nav-item dropdown user-data position-relative d-none d-lg-inline-block"
-                            *ngIf="authService.isAuthenticated()">
+                            *ngIf="authService.isAuthenticated">
                             <a class="nav-link dropdown-toggle right" href="javascript:void(0);" role="button"
                                 data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                                 Hello {{ authService.getUserName() }}

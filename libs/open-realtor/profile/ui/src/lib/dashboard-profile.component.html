@@ -40,7 +40,7 @@
             <i *ngIf="IsMailVerification" class="fa fa-check-circle fa-green"></i>
           </label>
           <div class="input-group">
-            <input type="email" formControlName="Email" placeholder="companyinc@mail.com" name="email" class="form-control" />
+            <input type="email" formControlName="Email" placeholder="companyinc@mail.com" [disabled]="IsMailVerification" name="email" class="form-control" />
             <button class="btn color-blue"  type="button" (click)="sendEmailVerification()" *ngIf="!IsMailVerification">
              <u> Send Verification</u>
             </button>
@@ -59,7 +59,7 @@
             <i *ngIf="IsPhoneVerification" class="fa fa-check-circle fa-green"></i>
           </label>
           <div class="input-group">
-            <input type="text" formControlName="PhoneNumber" mask="(000) 000-0000"
+            <input type="text" formControlName="PhoneNumber" mask="(000) 000-0000" [disabled]="IsPhoneVerification"
               placeholder="e.g. (000) 000-0000" name="phoneNumber" class="form-control" />
             <button class="btn color-blue" type="button" (click)="sendPhoneVerification()" *ngIf="!IsPhoneVerification">
               <u> Send Verification</u>
