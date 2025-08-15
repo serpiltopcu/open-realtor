@@ -16,13 +16,11 @@ const routes: Routes = [
     path: '',
     component: DashboardLayoutComponent,
     children: [
-        {
+      {
         path: 'index',
         loadChildren: () =>
-          import('@open-realtor/dashboard/ui').then(
-            (m) => m.DashboardModule
-          ),
-        canActivate: [AuthGuard]
+          import('@open-realtor/dashboard/ui').then((m) => m.DashboardModule),
+        canActivate: [AuthGuard],
       },
       {
         path: 'profile',
@@ -30,7 +28,7 @@ const routes: Routes = [
           import('@open-realtor/profile/ui').then(
             (m) => m.DashboardProfileModule
           ),
-        canActivate: [AuthGuard]
+        canActivate: [AuthGuard],
       },
       {
         path: 'offers/detail/:offerId',
@@ -38,7 +36,7 @@ const routes: Routes = [
           import('@open-realtor/offers/ui').then(
             (m) => m.DashboardOffersModule
           ),
-        canActivate: [AuthGuard]
+        canActivate: [AuthGuard],
       },
       {
         path: 'offers',
@@ -46,7 +44,7 @@ const routes: Routes = [
           import('@open-realtor/offers/ui').then(
             (m) => m.DashboardOffersModule
           ),
-        canActivate: [AuthGuard]
+        canActivate: [AuthGuard],
       },
       {
         path: 'home-preferences',
@@ -54,7 +52,7 @@ const routes: Routes = [
           import('@open-realtor/home-preferences/ui').then(
             (m) => m.DashboardHomePreferencesModule
           ),
-        canActivate: [AuthGuard]
+        canActivate: [AuthGuard],
       },
       {
         path: 'documents',
@@ -62,7 +60,7 @@ const routes: Routes = [
           import('@open-realtor/documents/ui').then(
             (m) => m.DashboardDocumentsModule
           ),
-        canActivate: [AuthGuard]
+        canActivate: [AuthGuard],
       },
       {
         path: 'task-timeline',
@@ -70,7 +68,7 @@ const routes: Routes = [
           import('@open-realtor/task-timeline/ui').then(
             (m) => m.DashboardTaskTimelineModule
           ),
-        canActivate: [AuthGuard]
+        canActivate: [AuthGuard],
       },
       {
         path: 'offer-list',
@@ -78,18 +76,18 @@ const routes: Routes = [
           import('@open-realtor/admin/offer-list/ui').then(
             (m) => m.AdminOfferListModule
           ),
-        canActivate: [AuthGuard]
+        canActivate: [AuthGuard],
       },
-       {
+      {
         path: 'user-list',
         loadChildren: () =>
           import('@open-realtor/admin/users/ui').then(
             (m) => m.AdminUserListModule
           ),
-        canActivate: [AuthGuard]
-      }
+        canActivate: [AuthGuard],
+      },
     ],
-  }
+  },
 ];
 
 @NgModule({
@@ -100,14 +98,12 @@ const routes: Routes = [
     DashboardNavbarModule,
     RouterModule.forChild(routes),
     AiModule,
-      HeaderModule,
-    FooterModule
+    HeaderModule,
+    FooterModule,
   ],
   exports: [RouterModule],
   declarations: [DashboardLayoutComponent, ConfirmComponent],
   providers: [DashboardCommonMethodService, AuthGuard],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-
-
-export class DashboardLayoutModule { }
+export class DashboardLayoutModule {}

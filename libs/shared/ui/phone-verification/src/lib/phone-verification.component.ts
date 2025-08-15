@@ -8,9 +8,11 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
 
 @Component({
   selector: 'app-phone-verification',
-  templateUrl: './phone-verification.component.html'
+  templateUrl: './phone-verification.component.html',
 })
-export class PhoneVerificationComponent implements OnInit, AfterViewInit, OnDestroy {
+export class PhoneVerificationComponent
+  implements OnInit, AfterViewInit, OnDestroy
+{
   phoneForm!: FormGroup;
   isSentSms = false;
   resendDisabled = false;
@@ -31,11 +33,15 @@ export class PhoneVerificationComponent implements OnInit, AfterViewInit, OnDest
   ) {}
 
   ngOnInit(): void {
+    this.phoneNumber = this.authService.getPhoneNumber();
+
     this.phoneForm = this.fb.group({
-      phoneNumber: ['', [Validators.required]],
+      phoneNumber: [
+        `(${this.phoneNumber?.slice(0, 3)}) ***-${this.phoneNumber?.slice(3)}`,
+        [Validators.required],
+      ],
       code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
     });
-    this.phoneNumber = this.authService.getPhoneNumber();
   }
 
   async ngAfterViewInit(): Promise<void> {
@@ -50,27 +56,34 @@ export class PhoneVerificationComponent implements OnInit, AfterViewInit, OnDest
     this.firebaseService.destroyRecaptcha(this.recaptchaId);
   }
 
-  closeDialog(): void { this.dialogRef.close(); }
+  closeDialog(): void {
+    this.dialogRef.close();
+  }
 
   sendVerificationCode(): void {
     if (this.resendDisabled || !this.recaptchaReady) return;
-    this.phoneNumber = this.phoneNumber ?? this.phoneForm.get('phoneNumber')?.value;
-    
+    this.phoneNumber =
+      this.phoneNumber ?? this.phoneForm.get('phoneNumber')?.value;
+
     const raw = this.phoneNumber!;
     const phone = this.toE164US(raw);
     if (!phone) return;
 
-    this.firebaseService.sendVerificationCode(phone).then(success => {
+    this.firebaseService.sendVerificationCode(phone).then((success) => {
       if (success) {
         this.isSentSms = true;
         this.startCountdown(120);
-        this.alertService.open({ message: 'Verification code sent successfully.', type: 'success' });
+        this.alertService.open({
+          message: 'Verification code sent successfully.',
+          type: 'success',
+        });
       } else {
         this.isSentSms = false;
         this.phoneNumber = null;
         this.alertService.open({
-          message: 'Failed to send the verification code. Please try again later.',
-          type: 'danger'
+          message:
+            'Failed to send the verification code. Please try again later.',
+          type: 'danger',
         });
       }
     });
@@ -80,14 +93,19 @@ export class PhoneVerificationComponent implements OnInit, AfterViewInit, OnDest
     if (!this.phoneForm.get('code')?.valid) return;
     const ok = await this.firebaseService.verifyCode(this.phoneForm.value.code);
     if (ok) {
-      this.formService.addPhoneVerification({ PhoneNumber: this.phoneNumber! }).subscribe(() => {
-        this.alertService.open({ message: 'Verification successful!', type: 'success' });
-        this.dialogRef.close('success');
-      });
+      this.formService
+        .addPhoneVerification({ PhoneNumber: this.phoneNumber! })
+        .subscribe(() => {
+          this.alertService.open({
+            message: 'Verification successful!',
+            type: 'success',
+          });
+          this.dialogRef.close('success');
+        });
     } else {
       this.alertService.open({
         message: 'Verification failed! Please check the code and try again.',
-        type: 'warning'
+        type: 'warning',
       });
     }
   }
@@ -114,15 +132,14 @@ export class PhoneVerificationComponent implements OnInit, AfterViewInit, OnDest
     return `+${digits}`;
   }
 
-    formatUSPhone(): string {
-    if (this.phoneNumber === null)
-      return '';
+  formatUSPhone(): string {
+    if (this.phoneNumber === null) return '';
 
-    const digits = this.phoneNumber.replace(/\D/g, "");
-    let countryCode = "+1";
+    const digits = this.phoneNumber.replace(/\D/g, '');
+    let countryCode = '+1';
     let mainNumber = digits;
-    if (digits.startsWith("1") && digits.length === 11) {
-      countryCode = "+1 ";
+    if (digits.startsWith('1') && digits.length === 11) {
+      countryCode = '+1 ';
       mainNumber = digits.slice(1);
     }
     const match = mainNumber.match(/^(\d{3})(\d{3})(\d{4})$/);

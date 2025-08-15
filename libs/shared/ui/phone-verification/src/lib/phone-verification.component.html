@@ -7,7 +7,7 @@
       </div>
       <div class="modal-body">
         <form [formGroup]="phoneForm">
-          <div id="phoneGroup" [hidden]="!(!isSentSms && !phoneNumber)">
+          <div id="phoneGroup" [hidden]="isSentSms">
             <h5>Enter your phone number</h5>
             <span>This is so our home buying specialists can reach you to provide additional support.</span>
             <div class="mb-3 mt-20">
@@ -21,8 +21,9 @@
             <div [id]="recaptchaId"></div>
 
             <div class="d-grid gap-2 mt-50">
-              <a javascript="::javascript(0)" type="button" class="btn btn-two" (click)="sendVerificationCode()">Send
-                Code</a>
+              <button  type="button" class="btn-two"  (click)="sendVerificationCode()"
+                [disabled]="!recaptchaReady || resendDisabled || phoneForm.get('phoneNumber')?.invalid">Send
+                Code</button>
             </div>
           </div>
 
@@ -51,3 +52,4 @@
     </div>
   </div>
 </div>
+<app-spinner *ngIf="!recaptchaReady"></app-spinner>
