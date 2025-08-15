@@ -1,5 +1,5 @@
 export const environment = {
-  production: false,
+  production: true,
   baseUrl:
     'https://opentrue-api-drd5dnbzdmexbucq.canadacentral-01.azurewebsites.net',
   localhost: 'https://localhost:7148',
