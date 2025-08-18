@@ -832,6 +832,8 @@
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Maximum Offer Price
+                  <app-custom-tooltip
+                    [data]="offerCommonMethodService.findTooltipData('EscalationClauseMaximumOfferPrice')"></app-custom-tooltip>
                 </label>
                 <input type="text" formControlName="MaximumOfferPrice" appCurrencyFormat placeholder="$" />
                 <div
@@ -844,6 +846,8 @@
             <div class="col-md-6">
               <div class="dash-input-wrapper mb-30">
                 <label for="">Increment Amount
+                  <app-custom-tooltip
+                    [data]="offerCommonMethodService.findTooltipData('EscalationClauseIncrementAmount')"></app-custom-tooltip>
                 </label>
                 <input type="text" formControlName="IncrementAmount" appCurrencyFormat placeholder="$" />
                 <div

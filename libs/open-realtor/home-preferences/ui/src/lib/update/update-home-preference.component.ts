@@ -84,6 +84,8 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
   newAddedNiceOptions: string[] = [];
   isLoading = false;
   data: GetHomePreferenceDataResponseModel | null = null;
+  mustHaveOptions: any[] = [];
+  niceToHaveOptions: any[] = [];
 
   constructor(
     private homePreferenceService: HomePreferenceService,
@@ -94,11 +96,17 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.mustHaveOptions =
+      this.homePreferenceCommonMethodService.mustNiceHaveOptions;
+    this.niceToHaveOptions =
+      this.homePreferenceCommonMethodService.mustNiceHaveOptions;
     this.getOfferIdFromRoute();
   }
 
   init(): void {
-    this.form = this.homePreferenceCommonMethodService.initPatch(this.data!);
+    if (!this.data) return;
+
+    this.form = this.homePreferenceCommonMethodService.initPatch(this.data);
     this.maxValue = this.homePreferenceCommonMethodService.maxValue;
     this.minValue = this.homePreferenceCommonMethodService.minValue;
     this.sliderMaxValue = this.homePreferenceCommonMethodService.sliderMaxValue;
@@ -115,6 +123,13 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
         this.maxValue = Number(maxRaw.replace(/[^0-9]/g, ''));
       }
     });
+
+    const normalized = this.data.WantToLiveIns.map((x: any) =>
+      this.toTagForCity(x)
+    );
+    this.form
+      .get('step4.WantToLiveIn')
+      ?.setValue(normalized, { emitEvent: false });
 
     this.form
       .get('step6.MustToHaves')
@@ -140,8 +155,44 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
         this.hasSameOption = false;
       });
 
-    this.newAddedMustOptions = this.data!.OptionMustToHaves;
-    this.newAddedNiceOptions = this.data!.OptionNiceToHaves;
+    this.mustHaveOptions = [
+      ...this.mustHaveOptions,
+      ...this.data.OptionMustToHaves.map((x: any) => this.toTagForOption(x)),
+    ];
+
+    this.niceToHaveOptions = [
+      ...this.niceToHaveOptions,
+      ...this.data.OptionNiceToHaves.map((x: any) => this.toTagForOption(x)),
+    ];
+
+    setTimeout(() => {
+      if (this.data && this.data.OptionMustToHaves.length > 0) {
+        this.form
+          .get('step6.MustToHaves')
+          ?.setValue([
+            ...this.form.get('step6.MustToHaves')?.value,
+            ...this.data.OptionMustToHaves,
+          ]);
+      }
+
+      if (this.data && this.data.OptionNiceToHaves.length > 0) {
+        this.form
+          .get('step7.NiceToHaves')
+          ?.setValue([
+            ...this.form.get('step7.NiceToHaves')?.value,
+            ...this.data.OptionNiceToHaves,
+          ]);
+      }
+      this.cdr.detectChanges();
+    });
+  }
+
+  private toTagForCity(x: any) {
+    return typeof x === 'string' ? { display: x, value: x } : x;
+  }
+
+  private toTagForOption(x: any) {
+    return typeof x === 'string' ? { label: x, img: '', value: x } : x;
   }
 
   getOfferIdFromRoute() {
@@ -175,9 +226,7 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
   addHaveOption(formKey: string): void {
     const isMust = formKey === 'step6.MustToHaves';
     const inputKey = isMust ? 'step6.NewMustOptions' : 'step7.NewNiceOptions';
-    const optionsList = isMust
-      ? this.homePreferenceCommonMethodService.mustHaveOptions
-      : this.homePreferenceCommonMethodService.niceHaveOptions;
+    const optionsList = isMust ? this.mustHaveOptions : this.niceToHaveOptions;
 
     const inputValue = this.form.get(inputKey)?.value?.trim().toLowerCase();
     if (!inputValue) return;
@@ -234,6 +283,28 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
     this.form.get('step1.maxPrice')?.setValue(value, { emitEvent: false });
   }
 
+  findOptionals(
+    mustHavesFromDetail: string[],
+    mustHavesFromForm: string[]
+  ): string[] {
+    return mustHavesFromForm.filter(
+      (x) =>
+        !mustHavesFromDetail.includes(x) &&
+        x != '00' &&
+        !this.homePreferenceCommonMethodService.mustNiceHaveOptions.some(
+          (opt) => opt.value === x
+        )
+    );
+  }
+
+  findMustAndNiceHaves(havesFromForm: string[]): string[] {
+    return havesFromForm.filter((val) =>
+      this.homePreferenceCommonMethodService.mustNiceHaveOptions.some(
+        (opt) => opt.value === val
+      )
+    );
+  }
+
   update() {
     if (!this.form.valid) {
       this.form.markAllAsTouched();
@@ -241,6 +312,8 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
       this.alertService.openRequiredFieldAlert();
       return;
     }
+    this.addHaveOption('step6.MustToHaves');
+    this.addHaveOption('step7.NiceToHaves');
 
     let arg = this.homePreferenceCommonMethodService.getModelForSave(
       this.form,
@@ -257,12 +330,17 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
       WantToLiveInKeys: arg.WantToLiveInKeys,
       BedroomCountKey: arg.BedroomCountKey,
       BathroomCountKey: arg.BathroomCountKey,
-      MustToHaveKeys: arg.MustToHaveKeys,
-      NewMustOptions: arg.NewMustOptions,
-      NiceToHaveKeys: arg.NiceToHaveKeys,
-      NewNiceOptions: arg.NewNiceOptions,
+      MustToHaveKeys: [...this.findMustAndNiceHaves(arg.MustToHaveKeys)],
+      NewMustOptions: [
+        ...this.findOptionals(this.data!.MustToHaves, arg.MustToHaveKeys),
+        ...this.newAddedMustOptions,
+      ],
+      NiceToHaveKeys: [...this.findMustAndNiceHaves(arg.NiceToHaveKeys)],
+      NewNiceOptions: [
+        ...this.findOptionals(this.data!.NiceToHaves, arg.NiceToHaveKeys),
+        ...this.newAddedNiceOptions,
+      ],
     };
-    
 
     this.homePreferenceService
       .updateHomePreference(model)

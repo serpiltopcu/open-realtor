@@ -48,7 +48,7 @@
             </div>
             <div class="col-lg-2 text-center d-none d-lg-block">
               <label></label>
-              <p class="input-seperator">-</p>
+              <p class="input-seperator"></p>
             </div>
             <div class="col-lg-5 col-md-6">
               <div class="dash-input-wrapper mb-30">
@@ -212,7 +212,7 @@
           <h4 class="dash-title-three">Select the amenities and features you <u>must have</u> in your home.</h4>
           <div class="row justify-content-center gx-xxl-5 dash-input-wrapper">
             <mat-chip-listbox #chipList hideSingleSelectionIndicator multiple="true" formControlName="MustToHaves">
-              <mat-chip-option *ngFor="let item of homePreferenceCommonMethodService.mustHaveOptions"
+              <mat-chip-option *ngFor="let item of mustHaveOptions"
                 [value]="item.value">
                 <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
                 {{item.label}}
@@ -254,7 +254,7 @@
           </h4>
           <div class="row justify-content-center gx-xxl-5 dash-input-wrapper">
             <mat-chip-listbox hideSingleSelectionIndicator multiple="true" formControlName="NiceToHaves">
-              <mat-chip-option *ngFor="let item of  homePreferenceCommonMethodService.getNiceToHaveOptions(form)"
+              <mat-chip-option *ngFor="let item of  homePreferenceCommonMethodService.getNiceToHaveOptions(form, niceToHaveOptions)"
                 [value]="item.value"> <img matChipAvatar src="{{item.img}}" alt="" class="lazy-img" *ngIf="item.img">
                 {{item.label}}</mat-chip-option>
               <mat-chip-option value="00">

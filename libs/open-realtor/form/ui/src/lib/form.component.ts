@@ -524,7 +524,8 @@ export class FormComponent implements OnInit, AfterViewInit {
             this.formService
               .addForm(model)
               .pipe(this.loader.save.track())
-              .subscribe((res) => {
+              .subscribe((res) => { 
+                this.isLoading = false;
                 if (res.Success) {
                   this.dialogService.openThankYou();
                   this.offerForm.reset();
@@ -533,7 +534,7 @@ export class FormComponent implements OnInit, AfterViewInit {
                     message: res.ResultText,
                     type: 'warning',
                   });
-                  this.isLoading = false;
+                 
                 }
               });
           }

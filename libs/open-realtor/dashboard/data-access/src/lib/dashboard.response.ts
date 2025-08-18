@@ -5,4 +5,5 @@ export interface GetDashboardStatsResponseModel {
   AcceptedOfferCount: number;
   RejectOfferCount: number;
   HomePreferenceCount: number;
+  TotalAcceptedOfferPrice: number;
 }

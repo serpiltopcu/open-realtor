@@ -23,7 +23,7 @@ import { ActivatedRoute } from '@angular/router';
 import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
 import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
 import { FormControl } from '@angular/forms';
-import { debounceTime, distinctUntilChanged, filter } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
 
 @Component({
   selector: 'app-admin-offer-list',
@@ -35,7 +35,7 @@ export class AdminOfferListComponent implements OnInit {
   dropdownIndex: number | null = null;
   isLoading: boolean = false;
   keyword = new FormControl('');
-  statusFilterValue: string ='';
+  statusFilterValue: string = '';
   sortField: string = 'Id';
   sortDirection: 'asc' | 'desc' = 'asc';
   currentPage: number = 1;
@@ -56,12 +56,13 @@ export class AdminOfferListComponent implements OnInit {
     this.keyword.valueChanges
       .pipe(
         debounceTime(300),
+        map((v) => (v ?? '').trim()), 
         distinctUntilChanged(),
-        filter((value): value is string => !!value && value.length >= 3)
+        filter((v) => v.length === 0 || v.length >= 3)
       )
-      .subscribe((value) => {
+      .subscribe((v) => {
         this.currentPage = 1;
-        this.getList(value);
+        this.getList(v.length >= 3 ? v : undefined); 
       });
   }
 
@@ -109,8 +110,6 @@ export class AdminOfferListComponent implements OnInit {
       }
     });
   }
-
-  sortData(type: string, sort: string) {}
 
   removeOffer(Id: string) {
     this.confirmService

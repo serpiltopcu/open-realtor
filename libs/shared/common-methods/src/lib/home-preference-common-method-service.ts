@@ -492,8 +492,7 @@ export class HomePreferenceCommonMethodService {
     'Yarmouth',
   ];
 
-  mustHaveOptions = [...this.mustNiceHaveOptions];
-  niceHaveOptions = [...this.mustNiceHaveOptions];
+  
   onMaxPriceKeyDown(event: KeyboardEvent): void {
     const allowedKeys = [
       'Backspace',
@@ -616,7 +615,7 @@ export class HomePreferenceCommonMethodService {
         BuyingTimeframe: [arg.BuyingTimeframe, Validators.required],
       }),
       step4: this.fb.group({
-        WantToLiveIn: [arg.WantToLiveIns, Validators.required],
+        WantToLiveIn: [[], Validators.required],
       }),
       step5: this.fb.group({
         Bedrooms: [arg.BedroomCount, Validators.required],
@@ -624,25 +623,24 @@ export class HomePreferenceCommonMethodService {
       }),
       step6: this.fb.group({
         MustToHaves: [arg.MustToHaves, Validators.required],
-        NewMustOptions: [arg.OptionMustToHaves],
+        NewMustOptions: [],
       }),
       step7: this.fb.group({
         NiceToHaves: [arg.NiceToHaves, Validators.required],
-        NewNiceOptions: [arg.OptionNiceToHaves],
+        NewNiceOptions: [],
       })
     });
 
     return form;
   }
 
-
   convertStringPrice(price: string): number {
     return Number(price.replace(/[$,]/g, ''));
   }
 
-  getNiceToHaveOptions(form: FormGroup) {
+  getNiceToHaveOptions(form: FormGroup, niceHaveOptions: any[] ) {
     const selectedMusts = form.get('step6.MustToHaves')?.value || [];
-    return this.niceHaveOptions.filter(
+    return niceHaveOptions.filter(
       (option) => !selectedMusts.includes(option.value)
     );
   }

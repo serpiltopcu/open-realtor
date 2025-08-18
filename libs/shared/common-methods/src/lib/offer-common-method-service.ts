@@ -1,24 +1,26 @@
-import { Injectable } from "@angular/core";
+import { Injectable } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import {
-  FormBuilder,
-  FormGroup,
-  Validators
-} from '@angular/forms';
-import { AttachmentModel, OfferRequestModel } from '@open-realtor/form/data-access';
+  AttachmentModel,
+  OfferRequestModel,
+} from '@open-realtor/form/data-access';
 import { GetOfferDetailResponseModel } from '@open-realtor/offers/data-access';
-import { AddDocumentRequestModel, DocumentService } from "@open-realtor/documents/data-access";
-import { catchError, forkJoin, map, of } from "rxjs";
-import { AuthService } from "@open-realtor/open-realtor/login/data-access/src";
+import {
+  AddDocumentRequestModel,
+  DocumentService,
+} from '@open-realtor/documents/data-access';
+import { catchError, forkJoin, map, of } from 'rxjs';
+import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class OfferCommonMethodService {
-
-  constructor(private fb: FormBuilder,
+  constructor(
+    private fb: FormBuilder,
     private documentService: DocumentService,
     private authService: AuthService
-  ) { }
+  ) {}
 
   getTooltipField(): any[] {
     return [
@@ -33,7 +35,7 @@ export class OfferCommonMethodService {
 <p>If the deal falls through for a good reason (like the inspection finds a serious issue), you will get it back.</p>
 <p>📌 Why it matters:</p>
 <p>Having this money ready now makes the process faster and shows sellers you're ready to move forward."</p>`,
-        }
+        },
       },
       {
         name: 'IHavePreApproval',
@@ -46,7 +48,7 @@ export class OfferCommonMethodService {
 <p>You can likely borrow the money you need to buy the home</p>
 <p>📌 Why it matters:</p>
 <p>Sellers trust buyers with pre-approval letters more because they know you’re serious and can likely finish the purchase. Without one, sellers might not consider your offer—especially if others are bidding too.</p>`,
-        }
+        },
       },
       {
         name: 'PropertyAddress',
@@ -61,7 +63,7 @@ export class OfferCommonMethodService {
   <p>This address will be used on all legal documents and submitted to the seller. Make sure it matches exactly as shown on the property listing or MLS record.</p>
   <p><strong>Example:</strong><br>123 Maple Avenue, Unit 2A, Somerville, MA 02143</p>
   <p>If you’re unsure of the exact format, refer to the listing page or tax record to confirm.</p>`,
-        }
+        },
       },
       {
         name: 'PropertyUsingType',
@@ -84,7 +86,7 @@ export class OfferCommonMethodService {
   </ul>
 
   <p><strong>Choosing the right category helps us to support you better.</strong></p>`,
-        }
+        },
       },
       {
         name: 'PurchasePrice',
@@ -98,7 +100,7 @@ export class OfferCommonMethodService {
   </ul>
 
   <p><strong>Example:</strong> If a home is listed at <strong>$500,000</strong> and you offer <strong>$510,000</strong>, your purchase price is <strong>$510,000</strong>. If the appraisal later comes in at <strong>$495,000</strong>, you may need to negotiate or cover the <strong>$15,000</strong> gap yourself.</p>`,
-        }
+        },
       },
       {
         name: 'OfferValidityDate',
@@ -112,7 +114,7 @@ Typically within 24 to 48 hours`,
   </ul>
 
   <p><strong>Example:</strong> You submit an offer on <strong>May 30</strong> and set the validity to <strong>June 1 at 5:00 PM</strong>. If the seller doesn’t respond by then, you’re no longer obligated to proceed — even if they accept after the deadline.</p>`,
-        }
+        },
       },
       {
         name: 'PayOptionType',
@@ -132,7 +134,7 @@ Typically within 24 to 48 hours`,
     <li>A financed offer for the same amount may take 30–45 days and depends on lender approval, appraisal, and underwriting.</li>
   </ul>
 `,
-        }
+        },
       },
       {
         name: 'DownPayment',
@@ -148,7 +150,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 <p>A lower down payment (like 3%–5%) is allowed for many loan types, but may lead to higher monthly payments or PMI.</p>
 <p>Cash buyers usually put down 100% (no loan).</p>
 `,
-        }
+        },
       },
       {
         name: 'InitialDeposit',
@@ -165,7 +167,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   <p><strong>Example:</strong><br>
   For a <strong>$500,000</strong> home, a typical earnest deposit might be <strong>$10,000</strong>. If your offer is accepted, that $10K is held in escrow. If the deal closes, it goes toward your costs. If you cancel for a non-contingent reason, you may lose it.</p>
 `,
-        }
+        },
       },
       {
         name: 'AdditionalDeposit',
@@ -182,7 +184,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   <p><strong>Example:</strong><br>
   You offer <strong>$500,000</strong> with a <strong>$5,000</strong> initial deposit. Once the offer is accepted, you agree to add another <strong>$10,000</strong> within 3 business days. Your total deposit becomes <strong>$15,000</strong>, applied to your final payment at closing.</p>
 `,
-        }
+        },
       },
       {
         name: 'PSSignDate',
@@ -200,7 +202,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   <p><strong>Example:</strong><br>
   If you and the seller both sign on <strong>June 5</strong>, the Sales Agreement Date is June 5. If your inspection contingency allows 10 days, it would expire on June 15.</p>
 `,
-        }
+        },
       },
       {
         name: 'ClosingDate',
@@ -216,8 +218,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
   <p><strong>Example:</strong><br>
   If your offer is accepted on <strong>May 15</strong> and you request a closing date of <strong>June 20</strong>, that gives time for inspections, appraisals, loan processing, and final walkthroughs.</p>
-`
-        }
+`,
+        },
       },
       {
         name: 'ClosingDate',
@@ -231,8 +233,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         </ul>
         <p><strong>Example:</strong><br>
         If your offer is accepted on <strong>May 15</strong> and you request a closing date of <strong>June 20</strong>, that gives time for inspections, appraisals, loan processing, and final walkthroughs.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'PreApprovalDocuments',
@@ -246,8 +248,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         </ul>
         <p><strong>Example:</strong><br>
         You’re making a <strong>$450,000</strong> offer and upload a pre-approval letter showing you're approved for up to <strong>$500,000</strong>. This gives the seller confidence in your ability to close.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'MortgageIsSelect',
@@ -261,8 +263,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         </ul>
         <p><strong>Example:</strong><br>
         You offer <strong>$500,000</strong> with a mortgage contingency giving you 21 days to finalize your loan. If your lender declines the mortgage within that time, you can walk away without losing your deposit.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'MortgageFromDate',
@@ -276,8 +278,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         </ul>
         <p><strong>Example:</strong><br>
         Your offer is accepted on <strong>June 1</strong>. If you enter <strong>June 4</strong> as your loan application date, it shows you're on track to meet financing deadlines and avoid delays.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'MortgageToDate',
@@ -292,8 +294,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         <p>Typical timeline: 21–30 days after the offer is accepted.</p>
         <p><strong>Example:</strong><br>
         Your offer is accepted on <strong>June 1</strong>, and you set a Loan Commitment Date of <strong>June 25</strong>. That means your lender must issue final approval by then, or you risk breaching the contract.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'InspectionIsSelect',
@@ -308,8 +310,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         <p>Typical timeframe: 5–10 business days after the offer is accepted.</p>
         <p><strong>Example:</strong><br>
         You submit an offer on <strong>May 15</strong> with a 7-day inspection contingency. After inspection, you find roof damage and request a <strong>$7,000</strong> credit. If the seller refuses, you can walk away without penalty.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'InspectionFromDate',
@@ -323,8 +325,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         </ul>
         <p><strong>Example:</strong><br>
         Your offer is accepted on <strong>June 1</strong> and you have a 7-day inspection contingency. You schedule the inspection for <strong>June 5</strong> to leave time for reviewing the report and requesting repairs if needed.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'InspectionToDate',
@@ -338,8 +340,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         </ul>
         <p><strong>Example:</strong><br>
         Your inspection is on <strong>June 5</strong>, and your contingency period is 7 days. Your Inspection Revoke Date would be <strong>June 8</strong>. If serious issues are found, you must submit a written notice to revoke or negotiate by this date.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'InspectionIsDefectAllowance',
@@ -349,8 +351,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         <p>Selecting <strong>Yes</strong> allows you to add a <strong>Defect Allowance</strong>—a set dollar amount you’re willing to cover for inspection-related repairs without asking the seller to fix them.</p>
         <p>While not standard, this can make your offer more attractive in a hot market by showing flexibility and reducing potential delays.</p>
         <p><strong>Example:</strong> In a bidding war, including a <strong>$5,000</strong> allowance may signal to the seller that you won’t nickel-and-dime them after the inspection, giving you a competitive edge.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'InspectionDefectAllowance',
@@ -363,8 +365,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           <li>You’re signaling to the seller: “I’ll take care of repairs—just reduce the price or credit me this amount.”</li>
         </ul>
         <p><strong>Example:</strong> You offer $450,000 and include a $7,500 defect allowance. After inspection, if minor electrical or plumbing issues come up under that amount, you proceed without asking for further concessions.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'PestIsSelect',
@@ -377,8 +379,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           <li>If significant pest damage is found, you can renegotiate or back out without losing your deposit</li>
         </ul>
         <p><strong>Example:</strong> You include a pest contingency with a 7-day window. If the report shows termite activity in the foundation, you can request treatment or walk away from the deal.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'PestFromDate',
@@ -388,8 +390,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         <p>The <strong>Pest Inspection Date</strong> is when a licensed pest control expert will evaluate the property for signs of infestation or damage.</p>
         <p>This should happen early in the contingency window to allow time for follow-up.</p>
         <p><strong>Example:</strong> If your offer is accepted on June 1 and you have a 7-day pest contingency, you might schedule the inspection for June 4.</p>
-      `
-        }
+      `,
+        },
       },
 
       {
@@ -404,8 +406,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         </ul>
 
         <p><strong>Example:</strong> With a pest inspection on June 4 and a 3-day review period, your revoke date might be June 7. If active termite damage is found, you must notify the seller by then to cancel or renegotiate.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'RadonIsSelect',
@@ -426,8 +428,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
         <p><strong>Example:</strong><br>
           You submit an offer on a home and include a 7-day radon contingency. A licensed technician tests the home and finds a level of 6.3 pCi/L. You notify the seller and request a mitigation system. If the seller refuses, you can cancel the offer without penalty.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'RadonFromDate',
@@ -445,8 +447,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
         <p><strong>Example:</strong><br>
           You schedule the radon test to begin on June 3. The technician retrieves the test on June 5. If the levels are too high, you still have time to request remediation before the contingency window ends.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'RadonToDate',
@@ -465,8 +467,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
         <p><strong>Example:</strong><br>
           Your offer is accepted on June 1 and includes a 7-day radon contingency. You test the home on June 3 and receive results on June 5. You set June 7 as the revoke date, meaning you must notify the seller of any issues or requests before that day ends. After that, you waive your right to walk away based on radon concerns.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'LeadPaintIsSelect',
@@ -492,8 +494,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
         <p><strong>Example:</strong><br>
           You're buying a home built in 1965. You add a lead paint contingency and have a certified inspector conduct a test. If lead is found in deteriorating paint, you can ask the seller to remove it professionally—or walk away from the deal.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'CustomContingencyIsSelect',
@@ -514,8 +516,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
         <p><strong>Example:</strong><br>
           You write: "This offer is contingent on the buyer receiving final approval from the condo association within 10 business days." If the HOA denies your application, you can cancel without penalty.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'EscalationClauseIsSelect',
@@ -537,8 +539,77 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           You offer $500,000 with an escalation clause: "$5,000 above any competing offer, up to $540,000." If another buyer offers $525,000, your offer automatically increases to $530,000.</p>
 
         <p><span style="color: #d9534f;">&#9888; Note:</span> Some sellers prefer clean offers without escalation clauses, so use with care.</p>
-      `
-        }
+      `,
+        },
+      },
+      {
+        name: 'EscalationClauseMaximumOfferPrice',
+        tooltip: {
+          text: 'The highest price you’re willing to offer if other buyers compete. Your offer won’t go above this amount.',
+          more: `
+        <section class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Maximum Offer Price (Escalation Clause)</h5>
+    <p class="mb-2">
+      This is the absolute maximum amount you’re willing to pay for the property if there are competing offers.
+    </p>
+    <p class="mb-3">
+      The seller’s agent must show proof of a higher offer to trigger your escalation clause, and your offer will increase only as needed—never above your max.
+    </p>
+    <div class="p-3 border rounded bg-light">
+      <h6 class="mb-2">Example</h6>
+      <dl class="row mb-0">
+        <dt class="col-sm-6">Your base offer</dt>
+        <dd class="col-sm-6">$500,000</dd>
+        <dt class="col-sm-6">Competing offer</dt>
+        <dd class="col-sm-6">$520,000</dd>
+        <dt class="col-sm-6">Your Maximum Offer Price</dt>
+        <dd class="col-sm-6">$540,000</dd>
+      </dl>
+      <hr class="my-3">
+      <p class="mb-0">
+        Your offer will automatically increase to <strong>$525,000</strong> (assuming $5,000 increments),
+        but not beyond <strong>$540,000</strong>, even if another offer is higher.
+      </p>
+    </div>
+  </div>
+</section>
+`,
+        },
+      },
+      {
+        name: 'EscalationClauseIncrementAmount',
+        tooltip: {
+          text: 'The amount you want to beat other offers by. It’s how much your offer increases when a competing offer is received.',
+          more: `
+       <section class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Increment Amount (Escalation Clause)</h5>
+    <p class="mb-2">
+      The Increment Amount tells the seller how much more you’re willing to offer compared to any competing offer—up to your maximum offer.
+    </p>
+    <p class="mb-3">
+      This ensures your offer is always just slightly more competitive without paying more than necessary. Most buyers set increments between $1,000 and $5,000.
+    </p>
+    <div class="p-3 border rounded bg-light">
+      <h6 class="mb-2">Example</h6>
+      <dl class="row mb-0">
+        <dt class="col-sm-6">Competing offer</dt>
+        <dd class="col-sm-6">$510,000</dd>
+        <dt class="col-sm-6">Your base offer</dt>
+        <dd class="col-sm-6">$500,000</dd>
+        <dt class="col-sm-6">Your chosen increment</dt>
+        <dd class="col-sm-6">$5,000</dd>
+      </dl>
+      <hr class="my-3">
+      <p class="mb-0">
+        Your offer automatically becomes <strong>$515,000</strong> to beat the other buyer by $5,000 (while still staying within your maximum).
+      </p>
+    </div>
+  </div>
+</section>
+ `
+        },
       },
       {
         name: 'Address',
@@ -553,8 +624,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         </ul>
 
         <p>Use your <strong>legal primary residence</strong>, even if it’s temporary or out of state.</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'Co-buyer',
@@ -568,8 +639,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           <li>They will also need to sign closing documents</li>
         </ul>
         <p>You can add one or more co-buyers depending on how you plan to hold title (e.g., <em>joint tenancy</em> or <em>tenants in common</em>).</p>
-      `
-        }
+      `,
+        },
       },
       {
         name: 'Co-buyerAddress',
@@ -585,9 +656,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         <p>Even if the co-buyer lives at the same address as you, it should still be entered explicitly.</p>
         <p><strong>Example:</strong><br>
           If the co-buyer lives at <em>456 Oak Street, Apartment 3B, Boston, MA 02116</em>, that full address should be included—even if the primary buyer lives at the same location.</p>
-      `
-        }
-      }
+      `,
+        },
+      },
     ];
   }
 
@@ -604,7 +675,13 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       step2: this.fb.group({
         PurchasePrice: ['', Validators.required],
         OfferValidityDate: ['', Validators.required],
-        OfferValidityTime: ['05:00', [Validators.required, Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
+        OfferValidityTime: [
+          '05:00',
+          [
+            Validators.required,
+            Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/),
+          ],
+        ],
         OfferValidityAmPm: ['PM', Validators.required],
         PayOptionType: ['', Validators.required],
         DownPayment: [''],
@@ -616,7 +693,13 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       step4: this.fb.group({
         PSSignDate: ['', Validators.required],
         ClosingDate: ['', Validators.required],
-        ClosingTime: ['05:00', [Validators.required, Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/)]],
+        ClosingTime: [
+          '05:00',
+          [
+            Validators.required,
+            Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/),
+          ],
+        ],
         ClosingAmPm: ['PM', Validators.required],
       }),
       step5: this.fb.group({
@@ -662,8 +745,14 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         }),
       }),
       step8: this.fb.group({
-        FirstName: [this.splitFullName(this.authService.getUserName()!, true), Validators.required],
-        LastName: [this.splitFullName(this.authService.getUserName()!, false), Validators.required],
+        FirstName: [
+          this.splitFullName(this.authService.getUserName()!, true),
+          Validators.required,
+        ],
+        LastName: [
+          this.splitFullName(this.authService.getUserName()!, false),
+          Validators.required,
+        ],
         Email: [this.authService.getEmail(), Validators.required],
         PhoneNumber: [this.authService.getPhoneNumber(), Validators.required],
         WillBuyWithSomeoneElse: [null, Validators.required],
@@ -676,7 +765,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           Email: [''],
           PhoneNumber: [''],
           IsSameAddressWithBuyer: [true],
-          Address: ['']
+          Address: [''],
         }),
       }),
       step9: this.fb.group({
@@ -691,11 +780,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   }
 
   findTooltipData(type: string) {
-    return this.getTooltipField().find(t => t.name === type)?.tooltip;
+    return this.getTooltipField().find((t) => t.name === type)?.tooltip;
   }
 
   splitFullName(fullName: string, isReturnName: boolean): string {
-
     const parts = fullName.trim().split(' ');
 
     if (parts.length === 1) {
@@ -708,8 +796,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   }
 
   /** --------------------------------
- *  DYNAMIC VALIDATION
- *--------------------------------*/
+   *  DYNAMIC VALIDATION
+   *--------------------------------*/
   private setupDynamicValidations(form: FormGroup, isDetail: boolean = false) {
     const step9 = form.get('step9') as FormGroup;
     const referralSource = step9.get('ReferralSource');
@@ -717,11 +805,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     if (isDetail) {
       referralSource?.clearValidators();
       referralOther?.clearValidators();
-
     } else {
-
-
-      referralSource?.valueChanges.subscribe(value => {
+      referralSource?.valueChanges.subscribe((value) => {
         if (value === 'other') {
           referralOther?.setValidators([Validators.required]);
         } else {
@@ -732,18 +817,52 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     }
 
     const configs = [
-      { path: 'step6.Inspection', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
-      { path: 'step6.Inspection', trigger: 'IsDefectAllowance', fields: ['DefectAllowance'] },
-      { path: 'step6.Mortgage', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
-      { path: 'step6.Pest', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
-      { path: 'step6.Radon', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
-      { path: 'step7.CustomContingency', trigger: 'IsSelect', fields: ['Address'] },
-      { path: 'step7.EscalationClause', trigger: 'IsSelect', fields: ['MaximumOfferPrice', 'IncrementAmount'] }
+      {
+        path: 'step6.Inspection',
+        trigger: 'IsSelect',
+        fields: ['FromDate', 'ToDate'],
+      },
+      {
+        path: 'step6.Inspection',
+        trigger: 'IsDefectAllowance',
+        fields: ['DefectAllowance'],
+      },
+      {
+        path: 'step6.Mortgage',
+        trigger: 'IsSelect',
+        fields: ['FromDate', 'ToDate'],
+      },
+      {
+        path: 'step6.Pest',
+        trigger: 'IsSelect',
+        fields: ['FromDate', 'ToDate'],
+      },
+      {
+        path: 'step6.Radon',
+        trigger: 'IsSelect',
+        fields: ['FromDate', 'ToDate'],
+      },
+      {
+        path: 'step7.CustomContingency',
+        trigger: 'IsSelect',
+        fields: ['Address'],
+      },
+      {
+        path: 'step7.EscalationClause',
+        trigger: 'IsSelect',
+        fields: ['MaximumOfferPrice', 'IncrementAmount'],
+      },
     ];
-    configs.forEach(cfg => this.bindDynamicValidation(form.get(cfg.path) as FormGroup, cfg.trigger, cfg.fields));
+    configs.forEach((cfg) =>
+      this.bindDynamicValidation(
+        form.get(cfg.path) as FormGroup,
+        cfg.trigger,
+        cfg.fields
+      )
+    );
 
     const step2 = form.get('step2') as FormGroup;
-    step2.get('PayOptionType')?.valueChanges.subscribe(val => {
+    step2.get('PayOptionType')?.valueChanges.subscribe((val) => {
       const down = step2.get('DownPayment');
       if (val === 'Loan') down?.setValidators([Validators.required]);
       else down?.clearValidators();
@@ -753,15 +872,15 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     const step8 = form.get('step8') as FormGroup;
     const willBuy = step8.get('WillBuyWithSomeoneElse');
     const coBuyer = step8.get('CoBuyer') as FormGroup;
-    willBuy?.valueChanges.subscribe(val => {
-      ['FirstName', 'LastName', 'Email', 'PhoneNumber'].forEach(ctrl => {
+    willBuy?.valueChanges.subscribe((val) => {
+      ['FirstName', 'LastName', 'Email', 'PhoneNumber'].forEach((ctrl) => {
         const field = coBuyer.get(ctrl);
         if (val === true) field?.setValidators([Validators.required]);
         else field?.clearValidators();
         field?.updateValueAndValidity();
       });
     });
-    coBuyer.get('IsSameAddressWithBuyer')?.valueChanges.subscribe(val => {
+    coBuyer.get('IsSameAddressWithBuyer')?.valueChanges.subscribe((val) => {
       const addr = coBuyer.get('Address');
       if (val) addr?.clearValidators();
       else addr?.setValidators([Validators.required]);
@@ -769,9 +888,13 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     });
   }
 
-  private bindDynamicValidation(parent: FormGroup, trigger: string, requiredFields: string[]) {
-    parent.get(trigger)?.valueChanges.subscribe(selected => {
-      requiredFields.forEach(field => {
+  private bindDynamicValidation(
+    parent: FormGroup,
+    trigger: string,
+    requiredFields: string[]
+  ) {
+    parent.get(trigger)?.valueChanges.subscribe((selected) => {
+      requiredFields.forEach((field) => {
         const ctrl = parent.get(field);
         if (!ctrl) return;
         if (selected) ctrl.setValidators([Validators.required]);
@@ -817,10 +940,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     if (value.length > 8) value = value.slice(0, 8);
 
     const parts = [];
-    if (value.length >= 2) parts.push(value.slice(0, 2));         // MM
-    if (value.length >= 4) parts.push(value.slice(2, 4));         // DD
-    if (value.length > 4) parts.push(value.slice(4));             // YYYY
-    else if (value.length > 2) parts.push(value.slice(2));        // D
+    if (value.length >= 2) parts.push(value.slice(0, 2)); // MM
+    if (value.length >= 4) parts.push(value.slice(2, 4)); // DD
+    if (value.length > 4) parts.push(value.slice(4)); // YYYY
+    else if (value.length > 2) parts.push(value.slice(2)); // D
 
     return parts.join('/');
   }
@@ -829,7 +952,6 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     const day = (d || new Date()).getDay();
     return day !== 0 && day !== 6;
   };
-
 
   addDynamicDays(
     startDate: Date,
@@ -856,79 +978,116 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return result;
   }
 
-
-  patchOfferForm(data: GetOfferDetailResponseModel, isDetail: boolean = false): FormGroup {
+  patchOfferForm(
+    data: GetOfferDetailResponseModel,
+    isDetail: boolean = false
+  ): FormGroup {
     const offerForm = this.fb.group({
       step1: this.fb.group({
         PropertyAddress: [data.PropertyAddress, Validators.required],
-        PropertyUsingType: [data.PropertyUsingTypeKey, Validators.required]
+        PropertyUsingType: [data.PropertyUsingTypeKey, Validators.required],
       }),
       step2: this.fb.group({
         PurchasePrice: [data.PurchasePrice, Validators.required],
         OfferValidityDate: [data.OfferValidityDate, Validators.required],
-        OfferValidityTime: [this.getClosingTime(data.OfferValidityTime), Validators.required],
-        OfferValidityAmPm: [this.getAmPmFromTime(data.OfferValidityTime), Validators.required],
+        OfferValidityTime: [
+          this.getClosingTime(data.OfferValidityTime),
+          Validators.required,
+        ],
+        OfferValidityAmPm: [
+          this.getAmPmFromTime(data.OfferValidityTime),
+          Validators.required,
+        ],
         PayOptionType: [data.PayOptionTypeKey, Validators.required],
-        DownPayment: [data.DownPayment.toString()]
+        DownPayment: [data.DownPayment.toString()],
       }),
       step3: this.fb.group({
         InitialDeposit: [data.InitialDeposit, Validators.required],
-        AdditionalDeposit: [data.AdditionalDeposit, Validators.required]
+        AdditionalDeposit: [data.AdditionalDeposit, Validators.required],
       }),
       step4: this.fb.group({
         PSSignDate: [data.PSSignDate, Validators.required],
         ClosingDate: [data.ClosingDate, Validators.required],
-        ClosingTime: [this.getClosingTime(data.ClosingTime), Validators.required],
-        ClosingAmPm: [this.getAmPmFromTime(data.ClosingTime), Validators.required]
+        ClosingTime: [
+          this.getClosingTime(data.ClosingTime),
+          Validators.required,
+        ],
+        ClosingAmPm: [
+          this.getAmPmFromTime(data.ClosingTime),
+          Validators.required,
+        ],
       }),
       step5: this.fb.group({
         PreApprovalDocuments: [data.PreApprovalDocuments, Validators.required],
-        CheckDocuments: [data.CheckDocuments]
+        CheckDocuments: [data.CheckDocuments],
       }),
       step6: this.fb.group({
         Inspection: this.fb.group({
-          IsSelect: [data.ContingencyData?.Inspection?.IsSelect, Validators.required],
+          IsSelect: [
+            data.ContingencyData?.Inspection?.IsSelect,
+            Validators.required,
+          ],
           FromDate: [data.ContingencyData?.Inspection?.FromDate],
           ToDate: [data.ContingencyData?.Inspection?.ToDate],
-          IsDefectAllowance: [data.ContingencyData?.Inspection?.IsDefectAllowance],
-          DefectAllowance: [data.ContingencyData?.Inspection?.DefectAllowance]
+          IsDefectAllowance: [
+            data.ContingencyData?.Inspection?.IsDefectAllowance,
+          ],
+          DefectAllowance: [data.ContingencyData?.Inspection?.DefectAllowance],
         }),
         Mortgage: this.fb.group({
-          IsSelect: [data.ContingencyData?.Mortgage?.IsSelect, Validators.required],
+          IsSelect: [
+            data.ContingencyData?.Mortgage?.IsSelect,
+            Validators.required,
+          ],
           FromDate: [data.ContingencyData?.Mortgage?.FromDate],
-          ToDate: [data.ContingencyData?.Mortgage?.ToDate]
+          ToDate: [data.ContingencyData?.Mortgage?.ToDate],
         }),
         Pest: this.fb.group({
           IsSelect: [data.ContingencyData?.Pest?.IsSelect, Validators.required],
           FromDate: [data.ContingencyData?.Pest?.FromDate],
-          ToDate: [data.ContingencyData?.Pest?.ToDate]
+          ToDate: [data.ContingencyData?.Pest?.ToDate],
         }),
         Radon: this.fb.group({
-          IsSelect: [data.ContingencyData?.Radon?.IsSelect, Validators.required],
+          IsSelect: [
+            data.ContingencyData?.Radon?.IsSelect,
+            Validators.required,
+          ],
           FromDate: [data.ContingencyData?.Radon?.FromDate],
-          ToDate: [data.ContingencyData?.Radon?.ToDate]
+          ToDate: [data.ContingencyData?.Radon?.ToDate],
         }),
         LeadPaint: this.fb.group({
-          IsSelect: [data.ContingencyData?.LeadPaint?.IsSelect, Validators.required]
-        })
+          IsSelect: [
+            data.ContingencyData?.LeadPaint?.IsSelect,
+            Validators.required,
+          ],
+        }),
       }),
       step7: this.fb.group({
         CustomContingency: this.fb.group({
-          IsSelect: [data.ContingencyData?.CustomContingency?.IsSelect, Validators.required],
-          Address: [data.ContingencyData?.CustomContingency?.Address]
+          IsSelect: [
+            data.ContingencyData?.CustomContingency?.IsSelect,
+            Validators.required,
+          ],
+          Address: [data.ContingencyData?.CustomContingency?.Address],
         }),
         EscalationClause: this.fb.group({
-          IsSelect: [data.EscalationClause?.IsSelect ?? false, Validators.required],
+          IsSelect: [
+            data.EscalationClause?.IsSelect ?? false,
+            Validators.required,
+          ],
           MaximumOfferPrice: [data.EscalationClause?.MaximumOfferPrice],
-          IncrementAmount: [data.EscalationClause?.IncrementAmount]
-        })
+          IncrementAmount: [data.EscalationClause?.IncrementAmount],
+        }),
       }),
       step8: this.fb.group({
         FirstName: [data.Buyer?.FirstName, Validators.required],
         LastName: [data.Buyer?.LastName, Validators.required],
         Email: [data.Buyer?.Email, Validators.required],
         PhoneNumber: [data.Buyer?.PhoneNumber, Validators.required],
-        WillBuyWithSomeoneElse: [data.Buyer?.WillBuyWithSomeoneElse, Validators.required],
+        WillBuyWithSomeoneElse: [
+          data.Buyer?.WillBuyWithSomeoneElse,
+          Validators.required,
+        ],
         Address: [data.Buyer?.Address, Validators.required],
         CoBuyer: this.fb.group({
           FirstName: [data.CoBuyer?.FirstName],
@@ -936,13 +1095,13 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           Email: [data.CoBuyer?.Email],
           PhoneNumber: [data.CoBuyer?.PhoneNumber],
           IsSameAddressWithBuyer: [data.CoBuyer?.IsSameAddressWithBuyer],
-          Address: [data.CoBuyer?.Address]
-        })
+          Address: [data.CoBuyer?.Address],
+        }),
       }),
       step9: this.fb.group({
         ReferralSource: [null, Validators.required],
-        ReferralSourceOther: [null]
-      })
+        ReferralSourceOther: [null],
+      }),
     });
 
     this.setupDynamicValidations(offerForm, isDetail);
@@ -959,8 +1118,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   }
 
   convertPriceToNumber(price?: string): number {
-    if (price === null)
-      return 0;
+    if (price === null) return 0;
     return Number(price?.toString()?.replace(/[^0-9]/g, ''));
   }
 
@@ -968,59 +1126,76 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return time.split(' ')[0];
   }
 
-  convertToModel(offerForm: FormGroup, selectedPreApprovalFiles: AttachmentModel[], selectedFiles: AttachmentModel[]): OfferRequestModel {
+  convertToModel(
+    offerForm: FormGroup,
+    selectedPreApprovalFiles: AttachmentModel[],
+    selectedFiles: AttachmentModel[]
+  ): OfferRequestModel {
     const formValue = offerForm.value;
 
     return {
       PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
       PropertyAddress: formValue.step1.PropertyAddress,
       PurchasePrice: this.convertPriceToNumber(formValue.step2.PurchasePrice),
-      OfferValidityDate: new Date(formValue.step2.OfferValidityDate).toISOString(),
-      OfferValidityTime: formValue.step2.OfferValidityTime + " " + formValue.step2.OfferValidityAmPm,
+      OfferValidityDate: new Date(
+        formValue.step2.OfferValidityDate
+      ).toISOString(),
+      OfferValidityTime:
+        formValue.step2.OfferValidityTime +
+        ' ' +
+        formValue.step2.OfferValidityAmPm,
       PayOptionTypeKey: formValue.step2.PayOptionType,
-      DownPayment: formValue.step2.DownPayment,
+      DownPayment: this.convertPriceToNumber(formValue.step2.DownPayment),
       InitialDeposit: this.convertPriceToNumber(formValue.step3.InitialDeposit),
-      AdditionalDeposit: this.convertPriceToNumber(formValue.step3.AdditionalDeposit),
+      AdditionalDeposit: this.convertPriceToNumber(
+        formValue.step3.AdditionalDeposit
+      ),
       PSSignDate: new Date(formValue.step4.PSSignDate).toISOString(),
       ClosingDate: new Date(formValue.step4.ClosingDate).toISOString(),
-      ClosingTime: formValue.step4.ClosingTime + " " + formValue.step4.ClosingAmPm,
+      ClosingTime:
+        formValue.step4.ClosingTime + ' ' + formValue.step4.ClosingAmPm,
       PreApprovalDocuments: selectedPreApprovalFiles,
       CheckDocuments: selectedFiles,
       ContingencyData: {
         Mortgage: {
           IsSelect: formValue.step6.Mortgage.IsSelect || false,
           FromDate: new Date(formValue.step6.Mortgage.FromDate).toISOString(),
-          ToDate: new Date(formValue.step6.Mortgage.ToDate).toISOString()
+          ToDate: new Date(formValue.step6.Mortgage.ToDate).toISOString(),
         },
         Inspection: {
           IsSelect: formValue.step6.Inspection.IsSelect || false,
           FromDate: new Date(formValue.step6.Inspection.FromDate).toISOString(),
           ToDate: new Date(formValue.step6.Inspection.ToDate).toISOString(),
-          IsDefectAllowance: formValue.step6.Inspection.IsDefectAllowance || false,
-          DefectAllowance: formValue.step6.Inspection.DefectAllowance
+          IsDefectAllowance:
+            formValue.step6.Inspection.IsDefectAllowance || false,
+          DefectAllowance: formValue.step6.Inspection.DefectAllowance,
         },
         Pest: {
           IsSelect: formValue.step6.Pest.IsSelect || false,
           FromDate: new Date(formValue.step6.Pest.FromDate).toISOString(),
-          ToDate: new Date(formValue.step6.Pest.ToDate).toISOString()
+          ToDate: new Date(formValue.step6.Pest.ToDate).toISOString(),
         },
         Radon: {
           IsSelect: formValue.step6.Radon.IsSelect || false,
           FromDate: new Date(formValue.step6.Radon.FromDate).toISOString(),
-          ToDate: new Date(formValue.step6.Radon.ToDate).toISOString()
+          ToDate: new Date(formValue.step6.Radon.ToDate).toISOString(),
         },
         LeadPaint: {
-          IsSelect: formValue.step6.LeadPaint.IsSelect || false
+          IsSelect: formValue.step6.LeadPaint.IsSelect || false,
         },
         CustomContingency: {
           IsSelect: formValue.step7.CustomContingency.IsSelect || false,
           Address: formValue.step7.CustomContingency.Address,
-        }
+        },
       },
       EscalationClause: {
         IsSelect: formValue.step7.EscalationClause.IsSelect,
-        MaximumOfferPrice: this.convertPriceToNumber(formValue.step7.EscalationClause.MaximumOfferPrice),
-        IncrementAmount: this.convertPriceToNumber(formValue.step7.EscalationClause.IncrementAmount),
+        MaximumOfferPrice: this.convertPriceToNumber(
+          formValue.step7.EscalationClause.MaximumOfferPrice
+        ),
+        IncrementAmount: this.convertPriceToNumber(
+          formValue.step7.EscalationClause.IncrementAmount
+        ),
       },
       Buyer: {
         WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
@@ -1029,7 +1204,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         Email: formValue.step8.Email,
         PhoneNumber: formValue.step8.PhoneNumber,
         Address: formValue.step8.Address,
-        FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`
+        FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`,
       },
       CoBuyer: {
         FirstName: formValue.step8.CoBuyer.FirstName,
@@ -1038,24 +1213,35 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         PhoneNumber: formValue.step8.CoBuyer.PhoneNumber,
         IsSameAddressWithBuyer: formValue.step8.CoBuyer.IsSameAddressWithBuyer,
         Address: formValue.step8.CoBuyer.Address,
-        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`
-      }
+        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`,
+      },
     } as OfferRequestModel;
   }
 
-  convertToModelForDraft(offerForm: FormGroup, selectedPreApprovalFiles?: AttachmentModel[] | null, selectedFiles?: AttachmentModel[] | null): OfferRequestModel {
+  convertToModelForDraft(
+    offerForm: FormGroup,
+    selectedPreApprovalFiles?: AttachmentModel[] | null,
+    selectedFiles?: AttachmentModel[] | null
+  ): OfferRequestModel {
     const formValue = offerForm.value;
 
     return {
       PropertyAddress: formValue.step1.PropertyAddress,
       PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
-      PurchasePrice: this.convertStringPrice(formValue.step2.PurchasePrice?.toString()),
+      PurchasePrice: this.convertStringPrice(
+        formValue.step2.PurchasePrice?.toString()
+      ),
       OfferValidityDate: formValue.step2.OfferValidityDate,
-      OfferValidityTime: formValue.step2.OfferValidityTime + formValue.step2.OfferValidityAmPm,
+      OfferValidityTime:
+        formValue.step2.OfferValidityTime + formValue.step2.OfferValidityAmPm,
       PayOptionTypeKey: formValue.step2.PayOptionType,
       DownPayment: formValue.step2.DownPayment,
-      InitialDeposit: this.convertStringPrice(formValue.step3.InitialDeposit?.toString()),
-      AdditionalDeposit: this.convertStringPrice(formValue.step3.AdditionalDeposit?.toString()),
+      InitialDeposit: this.convertStringPrice(
+        formValue.step3.InitialDeposit?.toString()
+      ),
+      AdditionalDeposit: this.convertStringPrice(
+        formValue.step3.AdditionalDeposit?.toString()
+      ),
       PSSignDate: formValue.step4.PSSignDate,
       ClosingDate: formValue.step4.ClosingDate,
       ClosingTime: formValue.step4.ClosingTime + formValue.step4.ClosingAmPm,
@@ -1090,12 +1276,16 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         CustomContingency: {
           IsSelect: formValue.step7.CustomContingency.IsSelect,
           Address: formValue.step7.CustomContingency.Address,
-        }
+        },
       },
       EscalationClause: {
         IsSelect: formValue.step7.EscalationClause.IsSelect,
-        MaximumOfferPrice: this.convertStringPrice(formValue.step7.EscalationClause.MaximumOfferPrice?.toString()),
-        IncrementAmount: this.convertStringPrice(formValue.step7.EscalationClause.IncrementAmount?.toString()),
+        MaximumOfferPrice: this.convertStringPrice(
+          formValue.step7.EscalationClause.MaximumOfferPrice?.toString()
+        ),
+        IncrementAmount: this.convertStringPrice(
+          formValue.step7.EscalationClause.IncrementAmount?.toString()
+        ),
       },
       Buyer: {
         WillBuyWithSomeoneElse: formValue.step8.WillBuyWithSomeoneElse,
@@ -1105,7 +1295,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         PhoneNumber: formValue.step8.PhoneNumber,
         Address: formValue.step8.Address,
         FullName: `${formValue.step8.FirstName} ${formValue.step8.LastName}`,
-        SignatureImage: formValue.step8.SignatureImage
+        SignatureImage: formValue.step8.SignatureImage,
       },
       CoBuyer: {
         FirstName: formValue.step8.CoBuyer.FirstName,
@@ -1114,34 +1304,38 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         PhoneNumber: formValue.step8.CoBuyer.PhoneNumber,
         IsSameAddressWithBuyer: formValue.step8.CoBuyer.IsSameAddressWithBuyer,
         Address: formValue.step8.CoBuyer.Address,
-        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`
+        FullName: `${formValue.step8.CoBuyer.FirstName} ${formValue.step8.CoBuyer.LastName}`,
       },
       ReferralSource: formValue.ReferralSource,
-      ReferralSourceOther: formValue.ReferralSourceOther
+      ReferralSourceOther: formValue.ReferralSourceOther,
     } as OfferRequestModel;
   }
 
   uploadNewAttachments(attachments: AttachmentModel[], type: string) {
-    const alreadyUploaded = attachments.filter(x => !!x.Id);
+    const alreadyUploaded = attachments.filter((x) => !!x.Id);
 
-    const newFiles = attachments.filter(x => !x.Id);
+    const newFiles = attachments.filter((x) => !x.Id);
 
     if (newFiles.length === 0) {
       return of(attachments);
     }
 
-    const uploadRequests = newFiles.map(f => {
+    const uploadRequests = newFiles.map((f) => {
       const payload: AddDocumentRequestModel = {
         File: f.File ?? '',
         FileName: f.FileName ?? '',
         ContentType: f.ContentType,
-        TypeKey: type
+        TypeKey: type,
       };
 
       return this.documentService.add(payload).pipe(
-        map(res => {
+        map((res) => {
           if (res.Success) {
-            return { ...f, DocumentId: res.Result, File: '' } as AttachmentModel;
+            return {
+              ...f,
+              DocumentId: res.Result,
+              File: '',
+            } as AttachmentModel;
           } else {
             return f;
           }
@@ -1151,12 +1345,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     });
 
     return forkJoin(uploadRequests).pipe(
-      map(uploadedNewFiles => {
+      map((uploadedNewFiles) => {
         return [...alreadyUploaded, ...uploadedNewFiles];
       })
     );
   }
-
-
-
 }

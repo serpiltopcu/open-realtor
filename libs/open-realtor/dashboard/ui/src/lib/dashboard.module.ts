@@ -6,7 +6,10 @@ import { CustomHttpClientModule } from '@open-realtor/shared/http-client';
 import { DashboardComponent } from './dashboard.component';
 import { DashboardService } from '@open-realtor/dashboard/data-access';
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
-
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatNativeDateModule } from '@angular/material/core';
 const routes: Routes = [
   {
     path: '',
@@ -22,6 +25,10 @@ const routes: Routes = [
     ReactiveFormsModule,
     FormsModule,
     RouterModule.forChild(routes),
+        MatFormFieldModule,
+    MatInputModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
   ],
   providers: [DashboardService],
   declarations: [DashboardComponent],

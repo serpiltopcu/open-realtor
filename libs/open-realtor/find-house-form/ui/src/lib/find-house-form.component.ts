@@ -25,12 +25,8 @@ import { AuthService } from '@open-realtor/login/data-access';
   templateUrl: './find-house-form.component.html',
   styles: [
     `
-      ::ng-deep .ngx-slider .ngx-slider-selection {
-        background: #000 !important;
-      }
-      ::ng-deep .ngx-slider .ngx-slider-pointer {
-        background-color: #000 !important;
-      }
+      
+
       .card-style-five > img {
         width: 50px;
         height: 50px;
@@ -149,6 +145,8 @@ export class FindHouseFormComponent implements OnInit {
   newAddedMustOptions: string[] = [];
   newAddedNiceOptions: string[] = [];
   isLoading = false;
+  mustHaveOptions: any[] = [];
+  niceToHaveOptions: any[] = [];
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -164,6 +162,13 @@ export class FindHouseFormComponent implements OnInit {
     this.maxValue = this.homePreferenceCommonMethodService.maxValue;
     this.minValue = this.homePreferenceCommonMethodService.minValue;
     this.sliderMaxValue = this.homePreferenceCommonMethodService.sliderMaxValue;
+
+    this.mustHaveOptions = [
+      ...this.homePreferenceCommonMethodService.mustNiceHaveOptions,
+    ];
+    this.niceToHaveOptions = [
+      ...this.homePreferenceCommonMethodService.mustNiceHaveOptions,
+    ];
 
     this.form.valueChanges.subscribe((val) => {
       const minRaw = val.step1.minPrice || '';
@@ -204,7 +209,8 @@ export class FindHouseFormComponent implements OnInit {
   }
 
   onPhoneInput(event: any): void {
-    this.formattedPhone = this.homePreferenceCommonMethodService.onPhoneInput(event);
+    this.formattedPhone =
+      this.homePreferenceCommonMethodService.onPhoneInput(event);
   }
 
   nextStep() {
@@ -257,8 +263,8 @@ export class FindHouseFormComponent implements OnInit {
     const isMust = formKey === 'step6.MustToHaves';
     const inputKey = isMust ? 'step6.NewMustOptions' : 'step7.NewNiceOptions';
     const optionsList = isMust
-      ? this.homePreferenceCommonMethodService.mustHaveOptions
-      : this.homePreferenceCommonMethodService.niceHaveOptions;
+      ? this.homePreferenceCommonMethodService.mustNiceHaveOptions
+      : this.homePreferenceCommonMethodService.mustNiceHaveOptions;
 
     const inputValue = this.form.get(inputKey)?.value?.trim().toLowerCase();
     if (!inputValue) return;
