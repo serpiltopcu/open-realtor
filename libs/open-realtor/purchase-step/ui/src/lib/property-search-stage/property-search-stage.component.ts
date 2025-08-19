@@ -4,12 +4,6 @@ import { Component } from '@angular/core';
 @Component({
     selector: 'app-property-search-stagee',
     templateUrl: './property-search-stage.component.html',
-    styles: [
-        `.calculatorDialog .container {
-  max-height: 70vh;
-  overflow-y: auto;
-}`
-    ]
 })
 
 export class PropertySearchStageComponent {

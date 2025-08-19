@@ -1,8 +1,9 @@
 
 import { Dialog } from '@angular/cdk/dialog';
-import { Component } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import { GetStartedPopupComponent } from '@open-realtor/shared/ui/popup/get-started-popup';
-
+import AOS from 'aos';
 @Component({
   selector: 'app-pricing',
   templateUrl: './pricing.component.html',
@@ -28,7 +29,15 @@ export class PricingComponent {
     }
   ];
 
-  constructor(private dialog: Dialog) {}
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private dialog: Dialog
+  ) {}
+
+    ngOnInit() {
+    if (isPlatformBrowser(this.platformId))
+      AOS.init({ duration: 800, easing: 'ease', once: true, mirror: false });
+  }
 
   openOfferInfo(): void {
     this.dialog.open(GetStartedPopupComponent, {
