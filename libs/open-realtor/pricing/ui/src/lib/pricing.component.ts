@@ -1,5 +1,7 @@
 
+import { Dialog } from '@angular/cdk/dialog';
 import { Component } from '@angular/core';
+import { GetStartedPopupComponent } from '@open-realtor/shared/ui/popup/get-started-popup';
 
 @Component({
   selector: 'app-pricing',
@@ -26,4 +28,12 @@ export class PricingComponent {
     }
   ];
 
+  constructor(private dialog: Dialog) {}
+
+  openOfferInfo(): void {
+    this.dialog.open(GetStartedPopupComponent, {
+      width: '80%',
+      disableClose: false
+    });
+  }
 }

@@ -3,11 +3,11 @@ import { Component } from "@angular/core";
 import { Router } from "@angular/router";
 
 @Component({
-    selector: 'app-offer-info-popup',
-    templateUrl: './offer-info-popup.html'
+    selector: 'app-get-started-popup',
+    templateUrl: './get-started-popup.component.html'
 })
 
-export class OfferInfoDialogComponent {
+export class GetStartedPopupComponent {
 
     cards = [
         { icon: 'assets/images/icon/icon_23.svg', title: 'Find the best home', description: 'Receive personalized home recommendations based on your search preferences, budget, and goals — powered by AI.', link: '/find-house', buttonText: 'Find Home'},
@@ -15,7 +15,7 @@ export class OfferInfoDialogComponent {
     ];
       constructor(
       private router: Router,
-      private dialogRef: DialogRef<OfferInfoDialogComponent>
+      private dialogRef: DialogRef<GetStartedPopupComponent>
     ) {}
 
       goTo(link: string) {

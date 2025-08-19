@@ -8,6 +8,9 @@ import { AlertService } from '@open-realtor/shared/services/alert';
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
+  styles: [`.icon .fa{    color: white;
+    width: 65px;
+    text-align: center;}`]
 })
 export class DashboardComponent implements OnInit {
   data = {} as GetDashboardStatsResponseModel;

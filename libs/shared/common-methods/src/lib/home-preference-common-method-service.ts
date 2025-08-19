@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
 import { Options } from '@angular-slider/ngx-slider';
+import { FindFormHouseRequest } from '@open-realtor/find-house-form/data-access';
+
 import {
-  FindFormHouseRequest
-} from '@open-realtor/find-house-form/data-access';
-
-import { GetHomePreferenceDataResponseModel, GetHomePreferenceDetailResponseModel  } from '@open-realtor/home-preferences/data-access';
-
+  GetHomePreferenceDataResponseModel,
+  GetHomePreferenceDetailResponseModel,
+} from '@open-realtor/home-preferences/data-access';
 
 @Injectable({
   providedIn: 'root',
@@ -492,7 +492,33 @@ export class HomePreferenceCommonMethodService {
     'Yarmouth',
   ];
 
-  
+  buyingTimeFrameOptions= [
+    {
+      label: "I'm just exploring",
+      value: '00'
+    },
+    {
+      label: 'Within a month',
+      value: '01'
+    },
+    {
+      label: '1-3 months',
+      value: '02'
+    },
+    {
+      label: '3-6 months',
+      value: '03'
+    },
+    {
+      label: '6-12 months',
+      value: '04'
+    },
+    {
+      label: '12+ months',
+      value: '05'
+    }
+  ];
+
   onMaxPriceKeyDown(event: KeyboardEvent): void {
     const allowedKeys = [
       'Backspace',
@@ -521,7 +547,7 @@ export class HomePreferenceCommonMethodService {
     }
   }
 
-    onPhoneInput(event: any): string {
+  onPhoneInput(event: any): string {
     let digits = event.target.value.replace(/\D/g, '').slice(0, 10);
     let formatted = '';
 
@@ -547,7 +573,7 @@ export class HomePreferenceCommonMethodService {
     return `$${numValue.toLocaleString()}`;
   }
 
-  init() : FormGroup{
+  init(): FormGroup {
     const form = this.fb.group({
       step1: this.fb.group({
         minPrice: [
@@ -596,7 +622,7 @@ export class HomePreferenceCommonMethodService {
     return form;
   }
 
-  initPatch(arg:GetHomePreferenceDataResponseModel): FormGroup {
+  initPatch(arg: GetHomePreferenceDataResponseModel): FormGroup {
     const form = this.fb.group({
       step1: this.fb.group({
         minPrice: [
@@ -628,7 +654,7 @@ export class HomePreferenceCommonMethodService {
       step7: this.fb.group({
         NiceToHaves: [arg.NiceToHaves, Validators.required],
         NewNiceOptions: [],
-      })
+      }),
     });
 
     return form;
@@ -638,7 +664,7 @@ export class HomePreferenceCommonMethodService {
     return Number(price.replace(/[$,]/g, ''));
   }
 
-  getNiceToHaveOptions(form: FormGroup, niceHaveOptions: any[] ) {
+  getNiceToHaveOptions(form: FormGroup, niceHaveOptions: any[]) {
     const selectedMusts = form.get('step6.MustToHaves')?.value || [];
     return niceHaveOptions.filter(
       (option) => !selectedMusts.includes(option.value)
@@ -667,73 +693,52 @@ export class HomePreferenceCommonMethodService {
     return form.get(key)?.value;
   }
 
-  getModelForSave(form:FormGroup, newAddedMustOptions:string[], newAddedNiceOptions:string[] ):FindFormHouseRequest{
-     let model: FindFormHouseRequest = {
-          MinPrice: this.convertStringPrice(
-            this
-              .getFormValue(form, 'step1.minPrice')
-          ),
-          MaxPrice: this.convertStringPrice(
-            this
-              .getFormValue(form, 'step1.maxPrice')
-          ),
-          HomeTypeKeys: this.getFormValue(
-            form,
-            'step2.HomeTypes'
-          ),
-          BuyingTimeframeKey: this
-            .getFormValue(form, 'step3.BuyingTimeframe')
-            .toString(),
-          WantToLiveInKeys: this
-            .getFormValue(form, 'step4.WantToLiveIn')
-            .map((x: { value: string }) => x.value),
-          BedroomCountKey: this.getFormValue(
-            form,
-            'step5.Bedrooms'
-          ),
-          BathroomCountKey: this.getFormValue(
-            form,
-            'step5.Bathrooms'
-          ),
-          MustToHaveKeys: this.getFormValue(
-            form,
-            'step6.MustToHaves'
-          ).filter((m:string) => !newAddedMustOptions.includes(m)),
-          NewMustOptions: newAddedMustOptions,
-          NiceToHaveKeys: this.getFormValue(
-            form,
-            'step7.NiceToHaves'
-          ).filter((m:string) => !newAddedNiceOptions.includes(m)),
-          NewNiceOptions: newAddedNiceOptions,
-          Name: this.getFormValue(
-            form,
-            'step8.Name'
-          ),
-          Email: this.getFormValue(
-            form,
-            'step8.Email'
-          ),
-          PhoneNumber: this.getFormValue(
-            form,
-            'step8.PhoneNumber'
-          ),
-          ReferralSourceKey:
-            this.getFormValue(
-              form,
-              'step8.ReferralSource'
-            ),
-          ReferralSourceOther:
-            this.getFormValue(
-              form,
-              'step8.ReferralSourceOther'
-            ),
-          IsProvidedRegister:
-            this.getFormValue(
-              form,
-              'step8.ProvidedRegister'
-            ),
-        };
+    findMustAndNiceHaves(havesFromForm: string[]): string[] {
+    return havesFromForm.filter((val) =>
+      this.mustNiceHaveOptions.some(
+        (opt) => opt.value === val
+      )
+    );
+  }
 
-        return model;
+  getModelForSave(
+    form: FormGroup,
+    newAddedMustOptions: string[],
+    newAddedNiceOptions: string[]
+  ): FindFormHouseRequest {
+    let model: FindFormHouseRequest = {
+      MinPrice: this.convertStringPrice(
+        this.getFormValue(form, 'step1.minPrice')
+      ),
+      MaxPrice: this.convertStringPrice(
+        this.getFormValue(form, 'step1.maxPrice')
+      ),
+      HomeTypeKeys: this.getFormValue(form, 'step2.HomeTypes'),
+      BuyingTimeframeKey: this.getFormValue(
+        form,
+        'step3.BuyingTimeframe'
+      ).toString(),
+      WantToLiveInKeys: this.getFormValue(form, 'step4.WantToLiveIn').map(
+        (x: { value: string }) => x.value
+      ),
+      BedroomCountKey: this.getFormValue(form, 'step5.Bedrooms'),
+      BathroomCountKey: this.getFormValue(form, 'step5.Bathrooms'),
+      MustToHaveKeys: this.getFormValue(form, 'step6.MustToHaves').filter(
+        (m: string) => !newAddedMustOptions.includes(m) && m !== '00'
+      ),
+      NewMustOptions: newAddedMustOptions,
+      NiceToHaveKeys: this.getFormValue(form, 'step7.NiceToHaves').filter(
+        (m: string) => !newAddedNiceOptions.includes(m) && m !== '00'
+      ),
+      NewNiceOptions: newAddedNiceOptions,
+      Name: this.getFormValue(form, 'step8.Name'),
+      Email: this.getFormValue(form, 'step8.Email'),
+      PhoneNumber: this.getFormValue(form, 'step8.PhoneNumber'),
+      ReferralSourceKey: this.getFormValue(form, 'step8.ReferralSource'),
+      ReferralSourceOther: this.getFormValue(form, 'step8.ReferralSourceOther'),
+      IsProvidedRegister: this.getFormValue(form, 'step8.ProvidedRegister'),
+    };
+
+    return model;
   }
 }

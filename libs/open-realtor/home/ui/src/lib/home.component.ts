@@ -5,7 +5,7 @@ import { SwiperService } from '@open-realtor/shared/services/swiper';
 import * as Aos from 'aos';
 import { Options } from '@angular-slider/ngx-slider';
 import { Dialog } from '@angular/cdk/dialog';
-import { OfferInfoDialogComponent } from './offer-info-popup/offer-info-popup';
+import { GetStartedPopupComponent } from '@open-realtor/shared/ui/popup/get-started-popup';
 import { ActivatedRoute } from '@angular/router';
 import { LoginComponent } from '@open-realtor/login/ui';
 
@@ -139,7 +139,7 @@ export class HomeComponent implements AfterViewInit, OnInit {
   }
 
   openOfferInfo(): void {
-    this.dialog.open(OfferInfoDialogComponent, {
+    this.dialog.open(GetStartedPopupComponent, {
       width: '80%',
       disableClose: false
     });

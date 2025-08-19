@@ -8,8 +8,12 @@ import {
   HomePreferenceService,
   UpdateHomePreferenceRequest,
 } from '@open-realtor/home-preferences/data-access';
-import { HomePreferenceCommonMethodService } from '@open-realtor/shared/common-methods/src';
+import {
+  DashboardCommonMethodService,
+  HomePreferenceCommonMethodService,
+} from '@open-realtor/shared/common-methods/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-update-home-preference',
@@ -86,11 +90,13 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
   data: GetHomePreferenceDataResponseModel | null = null;
   mustHaveOptions: any[] = [];
   niceToHaveOptions: any[] = [];
-
+  clickListener!: (event: MouseEvent) => void;
+  sub = new Subscription();
   constructor(
     private homePreferenceService: HomePreferenceService,
     private cdr: ChangeDetectorRef,
     private route: ActivatedRoute,
+    private refreshService: DashboardCommonMethodService,
     public homePreferenceCommonMethodService: HomePreferenceCommonMethodService,
     public alertService: AlertService
   ) {}
@@ -101,6 +107,12 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
     this.niceToHaveOptions =
       this.homePreferenceCommonMethodService.mustNiceHaveOptions;
     this.getOfferIdFromRoute();
+
+    document.addEventListener('click', this.clickListener);
+    this.sub = this.refreshService.refresh$.subscribe(() => {
+      this.isLoading = true;
+      this.getOfferIdFromRoute();
+    });
   }
 
   init(): void {
@@ -206,6 +218,7 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
 
   getDetail(id: string) {
     this.homePreferenceService.getDetail({ Id: id }).subscribe((res) => {
+      this.isLoading = false;
       if (res.Success) {
         this.data = res.Result;
         this.init();
@@ -297,14 +310,6 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
     );
   }
 
-  findMustAndNiceHaves(havesFromForm: string[]): string[] {
-    return havesFromForm.filter((val) =>
-      this.homePreferenceCommonMethodService.mustNiceHaveOptions.some(
-        (opt) => opt.value === val
-      )
-    );
-  }
-
   update() {
     if (!this.form.valid) {
       this.form.markAllAsTouched();
@@ -330,12 +335,20 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
       WantToLiveInKeys: arg.WantToLiveInKeys,
       BedroomCountKey: arg.BedroomCountKey,
       BathroomCountKey: arg.BathroomCountKey,
-      MustToHaveKeys: [...this.findMustAndNiceHaves(arg.MustToHaveKeys)],
+      MustToHaveKeys: [
+        ...this.homePreferenceCommonMethodService.findMustAndNiceHaves(
+          arg.MustToHaveKeys
+        ),
+      ],
       NewMustOptions: [
         ...this.findOptionals(this.data!.MustToHaves, arg.MustToHaveKeys),
         ...this.newAddedMustOptions,
       ],
-      NiceToHaveKeys: [...this.findMustAndNiceHaves(arg.NiceToHaveKeys)],
+      NiceToHaveKeys: [
+        ...this.homePreferenceCommonMethodService.findMustAndNiceHaves(
+          arg.NiceToHaveKeys
+        ),
+      ],
       NewNiceOptions: [
         ...this.findOptionals(this.data!.NiceToHaves, arg.NiceToHaveKeys),
         ...this.newAddedNiceOptions,

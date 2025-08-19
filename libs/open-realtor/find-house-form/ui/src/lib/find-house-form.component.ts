@@ -24,10 +24,7 @@ import { AuthService } from '@open-realtor/login/data-access';
   selector: 'app-find-house-form',
   templateUrl: './find-house-form.component.html',
   styles: [
-    `
-      
-
-      .card-style-five > img {
+    `      .card-style-five > img {
         width: 50px;
         height: 50px;
       }
@@ -262,9 +259,7 @@ export class FindHouseFormComponent implements OnInit {
   addHaveOption(formKey: string): void {
     const isMust = formKey === 'step6.MustToHaves';
     const inputKey = isMust ? 'step6.NewMustOptions' : 'step7.NewNiceOptions';
-    const optionsList = isMust
-      ? this.homePreferenceCommonMethodService.mustNiceHaveOptions
-      : this.homePreferenceCommonMethodService.mustNiceHaveOptions;
+    const optionsList = isMust ? this.mustHaveOptions : this.niceToHaveOptions;
 
     const inputValue = this.form.get(inputKey)?.value?.trim().toLowerCase();
     if (!inputValue) return;
@@ -320,6 +315,9 @@ export class FindHouseFormComponent implements OnInit {
     const value = this.homePreferenceCommonMethodService.onMaxPriceInput(event);
     this.form.get('step1.maxPrice')?.setValue(value, { emitEvent: false });
   }
+
+
+
 
   saveForm() {
     let model = this.homePreferenceCommonMethodService.getModelForSave(
