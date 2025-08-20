@@ -95,6 +95,14 @@ const routes: Routes = [
           ),
         canActivate: [AdminGuard],
       },
+      {
+        path: 'home-preference-list',
+        loadChildren: () =>
+          import('@open-realtor/admin/home-preference-list/ui').then(
+            (m) => m.AdminHomePreferenceListModule
+          ),
+        canActivate: [AdminGuard],
+      },
     ],
   },
 ];

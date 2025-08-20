@@ -26,6 +26,7 @@ import { OfferUserDocumentListModule } from '@open-realtor/shared/ui/offer/docum
 import { OfferPdfViewModule } from '@open-realtor/shared/ui/offer/pdf-view';
 import { DraftListComponent } from './draft-list/draft-list.component';
 import { PhoneVerificationModule } from '@open-realtor/shared/ui/phone-verification';
+import { DashboardSpinnerModule } from '@open-realtor/shared/ui/dashboard/spinner/src';
 
 const routes: Routes = [
   {
@@ -57,7 +58,8 @@ const routes: Routes = [
     SignatureModule,
     OfferUserDocumentListModule,
     OfferPdfViewModule,
-    PhoneVerificationModule
+    PhoneVerificationModule,
+    DashboardSpinnerModule
   ],
   providers: [
     AlertService,

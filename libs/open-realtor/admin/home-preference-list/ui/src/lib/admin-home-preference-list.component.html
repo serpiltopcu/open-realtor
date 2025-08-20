@@ -1,0 +1,85 @@
+<app-dashboard-navbar [Title]="'Home Preference List'"></app-dashboard-navbar>
+
+<h2 class="main-title d-block d-lg-none">Home Preference List</h2>
+<div class="d-sm-flex align-items-center justify-content-between mb-25">
+    <div class="d-flex  xs-mt-30">
+        <input type="text" class="form-control" [formControl]="keyword" name="Keyword"
+            placeholder="Search (min 3 chars)..." />
+    </div>
+    <div class="d-flex ms-auto xs-mt-30">
+        <select class="form-select w-auto" [(ngModel)]="statusFilterValue" (change)="getList()">
+            <option value="" selected>All</option>
+            <option value="New">New</option>
+        </select>
+    </div>
+</div>
+
+<div class="bg-white card-box p0 border-20 " *ngIf="list; else loadingTemplate">
+    <div class="table-responsive pt-25 pb-25 pe-4 ps-4  table-wrapper">
+        <table class="table property-list-table">
+            <thead>
+                <tr>
+                    <th scope="col" (click)="onSortChange('Name')">User
+                        <span *ngIf="sortField === 'Name' && sortDirection === 'asc'">▲</span>
+                        <span *ngIf="(sortField === 'Name' && sortDirection != 'asc') || sortField === 'Id'">▼</span>
+                    </th>
+                    <th scope="col" class="text-center">Offer Price Range
+                    </th>
+                    <th scope="col">Home Types </th>
+                    <th scope="col">Want to Live In </th>
+                    <th scope="col">Bedrooms/Bathrooms </th>
+                    <th scope="col" class="text-center" (click)="onSortChange('CreatedDate')">Created Date
+                        <span *ngIf="sortField === 'CreatedDate' && sortDirection === 'asc'">▲</span>
+                        <span
+                            *ngIf="(sortField === 'CreatedDate' && sortDirection != 'asc') || sortField === 'Id'">▼</span>
+                    </th>
+                    <th scope="col" class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody class="border-0">
+
+                <ng-container *ngFor="let property of list; let x = index">
+                    <tr>
+                        <td>
+                            <p class="m-0">Name:{{ property.User.Name }}</p>
+                            <p class="m-0">Email:{{ property.User.Email }}</p>
+                        </td>
+                        <td>${{property.MinPrice | number:'1.0-0'}} - ${{property.MaxPrice | number:'1.0-0'}}
+                        </td>
+                        <td>{{property.HomeTypes}}</td>
+                        <td>{{ property.WantToLiveIns }}</td>
+                        <td>{{property.BedroomCount}} / {{property.BathroomCount}}</td>
+                        <td class="text-center">{{ property.CreatedDate }}</td>
+
+                        <td>
+                            <div class="action-dots float-end dropdown dropdown-container">
+                                <button class="action-btn dropdown-toggle" type="button"
+                                    [ngClass]="{ 'show': dropdownIndex === x }" (click)="toggleDropdown(x)">
+                                    <span></span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === x }">
+                                  
+                                       <li><a class="dropdown-item" href="javascript:void(0);"
+                                            (click)="delete(property.Id)"><img
+                                                src="assets/dashboard-images/icon/icon_21.svg" alt="" class="lazy-img">
+                                            Delete</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-container>
+
+                <ng-container *ngIf="list.length === 0">
+                    <tr>
+                        <td colspan="6" class="text-center">No offers available</td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<ng-template #loadingTemplate>
+    <app-loader></app-loader>
+</ng-template>

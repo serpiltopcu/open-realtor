@@ -16,6 +16,14 @@
                     </a>
                 </li>
                  <li class="plr" *ngIf="authService.isAdmin">
+                    <a routerLink="/dashboard/home-preference-list" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/home-preference-list' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"
+                            alt="">
+                        <span>Home Preference List</span>
+                    </a>
+                </li>
+                   <li class="plr" *ngIf="authService.isAdmin">
                     <a routerLink="/dashboard/offer-list" routerLinkActive="active"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/offer-list' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"

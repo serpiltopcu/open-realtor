@@ -1,12 +1,12 @@
-<div class="dashboard-body margin-0">
-  <div class="title-one mb-30 md-mb-20">
+<div class="dashboard-body margin-0" >
+  <div class="title-one mb-30 md-mb-20" *ngIf="!isBootstrapping; else loadingTpl">
     <h4>
       Make An
       <span>Offer
         <img src="assets/images/shape/title_shape_02.svg" alt="" class="lazy-img" /></span>
     </h4>
   </div>
-  <div class="progress-bar-container mt-40 mb-100">
+  <div class="progress-bar-container mt-40 mb-100" *ngIf="!isBootstrapping; else loadingTpl">
     <div class="progress-bar" [style.width.%]="this.stepNavigationService.getProgress(currentStep, totalSteps)"></div>
     <div>
       <label class="step-label left">
@@ -19,7 +19,7 @@
     </div>
   </div>
 
-  <form [formGroup]="offerForm" class="dashboard-form">
+  <form [formGroup]="offerForm" class="dashboard-form" *ngIf="!isBootstrapping; else loadingTpl">
     <div class="bg-white card-box border-20 mt-40"
       *ngIf="(currentStep === 0 || currentStep === 100) && !checkHasPreparation" formGroupName="step0">
 
@@ -1087,6 +1087,10 @@
   </form>
 </div>
 
+<ng-template #loadingTpl>
+  <app-spinner></app-spinner>
+</ng-template>
+
 <div class="overlay-spinner" *ngIf="isLoading">
-  <div class="spinner"></div>
+  <app-spinner></app-spinner>
 </div>

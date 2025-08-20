@@ -119,7 +119,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   checkDocument: string = DocumentTypeModel.Check;
   isLoading: boolean = false;
   pdfAttachment?: string;
-
+isBootstrapping = true;
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
 
   constructor(
@@ -141,8 +141,48 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.date = moment(new Date());
     this.offerForm = this.offerCommonMethodService.initForm();
     this.offerValidityDateValueChanges();
-    this.checkHasOfferPreparation();
+
+    this.isBootstrapping = true;
+
+  // Hazırlık kontrolünü bitirip sonra adımı belirleyin
+  this.checkHasOfferPreparationAsync().then(() => {
+    this.currentStep = this.checkHasPreparation ? 1 : 0;
+    this.isBootstrapping = false; // UI artık çizilebilir
+  });
   }
+
+
+  private checkHasOfferPreparationAsync(): Promise<void> {
+  return new Promise((resolve) => {
+    // Mevcut checkHasOfferPreparation içeriğiniz burada çalışsın
+    // sadece en sonda resolve() çağıracağız
+    if (!this.authService.isAuthenticated) {
+      // login değilse burası hızlı biter
+      resolve();
+      return;
+    }
+
+    this.formService.checkHasOfferPreparation().subscribe(async (res) => {
+      if (res.Success) {
+        if (res.Result.HasPreparation) {
+          const phoneVerified = await this.checkPhoneVerification();
+          if (!phoneVerified) { resolve(); return; }
+
+          this.checkHasPreparation = true;
+
+          // Draft diyalog vs. açmanız gerekiyorsa açın, ama currentStep’i
+          // burada artırmayın; ngOnInit sonunda tek noktada set edeceğiz.
+          this.openDraftDialog(res.Result.Drafts);
+        } else {
+          this.addOfferPreparation();
+          this.openPhoneVerification();
+        }
+      }
+      resolve();
+    });
+  });
+}
+
 
   offerValidityDateValueChanges() {
     this.offerForm
