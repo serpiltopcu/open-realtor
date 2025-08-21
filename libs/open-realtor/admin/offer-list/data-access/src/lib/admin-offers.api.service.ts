@@ -4,7 +4,10 @@ import {
   HttpService,
 } from '@open-realtor/shared/http-client';
 import { Observable } from 'rxjs';
-import { GetOfferListResponseModel } from './admin-offers.response';
+import {
+  GetOfferListResponseModel,
+  GetPdfResponseModel,
+} from './admin-offers.response';
 import {
   GetAdminOfferListRequest,
   SendOfferMailRequest,
@@ -25,11 +28,20 @@ export class AdminOffersApiService {
     return this.http.post('/api/Admin/OfferDelete', model);
   }
 
-  updateStatus(model: UpdateOfferStatusRequest): Observable<CustomHttpResponse> {
+  updateStatus(
+    model: UpdateOfferStatusRequest
+  ): Observable<CustomHttpResponse> {
     return this.http.post('/api/Admin/UpdateOFferStatus', model);
   }
 
   sendOfferEmail(model: SendOfferMailRequest): Observable<CustomHttpResponse> {
     return this.http.post('/api/Admin/SendOfferEmail', model);
+  }
+
+  getPdfData(model: { OfferId: number }) {
+    return this.http.get<CustomHttpResponse<GetPdfResponseModel>>(
+      '/api/Admin/GetPdfData',
+      model
+    );
   }
 }

@@ -2,7 +2,10 @@ import { CustomHttpResponse } from '@open-realtor/shared/http-client';
 import { Injectable } from '@angular/core';
 import { Observable, Subject, takeUntil } from 'rxjs';
 import { AdminOffersApiService } from './admin-offers.api.service';
-import { GetOfferListResponseModel } from './admin-offers.response';
+import {
+  GetOfferListResponseModel,
+  GetPdfResponseModel,
+} from './admin-offers.response';
 import {
   GetAdminOfferListRequest,
   SendOfferMailRequest,
@@ -29,7 +32,9 @@ export class AdminOffersService {
       .pipe(takeUntil(this.destroy$));
   }
 
-  updateStatus(model: UpdateOfferStatusRequest): Observable<CustomHttpResponse> {
+  updateStatus(
+    model: UpdateOfferStatusRequest
+  ): Observable<CustomHttpResponse> {
     return this.adminOffersApiService
       .updateStatus(model)
       .pipe(takeUntil(this.destroy$));
@@ -38,6 +43,14 @@ export class AdminOffersService {
   sendOfferEmail(model: SendOfferMailRequest): Observable<CustomHttpResponse> {
     return this.adminOffersApiService
       .sendOfferEmail(model)
+      .pipe(takeUntil(this.destroy$));
+  }
+
+  getPdfData(model: {
+    OfferId: number;
+  }): Observable<CustomHttpResponse<GetPdfResponseModel>> {
+    return this.adminOffersApiService
+      .getPdfData(model)
       .pipe(takeUntil(this.destroy$));
   }
 }

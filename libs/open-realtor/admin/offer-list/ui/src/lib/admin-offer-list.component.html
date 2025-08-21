@@ -96,9 +96,9 @@
                                     <span></span>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === x }">
-                                    <li><a class="dropdown-item" href="javascript:void(0);"><img
-                                                src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
-                                            Edit</a></li>
+                                    <li><a class="dropdown-item" href="javascript:void(0);" (click)="openPdf(property.Id)" ><img
+                                               src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
+                                            Open Pdf</a></li>
                                     <li><a class="dropdown-item" href="javascript:void(0);"
                                             (click)="openUpdateStatus(property.Id, property.StatusKey)"><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
@@ -131,3 +131,5 @@
 <ng-template #loadingTemplate>
     <app-loader></app-loader>
 </ng-template>
+
+<app-spinner *ngIf="isLoading"></app-spinner>

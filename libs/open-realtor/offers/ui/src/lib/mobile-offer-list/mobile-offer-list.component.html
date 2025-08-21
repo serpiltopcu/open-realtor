@@ -1,0 +1,100 @@
+<!-- offer-groups.component.html -->
+<div class="row g-3">
+    <div class="col-12" *ngFor="let group of data; let gi = index;">
+        <div class="card shadow-sm offer-card">
+            <div class="card-body">
+                <!-- Üst kısım: adres + (tekli ise) durum rozeti -->
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                    <div class="fw-semibold small lh-sm">
+                        <div class="text-body-emphasis"><a href="javascript:void(0);" (click)="getDetail(group.List[0].Id)"
+                                        class="property-name tran3s color-dark fw-500 stretched-link">
+                                        {{ group.PropertyAddress }}
+                                    </a>
+                                <a href="javascript:void(0);" (click)="getPdfForCoBuyer(group.List[0].Id)"
+                                        class="property-name tran3s color-dark fw-500 stretched-link">
+                                        {{ group.PropertyAddress }}
+                                    </a>
+
+                                </div>
+                    </div>
+
+                    <!-- Tekli ise burada status badge göster -->
+                    <ng-container *ngIf="group.List.length === 1">
+                        <span class="badge rounded-pill px-2 py-1" [ngClass]="badgeClass(group.List[0].StatusKey)">
+                            {{ group.List[0].Status }}
+                        </span>
+                    </ng-container>
+                </div>
+
+                <!-- TEKLİ KART -->
+                <div *ngIf="group.List.length === 1" class="mt-2">
+                    <div class="d-flex justify-content-between align-items-baseline">
+                        <div class="text-muted small">Offer Price</div>
+                        <div class="fs-5 fw-semibold">
+                            {{ group.List[0].PurchasePrice | currency:'USD':'symbol':'1.0-0' }}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-baseline mt-1">
+                        <div class="text-muted small">Offer Validity Date</div>
+                        <div class="small">{{ group.List[0].OfferValidityDate }}</div>
+                    </div>
+                </div>
+
+                <!-- MULTI (ACCORDION) -->
+                <div *ngIf="group.List.length > 1" class="mt-2">
+                    <div class="accordion" [id]="accId(gi)">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button"
+                                    [class.collapsed]="!isOpen(group.PropertyAddress)"
+                                    (click)="togglePanel(group.PropertyAddress)">
+                                    Multi Offer
+                                </button>
+                            </h2>
+
+                            <div [id]="panelId(gi)" class="accordion-collapse collapse"
+                                [class.show]="isOpen(group.PropertyAddress)">
+                                <div class="accordion-body pt-3">
+                                    <div *ngFor="let item of group.List; let i = index; trackBy: trackItem"
+                                        class="pb-3 mb-3 border-bottom hint">
+                                        <div class="d-flex justify-content-between align-items-center mb-1 ">
+                                            <div class="fw-semibold">Offer {{ i + 1 }}</div>
+                                            <span class="badge rounded-pill px-2 py-1"
+                                                [ngClass]="badgeClass(item.StatusKey)">
+                                                {{ item.Status }}
+                                            </span>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between align-items-baseline">
+                                            <div class="text-muted small">Offer Price</div>
+                                            <div class="fw-semibold">
+                                                {{ item.PurchasePrice | currency:'USD':'symbol':'1.0-0' }}
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between align-items-baseline mt-1">
+                                            <div class="text-muted small">Offer Validity Date</div>
+                                            <div class="small">{{ item.OfferValidityDate }}</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- son elemanın alt çizgisini kaldıralım -->
+                                    <style>
+                                        .accordion-body .border-bottom:last-of-type {
+                                            border-bottom: 0 !important;
+                                            margin-bottom: 0 !important;
+                                            padding-bottom: 0 !important;
+                                        }
+                                    </style>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /multi -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-spinner *ngIf="isLoading"></app-spinner>

@@ -10,3 +10,7 @@ export interface GetOfferListResponseModel {
   OfferValidityDate: string;
   StatusReason: string;
 }
+
+export interface GetPdfResponseModel{
+    File:string;
+}

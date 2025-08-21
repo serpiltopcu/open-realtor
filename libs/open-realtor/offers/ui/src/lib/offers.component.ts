@@ -12,9 +12,15 @@ import { ActivatedRoute } from '@angular/router';
   selector: 'app-offers',
   templateUrl: './offers.component.html',
   styles: [`
+    @media (min-width: 992px) {
+    .d-lg-table-block {
+        display: table !important;
+    }
+}
     .accordion-row td{
-  background-color: var(--soft-blue);
-}`]
+  background-color: var(--soft-blue); }
+
+ `]
 })
 
 export class DashboardOffersComponent implements OnInit, OnDestroy {

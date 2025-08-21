@@ -5,14 +5,10 @@ import { FormsModule } from '@angular/forms';
 import { AiService } from './ai.service';
 import { ChatAiButtonComponent } from './ai/chat-button/chat-button.component';
 
-
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule
-  ],
+  imports: [CommonModule, FormsModule],
   providers: [AiService],
-  exports: [AiComponent,ChatAiButtonComponent],
-  declarations: [AiComponent,ChatAiButtonComponent],
+  exports: [AiComponent, ChatAiButtonComponent],
+  declarations: [AiComponent, ChatAiButtonComponent],
 })
-export class AiModule { }
+export class AiModule {}

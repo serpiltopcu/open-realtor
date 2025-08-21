@@ -8,6 +8,7 @@ import { ThankYouFormComponent } from '@open-realtor/open-realtor/form/ui/src/li
 import { SignatureComponent } from '@open-realtor/shared/ui/offer/signature/src/lib/signature.component';
 import { DraftListComponent } from '@open-realtor/open-realtor/form/ui/src/lib/draft-list/draft-list.component';
 import { PdfCoBuyerViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-cobuyer-view.component';
+import { PdfAdminViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-admin-view.component';
 
 @Injectable({ providedIn: 'root' })
 export class DialogService {
@@ -41,6 +42,15 @@ export class DialogService {
             if (result) {
                 onSubmit(result);
             }
+        });
+    }
+
+    openAdminPdfForm(data: any) {
+         this.dialog.open(PdfAdminViewComponent, {
+            width: '100%',
+            height: '1000%',
+            disableClose: true,
+            data
         });
     }
 

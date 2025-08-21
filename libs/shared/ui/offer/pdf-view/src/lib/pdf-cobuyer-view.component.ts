@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Inject, OnInit, Output, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Inject,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { PDFDocument, PDFImage, PDFPage, rgb } from 'pdf-lib';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -13,24 +20,109 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
       <button (click)="close()" class="back-btn">← Back to Form</button>
       <span class="title">Opentrue</span>
       <div class="actions">
-        <button class="download-btn" (click)="openSignature()">Click to Sign</button>
-        <button (click)="download()" class="download-btn"><i class="fa fa-download"></i></button>
+        <button
+          class="download-btn"
+          (click)="openSignature()"
+          *ngIf="!signatureBase64"
+        >
+          Click to Sign
+        </button>
+        <button
+          class="download-btn"
+          (click)="openSignature()"
+          *ngIf="signatureBase64"
+        >
+          Re-Sign
+        </button>
+        <button (click)="download()" class="download-btn">
+          <i class="fa fa-download" aria-hidden="true"></i>
+        </button>
         <button (click)="submit()" class="download-btn">Submit</button>
       </div>
     </div>
     <div class="pdf-container">
       <ng-container *ngIf="pdfUrl; else loading">
-        <iframe [src]="pdfUrl" width="100%" height="100%" style="border: none;"></iframe>
+        <iframe
+          [src]="pdfUrl"
+          width="100%"
+          height="100%"
+          style="border: none;"
+        ></iframe>
       </ng-container>
       <ng-template #loading>
         <p class="text-center pt-50">Please wait, preparing your PDF...</p>
       </ng-template>
-      <div class="d-flex justify-content-center align-items-center mt-4">
-        <button class="sign-overlay-btn" (click)="openSignature()">👉 Click to Sign</button>
+      <div
+        class="sign-overlay-actions d-flex justify-content-center gap-2 mt-4"
+      >
+        <button
+          class="sign-overlay-btn"
+          *ngIf="!signatureBase64"
+          (click)="!openSignature()"
+        >
+          👉 Click to Sign
+        </button>
+
+        <button class="sign-overlay-btn" *ngIf="signatureBase64">
+          Re-Sign
+        </button>
+        <button class="sign-overlay-btn" *ngIf="signatureBase64">Submit</button>
       </div>
     </div>
   `,
-  styles: [`.sign-overlay-btn{position:absolute;bottom:2%;background:rgb(0 0 0 / .6);color:#fff;padding:8px 12px;border-radius:4px;cursor:pointer}.dialog-header{display:flex;justify-content:space-between;align-items:center;background-color:#1f1f1f;color:#fff;padding:10px}.back-btn,.download-btn{padding:12px;border-radius:4px;color:#343c6a;background-color:#dadef3;border:0;outline:0;font-size:14px;display:flex;align-items:center;cursor:pointer;box-shadow:none;transition:background-color .2s}.pdf-container{height:calc(100vh - 50px);background:#444}.actions{display:flex;gap:8px}`]
+  styles: [
+    `
+      .sign-overlay-actions {
+        position: absolute;
+        bottom: 2%;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 8px !important;
+      }
+      .sign-overlay-btn {
+        position: static;
+        bottom: 2%;
+        background: rgb(0 0 0 / 0.6);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .dialog-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #1f1f1f;
+        color: #fff;
+        padding: 10px;
+      }
+      .back-btn,
+      .download-btn {
+        padding: 12px;
+        border-radius: 4px;
+        color: #343c6a;
+        background-color: #dadef3;
+        border: 0;
+        outline: 0;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: none;
+        transition: background-color 0.2s;
+      }
+      .pdf-container {
+        height: calc(100vh - 50px);
+        background: #444;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+    `,
+  ],
 })
 export class PdfCoBuyerViewComponent implements OnInit {
   @ViewChild('pdfContent', { static: false }) pdfContent: any;
@@ -56,18 +148,25 @@ export class PdfCoBuyerViewComponent implements OnInit {
   }
 
   async fillForm(): Promise<void> {
-    const pdfBytes = Uint8Array.from(atob(this.data), c => c.charCodeAt(0));
+    const pdfBytes = Uint8Array.from(atob(this.data), (c) => c.charCodeAt(0));
     const pdfDoc = await PDFDocument.load(pdfBytes);
     pdfDoc.registerFontkit(fontkit);
 
-    const fontBytes = await fetch('/assets/fonts/OpenSans-Regular.ttf').then(res => res.arrayBuffer());
+    const fontBytes = await fetch('/assets/fonts/OpenSans-Regular.ttf').then(
+      (res) => res.arrayBuffer()
+    );
     const font = await pdfDoc.embedFont(fontBytes);
 
     const pages = pdfDoc.getPages();
     const page1 = pages[0];
     const page2 = pages[1];
 
-    const addImage = async (imageUrl: string, x: number, y: number, pdfPage: PDFPage) => {
+    const addImage = async (
+      imageUrl: string,
+      x: number,
+      y: number,
+      pdfPage: PDFPage
+    ) => {
       if (imageUrl) {
         const image = await this.embedPhoto(imageUrl, pdfDoc);
         pdfPage.drawImage(image, { x, y, width: 120, height: 50 });
@@ -75,12 +174,36 @@ export class PdfCoBuyerViewComponent implements OnInit {
     };
 
     if (this.signatureBase64) {
-      page1.drawText('Signed at:', { x: 500, y: 253, size: 7, font, color: rgb(0, 0, 1) });
-      page1.drawText(this.signDate ?? '', { x: 500, y: 245, size: 7, font, color: rgb(0, 0, 1) });
+      page1.drawText('Signed at:', {
+        x: 500,
+        y: 253,
+        size: 7,
+        font,
+        color: rgb(0, 0, 1),
+      });
+      page1.drawText(this.signDate ?? '', {
+        x: 500,
+        y: 245,
+        size: 7,
+        font,
+        color: rgb(0, 0, 1),
+      });
       await addImage(this.signatureBase64, 325, 230, page1);
 
-      page2.drawText('Signed at:', { x: 450, y: 170, size: 7, font, color: rgb(0, 0, 1) });
-      page2.drawText(this.signDate ?? '', { x: 450, y: 160, size: 7, font, color: rgb(0, 0, 1) });
+      page2.drawText('Signed at:', {
+        x: 450,
+        y: 170,
+        size: 7,
+        font,
+        color: rgb(0, 0, 1),
+      });
+      page2.drawText(this.signDate ?? '', {
+        x: 450,
+        y: 160,
+        size: 7,
+        font,
+        color: rgb(0, 0, 1),
+      });
       await addImage(this.signatureBase64, 325, 150, page2);
     }
 
@@ -97,7 +220,9 @@ export class PdfCoBuyerViewComponent implements OnInit {
   }
 
   async embedPhoto(url: string, pdfDoc: PDFDocument): Promise<PDFImage> {
-    const signatureImageBytes = await fetch(url).then(res => res.arrayBuffer());
+    const signatureImageBytes = await fetch(url).then((res) =>
+      res.arrayBuffer()
+    );
     return await pdfDoc.embedPng(signatureImageBytes);
   }
 
@@ -119,7 +244,7 @@ export class PdfCoBuyerViewComponent implements OnInit {
         type: 'warning',
       });
     } else {
-         this.dialogRef.close(this.signatureBase64 ? this.pdfBase64Data : '');
+      this.dialogRef.close(this.signatureBase64 ? this.pdfBase64Data : '');
     }
   }
 
@@ -133,7 +258,7 @@ export class PdfCoBuyerViewComponent implements OnInit {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
-        hour12: true
+        hour12: true,
       });
       await this.fillForm();
     });

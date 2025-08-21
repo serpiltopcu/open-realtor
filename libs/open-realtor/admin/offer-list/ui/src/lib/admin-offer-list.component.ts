@@ -9,9 +9,7 @@ import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { Dialog } from '@angular/cdk/dialog';
 import {
-  DashboardCommonMethodService,
   DialogService,
-  OfferCommonMethodService,
 } from '@shared/common-methods';
 import {
   AdminOffersService,
@@ -19,11 +17,11 @@ import {
   GetAdminOfferListRequest,
   SendOfferMailPageModel,
 } from '@open-realtor/admin/offer-list/data-access';
-import { ActivatedRoute } from '@angular/router';
 import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
 import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
 import { FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
+
 
 @Component({
   selector: 'app-admin-offer-list',
@@ -46,8 +44,7 @@ export class AdminOfferListComponent implements OnInit {
     private confirmService: ConfirmService,
     private adminOffersService: AdminOffersService,
     private alertService: AlertService,
-    private renderer: Renderer2,
-    private refreshService: DashboardCommonMethodService,
+    private dialogService: DialogService,
     public dialog: Dialog
   ) {}
 
@@ -56,13 +53,13 @@ export class AdminOfferListComponent implements OnInit {
     this.keyword.valueChanges
       .pipe(
         debounceTime(300),
-        map((v) => (v ?? '').trim()), 
+        map((v) => (v ?? '').trim()),
         distinctUntilChanged(),
         filter((v) => v.length === 0 || v.length >= 3)
       )
       .subscribe((v) => {
         this.currentPage = 1;
-        this.getList(v.length >= 3 ? v : undefined); 
+        this.getList(v.length >= 3 ? v : undefined);
       });
   }
 
@@ -170,6 +167,30 @@ export class AdminOfferListComponent implements OnInit {
       if (result === 'submit') {
         this.getList();
       }
+    });
+  }
+
+  openPdf(id: number) {
+    this.isLoading = true;
+    this.adminOffersService.getPdfData({ OfferId: id }).subscribe((res) => {
+      if (res.Success) {       
+        let pdfResponse = res.Result ;
+
+        if(pdfResponse.File === null || pdfResponse.File === undefined) {
+          this.alertService.open({
+          message: 'PDF file not found',
+          type: 'warning',
+        });
+        }
+        else
+        this.dialogService.openAdminPdfForm(pdfResponse.File);
+      } else {
+        this.alertService.open({
+          message: res.ResultText,
+          type: 'warning',
+        });
+      }
+      this.isLoading = false;
     });
   }
 

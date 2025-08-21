@@ -9,7 +9,7 @@
 
 <div class="bg-white card-box p0 border-20 " *ngIf="list; else loadingTemplate">
     <div class="table-responsive pt-25 pb-25 pe-4 ps-4  table-wrapper">
-        <table class="table property-list-table">
+        <table class="table property-list-table d-none d-lg-table-block">
             <thead>
                 <tr>
                     <th scope="col" (click)="sortData('PropertyAddress')">Property
@@ -42,7 +42,11 @@
                         <td>
                             <div class="d-lg-flex align-items-center position-relative">
                                 <div class="ps-lg-4 md-pt-10">
-                                    <a href="javascript:void(0);" (click)="getDetail(item.Id)"
+                                    <a href="javascript:void(0);" *ngIf="!item.IsCoBuyer" (click)="getDetail(item.Id)"
+                                        class="property-name tran3s color-dark fw-500 stretched-link">
+                                        {{ property.PropertyAddress }}
+                                    </a>
+                                       <a href="javascript:void(0);" *ngIf="item.IsCoBuyer" (click)="getPdfForCoBuyer(item.Id)"
                                         class="property-name tran3s color-dark fw-500 stretched-link">
                                         {{ property.PropertyAddress }}
                                     </a>
@@ -175,6 +179,9 @@
                 </ng-container>
             </tbody>
         </table>
+        
+        <app-mobile-offer-list class="d-block d-lg-none" [data]="list"></app-mobile-offer-list>
+
 
     </div>
 </div>
