@@ -18,9 +18,22 @@ import {
 import { catchError, forkJoin, map, of } from 'rxjs';
 import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
 
+export enum OfferStatusEnumModel {
+    WaitingCoBuyerSignature="WCS",
+    Received ="RC",
+    Submitted ="S",
+    Accepted ="A",
+    AcceptedAsBackup ="AB",
+    Rejected ="RJ",
+    CounterOffer ="CO",
+    Draft ="D",
+}
+
 @Injectable({
   providedIn: 'root',
 })
+
+
 export class OfferCommonMethodService {
   constructor(
     private fb: FormBuilder,
@@ -28,6 +41,7 @@ export class OfferCommonMethodService {
     private authService: AuthService
   ) {}
 
+  
   getTooltipField(): any[] {
     return [
       {
@@ -824,6 +838,35 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       }
       return null;
     };
+  }
+
+  //[ngClass]="{'property-status': true, 
+  // 'submitted': item.StatusKey === 'S',
+  //  'accepted': item.StatusKey === 'A', 
+  // 'rejected': item.StatusKey === 'RJ', 
+  // 'counter-offer': item.StatusKey === 'CO'}"
+                 //   [ngClass]="{'property-status': true, 'blue': info.StatusKey=== 'IP',
+                 //  'submitted': info.StatusKey === 'CNC', 'accepted': info.StatusKey === 'CMP',
+                 //  'processing': info.StatusKey === 'P', 'counter-offer': info.StatusKey === 'CO', 
+                 // 'rejected': info.StatusKey === 'OH'}">
+
+  badgeClass(statusKey: string): string {
+    switch (statusKey) {
+      case OfferStatusEnumModel.Submitted:
+        return 'bg-info text-dark property-status submitted'; // Submitted
+      case OfferStatusEnumModel.Received:
+        return 'bg-warning text-dark property-status text-dark'; // Received
+      case OfferStatusEnumModel.Accepted:
+        return 'bg-success property-status accepted'; // Accepted
+      case OfferStatusEnumModel.Rejected:
+        return 'bg-danger property-status  rejected'; // Rejected
+      case OfferStatusEnumModel.CounterOffer:
+        return 'property-status counter-offer'; // Counter Offer
+      case OfferStatusEnumModel.WaitingCoBuyerSignature:
+        return 'property-status waiting-co-buyer-signature'; // Waiting Co-Buyer Signature
+      default:
+        return 'bg-secondary';
+    }
   }
 
   findTooltipData(type: string) {

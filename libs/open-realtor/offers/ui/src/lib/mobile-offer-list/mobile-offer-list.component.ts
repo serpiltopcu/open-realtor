@@ -29,7 +29,7 @@ declare const google: any;
   selector: 'app-mobile-offer-list',
   templateUrl: './mobile-offer-list.component.html',
   styles: [
-    `
+    `.stretched-link::after{position:relative !important}
       .hint {
         background: #cfe2ff;
         padding: 4%;
@@ -54,7 +54,8 @@ export class DashboardMobileOfferListComponent {
     private offersService: OffersService,
     private dialogService: DialogService,
     public alertService: AlertService,
-    public dialog: Dialog
+    public dialog: Dialog,
+        public offerCommonMethodService: OfferCommonMethodService,
   ) {}
   togglePanel(id: string) {
     this.isOpenMap[id] = !this.isOpenMap[id];
@@ -64,21 +65,6 @@ export class DashboardMobileOfferListComponent {
     return !!this.isOpenMap[id];
   }
 
-  badgeClass(statusKey: string): string {
-    // İstersen genişletebilirsin
-    switch (statusKey) {
-      case 'S':
-        return 'bg-info text-dark'; // Submitted
-      case 'RC':
-        return 'bg-warning text-dark'; // Received
-      case 'A':
-        return 'bg-success'; // Accepted
-      case 'R':
-        return 'bg-danger'; // Rejected
-      default:
-        return 'bg-secondary';
-    }
-  }
 
   accId(index: number): string {
     return `acc-${index}`;
@@ -140,7 +126,7 @@ export class DashboardMobileOfferListComponent {
       TypeKey: DocumentTypeKeyModel.CoBuyerPdfDocument,
     } as AddPdfDocumentRequestModel;
 
-    this.offersService.addPdfDocument(model).subscribe((res) => {
+    this.offersService.addCoBuyerPdfDocument(model).subscribe((res) => {
       this.isLoading = false;
       if (res.Success) {
         this.alertService.open({

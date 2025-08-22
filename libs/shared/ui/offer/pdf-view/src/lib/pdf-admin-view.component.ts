@@ -7,7 +7,7 @@ import { DialogService } from '@shared/common-methods';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 
 @Component({
-  selector: 'app-pdf-cobuyer-view',
+  selector: 'app-pdf-admin-view',
   template: `
     <div class="dialog-header">
       <button (click)="close()" class="back-btn">← Back to List</button>

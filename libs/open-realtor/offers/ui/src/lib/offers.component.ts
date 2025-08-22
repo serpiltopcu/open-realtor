@@ -1,28 +1,47 @@
-import { Component, HostListener, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  OnDestroy,
+  OnInit,
+  Renderer2,
+} from '@angular/core';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
-import { AddPdfDocumentRequestModel, DocumentTypeKeyModel, GetOfferDetailResponseModel, GetOfferListRequest, GetOfferListResponseModel, GetPdfDocumentResponseModel, OffersService } from '@open-realtor/offers/data-access';
+import {
+  AddPdfDocumentRequestModel,
+  DocumentTypeKeyModel,
+  GetOfferDetailResponseModel,
+  GetOfferListRequest,
+  GetOfferListResponseModel,
+  GetPdfDocumentResponseModel,
+  OffersService,
+} from '@open-realtor/offers/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { Dialog } from '@angular/cdk/dialog';
 import { DashboardOfferDetailComponent } from './offer-detail/offer-detail.component';
-import { DashboardCommonMethodService, DialogService, OfferCommonMethodService } from '@shared/common-methods';
+import {
+  DashboardCommonMethodService,
+  DialogService,
+  OfferCommonMethodService,
+} from '@shared/common-methods';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-offers',
   templateUrl: './offers.component.html',
-  styles: [`
-    @media (min-width: 992px) {
-    .d-lg-table-block {
-        display: table !important;
-    }
-}
-    .accordion-row td{
-  background-color: var(--soft-blue); }
-
- `]
+  styles: [
+    `
+      @media (min-width: 992px) {
+        .d-lg-table-block {
+          display: table !important;
+        }
+      }
+      .accordion-row td {
+        background-color: var(--soft-blue);
+      }
+    `,
+  ],
 })
-
 export class DashboardOffersComponent implements OnInit, OnDestroy {
   dropdownIndex: number | null = null;
   expandedItemId: string | null = null;
@@ -41,8 +60,9 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     private refreshService: DashboardCommonMethodService,
     private dialogService: DialogService,
     private route: ActivatedRoute,
-    public dialog: Dialog
-  ) { }
+    public dialog: Dialog,
+    public offerCommonMethodService: OfferCommonMethodService
+  ) {}
 
   ngOnInit(): void {
     this.getList();
@@ -54,7 +74,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   }
 
   getOfferIdFromRoute() {
-    this.route.params.subscribe(params => {
+    this.route.params.subscribe((params) => {
       const offerId = params['offerId'];
       if (offerId) {
         this.getPdfForCoBuyer(offerId);
@@ -86,27 +106,30 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
         });
       }
       this.isLoading = false;
-    }
-    );
+    });
   }
 
   getPdfForCoBuyer(id: string) {
     this.isLoading = true;
-    this.offersService.getPdfDocumentByOfferId({ OfferId: id }).subscribe((res) => {
-      if (res.Success) {
-        let pdfResponse = res.Result as GetPdfDocumentResponseModel;
-        this.dialogService.openCoBuyerPdfForm(pdfResponse.File, (pdf: any) => {
-          this.submitForCoBuyer(id, pdf);
-        });
-      } else {
-        this.alertService.open({
-          message: res.ResultText,
-          type: 'warning',
-        });
-      }
-      this.isLoading = false;
-    }
-    );
+    this.offersService
+      .getPdfDocumentByOfferId({ OfferId: id })
+      .subscribe((res) => {
+        if (res.Success) {
+          let pdfResponse = res.Result as GetPdfDocumentResponseModel;
+          this.dialogService.openCoBuyerPdfForm(
+            pdfResponse.File,
+            (pdf: any) => {
+              this.submitForCoBuyer(id, pdf);
+            }
+          );
+        } else {
+          this.alertService.open({
+            message: res.ResultText,
+            type: 'warning',
+          });
+        }
+        this.isLoading = false;
+      });
   }
 
   submitForCoBuyer(id: string, pdf: string) {
@@ -114,13 +137,17 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     var model = {
       OfferId: id,
       File: pdf,
-      TypeKey: DocumentTypeKeyModel.CoBuyerPdfDocument
+      TypeKey: DocumentTypeKeyModel.CoBuyerPdfDocument,
     } as AddPdfDocumentRequestModel;
 
-    this.offersService.addPdfDocument(model).subscribe((res) => {
+    this.offersService.addCoBuyerPdfDocument(model).subscribe((res) => {
       this.isLoading = false;
       if (res.Success) {
-        this.alertService.open({ message: 'Offer updated successfully', type: 'success', isOpenDialog: true });
+        this.alertService.open({
+          message: 'Offer updated successfully',
+          type: 'success',
+          isOpenDialog: true,
+        });
       } else {
         this.alertService.open({ message: res.ResultText, type: 'warning' });
       }
@@ -166,11 +193,16 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
           type: 'warning',
         });
       }
-    }
-    );
+    });
   }
 
-  sortData(field: 'CreatedDate' | 'PurchasePrice' | 'OfferValidityDate' | 'PropertyAddress') {
+  sortData(
+    field:
+      | 'CreatedDate'
+      | 'PurchasePrice'
+      | 'OfferValidityDate'
+      | 'PropertyAddress'
+  ) {
     const direction = this.sortDirection[field] === 'asc' ? 'desc' : 'asc';
     this.sortDirection = { [field]: direction };
 
@@ -194,53 +226,54 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
         bValue = new Date(bValue);
       }
 
-      const result = typeof aValue === 'number' || aValue instanceof Date
-        ? aValue > bValue ? 1 : -1
-        : aValue.toString().localeCompare(bValue.toString());
+      const result =
+        typeof aValue === 'number' || aValue instanceof Date
+          ? aValue > bValue
+            ? 1
+            : -1
+          : aValue.toString().localeCompare(bValue.toString());
 
       return direction === 'asc' ? result : -result;
     });
   }
 
-
   removeOffer(Id: string) {
     this.confirmService
-      .confirm("Are you sure you want to remove this offer?")
+      .confirm('Are you sure you want to remove this offer?')
       .subscribe((response) => {
         if (response) {
           const data = {
             Id: Id,
           };
 
-          this.offersService
-            .delete(data)
-            .subscribe((res: any) => {
-              if (res.Success) {
-                this.alertService.open({
-                  message: res.ResultText,
-                  type: 'success',
-                  isOpenDialog: true
-                });
-                this.getList();
-              } else {
-                this.alertService.open({
-                  message: res.ResultText,
-                  type: 'danger',
-                });
-              }
-            });
+          this.offersService.delete(data).subscribe((res: any) => {
+            if (res.Success) {
+              this.alertService.open({
+                message: res.ResultText,
+                type: 'success',
+                isOpenDialog: true,
+              });
+              this.getList();
+            } else {
+              this.alertService.open({
+                message: res.ResultText,
+                type: 'danger',
+              });
+            }
+          });
         }
       });
   }
 
-
   toggleAccordion(id: string) {
     this.expandedItemId = this.expandedItemId === id ? null : id;
-    document.querySelectorAll('.accordion-button').forEach(button => {
+    document.querySelectorAll('.accordion-button').forEach((button) => {
       button.classList.add('collapsed');
     });
 
-    let accordionButton = document.querySelector('.accordion-button[id="' + id + '"]');
+    let accordionButton = document.querySelector(
+      '.accordion-button[id="' + id + '"]'
+    );
     if (accordionButton) {
       if (this.expandedItemId === id) {
         accordionButton.classList.remove('collapsed');
@@ -249,11 +282,9 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   }
 
   toggleDropdown(index: number): void {
-
     if (this.dropdownIndex === index) {
       this.dropdownIndex = null;
     } else {
-
       this.dropdownIndex = index;
     }
   }

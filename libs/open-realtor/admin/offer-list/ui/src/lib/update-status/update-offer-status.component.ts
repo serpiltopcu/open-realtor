@@ -1,12 +1,14 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {
   AdminOffersService,
+  OFFER_STATUS_LABELS,
   UpdateOfferStatusRequest,
 } from '@open-realtor/admin/offer-list/data-access';
 import { loadingFor } from '@ngneat/loadoff';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AlertService } from '@open-realtor/shared/services/alert';
+import { OfferStatusEnumModel } from '@open-realtor/shared/common-methods/src';
 
 @Component({
   selector: 'app-update-offer-status',
@@ -16,6 +18,11 @@ import { AlertService } from '@open-realtor/shared/services/alert';
 export class UpdateOfferStatusComponent {
   form!: FormGroup;
   loader = loadingFor('save');
+    statusOptions = Object.values(OfferStatusEnumModel).map(v => ({
+    value: v,
+    label: OFFER_STATUS_LABELS[v]
+  }));
+  
   constructor(
     @Inject(DIALOG_DATA) public data: UpdateOfferStatusRequest,
     private adminOffersService: AdminOffersService,

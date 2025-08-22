@@ -6,22 +6,17 @@
     <div class="mb-3 mt-50">
         <label>Status</label>
         <select class="form-select" formControlName="StatusKey">
-            <option value="" disabled selected>Choose status</option>
-            <option value="RC">Received</option>
-            <option value="S">Submitted</option>
-            <option value="A">Accepted</option>
-            <option value="AB">Accepted As Backup</option>
-            <option value="RJ">Rejected</option>
-            <option value="CO">Counter Offer</option>
+            <option *ngFor="let opt of statusOptions" [value]="opt.value">
+                {{ opt.label }}
+            </option>
         </select>
-        <div *ngIf="form.get('type')?.touched && form.get('type')?.invalid"
-            class="text-danger small mt-1">
+        <div *ngIf="form.get('type')?.touched && form.get('type')?.invalid" class="text-danger small mt-1">
             Please select a offer type.
         </div>
     </div>
-     <div class="mb-3">
+    <div class="mb-3">
         <label>Note</label>
-        <input class="form-control" formControlName="Reason" type="text"/>
+        <input class="form-control" formControlName="Reason" type="text" />
     </div>
 
     <button class="btn-one  d-block mt-50" (click)="update()" [disabled]="loader.save.inProgress$ | async">

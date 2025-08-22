@@ -12159,7 +12159,7 @@ iframe {
 }
 
 .dashboard-body .property-list-table td .property-status.submitted {
-  background-color: var(--status-submitted);
+  background-color: var(--status-submitted);  
   color:black;
 }
 

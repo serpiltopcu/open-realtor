@@ -74,8 +74,7 @@
                             <td class="text-center">{{ item.OfferValidityDate }}</td>
                             <td class="text-center">{{ item.CreatedDate }}</td>
                             <td>
-                                <div
-                                    [ngClass]="{'property-status': true, 'submitted': item.StatusKey === 'S', 'accepted': item.StatusKey === 'A', 'rejected': item.StatusKey === 'RJ', 'counter-offer': item.StatusKey === 'CO'}">
+                                <div  [ngClass]="offerCommonMethodService.badgeClass(item.StatusKey)">
                                     {{ item.Status }}
                                 </div><br>
                                 <small *ngIf="item.StatusReason"> {{ item.StatusReason }}</small>
@@ -83,11 +82,11 @@
                             <td>
                                 <div class="action-dots float-end dropdown dropdown-container">
                                     <button class="action-btn dropdown-toggle" type="button"
-                                        [ngClass]="{ 'show': dropdownIndex === x }" (click)="toggleDropdown(x)">
+                                        [ngClass]="{ 'show': dropdownIndex === x }" (click)="toggleDropdown(item.Id)">
                                         <span></span>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end"
-                                        [ngClass]="{ 'show': dropdownIndex === x }">
+                                        [ngClass]="{ 'show': dropdownIndex === item.Id }">
                                         <li *ngIf="!item.IsCoBuyer"><a class="dropdown-item" href="javascript:void(0);"
                                                 (click)="getDetail(item.Id)"><img
                                                     src="assets/dashboard-images/icon/icon_20.svg" alt=""
@@ -135,8 +134,7 @@
                         <td class="text-center">{{ property.List[0].OfferValidityDate }}</td>
                         <td class="text-center">{{ property.List[0].CreatedDate }}</td>
                         <td class="text-center">
-                            <div
-                                [ngClass]="{'property-status': true, 'submitted': property.List[0].StatusKey === 'S', 'accepted': property.List[0].StatusKey === 'A', 'rejected': (property.List[0].StatusKey === 'RJ' || property.List[0].StatusKey === 'D'), 'counter-offer': property.List[0].StatusKey === 'CO'}">
+                            <div [ngClass]="offerCommonMethodService.badgeClass(property.List[0].StatusKey)">
                                 {{ property.List[0].Status }}
                             </div><br>
                             <small *ngIf="property.List[0].StatusReason"> {{ property.List[0].StatusReason
@@ -145,10 +143,10 @@
                         <td>
                             <div class="action-dots float-end dropdown dropdown-container">
                                 <button class="action-btn dropdown-toggle" type="button"
-                                    [ngClass]="{ 'show': dropdownIndex === x }" (click)="toggleDropdown(x)">
+                                    [ngClass]="{ 'show': dropdownIndex === x }" (click)="toggleDropdown(property.List[0].Id)">
                                     <span></span>
                                 </button>
-                                <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === x }">
+                                <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === property.List[0].Id }">
                                     <li *ngIf="!property.List[0].IsCoBuyer"><a class="dropdown-item"
                                             href="javascript:void(0);" (click)="getDetail(property.List[0].Id)"><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">

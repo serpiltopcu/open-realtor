@@ -334,7 +334,7 @@ export class PdfViewComponent implements OnInit {
             '1.0-0'
           ) +
           '. Seller must provide a copy of the competing offer.',
-        { x: 33, y: 293, size: 8, font }
+        { x: 33, y: 293, size: 9, font }
       );
       page1.drawText(
         'If no competing offer exists, the purchase price remains ' +
@@ -346,7 +346,7 @@ export class PdfViewComponent implements OnInit {
             '1.0-0'
           ) +
           '.',
-        { x: 33, y: 278, size: 8, font }
+        { x: 33, y: 278, size: 9, font }
       );
     }
 
@@ -376,15 +376,15 @@ export class PdfViewComponent implements OnInit {
         size: 7,
         font,
       });
-      page1.drawText(this.data.CoBuyer!.Address, {
+      page1.drawText(this.data.CoBuyer?.IsSameAddressWithBuyer ? this.data.Buyer.Address.substring(0,38) : this.data.CoBuyer!.Address.substring(0,38) , {
         x: 310,
         y: 223,
         size: 9,
         font,
       });
-      page1.drawText('-', { x: 515, y: 222, size: 9, font });
+      page1.drawText('&  ', { x: 525, y: 222, size: 9, font });
       page1.drawText(this.formatPhoneNumber(this.data.CoBuyer!.PhoneNumber), {
-        x: 520,
+        x: 534,
         y: 222,
         size: 9,
         font,
@@ -392,7 +392,7 @@ export class PdfViewComponent implements OnInit {
     }
 
     page1.drawText(this.formatPhoneNumber(this.data.Buyer!.PhoneNumber), {
-      x: 450,
+      x: 465,
       y: 222,
       size: 9,
       font,
@@ -474,7 +474,7 @@ export class PdfViewComponent implements OnInit {
       checkBox(5, 650);
 
       page2.drawText(this.calculateMortgageAmount(), {
-        x: 150,
+        x: 103,
         y: 627,
         size: 9,
         font,
@@ -593,10 +593,11 @@ export class PdfViewComponent implements OnInit {
   }
 
   calculateMortgageAmount(): string {
+    debugger
     const purchasePrice = this.data.PurchasePrice || 0;
     const downPayment = this.data.DownPayment || 0;
     return formatCurrency(
-      purchasePrice * (1 - downPayment),
+      purchasePrice * (100 - downPayment) / 100,
       'en-US',
       '',
       'USD',

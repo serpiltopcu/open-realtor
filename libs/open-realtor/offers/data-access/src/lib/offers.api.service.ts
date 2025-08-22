@@ -40,7 +40,7 @@ export class OffersApiService {
     );
   }
 
-  addPdfDocument(model: AddPdfDocumentRequestModel): Observable<CustomHttpResponse> {
-    return this.http.post('/api/Offer/AddPdfDocument', model);
+  addCoBuyerPdfDocument(model: AddPdfDocumentRequestModel): Observable<CustomHttpResponse> {
+    return this.http.post('/api/Offer/AddCoBuyerPdfDocument', model);
   }
 }

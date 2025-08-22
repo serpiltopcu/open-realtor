@@ -42,8 +42,8 @@ export class OffersService {
             .pipe(takeUntil(this.destroy$));
     }
 
-    addPdfDocument(model: AddPdfDocumentRequestModel): Observable<CustomHttpResponse> {
-        return this.offersApiService.addPdfDocument(model)
+    addCoBuyerPdfDocument(model: AddPdfDocumentRequestModel): Observable<CustomHttpResponse> {
+        return this.offersApiService.addCoBuyerPdfDocument(model)
             .pipe(takeUntil(this.destroy$));
     }
 
