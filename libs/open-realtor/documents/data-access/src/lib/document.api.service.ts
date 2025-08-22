@@ -12,8 +12,8 @@ export class DocumentApiService {
     private http: HttpService
   ) { }
 
-  getList(type?:string): Observable<CustomHttpResponse<GetDocumentListInfoResponseModel[]>> {
-    return this.http.get('/api/Document/GetList', type);
+  getList(model:{type:string}): Observable<CustomHttpResponse<GetDocumentListInfoResponseModel[]>> {
+    return this.http.get('/api/Document/GetAllList', model);
   }
 
   delete(model: { Id: string }): Observable<CustomHttpResponse> {

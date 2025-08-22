@@ -155,18 +155,18 @@
             <div class="row" *ngIf="
           offerForm.get('step2.PayOptionType')?.value=== 'Loan'      ">
                 <p>
-                    Based on your entry: Down payment: {{
-                    ( offerCommonMethodService.convertStringPrice (offerForm.get('step2.PurchasePrice')?.value) *
-                    offerForm.get('step2.DownPayment')?.value/100)|
-                    currency:'USD':'symbol':'1.0-0'
-                    }}
-                    Loan Amount: {{
-                    offerCommonMethodService.convertStringPrice
-                    (offerForm.get('step2.PurchasePrice')?.value)-(offerCommonMethodService.convertStringPrice
-                    (offerForm.get('step2.PurchasePrice')?.value)
-                    *
-                    offerForm.get('step2.DownPayment')?.value/100) | currency:'USD':'symbol':'1.0-0'
-                    }}
+                    Based on your entry: Down payment: <b> {{
+                        ( offerCommonMethodService.convertStringPrice (offerForm.get('step2.PurchasePrice')?.value) *
+                        offerForm.get('step2.DownPayment')?.value/100)|
+                        currency:'USD':'symbol':'1.0-0'
+                        }}</b>
+                    Loan Amount:<b>{{
+                        offerCommonMethodService.convertStringPrice
+                        (offerForm.get('step2.PurchasePrice')?.value)-(offerCommonMethodService.convertStringPrice
+                        (offerForm.get('step2.PurchasePrice')?.value)
+                        *
+                        offerForm.get('step2.DownPayment')?.value/100) | currency:'USD':'symbol':'1.0-0'
+                        }}</b>
                 </p>
             </div>
         </div>
@@ -842,8 +842,15 @@
                                     </mat-error>
 
                                     <mat-error class="small" *ngIf="c.hasError('maxByPurchase')">
-                                        Must be ≤ {{ offerForm.get('step2.PurchasePrice')?.value |
-                                        currency:'USD':'symbol':'1.0-0' }}
+                                        <span
+                                            *ngIf="isNumber(offerForm.get('step2.PurchasePrice')?.value); else rawValue">
+                                            Must be ≤ {{ offerForm.get('step2.PurchasePrice')?.value |
+                                            currency:'USD':'symbol':'1.0-0' }}
+                                        </span>
+
+                                        <ng-template #rawValue>
+                                            Must be ≤ {{ offerForm.get('step2.PurchasePrice')?.value }}
+                                        </ng-template>
                                     </mat-error>
                                 </ng-container>
                             </div>

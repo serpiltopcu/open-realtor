@@ -73,10 +73,10 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
           👉 Click to Sign
         </button>
 
-        <button class="sign-overlay-btn" *ngIf="signatureBase64">
+        <button class="sign-overlay-btn" *ngIf="signatureBase64"    (click)="!openSignature()">
           Re-Sign
         </button>
-        <button class="sign-overlay-btn" *ngIf="signatureBase64">Submit</button>
+        <button class="sign-overlay-btn" *ngIf="signatureBase64" (click)="submit()">Submit</button>
       </div>
     </div>
   `,
@@ -513,7 +513,13 @@ export class PdfViewComponent implements OnInit {
       });
 
       if (inspection.IsDefectAllowance)
-        page2.drawText(inspection.DefectAllowance, {
+        page2.drawText(  formatCurrency(
+        inspection.DefectAllowance,
+        'en-US',
+        '',
+        'USD',
+        '1.0-0'
+      ), {
           x: 260,
           y: 490,
           size: 9,

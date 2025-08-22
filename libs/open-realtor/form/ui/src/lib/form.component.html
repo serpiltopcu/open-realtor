@@ -202,18 +202,18 @@
       <div class="row" *ngIf="
           offerForm.get('step2.PayOptionType')?.value=== 'Loan'      ">
         <p>
-          Based on your entry: Down payment: {{
+          Based on your entry: Down payment: <b> {{
           ( offerCommonMethodService.convertStringPrice (offerForm.get('step2.PurchasePrice')?.value) *
           offerForm.get('step2.DownPayment')?.value/100)|
           currency:'USD':'symbol':'1.0-0'
-          }}
-          Loan Amount: {{
+          }}</b>
+          Loan Amount:<b>{{
           offerCommonMethodService.convertStringPrice
           (offerForm.get('step2.PurchasePrice')?.value)-(offerCommonMethodService.convertStringPrice
           (offerForm.get('step2.PurchasePrice')?.value)
           *
           offerForm.get('step2.DownPayment')?.value/100) | currency:'USD':'symbol':'1.0-0'
-          }}
+          }}</b> 
         </p>
       </div>
     </div>
@@ -377,7 +377,7 @@
             </div>
             <div class="upload-btn d-inline-block position-relative me-4 right">
               <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font"
-                (click)="openExistDocuments(preAppovalDocument)">Select
+                (click)="openExistDocuments(preApprovalDocument)">Select
                 from previously uploaded</button>
             </div>
 
@@ -387,7 +387,7 @@
         <div *ngFor="let file of selectedPreApprovalFiles; let i = index">
           <div class="attached-file d-flex align-items-center justify-content-between mb-15">
             <span> {{ file.FileName }}</span>
-            <button class="remove-btn" (click)="removeFile(i, preAppovalDocument)">
+            <button class="remove-btn" (click)="removeFile(i, preApprovalDocument)">
               <i class="bi bi-x"></i>
             </button>
           </div>
@@ -892,8 +892,13 @@
                   </mat-error>
 
                   <mat-error class="small" *ngIf="c.hasError('maxByPurchase')">
-                    Must be ≤ {{ offerForm.get('step2.PurchasePrice')?.value | currency:'USD':'symbol':'1.0-0' }}
-                  </mat-error>
+                    <span *ngIf="isNumber(offerForm.get('step2.PurchasePrice')?.value); else rawValue">
+                      Must be ≤ {{ offerForm.get('step2.PurchasePrice')?.value | currency:'USD':'symbol':'1.0-0' }}
+                    </span>
+
+                    <ng-template #rawValue>
+                      Must be ≤ {{ offerForm.get('step2.PurchasePrice')?.value }}
+                    </ng-template> </mat-error>
                 </ng-container>
               </div>
             </div>
@@ -1121,22 +1126,56 @@
         </div>
       </div>
     </div>
-    <div class="form-navigation button-group align-items-center mt-30">
-      <button type="button" (click)="prevStep()" [disabled]="currentStep<1" class="dash-btn-one tran3s left btn"
-        [hidden]="currentStep <2">
+  <div class="form-navigation mt-30">
+  <div class="d-flex flex-column flex-md-row align-items-stretch w-100 gap-2 gap-md-3">
+
+    <!-- Sol tarafta Back -->
+    <div class="d-flex flex-column flex-md-row justify-content-start flex-grow-1 gap-2 gap-md-3">
+      <button
+        type="button"
+        (click)="prevStep()"
+        [disabled]="currentStep < 1"
+        [hidden]="currentStep < 2"
+        class="btn dash-btn-one tran3s">
         Back
       </button>
-      <button type="button" (click)="nextStep()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep != 0">
-        <span *ngIf="currentStep === this.totalSteps">Review to Sign</span>
-        <span *ngIf="currentStep < this.totalSteps">Next</span>
-      </button>
-      <button type="button" (click)="saveDraft()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep != 0 ">
-        <span>Save Draft</span>
-      </button>
-      <button type="button" (click)="nextStep()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep === 0">
-        <span *ngIf="currentStep < this.totalSteps">I am ready to make an offer</span>
-      </button>
     </div>
+
+    <!-- Sağ tarafta kalan butonlar -->
+    <div class="d-flex flex-column flex-md-row justify-content-end flex-grow-1 gap-2 gap-md-3">
+      
+      <!-- Save Draft -->
+      <button
+        type="button"
+        (click)="saveDraft()"
+        *ngIf="currentStep !== 0"
+        class="btn dash-btn-two tran3s">
+        Save Draft
+      </button>
+
+      <!-- Next / Review -->
+      <button
+        type="button"
+        (click)="nextStep()"
+        *ngIf="currentStep !== 0"
+        class="btn dash-btn-two tran3s">
+        <span *ngIf="currentStep === totalSteps">Review to Sign</span>
+        <span *ngIf="currentStep < totalSteps">Next</span>
+      </button>
+
+      <!-- İlk adım CTA -->
+      <button
+        type="button"
+        (click)="nextStep()"
+        *ngIf="currentStep === 0"
+        class="btn dash-btn-two tran3s">
+        I am ready to make an offer
+      </button>
+
+    </div>
+  </div>
+</div>
+
   </form>
 </div>
 

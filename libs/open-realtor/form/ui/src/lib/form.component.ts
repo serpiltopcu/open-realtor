@@ -120,7 +120,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     'step8.Address',
     'step8.CoBuyer.Address',
   ];
-  preAppovalDocument: string = DocumentTypeModel.PreApproval;
+  preApprovalDocument: string = DocumentTypeModel.PreApproval;
   checkDocument: string = DocumentTypeModel.Check;
   isLoading: boolean = false;
   pdfAttachment?: string;
@@ -152,6 +152,10 @@ export class FormComponent implements OnInit, AfterViewInit {
       this.currentStep = this.checkHasPreparation ? 1 : 0;
       this.isBootstrapping = false;
     });
+  }
+
+  isNumber(value: any): boolean {
+    return typeof value === 'number' && !isNaN(value);
   }
 
   private checkHasOfferPreparationAsync(): Promise<void> {
@@ -257,11 +261,15 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   clampMaxToPurchase() {
-  const max = this.offerCommonMethodService.convertPriceToNumber(this.offerForm.get('step2.PurchasePrice')!.value);
-  const ctrl = this.offerForm.get('step7.EscalationClause.MaximumOfferPrice')!;
-  const v = this.offerCommonMethodService.convertPriceToNumber(ctrl.value);
-  if (!isNaN(max) && !isNaN(v) && v > max) return;
-}
+    const max = this.offerCommonMethodService.convertPriceToNumber(
+      this.offerForm.get('step2.PurchasePrice')!.value
+    );
+    const ctrl = this.offerForm.get(
+      'step7.EscalationClause.MaximumOfferPrice'
+    )!;
+    const v = this.offerCommonMethodService.convertPriceToNumber(ctrl.value);
+    if (!isNaN(max) && !isNaN(v) && v > max) return;
+  }
 
   patchOfferForm(data: GetDraftDetailResponseModel): void {
     this.offerForm = this.offerCommonMethodService.patchOfferForm(data);
@@ -438,7 +446,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   // -------------------- File Handling --------------------
   removeFile(index: number, type: any): void {
-    if (type === this.preAppovalDocument) {
+    if (type === this.preApprovalDocument) {
       this.selectedPreApprovalFiles = this.fileService.removeFile(
         index,
         this.selectedPreApprovalFiles ?? []
@@ -459,7 +467,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   async onFilesSelected(event: Event, type: string): Promise<void> {
     const fileModels = await this.fileService.handleFileSelection(event);
 
-    if (type === this.preAppovalDocument) {
+    if (type === this.preApprovalDocument) {
       this.selectedPreApprovalFiles ??= [];
       this.selectedPreApprovalFiles.push(...fileModels);
       this.setFormDocuments(
@@ -649,6 +657,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   getDraft() {
+    this.isLoading = true;
     this.formService
       .getDraft(this.draftId ?? '')
       .pipe(this.loader.save.track())
@@ -659,6 +668,7 @@ export class FormComponent implements OnInit, AfterViewInit {
           );
           this.currentStep = res.Result.CurrentStep;
           this.offerValidityDateValueChanges();
+          this.isLoading = false;
         }
       });
   }

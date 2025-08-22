@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
 import { JwtHelperService } from '@auth0/angular-jwt';
-import { LoginResponse } from './login.response';
+import { GetProfileResponse, LoginResponse } from './login.response';
 import moment from 'moment';
 import { Router } from '@angular/router';
 import { LoginService } from './login.service';
 import { RoleTypeKeyModel } from './login.request';
+import { CustomHttpResponse } from '@open-realtor/shared/http-client/src';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -107,5 +109,9 @@ export class AuthService {
     this.cookieService.delete('Email');
     this.cookieService.delete('session_start_time');
     this.cookieService.delete('session_end_time');
+  }
+
+  getUserProfile(): Observable<CustomHttpResponse<GetProfileResponse>> {
+    return this.loginService.getUserProfile();
   }
 }

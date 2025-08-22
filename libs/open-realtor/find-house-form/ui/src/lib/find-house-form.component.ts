@@ -24,7 +24,8 @@ import { AuthService } from '@open-realtor/login/data-access';
   selector: 'app-find-house-form',
   templateUrl: './find-house-form.component.html',
   styles: [
-    `      .card-style-five > img {
+    `
+      .card-style-five > img {
         width: 50px;
         height: 50px;
       }
@@ -120,6 +121,9 @@ import { AuthService } from '@open-realtor/login/data-access';
       }
       ::ng-deep mat-chip-option * {
         pointer-events: auto !important;
+      }
+      .blue-color {
+        color: #0082e6;
       }
     `,
   ],
@@ -315,9 +319,6 @@ export class FindHouseFormComponent implements OnInit {
     const value = this.homePreferenceCommonMethodService.onMaxPriceInput(event);
     this.form.get('step1.maxPrice')?.setValue(value, { emitEvent: false });
   }
-
-
-
 
   saveForm() {
     let model = this.homePreferenceCommonMethodService.getModelForSave(

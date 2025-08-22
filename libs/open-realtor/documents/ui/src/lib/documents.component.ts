@@ -40,7 +40,7 @@ export class DashboardDocumentsComponent implements OnInit, OnDestroy {
   }
 
   getList() {
-    this.documentService.getList().subscribe((res) => {
+    this.documentService.getList({type: 'all'}).subscribe((res) => {
       if (res.Success) {
         this.list = res.Result;
       } else {
@@ -101,6 +101,7 @@ export class DashboardDocumentsComponent implements OnInit, OnDestroy {
   }
 
   openDoc(doc: any) {
+    debugger
     const contentType = doc.ContentType;
     const base64Data = doc.File;
 
@@ -122,7 +123,7 @@ export class DashboardDocumentsComponent implements OnInit, OnDestroy {
   openAddDocument() {
     var dialogRef = this.dialog.open(AddDocumentComponent, {
       width: '1000px',
-      disableClose: false
+      disableClose: true
     });
 
     dialogRef.closed.subscribe(result => {
@@ -136,7 +137,7 @@ export class DashboardDocumentsComponent implements OnInit, OnDestroy {
 
     var dialogRef = this.dialog.open(EditDocumentComponent, {
       width: '1000px',
-      disableClose: false,
+      disableClose: true,
       data: {
         FileName: arg.FileName,
         DocumentId: arg.Id

@@ -16,32 +16,34 @@ import {
   DocumentService,
 } from '@open-realtor/documents/data-access';
 import { catchError, forkJoin, map, of } from 'rxjs';
-import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
+import {
+  AuthService,
+  GetProfileResponse,
+} from '@open-realtor/login/data-access';
 
 export enum OfferStatusEnumModel {
-    WaitingCoBuyerSignature="WCS",
-    Received ="RC",
-    Submitted ="S",
-    Accepted ="A",
-    AcceptedAsBackup ="AB",
-    Rejected ="RJ",
-    CounterOffer ="CO",
-    Draft ="D",
+  WaitingCoBuyerSignature = 'WCS',
+  Received = 'RC',
+  Submitted = 'S',
+  Accepted = 'A',
+  AcceptedAsBackup = 'AB',
+  Rejected = 'RJ',
+  CounterOffer = 'CO',
+  Draft = 'D',
 }
 
 @Injectable({
   providedIn: 'root',
 })
-
-
 export class OfferCommonMethodService {
+  userProfile: GetProfileResponse | null = null;
+
   constructor(
     private fb: FormBuilder,
     private documentService: DocumentService,
     private authService: AuthService
   ) {}
 
-  
   getTooltipField(): any[] {
     return [
       {
@@ -779,18 +781,12 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           }),
         }),
         step8: this.fb.group({
-          FirstName: [
-            this.splitFullName(this.authService.getUserName()!, true),
-            Validators.required,
-          ],
-          LastName: [
-            this.splitFullName(this.authService.getUserName()!, false),
-            Validators.required,
-          ],
-          Email: [this.authService.getEmail(), Validators.required],
-          PhoneNumber: [this.authService.getPhoneNumber(), Validators.required],
+          FirstName: [this.userProfile?.FirstName, Validators.required],
+          LastName: [this.userProfile?.LastName, Validators.required],
+          Email: [this.userProfile?.Email, Validators.required],
+          PhoneNumber: [this.userProfile?.PhoneNumber, Validators.required],
           WillBuyWithSomeoneElse: [null, Validators.required],
-          Address: ['', Validators.required],
+          Address: [this.userProfile?.Address, Validators.required],
           SignatureImage: [''],
           SignedAt: [null],
           CoBuyer: this.fb.group({
@@ -812,6 +808,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
     this.setupDynamicValidations(form);
 
+    this.getUserProfile(form);
     return form;
   }
 
@@ -840,15 +837,15 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     };
   }
 
-  //[ngClass]="{'property-status': true, 
+  //[ngClass]="{'property-status': true,
   // 'submitted': item.StatusKey === 'S',
-  //  'accepted': item.StatusKey === 'A', 
-  // 'rejected': item.StatusKey === 'RJ', 
+  //  'accepted': item.StatusKey === 'A',
+  // 'rejected': item.StatusKey === 'RJ',
   // 'counter-offer': item.StatusKey === 'CO'}"
-                 //   [ngClass]="{'property-status': true, 'blue': info.StatusKey=== 'IP',
-                 //  'submitted': info.StatusKey === 'CNC', 'accepted': info.StatusKey === 'CMP',
-                 //  'processing': info.StatusKey === 'P', 'counter-offer': info.StatusKey === 'CO', 
-                 // 'rejected': info.StatusKey === 'OH'}">
+  //   [ngClass]="{'property-status': true, 'blue': info.StatusKey=== 'IP',
+  //  'submitted': info.StatusKey === 'CNC', 'accepted': info.StatusKey === 'CMP',
+  //  'processing': info.StatusKey === 'P', 'counter-offer': info.StatusKey === 'CO',
+  // 'rejected': info.StatusKey === 'OH'}">
 
   badgeClass(statusKey: string): string {
     switch (statusKey) {
@@ -866,6 +863,24 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         return 'property-status waiting-co-buyer-signature'; // Waiting Co-Buyer Signature
       default:
         return 'bg-secondary';
+    }
+  }
+
+  getUserProfile(fb: FormGroup): void {
+    if (this.authService.isAuthenticated) {
+      this.authService.getUserProfile().subscribe((res) => {
+        if (res.Success) {
+          this.userProfile = res.Result;
+          fb.get('step8')?.patchValue({
+            Name: `${this.userProfile!.FirstName} ${
+              this.userProfile!.LastName
+            }`,
+            PhoneNumber: this.userProfile?.PhoneNumber,
+            Address: this.userProfile?.Address,
+            Email: this.userProfile?.Email,
+          });
+        }
+      });
     }
   }
 
@@ -1093,6 +1108,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     data: GetOfferDetailResponseModel,
     isDetail: boolean = false
   ): FormGroup {
+    // this.getUserProfile();
+
     const offerForm = this.fb.group(
       {
         step1: this.fb.group({
@@ -1145,7 +1162,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
             FromDate: [data.ContingencyData?.Inspection?.FromDate],
             ToDate: [data.ContingencyData?.Inspection?.ToDate],
             IsDefectAllowance: [
-              data.ContingencyData?.Inspection?.IsDefectAllowance,
+              data.ContingencyData?.Inspection?.IsDefectAllowance ?? false,
             ],
             DefectAllowance: [
               data.ContingencyData?.Inspection?.DefectAllowance,
@@ -1201,23 +1218,29 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         }),
         step8: this.fb.group({
           FirstName: [
-            data.Buyer?.FirstName ?? this.authService.getUserName(),
+            data.Buyer?.FirstName ?? this.userProfile?.FirstName,
             Validators.required,
           ],
-          LastName: [data.Buyer?.LastName, Validators.required],
+          LastName: [
+            data.Buyer?.LastName ?? this.userProfile?.LastName,
+            Validators.required,
+          ],
           Email: [
-            data.Buyer?.Email ?? this.authService.getEmail(),
+            data.Buyer?.Email ?? this.userProfile?.Email,
             Validators.required,
           ],
           PhoneNumber: [
-            data.Buyer?.PhoneNumber ?? this.authService.getPhoneNumber(),
+            data.Buyer?.PhoneNumber ?? this.userProfile?.PhoneNumber,
             Validators.required,
           ],
           WillBuyWithSomeoneElse: [
             data.Buyer?.WillBuyWithSomeoneElse,
             Validators.required,
           ],
-          Address: [data.Buyer?.Address, Validators.required],
+          Address: [
+            data.Buyer?.Address ?? this.userProfile?.Address,
+            Validators.required,
+          ],
           CoBuyer: this.fb.group({
             FirstName: [data.CoBuyer?.FirstName],
             LastName: [data.CoBuyer?.LastName],
@@ -1228,7 +1251,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           }),
         }),
         step9: this.fb.group({
-          ReferralSource: [null, Validators.required],
+          ReferralSource: ['', Validators.required],
           ReferralSourceOther: [null],
         }),
       },
@@ -1299,7 +1322,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           ToDate: new Date(formValue.step6.Inspection.ToDate).toISOString(),
           IsDefectAllowance:
             formValue.step6.Inspection.IsDefectAllowance || false,
-          DefectAllowance: formValue.step6.Inspection.DefectAllowance,
+          DefectAllowance: this.convertPriceToNumber(
+            formValue.step6.Inspection.DefectAllowance
+          ),
         },
         Pest: {
           IsSelect: formValue.step6.Pest.IsSelect || false,

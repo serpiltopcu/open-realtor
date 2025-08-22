@@ -20,6 +20,9 @@ import { Subscription } from 'rxjs';
   templateUrl: './update-home-preference.component.html',
   styles: [
     `
+      .blue-color {
+        color: #0082e6;
+      }
       .icon-animate {
         transition: transform 0.3s ease;
       }

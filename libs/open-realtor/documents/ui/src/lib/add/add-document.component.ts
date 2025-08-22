@@ -25,8 +25,8 @@ export class AddDocumentComponent {
     public alertService: AlertService
   ) {
     this.form = this.fb.group({
-      documentType: ['', Validators.required],
-      fileName: [''],
+      documentType: [null, Validators.required],
+      fileName: [null],
       file: ['', Validators.required],
     });
   }
@@ -61,6 +61,12 @@ export class AddDocumentComponent {
 
   closeDialog(): void { this.dialogRef.close() }
 
+  getFileNameWithoutExtension(fileName: string): string {
+  const lastDot = fileName.lastIndexOf('.');
+  if (lastDot === -1) return fileName; 
+  return fileName.substring(0, lastDot);
+}
+
   save() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -73,7 +79,7 @@ export class AddDocumentComponent {
         const base64File = (reader.result as string).split(',')[1];
         let model: AddDocumentRequestModel = {
           File: base64File,
-          FileName: this.form.value.fileName ?? this.selectedFile?.name,
+          FileName: this.form.value.fileName ?? this.getFileNameWithoutExtension(this.selectedFile!.name),
           TypeKey: this.form.value.documentType,
           ContentType: this.selectedFile?.type
         };

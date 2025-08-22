@@ -46,7 +46,6 @@
                                         class="property-name tran3s color-dark fw-500 stretched-link">
                                         {{ property.PropertyAddress }}
                                     </a>
-                                    <div class="address"></div>
                                 </div>
                             </div>
                         </td>
@@ -66,15 +65,22 @@
                             <td class="accordion-content">
                                 <div class="position-relative">
                                     <div class="text-center">
+                                        <a href="javascript:void(0);" (click)="getDetail(property.List[0].Id)"
+                                            class="property-name tran3s color-dark fw-500 stretched-link">
+                                            <strong>${{ item.PurchasePrice | number:'1.0-0'}}</strong>
+                                        </a>
 
-                                        <strong>${{ item.PurchasePrice | number:'1.0-0'}}</strong>
                                     </div>
                                 </div>
                             </td>
-                            <td class="text-center">{{ item.OfferValidityDate }}</td>
+                            <td class="text-center"> <a href="javascript:void(0);"
+                                    (click)="getDetail(property.List[0].Id)"
+                                    class="property-name tran3s color-dark fw-500 stretched-link">
+                                    {{ item.OfferValidityDate }}
+                                </a></td>
                             <td class="text-center">{{ item.CreatedDate }}</td>
                             <td>
-                                <div  [ngClass]="offerCommonMethodService.badgeClass(item.StatusKey)">
+                                <div [ngClass]="offerCommonMethodService.badgeClass(item.StatusKey)">
                                     {{ item.Status }}
                                 </div><br>
                                 <small *ngIf="item.StatusReason"> {{ item.StatusReason }}</small>
@@ -96,7 +102,7 @@
                                                     src="assets/dashboard-images/icon/icon_20.svg" alt=""
                                                     class="lazy-img">
                                                 Preview&Sign</a></li>
-                                        <li *ngIf="!item.IsCoBuyer"><a class="dropdown-item" href="javascript:void(0);"
+                                        <li *ngIf="!item.IsCoBuyer && item.StatusKey === draftStatusKey"><a class="dropdown-item" href="javascript:void(0);"
                                                 (click)="removeOffer(item.Id)"><img
                                                     src="assets/dashboard-images/icon/icon_21.svg" alt=""
                                                     class="lazy-img"> Delete</a></li>
@@ -126,12 +132,28 @@
                         <td class="accordion-content">
                             <div class="position-relative">
                                 <div class="text-center">
+                                    <button *ngIf="!property.List[0].IsCoBuyer" (click)="getDetail(property.List[0].Id)"
+                                        class="d-contents text-center">
+                                        <strong>${{ property.List[0].PurchasePrice | number:'1.0-0'}}</strong>
+                                    </button>
+                                    <button *ngIf="property.List[0].IsCoBuyer"
+                                        (click)="getPdfForCoBuyer(property.List[0].Id)"
+                                        class="d-contents text-center">
+                                        <strong>${{ property.List[0].PurchasePrice | number:'1.0-0'}}</strong>
+                                    </button>
 
-                                    <strong>${{ property.List[0].PurchasePrice | number:'1.0-0'}}</strong>
                                 </div>
                             </div>
                         </td>
-                        <td class="text-center">{{ property.List[0].OfferValidityDate }}</td>
+                        <td class="text-center">
+                            <button *ngIf="!property.List[0].IsCoBuyer" (click)="getDetail(property.List[0].Id)"
+                                class=" text-center d-contents"   >
+                                {{ property.List[0].OfferValidityDate }}
+                            </button>
+                            <button *ngIf="property.List[0].IsCoBuyer" (click)="getPdfForCoBuyer(property.List[0].Id)"
+                                class="text-center d-contents">
+                                {{ property.List[0].OfferValidityDate }} </button>
+                        </td>
                         <td class="text-center">{{ property.List[0].CreatedDate }}</td>
                         <td class="text-center">
                             <div [ngClass]="offerCommonMethodService.badgeClass(property.List[0].StatusKey)">
@@ -143,10 +165,12 @@
                         <td>
                             <div class="action-dots float-end dropdown dropdown-container">
                                 <button class="action-btn dropdown-toggle" type="button"
-                                    [ngClass]="{ 'show': dropdownIndex === x }" (click)="toggleDropdown(property.List[0].Id)">
+                                    [ngClass]="{ 'show': dropdownIndex === x }"
+                                    (click)="toggleDropdown(property.List[0].Id)">
                                     <span></span>
                                 </button>
-                                <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === property.List[0].Id }">
+                                <ul class="dropdown-menu dropdown-menu-end"
+                                    [ngClass]="{ 'show': dropdownIndex === property.List[0].Id }">
                                     <li *ngIf="!property.List[0].IsCoBuyer"><a class="dropdown-item"
                                             href="javascript:void(0);" (click)="getDetail(property.List[0].Id)"><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
@@ -156,7 +180,7 @@
                                             (click)="getPdfForCoBuyer(property.List[0].Id)"><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
                                             Preview&Sign</a></li>
-                                    <li *ngIf="!property.List[0].IsCoBuyer"><a class="dropdown-item"
+                                    <li *ngIf="!property.List[0].IsCoBuyer && property.List[0].StatusKey === draftStatusKey"><a class="dropdown-item"
                                             href="javascript:void(0);" (click)="removeOffer(property.List[0].Id)"><img
                                                 src="assets/dashboard-images/icon/icon_21.svg" alt="" class="lazy-img">
                                             Delete</a></li>
@@ -173,7 +197,7 @@
                 </ng-container>
             </tbody>
         </table>
-        
+
         <app-mobile-offer-list class="d-block d-lg-none" [data]="list"></app-mobile-offer-list>
 
 

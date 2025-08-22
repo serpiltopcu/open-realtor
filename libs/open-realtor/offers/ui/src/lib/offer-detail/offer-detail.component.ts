@@ -358,6 +358,10 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     this.dialogRef.close();
   }
 
+  isNumber(value: any): boolean {
+  return typeof value === 'number' && !isNaN(value);
+}
+
   submit() {
     if (!this.offerForm.valid) {
       this.offerForm.markAllAsTouched();

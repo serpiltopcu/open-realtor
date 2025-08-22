@@ -22,6 +22,7 @@ import {
   DashboardCommonMethodService,
   DialogService,
   OfferCommonMethodService,
+  OfferStatusEnumModel,
 } from '@shared/common-methods';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
@@ -39,6 +40,8 @@ import { ActivatedRoute } from '@angular/router';
       .accordion-row td {
         background-color: var(--soft-blue);
       }
+
+      .d-contents{display: contents;}
     `,
   ],
 })
@@ -51,6 +54,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   sub = new Subscription();
   isLoading: boolean = false;
   sortDirection: { [key: string]: 'asc' | 'desc' } = {};
+draftStatusKey :string= OfferStatusEnumModel.Draft;
 
   constructor(
     private confirmService: ConfirmService,

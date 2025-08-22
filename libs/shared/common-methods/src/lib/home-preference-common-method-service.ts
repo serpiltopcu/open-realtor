@@ -1,6 +1,9 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AuthService } from '@open-realtor/open-realtor/login/data-access/src';
+import {
+  AuthService,
+  GetProfileResponse,
+} from '@open-realtor/login/data-access';
 import { Options } from '@angular-slider/ngx-slider';
 import { FindFormHouseRequest } from '@open-realtor/find-house-form/data-access';
 
@@ -492,32 +495,34 @@ export class HomePreferenceCommonMethodService {
     'Yarmouth',
   ];
 
-  buyingTimeFrameOptions= [
+  buyingTimeFrameOptions = [
     {
       label: "I'm just exploring",
-      value: '00'
+      value: '00',
     },
     {
       label: 'Within a month',
-      value: '01'
+      value: '01',
     },
     {
       label: '1-3 months',
-      value: '02'
+      value: '02',
     },
     {
       label: '3-6 months',
-      value: '03'
+      value: '03',
     },
     {
       label: '6-12 months',
-      value: '04'
+      value: '04',
     },
     {
       label: '12+ months',
-      value: '05'
-    }
+      value: '05',
+    },
   ];
+
+  userProfile: GetProfileResponse | null = null;
 
   onMaxPriceKeyDown(event: KeyboardEvent): void {
     const allowedKeys = [
@@ -557,6 +562,23 @@ export class HomePreferenceCommonMethodService {
 
     event.target.value = formatted;
     return formatted;
+  }
+
+  getUserProfile(fb: FormGroup): void {
+    if (this.authService.isAuthenticated) {
+      this.authService.getUserProfile().subscribe((res) => {
+        if (res.Success) {
+          this.userProfile = res.Result;
+          fb.get('step8')?.patchValue({
+            Name: `${this.userProfile!.FirstName} ${
+              this.userProfile!.LastName
+            }`,
+            PhoneNumber: this.userProfile?.PhoneNumber,
+            Email: this.userProfile?.Email,
+          });
+        }
+      });
+    }
   }
 
   convertFormatToString(input: string | number): string {
@@ -607,10 +629,12 @@ export class HomePreferenceCommonMethodService {
         NewNiceOptions: [],
       }),
       step8: this.fb.group({
-        Name: [this.authService.getUserName(), Validators.required],
-        PhoneNumber: [this.authService.getPhoneNumber(), Validators.required],
+        Name: [null,
+          Validators.required,
+        ],
+        PhoneNumber: [null, Validators.required],
         Email: [
-          this.authService.getEmail(),
+          null,
           [Validators.required, Validators.email],
         ],
         ReferralSource: ['', Validators.required],
@@ -618,6 +642,8 @@ export class HomePreferenceCommonMethodService {
         ProvidedRegister: [Boolean],
       }),
     });
+
+    this.getUserProfile(form);
 
     return form;
   }
@@ -693,11 +719,9 @@ export class HomePreferenceCommonMethodService {
     return form.get(key)?.value;
   }
 
-    findMustAndNiceHaves(havesFromForm: string[]): string[] {
+  findMustAndNiceHaves(havesFromForm: string[]): string[] {
     return havesFromForm.filter((val) =>
-      this.mustNiceHaveOptions.some(
-        (opt) => opt.value === val
-      )
+      this.mustNiceHaveOptions.some((opt) => opt.value === val)
     );
   }
 

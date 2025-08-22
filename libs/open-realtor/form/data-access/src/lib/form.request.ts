@@ -33,7 +33,7 @@ export interface OfferDataModel {
 
 
 export interface ContingencyModel {
-  Inspection: ContingencyInfoModel & { DefectAllowance: string, IsDefectAllowance: boolean };
+  Inspection: ContingencyInfoModel & { DefectAllowance: number, IsDefectAllowance: boolean };
   Mortgage: ContingencyInfoModel;
   Pest: ContingencyInfoModel;
   Radon: ContingencyInfoModel;

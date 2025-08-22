@@ -17,3 +17,13 @@ export interface LoginResponse extends UserModel {
 export interface RequestResponse extends UserModel {
    
 } 
+
+export interface GetProfileResponse {
+    FirstName: string;
+    LastName: string;
+    Email: string;
+    PhoneNumber: string;
+    Address: string;
+    IsMailVerification:boolean;
+    IsPhoneVerification:boolean;
+}

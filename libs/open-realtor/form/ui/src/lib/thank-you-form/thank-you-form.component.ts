@@ -1,12 +1,5 @@
 import { DIALOG_DATA } from '@angular/cdk/dialog';
-import {
-  AfterViewInit,
-  Component,
-  ElementRef,
-  Inject,
-  Input,
-  ViewChild,
-} from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { loadingFor } from '@ngneat/loadoff';
 import {
   AddRatingRequestModel,
@@ -85,23 +78,24 @@ export class ThankYouFormComponent {
   }
 
   submitFeedback() {
+    if (this.rating === 0) {
+      this.alertService.open({
+        message: 'Please provide a rating before submitting.',
+        type: 'danger',
+        isOpenDialog: true,
+      });
+      return;
+    }
     const feedback: AddRatingRequestModel = {
       Rating: this.rating,
       Comment: this.comment,
     };
 
-    this.rating = 0;
-    this.comment = '';
-
     this.formService
       .addRating(feedback)
       .pipe(this.loader.save.track())
       .subscribe((res) => {
-        this.alertService.open({
-          message: 'Thank you!',
-          type: 'success',
-          isOpenDialog: true,
-        });
+        window.location.href = window.location.origin;
       });
   }
 }
