@@ -4,15 +4,14 @@ import {
   ElementRef,
   Optional,
   Renderer2,
-  OnInit
+  OnInit,
 } from '@angular/core';
 import { NgControl } from '@angular/forms';
 
 @Directive({
-  selector: '[appCurrencyFormat]'
+  selector: '[appCurrencyFormat]',
 })
 export class CurrencyFormatDirective implements OnInit {
-
   constructor(
     private el: ElementRef<HTMLInputElement>,
     private renderer: Renderer2,
@@ -20,7 +19,6 @@ export class CurrencyFormatDirective implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // İlk değeri formatla (geri gelindiğinde veya başlangıçta)
     const initialValue = this.el.nativeElement.value;
     this.formatAndSetValue(initialValue);
   }
@@ -38,10 +36,8 @@ export class CurrencyFormatDirective implements OnInit {
 
     const displayValue = `$${formatted}`;
 
-    // Görsel input alanına formatlı değeri yaz
     this.renderer.setProperty(this.el.nativeElement, 'value', displayValue);
 
-    // FormControl'e sade değeri ver (istersen burada `$` hariç değer de verebilirsin)
     if (this.control?.control) {
       this.control.control.setValue(displayValue, { emitEvent: false });
     }

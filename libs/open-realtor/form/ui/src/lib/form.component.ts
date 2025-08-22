@@ -39,6 +39,11 @@ declare const google: any;
   templateUrl: './form.component.html',
   styles: [
     `
+      .upload-btn-label,
+      .upload-btn-label:active {
+        color: #0082e6 !important;
+        border: none;
+      }
       .btn-font {
         font-size: 15px;
         letter-spacing: -0.15px;
@@ -119,7 +124,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   checkDocument: string = DocumentTypeModel.Check;
   isLoading: boolean = false;
   pdfAttachment?: string;
-isBootstrapping = true;
+  isBootstrapping = true;
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
 
   constructor(
@@ -143,46 +148,40 @@ isBootstrapping = true;
     this.offerValidityDateValueChanges();
 
     this.isBootstrapping = true;
-
-  // Hazırlık kontrolünü bitirip sonra adımı belirleyin
-  this.checkHasOfferPreparationAsync().then(() => {
-    this.currentStep = this.checkHasPreparation ? 1 : 0;
-    this.isBootstrapping = false; // UI artık çizilebilir
-  });
+    this.checkHasOfferPreparationAsync().then(() => {
+      this.currentStep = this.checkHasPreparation ? 1 : 0;
+      this.isBootstrapping = false;
+    });
   }
 
-
   private checkHasOfferPreparationAsync(): Promise<void> {
-  return new Promise((resolve) => {
-    // Mevcut checkHasOfferPreparation içeriğiniz burada çalışsın
-    // sadece en sonda resolve() çağıracağız
-    if (!this.authService.isAuthenticated) {
-      // login değilse burası hızlı biter
-      resolve();
-      return;
-    }
-
-    this.formService.checkHasOfferPreparation().subscribe(async (res) => {
-      if (res.Success) {
-        if (res.Result.HasPreparation) {
-          const phoneVerified = await this.checkPhoneVerification();
-          if (!phoneVerified) { resolve(); return; }
-
-          this.checkHasPreparation = true;
-
-          // Draft diyalog vs. açmanız gerekiyorsa açın, ama currentStep’i
-          // burada artırmayın; ngOnInit sonunda tek noktada set edeceğiz.
-          this.openDraftDialog(res.Result.Drafts);
-        } else {
-          this.addOfferPreparation();
-          this.openPhoneVerification();
-        }
+    return new Promise((resolve) => {
+      if (!this.authService.isAuthenticated) {
+        resolve();
+        return;
       }
-      resolve();
-    });
-  });
-}
 
+      this.formService.checkHasOfferPreparation().subscribe(async (res) => {
+        if (res.Success) {
+          if (res.Result.HasPreparation) {
+            const phoneVerified = await this.checkPhoneVerification();
+            if (!phoneVerified) {
+              resolve();
+              return;
+            }
+
+            this.checkHasPreparation = true;
+
+            this.openDraftDialog(res.Result.Drafts);
+          } else {
+            this.addOfferPreparation();
+            this.openPhoneVerification();
+          }
+        }
+        resolve();
+      });
+    });
+  }
 
   offerValidityDateValueChanges() {
     this.offerForm
@@ -256,6 +255,13 @@ isBootstrapping = true;
       });
     });
   }
+
+  clampMaxToPurchase() {
+  const max = this.offerCommonMethodService.convertPriceToNumber(this.offerForm.get('step2.PurchasePrice')!.value);
+  const ctrl = this.offerForm.get('step7.EscalationClause.MaximumOfferPrice')!;
+  const v = this.offerCommonMethodService.convertPriceToNumber(ctrl.value);
+  if (!isNaN(max) && !isNaN(v) && v > max) return;
+}
 
   patchOfferForm(data: GetDraftDetailResponseModel): void {
     this.offerForm = this.offerCommonMethodService.patchOfferForm(data);
@@ -564,17 +570,18 @@ isBootstrapping = true;
             this.formService
               .addForm(model)
               .pipe(this.loader.save.track())
-              .subscribe((res) => { 
+              .subscribe((res) => {
                 this.isLoading = false;
                 if (res.Success) {
-                  this.dialogService.openThankYou();
+                  this.dialogService.openThankYou(
+                    model.Buyer?.WillBuyWithSomeoneElse ?? false
+                  );
                   this.offerForm.reset();
                 } else {
                   this.alertService.open({
                     message: res.ResultText,
                     type: 'warning',
                   });
-                 
                 }
               });
           }
@@ -651,6 +658,7 @@ isBootstrapping = true;
             res.Result
           );
           this.currentStep = res.Result.CurrentStep;
+          this.offerValidityDateValueChanges();
         }
       });
   }

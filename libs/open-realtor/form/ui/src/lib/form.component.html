@@ -1,4 +1,4 @@
-<div class="dashboard-body margin-0" >
+<div class="dashboard-body margin-0">
   <div class="title-one mb-30 md-mb-20" *ngIf="!isBootstrapping; else loadingTpl">
     <h4>
       Make An
@@ -126,11 +126,23 @@
                   <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                   <mat-datepicker #picker></mat-datepicker>
                 </mat-form-field>
-                <div
-                  *ngIf="offerForm.get('step2.OfferValidityDate')?.invalid && offerForm.get('step2.OfferValidityDate')?.touched"
-                  class="text-danger small">
-                  * Required field
-                </div>
+                <ng-container *ngIf="offerForm.get('step2.OfferValidityDate') as c">
+                  <mat-error *ngIf="c.hasError('required')" class="small">
+                    This field is required.
+                  </mat-error>
+                  <mat-error *ngIf="c.hasError('matDatepickerParse')" class="small">
+                    Enter a valid date (e.g., 07/30/2025).
+                  </mat-error>
+                  <mat-error *ngIf="c.hasError('matDatepickerMin')" class="small">
+                    The earliest allowed date is {{ minDate | date:'MMM d, y' }}.
+                  </mat-error>
+                  <mat-error *ngIf="c.hasError('matDatepickerMax')" class="small">
+                    The latest allowed date is {{ maxDate | date:'MMM d, y' }}.
+                  </mat-error>
+                  <mat-error *ngIf="c.hasError('matDatepickerFilter')" class="small">
+                    This date cannot be selected.
+                  </mat-error>
+                </ng-container>
               </div>
 
               <div class="col-md-6 col-sm-12">
@@ -258,10 +270,23 @@
               <mat-datepicker-toggle matSuffix [for]="pickerPSSignDate"></mat-datepicker-toggle>
               <mat-datepicker #pickerPSSignDate></mat-datepicker>
             </mat-form-field>
-            <div *ngIf="offerForm.get('step4.PSSignDate')?.invalid && offerForm.get('step4.PSSignDate')?.touched"
-              class="text-danger small">
-              * Required field
-            </div>
+            <ng-container *ngIf="offerForm.get('step4.PSSignDate') as c">
+              <mat-error *ngIf="c.hasError('required')">
+                This field is required.
+              </mat-error>
+              <mat-error *ngIf="c.hasError('matDatepickerParse')">
+                Enter a valid date (e.g., 07/30/2025).
+              </mat-error>
+              <mat-error *ngIf="c.hasError('matDatepickerMin')">
+                The earliest allowed date is {{ minDate | date:'MMM d, y' }}.
+              </mat-error>
+              <mat-error *ngIf="c.hasError('matDatepickerMax')">
+                The latest allowed date is {{ maxDate | date:'MMM d, y' }}.
+              </mat-error>
+              <mat-error *ngIf="c.hasError('matDatepickerFilter')">
+                This date cannot be selected.
+              </mat-error>
+            </ng-container>
             <small class="text-muted d-block footnote">
               Pre-filled as 15 days after your Offer Validity Date, assuming the seller accepts the offer by then. If
               you expect faster acceptance or have a specific timeline in mind, please revise.
@@ -285,10 +310,23 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerClosingDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerClosingDate></mat-datepicker>
                 </mat-form-field>
-                <div *ngIf="offerForm.get('step4.ClosingDate')?.invalid && offerForm.get('step4.ClosingDate')?.touched"
-                  class="text-danger small">
-                  * Required field
-                </div>
+                <ng-container *ngIf="offerForm.get('step4.ClosingDate') as c">
+                  <mat-error *ngIf="c.hasError('required')">
+                    This field is required.
+                  </mat-error>
+                  <mat-error *ngIf="c.hasError('matDatepickerParse')">
+                    Enter a valid date (e.g., 07/30/2025).
+                  </mat-error>
+                  <mat-error *ngIf="c.hasError('matDatepickerMin')">
+                    The earliest allowed date is {{ minDate | date:'MMM d, y' }}.
+                  </mat-error>
+                  <mat-error *ngIf="c.hasError('matDatepickerMax')">
+                    The latest allowed date is {{ maxDate | date:'MMM d, y' }}.
+                  </mat-error>
+                  <mat-error *ngIf="c.hasError('matDatepickerFilter')">
+                    This date cannot be selected.
+                  </mat-error>
+                </ng-container>
               </div>
 
               <div class="col-md-6 col-sm-12">
@@ -329,10 +367,13 @@
           </div>
           <div class="col-md-6 left">
             <div class="upload-btn d-inline-block position-relative me-4 right px-2 px-sm-3 px-md-4 px-lg-5">
-              Upload File
-              <input type="file" id="uploadPreApproval" name="uploadPreApproval" multiple placeholder=""
-                accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, preAppovalDocument)" />
+              <label for="uploadPreApprovalDocument"
+                class="btn upload-btn-label d-inline-flex align-items-center gap-2 mb-0">
+                Upload File
+              </label>
 
+              <input type="file" id="uploadPreApprovalDocument" name="uploadPreApprovalDocument" class="d-none" multiple
+                accept=".pdf,.jpeg,.jpg" (change)="onFilesSelected($event, preApprovalDocument)" />
             </div>
             <div class="upload-btn d-inline-block position-relative me-4 right">
               <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font"
@@ -372,10 +413,13 @@
           </div>
           <div class="col-md-6 left">
             <div class="upload-btn d-inline-block position-relative me-4 right px-2 px-sm-3 px-md-4 px-lg-5">
-              Upload File
-              <input type="file" id="uploadPictureOfCheck" name="uploadPictureOfCheck" multiple placeholder=""
-                accept=".pdf, .jpeg, .jpg" (change)="onFilesSelected($event, checkDocument)" />
+              <label for="uploadPictureOfCheck"
+                class="btn upload-btn-label d-inline-flex align-items-center gap-2 mb-0">
+                Upload File
+              </label>
 
+              <input type="file" id="uploadPictureOfCheck" name="uploadPictureOfCheck" class="d-none" multiple
+                accept=".pdf,.jpeg,.jpg" (change)="onFilesSelected($event, checkDocument)" />
             </div>
             <div class="upload-btn d-inline-block position-relative me-4 right">
               <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font" (click)="openExistDocuments(checkDocument)">Select
@@ -438,7 +482,8 @@
                   <input matInput
                     (input)="offerCommonMethodService.onDateInput($event, 'step6.Mortgage.MortgageFromDate')"
                     [matDatepicker]="pickerMortgageFromDate" formControlName="FromDate"
-                    (click)="pickerMortgageFromDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate">
+                    [matDatepickerFilter]="offerCommonMethodService.isWeekday" (click)="pickerMortgageFromDate.open()"
+                    placeholder="Choose a date" [min]="minDate" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerMortgageFromDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerMortgageFromDate></mat-datepicker>
                 </mat-form-field>
@@ -462,7 +507,8 @@
                   <input matInput
                     (input)="offerCommonMethodService.onDateInput($event, 'step6.Mortgage.MortgageToDate')"
                     [matDatepicker]="pickerMortgageToDate" formControlName="ToDate"
-                    (click)="pickerMortgageToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate">
+                    [matDatepickerFilter]="offerCommonMethodService.isWeekday" (click)="pickerMortgageToDate.open()"
+                    placeholder="Choose a date" [min]="offerForm.get('step6.Mortgage.FromDate').value" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerMortgageToDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerMortgageToDate></mat-datepicker>
                 </mat-form-field>
@@ -540,7 +586,8 @@
                   <input matInput
                     (input)="offerCommonMethodService.onDateInput($event, 'step6.Inspection.InspectionToDate')"
                     [matDatepicker]="pickerInspectionToDate" formControlName="ToDate"
-                    (click)="pickerInspectionToDate.open()" placeholder="Choose a date" [min]="minDate" [max]="maxDate">
+                    (click)="pickerInspectionToDate.open()" placeholder="Choose a date"
+                    [min]="offerForm.get('step6.Inspection.FromDate').value" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerInspectionToDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerInspectionToDate></mat-datepicker>
                 </mat-form-field>
@@ -653,7 +700,7 @@
                 <mat-form-field>
                   <input matInput (input)="offerCommonMethodService.onDateInput($event, 'step6.Pest.PestToDate')"
                     [matDatepicker]="pickerPestToDate" formControlName="ToDate" (click)="pickerPestToDate.open()"
-                    placeholder="Choose a date" [min]="minDate" [max]="maxDate">
+                    placeholder="Choose a date" [min]="offerForm.get('step6.Pest.FromDate').value" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerPestToDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerPestToDate></mat-datepicker>
                 </mat-form-field>
@@ -722,7 +769,7 @@
                 <mat-form-field>
                   <input matInput (input)="offerCommonMethodService.onDateInput($event, 'step6.Radon.RadonToDate')"
                     [matDatepicker]="pickerRadonToDate" formControlName="ToDate" (click)="pickerRadonToDate.open()"
-                    placeholder="Choose a date" [min]="minDate" [max]="maxDate">
+                    placeholder="Choose a date" [min]="offerForm.get('step6.Radon.FromDate').value" [max]="maxDate">
                   <mat-datepicker-toggle matSuffix [for]="pickerRadonToDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerRadonToDate></mat-datepicker>
                 </mat-form-field>
@@ -797,11 +844,12 @@
             <div class="dash-input-wrapper mb-30">
               <label for="">Custom Contingency</label>
               <input type="text" formControlName="Address" />
-              <div
-                *ngIf="offerForm.get('step7.CustomContingency.Address')?.invalid && offerForm.get('step7.CustomContingency.Address')?.touched"
-                class="text-danger small">
-                * Required field
-              </div>
+              <ng-container *ngIf="offerForm.get('step7.CustomContingency.Address') as c">
+                <div *ngIf="(c.touched || c.dirty) && c.invalid" class="text-danger small">
+                  {{ c.hasError('required') ? '* This field is required.' :
+                  c.hasError('maxlength') ? '* Maximum 250 characters.' : '' }}
+                </div>
+              </ng-container>
             </div>
           </div>
         </div>
@@ -835,12 +883,18 @@
                   <app-custom-tooltip
                     [data]="offerCommonMethodService.findTooltipData('EscalationClauseMaximumOfferPrice')"></app-custom-tooltip>
                 </label>
-                <input type="text" formControlName="MaximumOfferPrice" appCurrencyFormat placeholder="$" />
-                <div
-                  *ngIf="(offerForm.get('step7.EscalationClause.MaximumOfferPrice')?.invalid || offerForm.get('step7.EscalationClause.MaximumOfferPrice').value === '$') && offerForm.get('step7.EscalationClause.MaximumOfferPrice')?.touched "
-                  class="text-danger small">
-                  * Required field
-                </div>
+                <input type="text" formControlName="MaximumOfferPrice" appCurrencyFormat placeholder="$"
+                  (input)="clampMaxToPurchase()" />
+                <ng-container *ngIf="offerForm.get('step7.EscalationClause.MaximumOfferPrice') as c">
+                  <mat-error class="small"
+                    *ngIf="(c.touched || c.dirty) && (c.hasError('required') || !c.value || c.value === '$')">
+                    * This field is required.
+                  </mat-error>
+
+                  <mat-error class="small" *ngIf="c.hasError('maxByPurchase')">
+                    Must be ≤ {{ offerForm.get('step2.PurchasePrice')?.value | currency:'USD':'symbol':'1.0-0' }}
+                  </mat-error>
+                </ng-container>
               </div>
             </div>
             <div class="col-md-6">
@@ -1076,8 +1130,7 @@
         <span *ngIf="currentStep === this.totalSteps">Review to Sign</span>
         <span *ngIf="currentStep < this.totalSteps">Next</span>
       </button>
-      <button type="button" (click)="saveDraft()" class="dash-btn-two tran3s me-3 right"
-        *ngIf="currentStep != 0 ">
+      <button type="button" (click)="saveDraft()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep != 0 ">
         <span>Save Draft</span>
       </button>
       <button type="button" (click)="nextStep()" class="dash-btn-two tran3s me-3 right" *ngIf="currentStep === 0">

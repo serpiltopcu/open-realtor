@@ -6,16 +6,19 @@
                 <!-- Üst kısım: adres + (tekli ise) durum rozeti -->
                 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                     <div class="fw-semibold small lh-sm">
-                        <div class="text-body-emphasis"><a href="javascript:void(0);" (click)="getDetail(group.List[0].Id)"
-                                        class="property-name tran3s color-dark fw-500 stretched-link">
-                                        {{ group.PropertyAddress }}
-                                    </a>
-                                <a href="javascript:void(0);" (click)="getPdfForCoBuyer(group.List[0].Id)"
-                                        class="property-name tran3s color-dark fw-500 stretched-link">
-                                        {{ group.PropertyAddress }}
-                                    </a>
+                        <div class="text-body-emphasis">
+                            <a href="javascript:void(0);" *ngIf="!group.List[0].IsCoBuyer"
+                                (click)="getDetail(group.List[0].Id)"
+                                class="property-name tran3s color-dark fw-500 stretched-link">
+                                {{ group.PropertyAddress }}
+                            </a>
+                            <a href="javascript:void(0);" *ngIf="group.List[0].IsCoBuyer"
+                                (click)="getPdfForCoBuyer(group.List[0].Id)"
+                                class="property-name tran3s color-dark fw-500 stretched-link">
+                                {{ group.PropertyAddress }}
+                            </a>
 
-                                </div>
+                        </div>
                     </div>
 
                     <!-- Tekli ise burada status badge göster -->

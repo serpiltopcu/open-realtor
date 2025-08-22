@@ -12,7 +12,7 @@ import { map } from 'rxjs/operators';
 `]
 })
 export class OfferUserDocumentListComponent implements OnInit {
-    documents: DocumentItem[] = [];
+    documents?: DocumentItem[];
     modalInstance: any;
     @Output() documentsSelected = new EventEmitter<DocumentItem[]>();
 
@@ -35,7 +35,7 @@ export class OfferUserDocumentListComponent implements OnInit {
     }
 
     confirmSelection() {
-        const selectedDocs = this.documents.filter((d) => d.Selected);
+        const selectedDocs = this.documents?.filter((d) => d.Selected);
         this.documentsSelected.emit(selectedDocs);
         this.dialogRef.close(selectedDocs);
     }

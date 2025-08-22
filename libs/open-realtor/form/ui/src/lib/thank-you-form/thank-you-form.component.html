@@ -1,18 +1,25 @@
 <div class="justify-content-end right p-2">
     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeDialog()"></button>
 </div>
-<div class="section-one p-5 dialog-background">
+<div class="section-one dialog-background">
     <div class="container">
         <div class="row">
             <div class="col-lg-10 m-auto">
-                <div class="text-center mb-40 lg-mb-30">
-                    <h1>Congratulations!</h1>
-                    <b>Your offer has been successfully sent.</b>
-                    <label>You can typically expect a response from the seller’s side within 24 hours.</label>
-                    <b>Please keep an eye on your email for updates.</b>
-                    <br>
-                    <p>The offer can’t be sent to the seller until both of you have signed.</p>
-                    <div class="container mt-50">
+                <div class="mb-40 lg-mb-30">
+                    <p class="mt-50"><b>We Received Your Offer!</b></p>
+                    <p>Our agent review team is now reviewing your submission. If everything looks good, we’ll send your
+                        offer to the seller’s agent and copy you on the email.</p>
+                    <p><b>If we notice anything that needs attention — even something small — one of our agents will give
+                        you a call right away. Hang tight, we’re on it!</b></p>
+                    <p *ngIf="hasCoBuyer"><b>📌 Note:</b> We’ve just sent the offer document to your co-buyer for
+                        signature. The offer <b>can’t be sent to the seller until both of you have signed.</b></p>
+             
+                    <p>Thank you for using Opentrue.
+                          <br>
+                          — The Openrealtor Team
+                    </p>
+
+                    <div class="container mt-50 text-center">
                         <b>Please rate your experience (1 = Low, 10 = Amazing):</b>
                         <div class="stars">
                             <div class="stars">
@@ -34,7 +41,7 @@
                             <textarea class="form-control" matInput rows="3"></textarea>
                         </div>
                         <div class="d-flex justify-content-center align-items-center mt-4">
-                            <button type="button" class="btn-two" (click)="submitFeedback()" >Submit</button>
+                            <button type="button" class="btn-two" (click)="submitFeedback()">Submit</button>
                         </div>
                     </div>
                 </div>

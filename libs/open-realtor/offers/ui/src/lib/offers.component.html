@@ -42,11 +42,7 @@
                         <td>
                             <div class="d-lg-flex align-items-center position-relative">
                                 <div class="ps-lg-4 md-pt-10">
-                                    <a href="javascript:void(0);" *ngIf="!item.IsCoBuyer" (click)="getDetail(item.Id)"
-                                        class="property-name tran3s color-dark fw-500 stretched-link">
-                                        {{ property.PropertyAddress }}
-                                    </a>
-                                       <a href="javascript:void(0);" *ngIf="item.IsCoBuyer" (click)="getPdfForCoBuyer(item.Id)"
+                                    <a href="javascript:void(0);" (click)="getDetail(property.List[0].Id)"
                                         class="property-name tran3s color-dark fw-500 stretched-link">
                                         {{ property.PropertyAddress }}
                                     </a>
@@ -95,7 +91,7 @@
                                         <li *ngIf="!item.IsCoBuyer"><a class="dropdown-item" href="javascript:void(0);"
                                                 (click)="getDetail(item.Id)"><img
                                                     src="assets/dashboard-images/icon/icon_20.svg" alt=""
-                                                    class="lazy-img"> Edit</a></li>
+                                                    class="lazy-img"> Revise</a></li>
                                         <li *ngIf="item.IsCoBuyer"><a class="dropdown-item" href="javascript:void(0);"
                                                 (click)="getPdfForCoBuyer(item.Id)"><img
                                                     src="assets/dashboard-images/icon/icon_20.svg" alt=""
@@ -156,7 +152,7 @@
                                     <li *ngIf="!property.List[0].IsCoBuyer"><a class="dropdown-item"
                                             href="javascript:void(0);" (click)="getDetail(property.List[0].Id)"><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
-                                            Edit</a></li>
+                                            Revise</a></li>
                                     <li *ngIf="property.List[0].IsCoBuyer"><a class="dropdown-item"
                                             href="javascript:void(0);"
                                             (click)="getPdfForCoBuyer(property.List[0].Id)"><img

@@ -1,5 +1,11 @@
 import { Injectable } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  FormGroup,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
 import {
   AttachmentModel,
   OfferRequestModel,
@@ -249,6 +255,19 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         <p><strong>Example:</strong><br>
         You’re making a <strong>$450,000</strong> offer and upload a pre-approval letter showing you're approved for up to <strong>$500,000</strong>. This gives the seller confidence in your ability to close.</p>
       `,
+        },
+      },
+      {
+        name: 'CheckDocuments',
+        tooltip: {
+          text: '(Optional) Upload a photo of your deposit check made payable to the listing real estate company. This strengthens your offer by showing you’re ready to proceed.         ',
+          more: `
+     <p>While optional, uploading a picture of your initial deposit (earnest money) deposit check shows the seller you're serious and financially prepared.</p>
+<p>-Make the check payable to the listing real estate company (not the seller)</p>
+<p>- Include the property address in the memo line</p>
+<p>This step isn’t required to submit your offer—but it can make your offer stand out, especially in competitive markets.</p>
+<p>Example:</p>
+<p>A $10,000 check made out to “Smith Realty Group” with “123 Main Street Earnest Deposit” in the memo line adds credibility and may give you an edge over similar offers.</p>`,
         },
       },
       {
@@ -608,7 +627,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     </div>
   </div>
 </section>
- `
+ `,
         },
       },
       {
@@ -663,120 +682,148 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   }
 
   initForm(): FormGroup {
-    const form = this.fb.group({
-      step0: this.fb.group({
-        IHaveEnoughFund: [false, Validators.required],
-        IHavePreApproval: [false, Validators.required],
-      }),
-      step1: this.fb.group({
-        PropertyAddress: ['', Validators.required],
-        PropertyUsingType: ['', Validators.required],
-      }),
-      step2: this.fb.group({
-        PurchasePrice: ['', Validators.required],
-        OfferValidityDate: ['', Validators.required],
-        OfferValidityTime: [
-          '05:00',
-          [
-            Validators.required,
-            Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/),
+    const form = this.fb.group(
+      {
+        step0: this.fb.group({
+          IHaveEnoughFund: [false, Validators.required],
+          IHavePreApproval: [false, Validators.required],
+        }),
+        step1: this.fb.group({
+          PropertyAddress: ['', Validators.required],
+          PropertyUsingType: ['', Validators.required],
+        }),
+        step2: this.fb.group({
+          PurchasePrice: ['', Validators.required],
+          OfferValidityDate: ['', Validators.required],
+          OfferValidityTime: [
+            '05:00',
+            [
+              Validators.required,
+              Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/),
+            ],
           ],
-        ],
-        OfferValidityAmPm: ['PM', Validators.required],
-        PayOptionType: ['', Validators.required],
-        DownPayment: [''],
-      }),
-      step3: this.fb.group({
-        InitialDeposit: ['', Validators.required],
-        AdditionalDeposit: ['', Validators.required],
-      }),
-      step4: this.fb.group({
-        PSSignDate: ['', Validators.required],
-        ClosingDate: ['', Validators.required],
-        ClosingTime: [
-          '05:00',
-          [
-            Validators.required,
-            Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/),
+          OfferValidityAmPm: ['PM', Validators.required],
+          PayOptionType: ['', Validators.required],
+          DownPayment: [''],
+        }),
+        step3: this.fb.group({
+          InitialDeposit: ['', Validators.required],
+          AdditionalDeposit: ['', Validators.required],
+        }),
+        step4: this.fb.group({
+          PSSignDate: ['', Validators.required],
+          ClosingDate: ['', Validators.required],
+          ClosingTime: [
+            '05:00',
+            [
+              Validators.required,
+              Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/),
+            ],
           ],
-        ],
-        ClosingAmPm: ['PM', Validators.required],
-      }),
-      step5: this.fb.group({
-        PreApprovalDocuments: [null, Validators.required],
-        CheckDocuments: [null],
-      }),
-      step6: this.fb.group({
-        Inspection: this.fb.group({
-          IsSelect: [null, Validators.required],
-          FromDate: [null],
-          ToDate: [null],
-          IsDefectAllowance: [false],
-          DefectAllowance: [null],
+          ClosingAmPm: ['PM', Validators.required],
         }),
-        Mortgage: this.fb.group({
-          IsSelect: [null, Validators.required],
-          FromDate: [null],
-          ToDate: [null],
+        step5: this.fb.group({
+          PreApprovalDocuments: [null, Validators.required],
+          CheckDocuments: [null],
         }),
-        Pest: this.fb.group({
-          IsSelect: [null, Validators.required],
-          FromDate: [null],
-          ToDate: [null],
+        step6: this.fb.group({
+          Inspection: this.fb.group({
+            IsSelect: [null, Validators.required],
+            FromDate: [null],
+            ToDate: [null],
+            IsDefectAllowance: [false],
+            DefectAllowance: [null],
+          }),
+          Mortgage: this.fb.group({
+            IsSelect: [null, Validators.required],
+            FromDate: [null],
+            ToDate: [null],
+          }),
+          Pest: this.fb.group({
+            IsSelect: [null, Validators.required],
+            FromDate: [null],
+            ToDate: [null],
+          }),
+          Radon: this.fb.group({
+            IsSelect: [null, Validators.required],
+            FromDate: [null],
+            ToDate: [null],
+          }),
+          LeadPaint: this.fb.group({
+            IsSelect: [null, Validators.required],
+          }),
         }),
-        Radon: this.fb.group({
-          IsSelect: [null, Validators.required],
-          FromDate: [null],
-          ToDate: [null],
+        step7: this.fb.group({
+          CustomContingency: this.fb.group({
+            IsSelect: [false, Validators.required],
+            Address: [''],
+          }),
+          EscalationClause: this.fb.group({
+            IsSelect: [null, Validators.required],
+            MaximumOfferPrice: [''],
+            IncrementAmount: [''],
+          }),
         }),
-        LeadPaint: this.fb.group({
-          IsSelect: [null, Validators.required],
+        step8: this.fb.group({
+          FirstName: [
+            this.splitFullName(this.authService.getUserName()!, true),
+            Validators.required,
+          ],
+          LastName: [
+            this.splitFullName(this.authService.getUserName()!, false),
+            Validators.required,
+          ],
+          Email: [this.authService.getEmail(), Validators.required],
+          PhoneNumber: [this.authService.getPhoneNumber(), Validators.required],
+          WillBuyWithSomeoneElse: [null, Validators.required],
+          Address: ['', Validators.required],
+          SignatureImage: [''],
+          SignedAt: [null],
+          CoBuyer: this.fb.group({
+            FirstName: [''],
+            LastName: [''],
+            Email: [''],
+            PhoneNumber: [''],
+            IsSameAddressWithBuyer: [true],
+            Address: [''],
+          }),
         }),
-      }),
-      step7: this.fb.group({
-        CustomContingency: this.fb.group({
-          IsSelect: [false, Validators.required],
-          Address: [''],
+        step9: this.fb.group({
+          ReferralSource: ['', Validators.required],
+          ReferralSourceOther: [''],
         }),
-        EscalationClause: this.fb.group({
-          IsSelect: [null, Validators.required],
-          MaximumOfferPrice: [''],
-          IncrementAmount: [''],
-        }),
-      }),
-      step8: this.fb.group({
-        FirstName: [
-          this.splitFullName(this.authService.getUserName()!, true),
-          Validators.required,
-        ],
-        LastName: [
-          this.splitFullName(this.authService.getUserName()!, false),
-          Validators.required,
-        ],
-        Email: [this.authService.getEmail(), Validators.required],
-        PhoneNumber: [this.authService.getPhoneNumber(), Validators.required],
-        WillBuyWithSomeoneElse: [null, Validators.required],
-        Address: ['', Validators.required],
-        SignatureImage: [''],
-        SignedAt: [null],
-        CoBuyer: this.fb.group({
-          FirstName: [''],
-          LastName: [''],
-          Email: [''],
-          PhoneNumber: [''],
-          IsSameAddressWithBuyer: [true],
-          Address: [''],
-        }),
-      }),
-      step9: this.fb.group({
-        ReferralSource: ['', Validators.required],
-        ReferralSourceOther: [''],
-      }),
-    });
+      },
+      { validators: [this.maxOfferNotExceedPurchase()] }
+    );
 
     this.setupDynamicValidations(form);
 
     return form;
+  }
+
+  toNum = (v: any) => Number(String(v ?? '').replace(/[^\d.-]/g, ''));
+
+  maxOfferNotExceedPurchase(): ValidatorFn {
+    return (form: AbstractControl) => {
+      const purchaseCtrl = form.get('step2.PurchasePrice');
+      const maxCtrl = form.get('step7.EscalationClause.MaximumOfferPrice');
+      if (!purchaseCtrl || !maxCtrl) return null;
+
+      const purchase = this.toNum(purchaseCtrl.value);
+      const maxOffer = this.toNum(maxCtrl.value);
+      if (isNaN(purchase) || isNaN(maxOffer)) return null;
+
+      if (maxOffer > purchase) {
+        maxCtrl.setErrors({
+          ...(maxCtrl.errors || {}),
+          maxByPurchase: { max: purchase, actual: maxOffer },
+        });
+      } else if (maxCtrl.hasError('maxByPurchase')) {
+        const { maxByPurchase, ...rest } = maxCtrl.errors!;
+        maxCtrl.setErrors(Object.keys(rest).length ? rest : null);
+      }
+      return null;
+    };
   }
 
   findTooltipData(type: string) {
@@ -860,6 +907,27 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         cfg.fields
       )
     );
+
+    if (!isDetail) {
+      const cc = form.get('step7.CustomContingency') as FormGroup | null;
+      const isSelect = cc?.get('IsSelect');
+      const address = cc?.get('Address');
+      const maxLen250 = Validators.maxLength(250);
+
+      const apply = (on: boolean) => {
+        if (!address) return;
+        if (on) {
+          address.addValidators(maxLen250);
+        } else {
+          address.removeValidators(maxLen250);
+        }
+        address.updateValueAndValidity({ emitEvent: false });
+      };
+
+      apply(!!isSelect?.value);
+
+      isSelect?.valueChanges.subscribe((v) => apply(!!v));
+    }
 
     const step2 = form.get('step2') as FormGroup;
     step2.get('PayOptionType')?.valueChanges.subscribe((val) => {
@@ -982,127 +1050,147 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     data: GetOfferDetailResponseModel,
     isDetail: boolean = false
   ): FormGroup {
-    const offerForm = this.fb.group({
-      step1: this.fb.group({
-        PropertyAddress: [data.PropertyAddress, Validators.required],
-        PropertyUsingType: [data.PropertyUsingTypeKey, Validators.required],
-      }),
-      step2: this.fb.group({
-        PurchasePrice: [data.PurchasePrice, Validators.required],
-        OfferValidityDate: [data.OfferValidityDate, Validators.required],
-        OfferValidityTime: [
-          this.getClosingTime(data.OfferValidityTime),
-          Validators.required,
-        ],
-        OfferValidityAmPm: [
-          this.getAmPmFromTime(data.OfferValidityTime),
-          Validators.required,
-        ],
-        PayOptionType: [data.PayOptionTypeKey, Validators.required],
-        DownPayment: [data.DownPayment.toString()],
-      }),
-      step3: this.fb.group({
-        InitialDeposit: [data.InitialDeposit, Validators.required],
-        AdditionalDeposit: [data.AdditionalDeposit, Validators.required],
-      }),
-      step4: this.fb.group({
-        PSSignDate: [data.PSSignDate, Validators.required],
-        ClosingDate: [data.ClosingDate, Validators.required],
-        ClosingTime: [
-          this.getClosingTime(data.ClosingTime),
-          Validators.required,
-        ],
-        ClosingAmPm: [
-          this.getAmPmFromTime(data.ClosingTime),
-          Validators.required,
-        ],
-      }),
-      step5: this.fb.group({
-        PreApprovalDocuments: [data.PreApprovalDocuments, Validators.required],
-        CheckDocuments: [data.CheckDocuments],
-      }),
-      step6: this.fb.group({
-        Inspection: this.fb.group({
-          IsSelect: [
-            data.ContingencyData?.Inspection?.IsSelect,
+    const offerForm = this.fb.group(
+      {
+        step1: this.fb.group({
+          PropertyAddress: [data.PropertyAddress, Validators.required],
+          PropertyUsingType: [data.PropertyUsingTypeKey, Validators.required],
+        }),
+        step2: this.fb.group({
+          PurchasePrice: [data.PurchasePrice, Validators.required],
+          OfferValidityDate: [data.OfferValidityDate, Validators.required],
+          OfferValidityTime: [
+            this.getClosingTime(data.OfferValidityTime),
             Validators.required,
           ],
-          FromDate: [data.ContingencyData?.Inspection?.FromDate],
-          ToDate: [data.ContingencyData?.Inspection?.ToDate],
-          IsDefectAllowance: [
-            data.ContingencyData?.Inspection?.IsDefectAllowance,
-          ],
-          DefectAllowance: [data.ContingencyData?.Inspection?.DefectAllowance],
-        }),
-        Mortgage: this.fb.group({
-          IsSelect: [
-            data.ContingencyData?.Mortgage?.IsSelect,
+          OfferValidityAmPm: [
+            this.getAmPmFromTime(data.OfferValidityTime),
             Validators.required,
           ],
-          FromDate: [data.ContingencyData?.Mortgage?.FromDate],
-          ToDate: [data.ContingencyData?.Mortgage?.ToDate],
+          PayOptionType: [data.PayOptionTypeKey, Validators.required],
+          DownPayment: [data.DownPayment.toString()],
         }),
-        Pest: this.fb.group({
-          IsSelect: [data.ContingencyData?.Pest?.IsSelect, Validators.required],
-          FromDate: [data.ContingencyData?.Pest?.FromDate],
-          ToDate: [data.ContingencyData?.Pest?.ToDate],
+        step3: this.fb.group({
+          InitialDeposit: [data.InitialDeposit, Validators.required],
+          AdditionalDeposit: [data.AdditionalDeposit, Validators.required],
         }),
-        Radon: this.fb.group({
-          IsSelect: [
-            data.ContingencyData?.Radon?.IsSelect,
+        step4: this.fb.group({
+          PSSignDate: [data.PSSignDate, Validators.required],
+          ClosingDate: [data.ClosingDate, Validators.required],
+          ClosingTime: [
+            this.getClosingTime(data.ClosingTime),
             Validators.required,
           ],
-          FromDate: [data.ContingencyData?.Radon?.FromDate],
-          ToDate: [data.ContingencyData?.Radon?.ToDate],
-        }),
-        LeadPaint: this.fb.group({
-          IsSelect: [
-            data.ContingencyData?.LeadPaint?.IsSelect,
+          ClosingAmPm: [
+            this.getAmPmFromTime(data.ClosingTime),
             Validators.required,
           ],
         }),
-      }),
-      step7: this.fb.group({
-        CustomContingency: this.fb.group({
-          IsSelect: [
-            data.ContingencyData?.CustomContingency?.IsSelect,
+        step5: this.fb.group({
+          PreApprovalDocuments: [
+            data.PreApprovalDocuments,
             Validators.required,
           ],
-          Address: [data.ContingencyData?.CustomContingency?.Address],
+          CheckDocuments: [data.CheckDocuments],
         }),
-        EscalationClause: this.fb.group({
-          IsSelect: [
-            data.EscalationClause?.IsSelect ?? false,
+        step6: this.fb.group({
+          Inspection: this.fb.group({
+            IsSelect: [
+              data.ContingencyData?.Inspection?.IsSelect,
+              Validators.required,
+            ],
+            FromDate: [data.ContingencyData?.Inspection?.FromDate],
+            ToDate: [data.ContingencyData?.Inspection?.ToDate],
+            IsDefectAllowance: [
+              data.ContingencyData?.Inspection?.IsDefectAllowance,
+            ],
+            DefectAllowance: [
+              data.ContingencyData?.Inspection?.DefectAllowance,
+            ],
+          }),
+          Mortgage: this.fb.group({
+            IsSelect: [
+              data.ContingencyData?.Mortgage?.IsSelect,
+              Validators.required,
+            ],
+            FromDate: [data.ContingencyData?.Mortgage?.FromDate],
+            ToDate: [data.ContingencyData?.Mortgage?.ToDate],
+          }),
+          Pest: this.fb.group({
+            IsSelect: [
+              data.ContingencyData?.Pest?.IsSelect,
+              Validators.required,
+            ],
+            FromDate: [data.ContingencyData?.Pest?.FromDate],
+            ToDate: [data.ContingencyData?.Pest?.ToDate],
+          }),
+          Radon: this.fb.group({
+            IsSelect: [
+              data.ContingencyData?.Radon?.IsSelect,
+              Validators.required,
+            ],
+            FromDate: [data.ContingencyData?.Radon?.FromDate],
+            ToDate: [data.ContingencyData?.Radon?.ToDate],
+          }),
+          LeadPaint: this.fb.group({
+            IsSelect: [
+              data.ContingencyData?.LeadPaint?.IsSelect,
+              Validators.required,
+            ],
+          }),
+        }),
+        step7: this.fb.group({
+          CustomContingency: this.fb.group({
+            IsSelect: [
+              data.ContingencyData?.CustomContingency?.IsSelect,
+              Validators.required,
+            ],
+            Address: [data.ContingencyData?.CustomContingency?.Address],
+          }),
+          EscalationClause: this.fb.group({
+            IsSelect: [
+              data.EscalationClause?.IsSelect ?? false,
+              Validators.required,
+            ],
+            MaximumOfferPrice: [data.EscalationClause?.MaximumOfferPrice],
+            IncrementAmount: [data.EscalationClause?.IncrementAmount],
+          }),
+        }),
+        step8: this.fb.group({
+          FirstName: [
+            data.Buyer?.FirstName ?? this.authService.getUserName(),
             Validators.required,
           ],
-          MaximumOfferPrice: [data.EscalationClause?.MaximumOfferPrice],
-          IncrementAmount: [data.EscalationClause?.IncrementAmount],
+          LastName: [data.Buyer?.LastName, Validators.required],
+          Email: [
+            data.Buyer?.Email ?? this.authService.getEmail(),
+            Validators.required,
+          ],
+          PhoneNumber: [
+            data.Buyer?.PhoneNumber ?? this.authService.getPhoneNumber(),
+            Validators.required,
+          ],
+          WillBuyWithSomeoneElse: [
+            data.Buyer?.WillBuyWithSomeoneElse,
+            Validators.required,
+          ],
+          Address: [data.Buyer?.Address, Validators.required],
+          CoBuyer: this.fb.group({
+            FirstName: [data.CoBuyer?.FirstName],
+            LastName: [data.CoBuyer?.LastName],
+            Email: [data.CoBuyer?.Email],
+            PhoneNumber: [data.CoBuyer?.PhoneNumber],
+            IsSameAddressWithBuyer: [data.CoBuyer?.IsSameAddressWithBuyer],
+            Address: [data.CoBuyer?.Address],
+          }),
         }),
-      }),
-      step8: this.fb.group({
-        FirstName: [data.Buyer?.FirstName, Validators.required],
-        LastName: [data.Buyer?.LastName, Validators.required],
-        Email: [data.Buyer?.Email, Validators.required],
-        PhoneNumber: [data.Buyer?.PhoneNumber, Validators.required],
-        WillBuyWithSomeoneElse: [
-          data.Buyer?.WillBuyWithSomeoneElse,
-          Validators.required,
-        ],
-        Address: [data.Buyer?.Address, Validators.required],
-        CoBuyer: this.fb.group({
-          FirstName: [data.CoBuyer?.FirstName],
-          LastName: [data.CoBuyer?.LastName],
-          Email: [data.CoBuyer?.Email],
-          PhoneNumber: [data.CoBuyer?.PhoneNumber],
-          IsSameAddressWithBuyer: [data.CoBuyer?.IsSameAddressWithBuyer],
-          Address: [data.CoBuyer?.Address],
+        step9: this.fb.group({
+          ReferralSource: [null, Validators.required],
+          ReferralSourceOther: [null],
         }),
-      }),
-      step9: this.fb.group({
-        ReferralSource: [null, Validators.required],
-        ReferralSourceOther: [null],
-      }),
-    });
+      },
+      { validators: [this.maxOfferNotExceedPurchase()] }
+    );
 
     this.setupDynamicValidations(offerForm, isDetail);
     return offerForm;

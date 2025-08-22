@@ -37,7 +37,8 @@ declare const google: any;
   selector: 'app-dashboard-offer-detail',
   templateUrl: './offer-detail.component.html',
   styles: [
-    `
+    `.upload-btn-label,.upload-btn-label:active{     color: #0082e6 !important;
+        border: none;}
       .m-2p {
         margin: 2%;
       }
