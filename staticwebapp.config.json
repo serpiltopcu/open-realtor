@@ -4,7 +4,8 @@
     "exclude": ["/assets/*", "/favicon.ico"]
   },
   "routes": [
-    { "route": "/admin/*", "allowedRoles": ["admin"] }
+    { "route": "/", "redirect": "https://www.opentrue.ai", "statusCode": 308 },
+    { "route": "/(.*)", "redirect": "https://www.opentrue.ai/{1}", "statusCode": 308 }
   ],
   "responseOverrides": {
     "404": { "rewrite": "/index.html", "statusCode": 200 }
