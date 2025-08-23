@@ -78,10 +78,8 @@
                         <td class="text-center">{{ property.OfferValidityDate }}</td>
                         <td class="text-center">{{ property.CreatedDate }}</td>
                         <td class="text-center">
-                            <div
-                                [ngClass]="{'property-status': true, 'submitted': property.StatusKey === 'S', 'accepted': property.StatusKey === 'A', 'rejected': (property.StatusKey === 'RJ' || property.StatusKey === 'D'), 'counter-offer': property.StatusKey === 'CO'}">
-                                {{ property.Status }}
-                            </div><br>
+                            <app-offer-status-badge [statusKey]="property.StatusKey"></app-offer-status-badge>
+                            <br>
                             <small *ngIf="property.StatusReason"> {{ property.StatusReason
                                 }}</small>
                         </td>

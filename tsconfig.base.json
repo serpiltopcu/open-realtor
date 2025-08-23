@@ -19,6 +19,12 @@
       "@open-realtor/about-us/ui": [
         "libs/open-realtor/about-us/ui/src/index.ts"
       ],
+      "@open-realtor/admin/home-preference-list/data-access": [
+        "libs/open-realtor/admin/home-preference-list/data-access/src/index.ts"
+      ],
+      "@open-realtor/admin/home-preference-list/ui": [
+        "libs/open-realtor/admin/home-preference-list/ui/src/index.ts"
+      ],
       "@open-realtor/admin/offer-list/data-access": [
         "libs/open-realtor/admin/offer-list/data-access/src/index.ts"
       ],
@@ -185,11 +191,8 @@
       "@shared/common-methods": ["libs/shared/common-methods/src/index.ts"],
       "@shared/error-handler": ["libs/shared/error-handling/src/index.ts"],
       "@shared/ui/error": ["libs/shared/ui/error/src/index.ts"],
-      "@open-realtor/admin/home-preference-list/data-access": [
-        "libs/open-realtor/admin/home-preference-list/data-access/src/index.ts"
-      ],
-      "@open-realtor/admin/home-preference-list/ui": [
-        "libs/open-realtor/admin/home-preference-list/ui/src/index.ts"
+      "@open-realtor/shared/ui/offer/offer-status-badge": [
+        "libs/shared/ui/offer/offer-status-badge/src/index.ts"
       ]
     },
     "types": ["node"],

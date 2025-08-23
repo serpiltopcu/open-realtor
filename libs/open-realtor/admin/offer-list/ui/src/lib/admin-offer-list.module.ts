@@ -11,6 +11,7 @@ import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader'
 import { RouterModule, Routes } from '@angular/router';
 import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
 import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
+import { OfferStatusBadgeModule } from '@open-realtor/shared/ui/offer/offer-status-badge';
 const routes: Routes = [
   {
     path: '',
@@ -31,9 +32,14 @@ const routes: Routes = [
     DashboardLoaderModule,
     NgSelectModule,
     RouterModule.forChild(routes),
+    OfferStatusBadgeModule,
   ],
   providers: [AdminOffersService],
-  declarations: [AdminOfferListComponent,UpdateOfferStatusComponent, SendOfferMailComponent],
+  declarations: [
+    AdminOfferListComponent,
+    UpdateOfferStatusComponent,
+    SendOfferMailComponent,
+  ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class AdminOfferListModule {}

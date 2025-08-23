@@ -24,8 +24,9 @@ import { SignatureModule } from '@open-realtor/shared/ui/offer/signature';
 import { OfferPdfViewModule } from '@open-realtor/shared/ui/offer/pdf-view/src';
 import { MatTableModule } from '@angular/material/table';
 import { MatSortModule } from '@angular/material/sort';
-import { DashboardSpinnerModule} from '@open-realtor/shared/ui/dashboard/spinner';
+import { DashboardSpinnerModule } from '@open-realtor/shared/ui/dashboard/spinner';
 import { DashboardMobileOfferListComponent } from './mobile-offer-list/mobile-offer-list.component';
+import { OfferStatusBadgeModule } from '@open-realtor/shared/ui/offer/offer-status-badge';
 
 const routes: Routes = [
   {
@@ -58,11 +59,16 @@ const routes: Routes = [
     OfferPdfViewModule,
     MatTableModule,
     MatSortModule,
-    DashboardSpinnerModule
+    DashboardSpinnerModule,
+    OfferStatusBadgeModule,
   ],
   providers: [OffersService, OfferCommonMethodService],
-  exports:[DashboardMobileOfferListComponent],
-  declarations: [DashboardOffersComponent, DashboardOfferDetailComponent, DashboardMobileOfferListComponent],
+  exports: [DashboardMobileOfferListComponent],
+  declarations: [
+    DashboardOffersComponent,
+    DashboardOfferDetailComponent,
+    DashboardMobileOfferListComponent,
+  ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class DashboardOffersModule { }
+export class DashboardOffersModule {}

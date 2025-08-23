@@ -334,6 +334,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       this.offerForm,
       this.currentStep
     )!;
+
     if (
       !this.currentFormGroup.valid ||
       !this.stepNavigationService.validateStep(this.offerForm, this.currentStep)

@@ -23,9 +23,7 @@
 
                     <!-- Tekli ise burada status badge göster -->
                     <ng-container *ngIf="group.List.length === 1">
-                        <span class="badge rounded-pill px-2 py-1" [ngClass]="offerCommonMethodService.badgeClass(group.List[0].StatusKey)">
-                            {{ group.List[0].Status }}
-                        </span>
+                         <app-offer-status-badge [statusKey]="group.List[0].StatusKey"></app-offer-status-badge>
                     </ng-container>
                 </div>
 
@@ -62,11 +60,8 @@
                                     <div *ngFor="let item of group.List; let i = index; trackBy: trackItem"
                                         class="pb-3 mb-3 border-bottom hint">
                                         <div class="d-flex justify-content-between align-items-center mb-1 ">
-                                            <div class="fw-semibold">Offer {{ i + 1 }}</div>
-                                            <span class="badge rounded-pill px-2 py-1"
-                                                [ngClass]="offerCommonMethodService.badgeClass(item.StatusKey)">
-                                                {{ item.Status }}
-                                            </span>
+                                            <div class="fw-semibold">Offer {{ i + 1 }}</div>                                        
+                                             <app-offer-status-badge [statusKey]="item.StatusKey"></app-offer-status-badge>
                                         </div>
 
                                         <div class="d-flex justify-content-between align-items-baseline">

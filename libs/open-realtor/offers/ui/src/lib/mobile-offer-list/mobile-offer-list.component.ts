@@ -53,9 +53,8 @@ export class DashboardMobileOfferListComponent {
   constructor(
     private offersService: OffersService,
     private dialogService: DialogService,
-    public alertService: AlertService,
-    public dialog: Dialog,
-        public offerCommonMethodService: OfferCommonMethodService,
+    private alertService: AlertService,
+    private dialog: Dialog,
   ) {}
   togglePanel(id: string) {
     this.isOpenMap[id] = !this.isOpenMap[id];

@@ -43,7 +43,7 @@
                             <div class="d-lg-flex align-items-center position-relative">
                                 <div class="ps-lg-4 md-pt-10">
                                     <a href="javascript:void(0);" (click)="getDetail(property.List[0].Id)"
-                                        class="property-name tran3s color-dark fw-500 stretched-link">
+                                        class="property-name tran3s color-dark fw-500 ">
                                         {{ property.PropertyAddress }}
                                     </a>
                                 </div>
@@ -61,12 +61,12 @@
                     <ng-container *ngFor="let item of property.List; let x = index">
                         <tr *ngIf="property.List.length>1 && expandedItemId === property.List[0].Id"
                             class="accordion-row">
-                            <td class="text-end">Offer {{x+1}}</td>
+                            <td class="text-center">Offer {{x+1}}</td>
                             <td class="accordion-content">
                                 <div class="position-relative">
                                     <div class="text-center">
                                         <a href="javascript:void(0);" (click)="getDetail(property.List[0].Id)"
-                                            class="property-name tran3s color-dark fw-500 stretched-link">
+                                            class="property-name tran3s color-dark fw-500 ">
                                             <strong>${{ item.PurchasePrice | number:'1.0-0'}}</strong>
                                         </a>
 
@@ -75,14 +75,13 @@
                             </td>
                             <td class="text-center"> <a href="javascript:void(0);"
                                     (click)="getDetail(property.List[0].Id)"
-                                    class="property-name tran3s color-dark fw-500 stretched-link">
+                                    class="property-name tran3s color-dark fw-500 ">
                                     {{ item.OfferValidityDate }}
                                 </a></td>
                             <td class="text-center">{{ item.CreatedDate }}</td>
-                            <td>
-                                <div [ngClass]="offerCommonMethodService.badgeClass(item.StatusKey)">
-                                    {{ item.Status }}
-                                </div><br>
+                            <td class="text-center">
+                                <app-offer-status-badge [statusKey]="item.StatusKey"></app-offer-status-badge>
+                                <br>
                                 <small *ngIf="item.StatusReason"> {{ item.StatusReason }}</small>
                             </td>
                             <td>
@@ -102,7 +101,8 @@
                                                     src="assets/dashboard-images/icon/icon_20.svg" alt=""
                                                     class="lazy-img">
                                                 Preview&Sign</a></li>
-                                        <li *ngIf="!item.IsCoBuyer && item.StatusKey === draftStatusKey"><a class="dropdown-item" href="javascript:void(0);"
+                                        <li *ngIf="!item.IsCoBuyer && item.StatusKey === draftStatusKey"><a
+                                                class="dropdown-item" href="javascript:void(0);"
                                                 (click)="removeOffer(item.Id)"><img
                                                     src="assets/dashboard-images/icon/icon_21.svg" alt=""
                                                     class="lazy-img"> Delete</a></li>
@@ -118,12 +118,12 @@
                             <div class=" d-lg-flex align-items-center position-relative">
                                 <div class="text-center">
                                     <button *ngIf="!property.List[0].IsCoBuyer" (click)="getDetail(property.List[0].Id)"
-                                        class="property-name tran3s color-dark fw-500 stretched-link">
+                                        class="property-name tran3s color-dark fw-500 ">
                                         {{ property.PropertyAddress }}
                                     </button>
                                     <button *ngIf="property.List[0].IsCoBuyer"
                                         (click)="getPdfForCoBuyer(property.List[0].Id)"
-                                        class="property-name tran3s color-dark fw-500 stretched-link">
+                                        class="property-name tran3s color-dark fw-500 ">
                                         {{ property.PropertyAddress }}
                                     </button>
                                 </div>
@@ -137,8 +137,7 @@
                                         <strong>${{ property.List[0].PurchasePrice | number:'1.0-0'}}</strong>
                                     </button>
                                     <button *ngIf="property.List[0].IsCoBuyer"
-                                        (click)="getPdfForCoBuyer(property.List[0].Id)"
-                                        class="d-contents text-center">
+                                        (click)="getPdfForCoBuyer(property.List[0].Id)" class="d-contents text-center">
                                         <strong>${{ property.List[0].PurchasePrice | number:'1.0-0'}}</strong>
                                     </button>
 
@@ -147,7 +146,7 @@
                         </td>
                         <td class="text-center">
                             <button *ngIf="!property.List[0].IsCoBuyer" (click)="getDetail(property.List[0].Id)"
-                                class=" text-center d-contents"   >
+                                class=" text-center d-contents">
                                 {{ property.List[0].OfferValidityDate }}
                             </button>
                             <button *ngIf="property.List[0].IsCoBuyer" (click)="getPdfForCoBuyer(property.List[0].Id)"
@@ -156,9 +155,8 @@
                         </td>
                         <td class="text-center">{{ property.List[0].CreatedDate }}</td>
                         <td class="text-center">
-                            <div [ngClass]="offerCommonMethodService.badgeClass(property.List[0].StatusKey)">
-                                {{ property.List[0].Status }}
-                            </div><br>
+                            <app-offer-status-badge [statusKey]="property.List[0].StatusKey"></app-offer-status-badge>
+                            <br>
                             <small *ngIf="property.List[0].StatusReason"> {{ property.List[0].StatusReason
                                 }}</small>
                         </td>
@@ -180,10 +178,13 @@
                                             (click)="getPdfForCoBuyer(property.List[0].Id)"><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
                                             Preview&Sign</a></li>
-                                    <li *ngIf="!property.List[0].IsCoBuyer && property.List[0].StatusKey === draftStatusKey"><a class="dropdown-item"
-                                            href="javascript:void(0);" (click)="removeOffer(property.List[0].Id)"><img
+                                    <li
+                                        *ngIf="!property.List[0].IsCoBuyer && property.List[0].StatusKey === draftStatusKey">
+                                        <a class="dropdown-item" href="javascript:void(0);"
+                                            (click)="removeOffer(property.List[0].Id)"><img
                                                 src="assets/dashboard-images/icon/icon_21.svg" alt="" class="lazy-img">
-                                            Delete</a></li>
+                                            Delete</a>
+                                    </li>
                                 </ul>
                             </div>
                         </td>
@@ -199,7 +200,8 @@
         </table>
 
         <app-mobile-offer-list class="d-block d-lg-none" [data]="list"></app-mobile-offer-list>
-
+        <div>
+        </div>
 
     </div>
 </div>

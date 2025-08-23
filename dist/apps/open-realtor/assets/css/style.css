@@ -16485,3 +16485,34 @@ input .ng-invalid {
 .ngx-slider .ngx-slider-selection {
     background: #0082E6 !important;
 }
+
+
+ :root {
+    /* Base palette (accessible, color‑blind friendly leaning) */
+    --clr-draft: #6c757d;              /* Gray */
+    --clr-waiting-cobuyer: #6f42c1;    /* Indigo/Purple */
+    --clr-received: #f59f00;           /* Amber 600 */
+    --clr-submitted: #228be6;          /* Blue 600 */
+    --clr-accepted: #2f9e44;           /* Green 600 */
+    --clr-accepted-backup: #0ca678;    /* Teal 600 */
+    --clr-rejected: #e03131;           /* Red 600 */
+    --clr-counter: #d55e00;            /* Vermillion */
+
+    --txt-dark: #1f2937;
+    --txt-light: #ffffff;
+    --ring: rgba(0,0,0,.08);
+    --bg: #0b0c0f; /* page bg */
+  }
+  .property-status-badge { display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:6px 12px; font-weight:600; font-size:12.5px; letter-spacing:.2px; box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 1px 2px rgba(0,0,0,.25); user-select:none; }
+  .property-status-badge svg { width: 14px; height: 14px; opacity: .95; }
+  .outline { background: transparent !important; box-shadow: inset 0 0 0 1.25px currentColor; }
+
+  /* Specific statuses (class names match your badgeClass suffixes) */
+  .property-status-badge.draft { background: var(--clr-draft); color: var(--txt-light); }
+  .property-status-badge.waiting-co-buyer-signature { background: var(--clr-waiting-cobuyer); color: var(--txt-light); }
+  .property-status-badge.received { background: var(--clr-received); color: var(--txt-dark); }
+  .property-status-badge.submitted { background: var(--clr-submitted); color: var(--txt-light); }
+  .property-status-badge.accepted { background: var(--clr-accepted); color: var(--txt-light); }
+  .property-status-badge.accepted-as-backup { background: var(--bg); color: var(--txt-light); }
+  .property-status-badge.rejected { background: var(--clr-rejected); color: var(--txt-light); }
+  .property-status-badge.counter-offer { background: var(--clr-counter); color: var(--txt-light); }

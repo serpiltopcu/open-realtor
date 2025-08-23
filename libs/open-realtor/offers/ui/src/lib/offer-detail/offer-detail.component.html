@@ -155,12 +155,12 @@
             <div class="row" *ngIf="
           offerForm.get('step2.PayOptionType')?.value=== 'Loan'      ">
                 <p>
-                    Based on your entry: Down payment: <b> {{
+                    <b>Here’s your offer setup: </b> Down Payment <b> {{
                         ( offerCommonMethodService.convertStringPrice (offerForm.get('step2.PurchasePrice')?.value) *
                         offerForm.get('step2.DownPayment')?.value/100)|
                         currency:'USD':'symbol':'1.0-0'
                         }}</b>
-                    Loan Amount:<b>{{
+                    , Loan Amount<b>{{
                         offerCommonMethodService.convertStringPrice
                         (offerForm.get('step2.PurchasePrice')?.value)-(offerCommonMethodService.convertStringPrice
                         (offerForm.get('step2.PurchasePrice')?.value)

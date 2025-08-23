@@ -847,25 +847,6 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   //  'processing': info.StatusKey === 'P', 'counter-offer': info.StatusKey === 'CO',
   // 'rejected': info.StatusKey === 'OH'}">
 
-  badgeClass(statusKey: string): string {
-    switch (statusKey) {
-      case OfferStatusEnumModel.Submitted:
-        return 'bg-info text-dark property-status submitted'; // Submitted
-      case OfferStatusEnumModel.Received:
-        return 'bg-warning text-dark property-status text-dark'; // Received
-      case OfferStatusEnumModel.Accepted:
-        return 'bg-success property-status accepted'; // Accepted
-      case OfferStatusEnumModel.Rejected:
-        return 'bg-danger property-status  rejected'; // Rejected
-      case OfferStatusEnumModel.CounterOffer:
-        return 'property-status counter-offer'; // Counter Offer
-      case OfferStatusEnumModel.WaitingCoBuyerSignature:
-        return 'property-status waiting-co-buyer-signature'; // Waiting Co-Buyer Signature
-      default:
-        return 'bg-secondary';
-    }
-  }
-
   getUserProfile(fb: FormGroup): void {
     if (this.authService.isAuthenticated) {
       this.authService.getUserProfile().subscribe((res) => {
