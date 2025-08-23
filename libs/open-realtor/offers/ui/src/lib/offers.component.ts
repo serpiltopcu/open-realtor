@@ -41,7 +41,9 @@ import { ActivatedRoute } from '@angular/router';
         background-color: var(--soft-blue);
       }
 
-      .d-contents{display: contents;}
+      .d-contents {
+        display: contents;
+      }
     `,
   ],
 })
@@ -54,7 +56,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   sub = new Subscription();
   isLoading: boolean = false;
   sortDirection: { [key: string]: 'asc' | 'desc' } = {};
-draftStatusKey :string= OfferStatusEnumModel.Draft;
+  draftStatusKey: string = OfferStatusEnumModel.Draft;
 
   constructor(
     private confirmService: ConfirmService,

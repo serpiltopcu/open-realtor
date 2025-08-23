@@ -1,8 +1,11 @@
 import {
   AfterViewInit,
   Component,
+  DestroyRef,
   ElementRef,
+  inject,
   Inject,
+  OnDestroy,
   OnInit,
   QueryList,
   ViewChild,
@@ -19,6 +22,7 @@ import {
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import {
   DialogService,
+  EDITABLE_STATUSES,
   FileService,
   GoogleMapsLoaderService,
   OfferCommonMethodService,
@@ -30,15 +34,19 @@ import {
   UpdateOfferRequest,
 } from '@open-realtor/offers/data-access';
 import { forkJoin } from 'rxjs';
-
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 declare const google: any;
 
 @Component({
   selector: 'app-dashboard-offer-detail',
   templateUrl: './offer-detail.component.html',
   styles: [
-    `.upload-btn-label,.upload-btn-label:active{     color: #0082e6 !important;
-        border: none;}
+    `
+      .upload-btn-label,
+      .upload-btn-label:active {
+        color: #0082e6 !important;
+        border: none;
+      }
       .m-2p {
         margin: 2%;
       }
@@ -93,7 +101,7 @@ declare const google: any;
     `,
   ],
 })
-export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
+export class DashboardOfferDetailComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('picker') picker: any;
   loader = loadingFor('save');
   public dateControl = new FormControl(null);
@@ -107,8 +115,8 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
   totalSteps = 9;
   isReviewPdf: boolean = false;
   pdfAttachment?: string;
-  selectedPreApprovalFiles: AttachmentModel[] | null = [];
-  selectedFiles: AttachmentModel[] | null = [];
+selectedPreApprovalFiles: AttachmentModel[] = [];
+selectedFiles: AttachmentModel[] = [];
   tooltipFields: any[] = [];
   addressFields = ['', '', ''];
   isLoading: boolean = false;
@@ -120,6 +128,10 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
   preAppovalDocument: string = DocumentTypeModel.PreApproval;
   checkDocument: string = DocumentTypeModel.Check;
+  editable = false;
+  gmListeners: any[] = []; // Google listener
+ destroyRef = inject(DestroyRef);
+
   constructor(
     @Inject(DIALOG_DATA) public data: GetOfferDetailResponseModel,
     private offersService: OffersService,
@@ -137,68 +149,53 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     this.offerValidityDateValueChanges();
   }
 
-  offerValidityDateValueChanges() {
-    this.offerForm
-      .get('step2.OfferValidityDate')
-      ?.valueChanges.subscribe((offerDate: Date) => {
-        if (offerDate && offerDate.getFullYear() >= new Date().getFullYear()) {
-          this.offerForm.get('step4.PSSignDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 15, {
-              business: true,
-              asString: true,
-            })
-          );
-
-          var psDate = new Date(this.offerForm.get('step4.PSSignDate')?.value);
-          this.offerForm.get('step4.ClosingDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(psDate, 30, {
-              business: true,
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Mortgage.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(psDate, 7, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Mortgage.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(psDate, 21, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Inspection.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 7, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Inspection.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 13, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Pest.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 7, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Pest.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 13, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Radon.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 7, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Radon.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 14, {
-              asString: true,
-            })
-          );
-        }
-      });
+  ngOnDestroy(): void {
+    // Google Maps event listener'larını temizle
+    this.gmListeners.forEach((l) => l.remove());
+    this.gmListeners = [];
   }
+
+offerValidityDateValueChanges() {
+  this.offerForm.get('step2.OfferValidityDate')
+    ?.valueChanges
+    .pipe(takeUntilDestroyed(this.destroyRef))
+    .subscribe((offerDate: Date | string) => {
+      const d = offerDate instanceof Date ? offerDate : new Date(offerDate);
+      if (!isNaN(d.getTime()) && d.getFullYear() >= new Date().getFullYear()) {
+        this.offerForm.get('step4.PSSignDate')?.setValue(
+          this.offerCommonMethodService.addDynamicDays(d, 15, { business: true, asString: true })
+        );
+        const ps = new Date(this.offerForm.get('step4.PSSignDate')?.value);
+        this.offerForm.get('step4.ClosingDate')?.setValue(
+          this.offerCommonMethodService.addDynamicDays(ps, 30, { business: true, asString: true })
+        );
+        this.offerForm.get('step6.Mortgage.FromDate')?.setValue(
+          this.offerCommonMethodService.addDynamicDays(ps, 7, { asString: true })
+        );
+        this.offerForm.get('step6.Mortgage.ToDate')?.setValue(
+          this.offerCommonMethodService.addDynamicDays(ps, 21, { asString: true })
+        );
+        this.offerForm.get('step6.Inspection.FromDate')?.setValue(
+          this.offerCommonMethodService.addDynamicDays(d, 7, { asString: true })
+        );
+        this.offerForm.get('step6.Inspection.ToDate')?.setValue(
+          this.offerCommonMethodService.addDynamicDays(d, 13, { asString: true })
+        );
+        this.offerForm.get('step6.Pest.FromDate')?.setValue(
+          this.offerCommonMethodService.addDynamicDays(d, 7, { asString: true })
+        );
+        this.offerForm.get('step6.Pest.ToDate')?.setValue(
+          this.offerCommonMethodService.addDynamicDays(d, 13, { asString: true })
+        );
+        this.offerForm.get('step6.Radon.FromDate')?.setValue(
+          this.offerCommonMethodService.addDynamicDays(d, 7, { asString: true })
+        );
+        this.offerForm.get('step6.Radon.ToDate')?.setValue(
+          this.offerCommonMethodService.addDynamicDays(d, 14, { asString: true })
+        );
+      }
+    });
+}
 
   ngAfterViewInit(): void {
     this.googleMapsLoader.load().then(() => {
@@ -210,11 +207,17 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     });
   }
 
+  canEditStatus(statusKey?: string): boolean {
+    return !!statusKey && EDITABLE_STATUSES.has(statusKey.toUpperCase());
+  }
+
   patchOfferForm(): void {
     this.offerForm = this.offerCommonMethodService.patchOfferForm(
       this.data,
       true
     );
+
+    this.editable = this.canEditStatus(this.data.StatusKey);
 
     this.selectedFiles = this.data.CheckDocuments ?? [];
     this.selectedPreApprovalFiles = this.data.PreApprovalDocuments ?? [];
@@ -223,6 +226,12 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
       this.selectedPreApprovalFiles ?? []
     );
     this.setFormDocuments('step5.CheckDocuments', this.selectedFiles ?? []);
+
+    if (this.editable) {
+      this.offerForm.enable({ emitEvent: false });
+    } else {
+      this.offerForm.disable({ emitEvent: false });
+    }
   }
 
   onBuyerSignatureChanged(signatureBase64: string | null) {
@@ -315,28 +324,21 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
     }
   }
 
-  async onFilesSelected(event: Event, type: string): Promise<void> {
-    const validFiles = await this.fileService.handleFileSelection(event);
-
-    Promise.all(validFiles)
-      .then((fileModels: AttachmentModel[]) => {
-        if (type === this.preAppovalDocument) {
-          this.selectedPreApprovalFiles?.push(...fileModels);
-          this.offerForm
-            .get('step5.PreApprovalDocuments')
-            ?.setValue(this.selectedPreApprovalFiles);
-        } else {
-          this.selectedFiles?.push(...fileModels);
-          this.offerForm
-            .get('step5.CheckDocuments')
-            ?.setValue(this.selectedFiles);
-        }
-      })
-      .catch((error) => {});
-  }
+async onFilesSelected(event: Event, type: string): Promise<void> {
+  try {
+    const fileModels = await Promise.all(await this.fileService.handleFileSelection(event));
+    if (type === this.preAppovalDocument) {
+      this.selectedPreApprovalFiles.push(...fileModels);
+      this.setFormDocuments('step5.PreApprovalDocuments', this.selectedPreApprovalFiles);
+    } else {
+      this.selectedFiles.push(...fileModels);
+      this.setFormDocuments('step5.CheckDocuments', this.selectedFiles);
+    }
+  } catch { /* toast vb. */ }
+}
 
   openPdfForm() {
-    if (!this.offerForm.valid) {
+    if (!this.offerForm.valid && this.editable) {
       this.offerForm.markAllAsTouched();
       this.alertService.openRequiredFieldAlert();
       return;
@@ -359,10 +361,18 @@ export class DashboardOfferDetailComponent implements OnInit, AfterViewInit {
   }
 
   isNumber(value: any): boolean {
-  return typeof value === 'number' && !isNaN(value);
-}
+    return typeof value === 'number' && !isNaN(value);
+  }
 
   submit() {
+    if (!this.editable) {
+      this.alertService.open({
+        message: 'You cannot edit this status.',
+        type: 'warning',
+      });
+      return;
+    }
+
     if (!this.offerForm.valid) {
       this.offerForm.markAllAsTouched();
       this.alertService.openRequiredFieldAlert();

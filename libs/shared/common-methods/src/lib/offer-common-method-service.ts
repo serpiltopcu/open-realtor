@@ -32,6 +32,8 @@ export enum OfferStatusEnumModel {
   Draft = 'D',
 }
 
+export const EDITABLE_STATUSES = new Set([ 'WCS','D','RC' ]);
+
 @Injectable({
   providedIn: 'root',
 })

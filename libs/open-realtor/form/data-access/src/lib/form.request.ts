@@ -29,6 +29,7 @@ export interface OfferDataModel {
   ReferralSource: string;
   ReferralSourceOther: string;
   PdfAttachment?: string;
+  StatusKey?: string;
 }
 
 

@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   ElementRef,
   OnInit,
@@ -134,6 +135,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     private confirmService: ConfirmService,
     private dialogService: DialogService,
     private fileService: FileService,
+    private cdr: ChangeDetectorRef,
     public stepNavigationService: StepNavigationService,
     public offerCommonMethodService: OfferCommonMethodService,
     public dialog: Dialog,
@@ -301,7 +303,17 @@ export class FormComponent implements OnInit, AfterViewInit {
         }
 
         const controlName = this.addressControls[index];
-        this.offerForm.get(controlName)?.setValue(place.formatted_address);
+        if (this.currentStep === 1) {
+          this.offerForm.get(controlName)?.setValue(place.formatted_address);
+        } else if (this.currentStep === 8 && index === 0) {
+          this.offerForm
+            .get('step8.Address')
+            ?.setValue(place.formatted_address);
+        } else if (this.currentStep === 8 && index === 1) {
+          this.offerForm
+            .get('step8.CoBuyer.Address')
+            ?.setValue(place.formatted_address);
+        }
       });
     });
   }
@@ -382,6 +394,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         }
       }
       this.currentStep++;
+      this.cdr.detectChanges();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
@@ -600,6 +613,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   saveDraft() {
+    this.isLoading = true;
     this.currentFormGroup = this.stepNavigationService.getStepGroup(
       this.offerForm,
       this.currentStep
@@ -611,6 +625,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     ) {
       this.currentFormGroup.markAllAsTouched();
       this.alertService.openRequiredFieldAlert();
+      this.isLoading = false;
       return;
     }
 
@@ -647,6 +662,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       .addDraft(model)
       .pipe(this.loader.save.track())
       .subscribe((res) => {
+        this.isLoading = false;
         if (res.Success) {
           this.alertService.open({
             message: res.ResultText,

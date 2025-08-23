@@ -63,6 +63,8 @@ export class ThankYouFormComponent {
   hoverRating = 0;
   comment = '';
   loader = loadingFor('save');
+  isLoading: boolean = false;
+
   constructor(
     @Inject(DIALOG_DATA) public hasCoBuyer: boolean,
     private formService: FormService,
@@ -78,12 +80,14 @@ export class ThankYouFormComponent {
   }
 
   submitFeedback() {
+    this.isLoading = true;
     if (this.rating === 0) {
       this.alertService.open({
         message: 'Please provide a rating before submitting.',
         type: 'danger',
         isOpenDialog: true,
       });
+      this.isLoading = false;
       return;
     }
     const feedback: AddRatingRequestModel = {
@@ -95,6 +99,7 @@ export class ThankYouFormComponent {
       .addRating(feedback)
       .pipe(this.loader.save.track())
       .subscribe((res) => {
+        this.isLoading = false;
         window.location.href = window.location.origin;
       });
   }
