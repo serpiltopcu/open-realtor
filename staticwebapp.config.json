@@ -1,7 +1,7 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": [
+     "exclude": [
       "/assets/*",
       "/api/*",
       "/*.css",
@@ -12,6 +12,13 @@
       "/*.svg",
       "/robots.txt"
     ]
+  },
+  "routes": [
+    { "route": "/", "redirect": "https://www.opentrue.ai", "statusCode": 308 },
+    { "route": "/(.*)", "redirect": "https://www.opentrue.ai/{1}", "statusCode": 308 }
+  ],
+  "responseOverrides": {
+    "404": { "rewrite": "/index.html", "statusCode": 200 }
   },
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
