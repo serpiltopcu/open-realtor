@@ -20,6 +20,11 @@ jobs:
           submodules: true
           lfs: false
 
+      - name: Copy SWA config into dist
+        run: |
+        mkdir -p dist/apps/open-realtor
+        cp apps/open-realtor/staticwebapp.config.json dist/apps/open-realtor/staticwebapp.config.json
+
       - name: Deploy Existing dist Folder
         uses: Azure/static-web-apps-deploy@v1
         with:
@@ -45,3 +50,4 @@ jobs:
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_VICTORIOUS_GRASS_0EBC3DD0F }}
           action: "close"
+
