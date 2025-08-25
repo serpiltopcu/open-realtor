@@ -1,15 +1,9 @@
 {
+{
   "routes": [
     {
-      "route": "/*",
-      "serve": "/index.html",
-      "statusCode": 200
-    },
-    {
       "route": "/api/*",
-      "allowedRoles": [
-        "anonymous"
-      ]
+      "allowedRoles": ["anonymous"]
     },
     {
       "route": "/assets/*",
@@ -28,32 +22,11 @@
     "rewrite": "/index.html",
     "exclude": [
       "/assets/*",
-      "/favicon.ico",
-      "/*.css",
-      "/*.js",
-      "/*.map",
-      "/*.png",
-      "/*.jpg",
-      "/*.jpeg",
-      "/*.gif",
-      "/*.svg",
-      "/*.webp",
-      "/*.ico",
-      "/*.woff",
-      "/*.woff2",
-      "/*.ttf",
-      "/*.txt",
-      "/*.xml",
-      "/*.json",
-      "/*.wasm"
+      "/favicon.ico"
     ]
   },
   "responseOverrides": {
     "404": {
-      "rewrite": "/index.html",
-      "statusCode": 200
-    },
-    "401": {
       "rewrite": "/index.html",
       "statusCode": 200
     }
