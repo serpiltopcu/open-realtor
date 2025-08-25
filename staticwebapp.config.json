@@ -1,7 +1,17 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/assets/*", "/favicon.ico"]
+     "exclude": [
+      "/assets/*",
+      "/api/*",
+      "/*.css",
+      "/*.js",
+      "/*.png",
+      "/*.jpg",
+      "/*.ico",
+      "/*.svg",
+      "/robots.txt"
+    ]
   },
   "routes": [
     { "route": "/", "redirect": "https://www.opentrue.ai", "statusCode": 308 },
