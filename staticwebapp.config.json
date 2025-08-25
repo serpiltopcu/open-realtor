@@ -1,8 +1,15 @@
 {
   "routes": [
     {
+      "route": "/*",
+      "serve": "/index.html",
+      "statusCode": 200
+    },
+    {
       "route": "/api/*",
-      "allowedRoles": ["anonymous"]
+      "allowedRoles": [
+        "anonymous"
+      ]
     },
     {
       "route": "/assets/*",
@@ -17,7 +24,6 @@
       }
     }
   ],
-
   "navigationFallback": {
     "rewrite": "/index.html",
     "exclude": [
@@ -42,7 +48,6 @@
       "/*.wasm"
     ]
   },
-
   "responseOverrides": {
     "404": {
       "rewrite": "/index.html",
@@ -53,7 +58,6 @@
       "statusCode": 200
     }
   },
-
   "globalHeaders": {
     "X-Frame-Options": "DENY",
     "X-Content-Type-Options": "nosniff",
@@ -61,7 +65,6 @@
     "X-XSS-Protection": "1; mode=block",
     "Content-Security-Policy": "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval';"
   },
-
   "mimeTypes": {
     ".json": "application/json",
     ".webmanifest": "application/manifest+json",
