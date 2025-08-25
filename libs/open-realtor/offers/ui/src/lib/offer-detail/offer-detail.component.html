@@ -160,7 +160,7 @@
                         offerForm.get('step2.DownPayment')?.value/100)|
                         currency:'USD':'symbol':'1.0-0'
                         }}</b>
-                    , Loan Amount<b>{{
+                    , Loan Amount <b>{{
                         offerCommonMethodService.convertStringPrice
                         (offerForm.get('step2.PurchasePrice')?.value)-(offerCommonMethodService.convertStringPrice
                         (offerForm.get('step2.PurchasePrice')?.value)
@@ -1041,8 +1041,8 @@
             </div>
         </div>
 
-        <div class="form-navigation button-group py-3 px-4 sticky-bottom d-flex justify-content-end gap-2">
-            <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s">
+        <div class="form-navigation button-group py-3 px-4 sticky-bottom d-flex justify-content-end gap-2" *ngIf="!hidePreview">
+            <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s" >
                 <span>Preview Pdf</span>
             </button>
         </div>

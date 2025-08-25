@@ -31,7 +31,7 @@ import {
 } from '@shared/common-methods';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { AuthService } from '@open-realtor/login/data-access';
-import { forkJoin } from 'rxjs';
+import { firstValueFrom, forkJoin } from 'rxjs';
 
 declare const google: any;
 
@@ -404,7 +404,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.openDraftDialog();
   }
 
-  openDraftDialog(drafts?: DraftItem[]) {
+  async openDraftDialog(drafts?: DraftItem[]) {
     if (drafts == null || drafts.length === 0) return;
     if (drafts.length > 1) {
       this.dialogService.openDraftList(drafts, (draft) => {
@@ -412,21 +412,23 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.getDraft();
       });
     } else if (drafts.length === 1) {
-      this.draftId = drafts[0].DraftId;
-      this.confirmDraftSelection();
+      const ok = await this.confirmDraftSelection();
+      if (ok) {
+        this.draftId = drafts[0].DraftId;
+        this.getDraft();
+      }
     }
   }
 
-  confirmDraftSelection() {
-    if (!this.draftId) return;
-
-    this.confirmService
-      .confirm('Do you want to continue with draft offer?')
-      .subscribe((response) => {
-        if (response) {
-          this.getDraft();
-        }
-      });
+  async confirmDraftSelection(): Promise<boolean> {
+    try {
+      const res = await firstValueFrom(
+        this.confirmService.confirm('Do you want to continue with draft offer?')
+      );
+      return !!res;
+    } catch {
+      return false; // dialog kapatılırsa vs.
+    }
   }
 
   openPhoneVerification() {
@@ -440,7 +442,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   openExistDocuments(type: string): void {
-    this.dialogService.openDocumentSelector(type, (files) => {
+        this.dialogService.openDocumentSelector(type, (files) => {
       if (type === DocumentTypeModel.PreApproval) {
         this.selectedPreApprovalFiles?.push(...files);
         this.setFormDocuments(

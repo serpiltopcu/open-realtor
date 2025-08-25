@@ -12,6 +12,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
 import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
 import { OfferStatusBadgeModule } from '@open-realtor/shared/ui/offer/offer-status-badge';
+import { DashboardSpinnerModule } from '@open-realtor/shared/ui/dashboard/spinner/src';
 const routes: Routes = [
   {
     path: '',
@@ -33,6 +34,7 @@ const routes: Routes = [
     NgSelectModule,
     RouterModule.forChild(routes),
     OfferStatusBadgeModule,
+    DashboardSpinnerModule
   ],
   providers: [AdminOffersService],
   declarations: [

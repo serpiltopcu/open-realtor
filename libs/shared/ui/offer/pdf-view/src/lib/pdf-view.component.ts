@@ -599,7 +599,6 @@ export class PdfViewComponent implements OnInit {
   }
 
   calculateMortgageAmount(): string {
-    debugger
     const purchasePrice = this.data.PurchasePrice || 0;
     const downPayment = this.data.DownPayment || 0;
     return formatCurrency(

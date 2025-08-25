@@ -101,7 +101,6 @@ export class DashboardDocumentsComponent implements OnInit, OnDestroy {
   }
 
   openDoc(doc: any) {
-    debugger
     const contentType = doc.ContentType;
     const base64Data = doc.File;
 

@@ -18,7 +18,9 @@ export interface OfferListInfoResponseModel {
 }
 
 export interface GetOfferDetailResponseModel extends OfferDataModel{
-    Id:string
+    Id:string;
+    IsEditable?:boolean | null;
+    IsAdmin?:boolean | null;
 }
 
 export interface GetPdfDocumentResponseModel{

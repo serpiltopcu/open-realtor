@@ -24,8 +24,8 @@ import {
   OfferCommonMethodService,
   OfferStatusEnumModel,
 } from '@shared/common-methods';
-import { Subscription } from 'rxjs';
-import { ActivatedRoute } from '@angular/router';
+import { filter, Subject, Subscription, takeUntil } from 'rxjs';
+import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
 
 @Component({
   selector: 'app-offers',
@@ -57,6 +57,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   isLoading: boolean = false;
   sortDirection: { [key: string]: 'asc' | 'desc' } = {};
   draftStatusKey: string = OfferStatusEnumModel.Draft;
+  destroy$ = new Subject<void>();
 
   constructor(
     private confirmService: ConfirmService,
@@ -66,6 +67,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     private refreshService: DashboardCommonMethodService,
     private dialogService: DialogService,
     private route: ActivatedRoute,
+    private router: Router,
     public dialog: Dialog,
     public offerCommonMethodService: OfferCommonMethodService
   ) {}
@@ -77,15 +79,26 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     this.sub = this.refreshService.refresh$.subscribe(() => {
       this.getList();
     });
+
+    this.router.events
+      .pipe(
+        filter((e) => e instanceof NavigationEnd),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(() => this.handleRoute());
   }
 
-  getOfferIdFromRoute() {
-    this.route.params.subscribe((params) => {
-      const offerId = params['offerId'];
-      if (offerId) {
-        this.getPdfForCoBuyer(offerId);
-      }
-    });
+  handleRoute() {
+    const offerId = this.route.snapshot.paramMap.get('offerId');
+    if (!offerId) return;
+
+    const isPdf = this.router.url.includes('/offers/pdf/');
+    const isDetail = this.router.url.includes('/offers/detail/');
+    if (isPdf) {
+      this.getPdfForCoBuyer(offerId);
+    } else if (isDetail) {
+      this.getDetail(offerId);
+    }
   }
 
   ngOnDestroy(): void {
@@ -191,7 +204,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
           this.expandedItemId = null;
         }
 
-        this.getOfferIdFromRoute();
+        this.handleRoute();
       } else {
         this.list = [];
         this.alertService.open({

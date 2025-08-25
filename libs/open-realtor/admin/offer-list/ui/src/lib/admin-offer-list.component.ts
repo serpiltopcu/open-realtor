@@ -21,6 +21,8 @@ import { UpdateOfferStatusComponent } from './update-status/update-offer-status.
 import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
 import { FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
+import { OffersService } from '@open-realtor/offers/data-access';
+import { DashboardOfferDetailComponent } from '@open-realtor/offers/ui';
 
 
 @Component({
@@ -192,6 +194,29 @@ export class AdminOfferListComponent implements OnInit {
       }
       this.isLoading = false;
     });
+  }
+
+    getDetail(id: string) {
+    this.isLoading = false;
+    // this.offersService.getDetail({ Id: id }).subscribe((res) => {
+    //   if (res.Success) {
+    //     const data = res.Result;
+    //     data.IsEditable = true;
+    //     data.IsAdmin = true;
+    //     this.dialog.open(DashboardOfferDetailComponent, {
+    //       width: '80%',
+    //       height: '90%',
+    //       disableClose: true,
+    //       data: data,
+    //     });
+    //   } else {
+    //     this.alertService.open({
+    //       message: res.ResultText,
+    //       type: 'warning',
+    //     });
+    //   }
+    //   this.isLoading = false;
+    // });
   }
 
   openSendMail(Id: number, hasCoBuyer: boolean) {

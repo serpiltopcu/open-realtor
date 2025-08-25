@@ -855,9 +855,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         if (res.Success) {
           this.userProfile = res.Result;
           fb.get('step8')?.patchValue({
-            Name: `${this.userProfile!.FirstName} ${
-              this.userProfile!.LastName
-            }`,
+            FirstName: this.userProfile?.FirstName,
+            LastName: this.userProfile?.LastName,
             PhoneNumber: this.userProfile?.PhoneNumber,
             Address: this.userProfile?.Address,
             Email: this.userProfile?.Email,
@@ -866,6 +865,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       });
     }
   }
+
+  
 
   findTooltipData(type: string) {
     return this.getTooltipField().find((t) => t.name === type)?.tooltip;
@@ -1274,9 +1275,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
       PropertyAddress: formValue.step1.PropertyAddress,
       PurchasePrice: this.convertPriceToNumber(formValue.step2.PurchasePrice),
-      OfferValidityDate: new Date(
+      OfferValidityDate: formValue.step2.OfferValidityDate ? new Date(
         formValue.step2.OfferValidityDate
-      ).toISOString(),
+      ).toISOString() : null,
       OfferValidityTime:
         formValue.step2.OfferValidityTime +
         ' ' +
@@ -1287,8 +1288,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       AdditionalDeposit: this.convertPriceToNumber(
         formValue.step3.AdditionalDeposit
       ),
-      PSSignDate: new Date(formValue.step4.PSSignDate).toISOString(),
-      ClosingDate: new Date(formValue.step4.ClosingDate).toISOString(),
+      PSSignDate: formValue.step4.PSSignDate ? new Date(formValue.step4.PSSignDate).toISOString() : null,
+      ClosingDate: formValue.step4.ClosingDate ? new Date(formValue.step4.ClosingDate).toISOString() : null,
       ClosingTime:
         formValue.step4.ClosingTime + ' ' + formValue.step4.ClosingAmPm,
       PreApprovalDocuments: selectedPreApprovalFiles,

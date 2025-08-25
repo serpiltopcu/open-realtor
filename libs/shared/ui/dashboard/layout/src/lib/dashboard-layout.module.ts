@@ -40,6 +40,14 @@ const routes: Routes = [
         canActivate: [AuthGuard],
       },
       {
+        path: 'offers/pdf/:offerId',
+        loadChildren: () =>
+          import('@open-realtor/offers/ui').then(
+            (m) => m.DashboardOffersModule
+          ),
+        canActivate: [AuthGuard],
+      },
+      {
         path: 'offers',
         loadChildren: () =>
           import('@open-realtor/offers/ui').then(

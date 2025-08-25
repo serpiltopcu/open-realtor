@@ -63,7 +63,7 @@ const routes: Routes = [
     OfferStatusBadgeModule,
   ],
   providers: [OffersService, OfferCommonMethodService],
-  exports: [DashboardMobileOfferListComponent],
+  exports: [DashboardMobileOfferListComponent, DashboardOfferDetailComponent],
   declarations: [
     DashboardOffersComponent,
     DashboardOfferDetailComponent,

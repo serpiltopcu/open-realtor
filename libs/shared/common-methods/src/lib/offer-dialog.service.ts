@@ -119,7 +119,7 @@ export class DialogService {
         const dialogRef = this.dialog.open(OfferUserDocumentListComponent, {
             width: '650px',
             disableClose: true,
-            data: { type }
+            data: type
         });
 
         dialogRef.closed.subscribe(selectedDocs => {

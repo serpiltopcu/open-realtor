@@ -126,7 +126,7 @@
                   <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                   <mat-datepicker #picker></mat-datepicker>
                 </mat-form-field>
-                <ng-container *ngIf="offerForm.get('step2.OfferValidityDate') as c">
+                <ng-container *ngIf="offerForm.get('step2.OfferValidityDate')?.touched && offerForm.get('step2.OfferValidityDate') as c">
                   <mat-error *ngIf="c.hasError('required')" class="small">
                     This field is required.
                   </mat-error>
@@ -207,7 +207,7 @@
             offerForm.get('step2.DownPayment')?.value/100)|
             currency:'USD':'symbol':'1.0-0'
             }}</b>
-          , Loan Amount<b>{{
+          , Loan Amount <b>{{
             offerCommonMethodService.convertStringPrice
             (offerForm.get('step2.PurchasePrice')?.value)-(offerCommonMethodService.convertStringPrice
             (offerForm.get('step2.PurchasePrice')?.value)
@@ -310,7 +310,7 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerClosingDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerClosingDate></mat-datepicker>
                 </mat-form-field>
-                <ng-container *ngIf="offerForm.get('step4.ClosingDate') as c">
+                <ng-container *ngIf="offerForm.get('step4.ClosingDate').touched && offerForm.get('step4.ClosingDate') as c">
                   <mat-error *ngIf="c.hasError('required')">
                     This field is required.
                   </mat-error>
