@@ -954,14 +954,14 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       const cc = form.get('step7.CustomContingency') as FormGroup | null;
       const isSelect = cc?.get('IsSelect');
       const address = cc?.get('Address');
-      const maxLen250 = Validators.maxLength(250);
+      const maxLen140 = Validators.maxLength(140);
 
       const apply = (on: boolean) => {
         if (!address) return;
         if (on) {
-          address.addValidators(maxLen250);
+          address.addValidators(maxLen140);
         } else {
-          address.removeValidators(maxLen250);
+          address.removeValidators(maxLen140);
         }
         address.updateValueAndValidity({ emitEvent: false });
       };

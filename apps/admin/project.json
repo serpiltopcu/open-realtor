@@ -80,7 +80,8 @@
         "karmaConfig": "apps/admin/karma.conf.js",
         "assets": [
           "apps/admin/src/favicon.ico",
-          "apps/admin/src/assets"
+          "apps/admin/src/assets",
+           "staticwebapp.config.json"
         ],
         "styles": [
           "apps/admin/src/styles.scss"

@@ -93,7 +93,8 @@
         "karmaConfig": "apps/open-realtor/karma.conf.js",
         "assets": [
           "apps/open-realtor/src/favicon.ico",
-          "apps/open-realtor/src/assets"
+          "apps/open-realtor/src/assets",
+           "staticwebapp.config.json"
         ],
         "styles": [
           "@angular/material/prebuilt-themes/indigo-pink.css",

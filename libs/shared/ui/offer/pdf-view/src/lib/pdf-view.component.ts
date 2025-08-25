@@ -333,11 +333,11 @@ export class PdfViewComponent implements OnInit {
             'USD',
             '1.0-0'
           ) +
-          '. Seller must provide a copy of the competing offer.',
-        { x: 33, y: 293, size: 9, font }
+          '. Seller must provide a copy of the competing offer. If no competing offer exists, the',
+        { x: 33, y: 293, size: 7, font }
       );
       page1.drawText(
-        'If no competing offer exists, the purchase price remains ' +
+        ' purchase price remains ' +
           formatCurrency(
             this.data.PurchasePrice,
             'en-US',
@@ -346,7 +346,7 @@ export class PdfViewComponent implements OnInit {
             '1.0-0'
           ) +
           '.',
-        { x: 33, y: 278, size: 9, font }
+        { x: 33, y: 278, size: 7, font }
       );
     }
 
