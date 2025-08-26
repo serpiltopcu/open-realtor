@@ -163,6 +163,9 @@
       "@open-realtor/shared/ui/offer/document": [
         "libs/shared/ui/offer/document/src/index.ts"
       ],
+      "@open-realtor/shared/ui/offer/offer-status-badge": [
+        "libs/shared/ui/offer/offer-status-badge/src/index.ts"
+      ],
       "@open-realtor/shared/ui/offer/pdf-view": [
         "libs/shared/ui/offer/pdf-view/src/index.ts"
       ],
@@ -191,8 +194,11 @@
       "@shared/common-methods": ["libs/shared/common-methods/src/index.ts"],
       "@shared/error-handler": ["libs/shared/error-handling/src/index.ts"],
       "@shared/ui/error": ["libs/shared/ui/error/src/index.ts"],
-      "@open-realtor/shared/ui/offer/offer-status-badge": [
-        "libs/shared/ui/offer/offer-status-badge/src/index.ts"
+      "@open-realtor/refer-a-friend/data-access": [
+        "libs/open-realtor/refer-a-friend/data-access/src/index.ts"
+      ],
+      "@open-realtor/refer-a-friend/ui": [
+        "libs/open-realtor/refer-a-friend/ui/src/index.ts"
       ]
     },
     "types": ["node"],

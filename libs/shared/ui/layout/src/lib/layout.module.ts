@@ -91,6 +91,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'refer-a-friend',
+        loadChildren: () =>
+          import('@open-realtor/refer-a-friend/ui').then(
+            (m) => m.ReferAFriendModule
+          ),
+      },
+      {
         path: 'facebook-callback',
         component: FacebookCallbackComponent,
       },
