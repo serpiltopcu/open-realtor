@@ -17,7 +17,11 @@ import { jwtDecode } from 'jwt-decode';
 
 @Component({
   selector: 'app-login',
-  templateUrl: './login.component.html'
+  templateUrl: './login.component.html',
+  styles:[`::ng-deep #google-button * {
+  border: none !important;
+  box-shadow: none !important;
+} `]
 })
 export class LoginComponent implements AfterViewInit {
 

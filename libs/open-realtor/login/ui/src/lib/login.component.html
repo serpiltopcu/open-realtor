@@ -231,7 +231,7 @@
 
           <div class="row" *ngIf="activeTab !== 'forgot'">
             <div class="col-sm-6">
-              <button id="google-button" [disabled]="loader.gmail.inProgress$ | async"
+              <button id="google-button" [disabled]="loader.gmail.inProgress$ | async" (click)="initializeGoogleSignIn()"
                 class="social-use-btn d-flex align-items-center justify-content-center tran3s w-100 mt-10">
 
                 <ng-container *ngIf="!(loader.gmail.inProgress$ | async); else gmailLoadingTpl">
