@@ -826,7 +826,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       const maxOffer = this.toNum(maxCtrl.value);
       if (isNaN(purchase) || isNaN(maxOffer)) return null;
 
-      if (maxOffer > purchase) {
+      if (maxOffer <= purchase) {
         maxCtrl.setErrors({
           ...(maxCtrl.errors || {}),
           maxByPurchase: { max: purchase, actual: maxOffer },

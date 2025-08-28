@@ -890,11 +890,11 @@
 
                   <mat-error class="small" *ngIf="c.hasError('maxByPurchase')">
                     <span *ngIf="isNumber(offerForm.get('step2.PurchasePrice')?.value); else rawValue">
-                      Must be ≤ {{ offerForm.get('step2.PurchasePrice')?.value | currency:'USD':'symbol':'1.0-0' }}
+                      Must be > {{ offerForm.get('step2.PurchasePrice')?.value | currency:'USD':'symbol':'1.0-0' }}
                     </span>
 
                     <ng-template #rawValue>
-                      Must be ≤ {{ offerForm.get('step2.PurchasePrice')?.value }}
+                      Must be > {{ offerForm.get('step2.PurchasePrice')?.value }}
                     </ng-template> </mat-error>
                 </ng-container>
               </div>
