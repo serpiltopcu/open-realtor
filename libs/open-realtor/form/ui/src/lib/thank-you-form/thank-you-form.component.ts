@@ -66,7 +66,7 @@ export class ThankYouFormComponent {
   isLoading: boolean = false;
 
   constructor(
-    @Inject(DIALOG_DATA) public hasCoBuyer: boolean,
+    @Inject(DIALOG_DATA) public data: any,
     private formService: FormService,
     private alertService: AlertService
   ) {}

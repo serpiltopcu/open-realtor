@@ -54,11 +54,11 @@ export class DialogService {
         });
     }
 
-    openThankYou(data: boolean) {
+    openThankYou(data: boolean, isHideRating: boolean = false) {
         this.dialog.open(ThankYouFormComponent, {
             width: '80%',
-            disableClose: false,
-            data:  data 
+            disableClose: true,
+            data:  {data, isHideRating }
         });
     }
 

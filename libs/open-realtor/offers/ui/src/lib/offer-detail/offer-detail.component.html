@@ -12,7 +12,8 @@
     </div>
 
 
-    <form [formGroup]="offerForm" class="dashboard-form" *ngIf="offerForm; else loadingTemplate"  [class.readonly]="!editable">
+    <form [formGroup]="offerForm" class="dashboard-form" *ngIf="offerForm; else loadingTemplate"
+        [class.readonly]="!editable">
         <div class="bg-white card-box m-2p  border-20 mt-40" formGroupName="step1">
             <h4 class="dash-title-three">
                 What is the property address you would like to make an offer ?
@@ -23,8 +24,8 @@
                     <app-custom-tooltip
                         [data]="offerCommonMethodService.findTooltipData('PropertyAddress')"></app-custom-tooltip>
                 </label>
-                <input type="text" #autoInput data-control="step1.PropertyAddress" class="address-autocomplete" formControlName="PropertyAddress"
-                    placeholder="e.g. 16 River Road, Newton, MA 01778" />
+                <input type="text" #autoInput data-control="step1.PropertyAddress" class="address-autocomplete"
+                    formControlName="PropertyAddress" placeholder="e.g. 16 River Road, Newton, MA 01778" />
                 <div *ngIf="offerForm.get('step1.PropertyAddress')?.invalid && offerForm.get('step1.PropertyAddress')?.touched"
                     class="text-danger small">
                     * Required field
@@ -1041,8 +1042,9 @@
             </div>
         </div>
 
-        <div class="form-navigation button-group py-3 px-4 sticky-bottom d-flex justify-content-end gap-2" *ngIf="!hidePreview">
-            <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s" >
+        <div class="form-navigation button-group py-3 px-4 sticky-bottom d-flex justify-content-end gap-2"
+            *ngIf="!hidePreview">
+            <button type="button" (click)="openPdfForm()" class="dash-btn-two tran3s">
                 <span>Preview Pdf</span>
             </button>
         </div>

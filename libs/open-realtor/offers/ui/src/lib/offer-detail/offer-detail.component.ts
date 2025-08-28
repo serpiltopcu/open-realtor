@@ -460,11 +460,10 @@ export class DashboardOfferDetailComponent
           .subscribe((res) => {
             this.isLoading = false;
             if (res.Success) {
-              this.alertService.open({
-                message: 'Offer updated successfully',
-                type: 'success',
-                isOpenDialog: true,
-              });
+              this.dialogService.openThankYou(
+                { hasCoBuyer: model.Buyer?.WillBuyWithSomeoneElse ?? false, 
+                  isHideRating: true } as any
+              );
             } else {
               this.alertService.open({
                 message: res.ResultText,

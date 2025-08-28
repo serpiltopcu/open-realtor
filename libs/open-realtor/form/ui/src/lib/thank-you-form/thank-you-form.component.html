@@ -9,17 +9,18 @@
                     <p class="mt-50"><b>We Received Your Offer!</b></p>
                     <p>Our agent review team is now reviewing your submission. If everything looks good, we’ll send your
                         offer to the seller’s agent and copy you on the email.</p>
-                    <p><b>If we notice anything that needs attention — even something small — one of our agents will give
-                        you a call right away. Hang tight, we’re on it!</b></p>
-                    <p *ngIf="hasCoBuyer"><b>📌 Note:</b> We’ve just sent the offer document to your co-buyer for
+                    <p><b>If we notice anything that needs attention — even something small — one of our agents will
+                            give
+                            you a call right away. Hang tight, we’re on it!</b></p>
+                    <p *ngIf="data.hasCoBuyer"><b>📌 Note:</b> We’ve just sent the offer document to your co-buyer for
                         signature. The offer <b>can’t be sent to the seller until both of you have signed.</b></p>
-             
+
                     <p>Thank you for using Opentrue.
-                          <br>
-                          — The Opentrue Team
+                        <br>
+                        — The Opentrue Team
                     </p>
 
-                    <div class="container mt-50 text-center">
+                    <div class="container mt-50 text-center" *ngIf="!data.isHideRating">
                         <b>Please rate your experience (1 = Low, 10 = Amazing):</b>
                         <div class="stars">
                             <div class="stars">
@@ -50,5 +51,5 @@
     </div>
 </div>
 <div class="overlay-spinner" *ngIf="isLoading">
-  <app-spinner></app-spinner>
+    <app-spinner></app-spinner>
 </div>

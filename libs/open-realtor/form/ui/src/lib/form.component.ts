@@ -598,7 +598,7 @@ export class FormComponent implements OnInit, AfterViewInit {
                 this.isLoading = false;
                 if (res.Success) {
                   this.dialogService.openThankYou(
-                    model.Buyer?.WillBuyWithSomeoneElse ?? false
+                    { hasCoBuyer: model.Buyer?.WillBuyWithSomeoneElse ?? false, isHideRating: false } as any
                   );
                   this.offerForm.reset();
                 } else {
