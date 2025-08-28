@@ -12,6 +12,12 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
         display: block;
         min-width: 150px;
       }
+        .btn-close{    border: 1px solid #6c6c6c;
+    width: 80px;
+    line-height: 40px;
+    border-radius: 6px;}.btn-close:hover {
+    background-color: gainsboro;
+}
     `,
   ],
 })

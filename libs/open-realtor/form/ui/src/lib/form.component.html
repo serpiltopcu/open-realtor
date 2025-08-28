@@ -625,7 +625,7 @@
                   )?.value === true
                 ">
                 <div class="col-md-6">
-
+                  {{ offerForm.get('step6.Inspection.DefectAllowance')?.errorMessage}}
                   <div class="dash-input-wrapper mb-30">
                     <label for="">Defect Allowance
                       <app-custom-tooltip
@@ -678,7 +678,7 @@
                   <mat-datepicker #pickerPestFromDate></mat-datepicker>
                 </mat-form-field>
                 <div
-                  *ngIf="offerForm.get('step6.Pest.FromDate')?.invalid && offerForm.get('step6.Pest.FromDate')?.touched"
+                  *ngIf="offerForm.get('step6.Pest.FromDate')?.invalid && (offerForm.get('step6.Pest.FromDate')?.touched || offerForm.get('step6.Pest.FromDate')?.dirty)"
                   class="text-danger small">
                   * Required field
                 </div>
@@ -701,7 +701,7 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerPestToDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerPestToDate></mat-datepicker>
                 </mat-form-field>
-                <div *ngIf="offerForm.get('step6.Pest.ToDate')?.invalid && offerForm.get('step6.Pest.ToDate')?.touched"
+                <div *ngIf="offerForm.get('step6.Pest.ToDate')?.invalid && (offerForm.get('step6.Pest.ToDate')?.touched || offerForm.get('step6.Pest.ToDate')?.dirty)"
                   class="text-danger small">
                   * Required field
                 </div>
@@ -747,7 +747,7 @@
                   <mat-datepicker #pickerRadonFromDate></mat-datepicker>
                 </mat-form-field>
                 <div
-                  *ngIf="offerForm.get('step6.Radon.FromDate')?.invalid && offerForm.get('step6.Radon.FromDate')?.touched"
+                  *ngIf="offerForm.get('step6.Radon.FromDate')?.invalid && (offerForm.get('step6.Radon.FromDate')?.touched || offerForm.get('step6.Radon.FromDate')?.dirty)"
                   class="text-danger small">
                   * Required field
                 </div>
@@ -771,7 +771,7 @@
                   <mat-datepicker #pickerRadonToDate></mat-datepicker>
                 </mat-form-field>
                 <div
-                  *ngIf="offerForm.get('step6.Radon.ToDate')?.invalid && offerForm.get('step6.Radon.ToDate')?.touched"
+                  *ngIf="offerForm.get('step6.Radon.ToDate')?.invalid && (offerForm.get('step6.Radon.ToDate')?.touched || offerForm.get('step6.Radon.ToDate')?.dirty)"
                   class="text-danger small">
                   * Required field
                 </div>
@@ -830,7 +830,7 @@
             </li>
           </ul>
           <div
-            *ngIf="offerForm.get('step6.CustomContingency.IsSelect')?.invalid && offerForm.get('step6.CustomContingency.IsSelect')?.touched"
+            *ngIf="offerForm.get('step6.CustomContingency.IsSelect')?.invalid && (offerForm.get('step6.CustomContingency.IsSelect')?.touched || offerForm.get('step6.CustomContingency.IsSelect')?.dirty)"
             class="text-danger small">
             * Required field
           </div>
@@ -866,7 +866,7 @@
             </li>
           </ul>
           <div
-            *ngIf="offerForm.get('step7.EscalationClause.IsSelect')?.invalid && offerForm.get('step7.EscalationClause.IsSelect')?.touched"
+            *ngIf="offerForm.get('step7.EscalationClause.IsSelect')?.invalid && (offerForm.get('step7.EscalationClause.IsSelect')?.touched || offerForm.get('step7.EscalationClause.IsSelect')?.dirty)"
             class="text-danger small">
             * Required field
           </div>
@@ -888,7 +888,7 @@
                     * This field is required.
                   </mat-error>
 
-                  <mat-error class="small" *ngIf="c.hasError('maxByPurchase')">
+                  <mat-error class="small" *ngIf="(c.touched || c.dirty) &&  c.hasError('maxByPurchase')">
                     <span *ngIf="isNumber(offerForm.get('step2.PurchasePrice')?.value); else rawValue">
                       Must be > {{ offerForm.get('step2.PurchasePrice')?.value | currency:'USD':'symbol':'1.0-0' }}
                     </span>

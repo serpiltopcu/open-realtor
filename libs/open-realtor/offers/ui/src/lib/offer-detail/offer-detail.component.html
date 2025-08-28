@@ -308,8 +308,7 @@
                         </div>
                         <div class="upload-btn d-inline-block position-relative me-4 right">
                             <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font"
-                                (click)="openExistDocuments(preAppovalDocument)">Select
-                                from previously uploaded</button>
+                                (click)="openExistDocuments(preAppovalDocument)">Use Existing</button>
                         </div>
 
                     </div>
@@ -356,8 +355,7 @@
                         </div>
                         <div class="upload-btn d-inline-block position-relative me-4 right">
                             <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font"
-                                (click)="openExistDocuments(checkDocument)">Select from
-                                previously uploaded</button>
+                                (click)="openExistDocuments(checkDocument)">Use Existing</button>
                         </div>
                     </div>
                 </div>
@@ -531,7 +529,7 @@
                                         [for]="pickerInspectionToDate"></mat-datepicker-toggle>
                                     <mat-datepicker #pickerInspectionToDate></mat-datepicker>
                                 </mat-form-field>
-                                <div *ngIf="offerForm.get('step6.Inspection.ToDate')?.invalid && offerForm.get('step6.Inspection.ToDate')?.touched"
+                                <div *ngIf="offerForm.get('step6.Inspection.ToDate')?.invalid && (offerForm.get('step6.Inspection.ToDate')?.touched || offerForm.get('step6.Inspection.ToDate')?.dirty)"
                                     class="text-danger small">
                                     * Required field
                                 </div>
@@ -560,7 +558,7 @@
                                     <label class="radio-label" for="IsDefectAllowanceF">No</label>
                                 </li>
                             </ul>
-                            <div *ngIf="offerForm.get('step6.Inspection.IsDefectAllowance')?.invalid && offerForm.get('step6.Inspection.IsDefectAllowance')?.touched"
+                            <div *ngIf="offerForm.get('step6.Inspection.IsDefectAllowance')?.invalid && (offerForm.get('step6.Inspection.IsDefectAllowance')?.touched || offerForm.get('step6.Inspection.IsDefectAllowance')?.dirty)"
                                 class="text-danger small">
                                 * Required field
                             </div>
@@ -603,7 +601,7 @@
                             <label class="radio-label" for="PestIsSelectF">No</label>
                         </li>
                     </ul>
-                    <div *ngIf="offerForm.get('step6.Pest.IsSelect')?.invalid && offerForm.get('step6.Pest.IsSelect')?.touched"
+                    <div *ngIf="offerForm.get('step6.Pest.IsSelect')?.invalid && (offerForm.get('step6.Pest.IsSelect')?.touched || offerForm.get('step6.Pest.IsSelect')?.dirty)"
                         class="text-danger small">
                         * Required field
                     </div>
@@ -624,7 +622,7 @@
                                     <mat-datepicker-toggle matSuffix [for]="pickerPestFromDate"></mat-datepicker-toggle>
                                     <mat-datepicker #pickerPestFromDate></mat-datepicker>
                                 </mat-form-field>
-                                <div *ngIf="offerForm.get('step6.Pest.FromDate')?.invalid && offerForm.get('step6.Pest.FromDate')?.touched"
+                                <div *ngIf="offerForm.get('step6.Pest.FromDate')?.invalid && (offerForm.get('step6.Pest.FromDate')?.touched || offerForm.get('step6.Pest.FromDate')?.dirty)"
                                     class="text-danger small">
                                     * Required field
                                 </div>
@@ -650,7 +648,7 @@
                                     <mat-datepicker-toggle matSuffix [for]="pickerPestToDate"></mat-datepicker-toggle>
                                     <mat-datepicker #pickerPestToDate></mat-datepicker>
                                 </mat-form-field>
-                                <div *ngIf="offerForm.get('step6.Pest.ToDate')?.invalid && offerForm.get('step6.Pest.ToDate')?.touched"
+                                <div *ngIf="offerForm.get('step6.Pest.ToDate')?.invalid && (offerForm.get('step6.Pest.ToDate')?.touched || offerForm.get('step6.Pest.ToDate')?.dirty)"
                                     class="text-danger small">
                                     * Required field
                                 </div>
@@ -676,7 +674,7 @@
                             <label class="radio-label" for="RadonIsSelectF">No</label>
                         </li>
                     </ul>
-                    <div *ngIf="offerForm.get('step6.Radon.IsSelect')?.invalid && offerForm.get('step6.Radon.IsSelect')?.touched"
+                    <div *ngIf="offerForm.get('step6.Radon.IsSelect')?.invalid && (offerForm.get('step6.Radon.IsSelect')?.touched || offerForm.get('step6.Radon.IsSelect')?.dirty)"
                         class="text-danger small">
                         * Required field
                     </div>
@@ -700,7 +698,7 @@
                                         [for]="pickerRadonFromDate"></mat-datepicker-toggle>
                                     <mat-datepicker #pickerRadonFromDate></mat-datepicker>
                                 </mat-form-field>
-                                <div *ngIf="offerForm.get('step6.Radon.FromDate')?.invalid && offerForm.get('step6.Radon.FromDate')?.touched"
+                                <div *ngIf="offerForm.get('step6.Radon.FromDate')?.invalid && (offerForm.get('step6.Radon.FromDate')?.touched || offerForm.get('step6.Radon.FromDate')?.dirty)"
                                     class="text-danger small">
                                     * Required field
                                 </div>
@@ -726,7 +724,7 @@
                                     <mat-datepicker-toggle matSuffix [for]="pickerRadonToDate"></mat-datepicker-toggle>
                                     <mat-datepicker #pickerRadonToDate></mat-datepicker>
                                 </mat-form-field>
-                                <div *ngIf="offerForm.get('step6.Radon.ToDate')?.invalid && offerForm.get('step6.Radon.ToDate')?.touched"
+                                <div *ngIf="offerForm.get('step6.Radon.ToDate')?.invalid && (offerForm.get('step6.Radon.ToDate')?.touched || offerForm.get('step6.Radon.ToDate')?.dirty)"
                                     class="text-danger small">
                                     * Required field
                                 </div>
@@ -786,7 +784,7 @@
                             <label class="radio-label" for="CustomContingencyIsSelectF">No</label>
                         </li>
                     </ul>
-                    <div *ngIf="offerForm.get('step6.CustomContingency.IsSelect')?.invalid && offerForm.get('step6.CustomContingency.IsSelect')?.touched"
+                    <div *ngIf="offerForm.get('step6.CustomContingency.IsSelect')?.invalid && (offerForm.get('step6.CustomContingency.IsSelect')?.touched || offerForm.get('step6.CustomContingency.IsSelect')?.dirty)"
                         class="text-danger small">
                         * Required field
                     </div>
@@ -842,7 +840,7 @@
                                         * This field is required.
                                     </mat-error>
 
-                                    <mat-error class="small" *ngIf="c.hasError('maxByPurchase')">
+                                   <mat-error class="small" *ngIf="(c.touched || c.dirty) &&  c.hasError('maxByPurchase')">
                                         <span
                                             *ngIf="isNumber(offerForm.get('step2.PurchasePrice')?.value); else rawValue">
                                             Must be > {{ offerForm.get('step2.PurchasePrice')?.value |

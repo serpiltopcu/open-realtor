@@ -117,6 +117,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
           height: '90%',
           disableClose: true,
           data: this.data,
+          closeOnNavigation: true,
         });
       } else {
         this.alertService.open({

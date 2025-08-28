@@ -35,7 +35,7 @@ export class StepNavigationService {
                !priceInvalid('step3.InitialDeposit');
 
       case 6:
-        if (form.get('step6.Inspection.IsSelect')?.value) {
+        if (form.get('step6.Inspection.IsDefectAllowance')?.value) {
           return !priceInvalid('step6.Inspection.DefectAllowance');
         }
         return true;

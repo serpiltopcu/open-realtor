@@ -842,16 +842,6 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     };
   }
 
-  //[ngClass]="{'property-status': true,
-  // 'submitted': item.StatusKey === 'S',
-  //  'accepted': item.StatusKey === 'A',
-  // 'rejected': item.StatusKey === 'RJ',
-  // 'counter-offer': item.StatusKey === 'CO'}"
-  //   [ngClass]="{'property-status': true, 'blue': info.StatusKey=== 'IP',
-  //  'submitted': info.StatusKey === 'CNC', 'accepted': info.StatusKey === 'CMP',
-  //  'processing': info.StatusKey === 'P', 'counter-offer': info.StatusKey === 'CO',
-  // 'rejected': info.StatusKey === 'OH'}">
-
   getUserProfile(fb: FormGroup): void {
     if (this.authService.isAuthenticated) {
       this.authService.getUserProfile().subscribe((res) => {
@@ -868,8 +858,6 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       });
     }
   }
-
-  
 
   findTooltipData(type: string) {
     return this.getTooltipField().find((t) => t.name === type)?.tooltip;
