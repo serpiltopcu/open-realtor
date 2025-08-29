@@ -7,7 +7,7 @@ import {
 } from '@open-realtor/open-realtor/form/data-access/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { Router } from '@angular/router';
-import { Dialog } from '@angular/cdk/dialog'; 
+import { Dialog } from '@angular/cdk/dialog';
 @Component({
   selector: 'app-thank-you-form',
   templateUrl: './thank-you-form.component.html',
@@ -65,20 +65,19 @@ export class ThankYouFormComponent {
   comment = '';
   loader = loadingFor('save');
   isLoading: boolean = false;
-
+  offersLink = '/dashboard/offers';
+  
   constructor(
     @Inject(DIALOG_DATA) public data: any,
     private formService: FormService,
     private alertService: AlertService,
     private router: Router,
-     private cdkDialog: Dialog
-  ) {
-    console.log('ThankYouFormComponent data', data);
-  }
+    private cdkDialog: Dialog
+  ) {}
 
   closeDialog(): void {
     this.cdkDialog?.closeAll?.();
-    this.router.navigate(['/dashboard/offers']);
+    this.router.navigate([this.offersLink]);
   }
 
   setRating(star: number) {
@@ -106,8 +105,8 @@ export class ThankYouFormComponent {
       .pipe(this.loader.save.track())
       .subscribe({
         next: () => {
-           this.cdkDialog?.closeAll?.();
-          this.router.navigate(['/dashboard/offers']);
+          this.cdkDialog?.closeAll?.();
+          this.router.navigate([this.offersLink]);
         },
       });
   }

@@ -97,6 +97,13 @@ const routes: Routes = [
             (m) => m.ReferAFriendModule
           ),
       },
+        {
+        path: 'feedback',
+        loadChildren: () =>
+          import('@open-realtor/feedback/ui').then(
+            (m) => m.FeedbackModule
+          ),
+      },
       {
         path: 'facebook-callback',
         component: FacebookCallbackComponent,

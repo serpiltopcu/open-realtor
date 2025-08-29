@@ -8,6 +8,10 @@ import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { UpdateTaskTimelineStatusComponent } from './update-status/update-task-timeline-status.component';
+import { CustomTooltipModule } from '@open-realtor/shared/services/tooltip/src';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 
 const routes: Routes = [
   {
@@ -24,6 +28,10 @@ const routes: Routes = [
     ReactiveFormsModule,
     DashboardLoaderModule,
     NgSelectModule,
+        MatTooltipModule,
+           MatMenuModule,
+            MatIconModule,
+      CustomTooltipModule,
     RouterModule.forChild(routes),
   ],
   declarations: [DashboardTaskTimelineComponent, UpdateTaskTimelineStatusComponent],

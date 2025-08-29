@@ -105,6 +105,12 @@
       "@open-realtor/purchase-step/ui": [
         "libs/open-realtor/purchase-step/ui/src/index.ts"
       ],
+      "@open-realtor/refer-a-friend/data-access": [
+        "libs/open-realtor/refer-a-friend/data-access/src/index.ts"
+      ],
+      "@open-realtor/refer-a-friend/ui": [
+        "libs/open-realtor/refer-a-friend/ui/src/index.ts"
+      ],
       "@open-realtor/reset-password/data-access": [
         "libs/open-realtor/reset-password/data-access/src/index.ts"
       ],
@@ -194,12 +200,10 @@
       "@shared/common-methods": ["libs/shared/common-methods/src/index.ts"],
       "@shared/error-handler": ["libs/shared/error-handling/src/index.ts"],
       "@shared/ui/error": ["libs/shared/ui/error/src/index.ts"],
-      "@open-realtor/refer-a-friend/data-access": [
-        "libs/open-realtor/refer-a-friend/data-access/src/index.ts"
+      "@open-realtor/feedback/data-access": [
+        "libs/open-realtor/feedback/data-access/src/index.ts"
       ],
-      "@open-realtor/refer-a-friend/ui": [
-        "libs/open-realtor/refer-a-friend/ui/src/index.ts"
-      ]
+      "@open-realtor/feedback/ui": ["libs/open-realtor/feedback/ui/src/index.ts"]
     },
     "types": ["node"],
     "allowSyntheticDefaultImports": true,

@@ -7,14 +7,26 @@ import { Router } from '@angular/router';
   selector: 'app-header',
   templateUrl: './header.component.html',
   styles: [
-    `.user-dropdown-menu{
-  width: 200px;
-    inset: 0px 0px auto auto;
-    margin: 0px;
-    transform: translate3d(0px, 67.3333px, 0px);top: 100%;
-} .logout-btn-li{position: absolute;
-    bottom: 2%;
-    left: 1%;}`]
+    `
+      .user-dropdown-menu {
+        width: 200px;
+        inset: 0px 0px auto auto;
+        margin: 0px;
+        transform: translate3d(0px, 67.3333px, 0px);
+        top: 100%;
+      }
+      .logout-btn-li {
+        position: absolute;
+        bottom: 2%;
+        left: 1%;
+      }
+      .logout-btn-li a {
+        font-family: 'Gordita';
+        font-weight: 500;
+        line-height: initial;
+      }
+    `,
+  ],
 })
 export class HeaderComponent {
   isNavbarCollapsed = false;
@@ -24,21 +36,35 @@ export class HeaderComponent {
   isResourcesOpen = false;
   constructor(
     private dialog: Dialog,
-        private elementRef: ElementRef,
+    private elementRef: ElementRef,
     public authService: AuthService,
     public router: Router
-  ) { }
+  ) {}
 
   openLogin() {
     this.dialog.open(LoginComponent, {
-      width: '650px'
+      width: '650px',
     });
   }
-  
+
   logout() {
+     this.closeAllMenus();
     this.authService.logout();
   }
-  
+
+  onNavItemClick(): void {
+    // Link’e tıklanınca da kapat
+    this.closeAllMenus();
+  }
+
+  private closeAllMenus(): void {
+    this.isNavbarCollapsed = false; // collapse kapansın
+    this.isResourcesOpen = false; // dropdown kapansın
+
+    // Eğer body’ye mobil için özel bir class ekliyorsan, onu da temizle:
+    document.body.classList.remove('menu-open', 'offcanvas-open');
+  }
+
   toggleNavbar() {
     this.isNavbarCollapsed = !this.isNavbarCollapsed;
   }
@@ -55,7 +81,7 @@ export class HeaderComponent {
     }
   }
 
-     @HostListener('document:click', ['$event'])
+  @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     if (!this.isNavbarCollapsed) return;
 

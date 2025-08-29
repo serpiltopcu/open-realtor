@@ -10,8 +10,7 @@
 
                 <div class="navbar navbar-expand-lg right-widget ms-auto me-3 me-lg-0 order-lg-3 p0">
                     <ul class="d-flex align-items-center style-none navbar-nav">
-                        <li class="d-flex align-items-center login-btn-one ms-3"
-                            *ngIf="!authService.isAuthenticated">
+                        <li class="d-flex align-items-center login-btn-one ms-3" *ngIf="!authService.isAuthenticated">
                             <i class="fa-regular fa-lock"></i>
                             <a href="javascript:void(0);" (click)="openLogin()" class="fw-500 tran3s">Login <span
                                     class="d-sm-inline-block">/ Sign up</span></a>
@@ -61,51 +60,50 @@
                                             src="assets/images/logo/opentrue.png" alt=""></a></div>
                             </li>
                             <li class="nav-item dropdown">
-                                <a class="nav-link" routerLink="/home">Home
+                                <a class="nav-link" routerLink="/home" (click)="onNavItemClick()">Home
                                 </a>
                             </li>
                             <li class="nav-item dropdown">
-                                <a class="nav-link" routerLink="/about-us">About Us
+                                <a class="nav-link" routerLink="/about-us" (click)="onNavItemClick()">About Us
                                 </a>
                             </li>
                             <li class="nav-item dropdown">
-                                <a class="nav-link" routerLink="/pricing">Pricing
+                                <a class="nav-link" routerLink="/pricing" (click)="onNavItemClick()">Pricing
                                 </a>
                             </li>
                             <li class="nav-item dropdown">
-                                <a class="nav-link" routerLink="/contact-us">Contact Us
+                                <a class="nav-link" routerLink="/contact-us" (click)="onNavItemClick()">Contact Us
                                 </a>
                             </li>
                             <li class="nav-item dropdown" [class.show]="isResourcesOpen"
                                 (mouseenter)="handleDropdown(true, 'R')" (mouseleave)="handleDropdown(false,'R')">
 
-                                <a class="nav-link dropdown-toggle" href="javascript:void(0);"
+                                <a class="nav-link dropdown-toggle" href="javascript:void(0);" 
                                     (click)="toggleDropdown('R')">
                                     Resources
                                 </a>
 
                                 <ul class="dropdown-menu" [class.show]="isResourcesOpen">
-                                    <li><a routerLink="/purchase-steps" class="dropdown-item">Home Purchasing Steps</a>
+                                    <li><a routerLink="/purchase-steps" class="dropdown-item" (click)="onNavItemClick()">Home Purchasing Steps</a>
                                     </li>
-                                    <li><a routerLink="/calculator" class="dropdown-item">Calculators</a></li>
-                                    <li><a routerLink="/faq" class="dropdown-item">Questions & Answers</a></li>
-                                    <li><a routerLink="/service-provider" class="dropdown-item">Service Providers</a>
+                                    <li><a routerLink="/calculator" class="dropdown-item" (click)="onNavItemClick()">Calculators</a></li>
+                                    <li><a routerLink="/faq" class="dropdown-item" (click)="onNavItemClick()">Questions & Answers</a></li>
+                                    <li><a routerLink="/service-provider" class="dropdown-item" (click)="onNavItemClick()">Service Providers</a>
                                     </li>
                                 </ul>
                             </li>
-                             <li class="nav-item dropdown">
-                                <a class="nav-link" routerLink="/refer-a-friend">Refer Friend
+                            <li class="nav-item dropdown" >
+                                <a class="nav-link" routerLink="/refer-a-friend" (click)="onNavItemClick()">Refer Friend
                                 </a>
                             </li>
-                            <li class="nav-item dropdown  d-block d-lg-none">
+                            <li class="nav-item dropdown  d-block d-lg-none" *ngIf="authService.isAuthenticated">
                                 <a class="nav-link" routerLink="/dashboard/offers"
                                     *ngIf="!authService.isAdmin">Dashboard</a>
                                 <a class="nav-link" routerLink="/dashboard/index"
                                     *ngIf="authService.isAdmin">Dashboard</a>
                             </li>
-                            <li class="nav-item dropdown  d-block d-lg-none logout-btn-li">
-                                 <a href="javascript:void(0);"  routerLink="/refer-a-friend">
-                                   Refer Friend
+                            <li class="nav-item dropdown  d-block d-lg-none logout-btn-li" *ngIf="authService.isAuthenticated">
+                                 <a  routerLink="/feedback" class="mb-20" *ngIf="authService.isAuthenticated" (click)="onNavItemClick()">Feedback
                                 </a>
                                 <a href="javascript:void(0);" (click)="logout()"
                                     class="d-flex w-100 align-items-center logout-btn">

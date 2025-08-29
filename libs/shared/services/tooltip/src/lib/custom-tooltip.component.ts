@@ -14,7 +14,7 @@ export class CustomTooltipComponent {
   private closeTooltipTimeout: any;
 
   currentTooltipText: TooltipContent | null = null;
-  constructor(private dialog: Dialog) { }
+  constructor(private dialog: Dialog) {console.log(this.data); }
 
   openTooltip(trigger: MatMenuTrigger, data: any): void {
     this.setTooltipText(data);

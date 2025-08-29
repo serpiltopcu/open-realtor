@@ -1,0 +1,57 @@
+<div class="border-top mt-130 xl-mt-100 pt-100 xl-pt-80 mb-150 xl-mb-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="p-4 p-lg-5 text-center">
+
+                    <h1 class="display-5 fw-bold hero-title mb-4">
+                        We'd Love Your Feedback
+                    </h1>
+
+                    <p class="fs-5 mb-4">
+                        <span class="fw-semibold">How was your experience with Opentrue today?</span>
+                    </p>
+
+                    <ng-container>
+                        <div class="stars-container">
+                            <div class="star-item" *ngFor="let star of stars">
+                                <mat-icon (click)="setRating(star)" (mouseenter)="hoverRating = star"
+                                    (mouseleave)="hoverRating = 0"
+                                    [ngClass]="{ active: star <= (hoverRating || rating) }">
+                                    {{ star <= (hoverRating || rating) ? 'star' : 'star_border' }} </mat-icon>
+                                        <div class="star-label">{{ star }}</div>
+                            </div>
+                        </div>
+                    </ng-container>
+
+                    <small class="d-block mb-4">Please rate your experience (1 = Low, 10 = Amazing):</small>
+
+                    <h2 class="h4 fw-bold mb-3 mt-60">What could we improve?</h2>
+
+                    <form novalidate [formGroup]="feedbackForm">
+                        <div class="comment-field mb-3">
+                            <textarea class="form-control" matInput rows="3" formControlName="comment"
+                                placeholder="Anything you'd like to see done better?"></textarea>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <button type="button" class="btn-two btn-sm" (click)="submitFeedback()">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="overlay-spinner" *ngIf="isLoading">
+        <app-spinner></app-spinner>
+    </div>
+
+</div>
+
+<div class="overlay-spinner" *ngIf="isLoading">
+    <app-spinner></app-spinner>
+</div>

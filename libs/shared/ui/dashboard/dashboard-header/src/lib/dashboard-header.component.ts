@@ -9,7 +9,8 @@ import { Subscription } from 'rxjs';
   templateUrl: './dashboard-header.component.html',
   styles:[`.img-fluid {
     max-width: 85%;
-}`]
+} .icon-width{width:17px}
+    `]
 })
 export class DashboardHeaderComponent {
   activeLink: string;
