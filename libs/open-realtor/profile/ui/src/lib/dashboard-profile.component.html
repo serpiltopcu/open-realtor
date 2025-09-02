@@ -40,7 +40,7 @@
             <i *ngIf="IsMailVerification" class="fa fa-check-circle fa-green"></i>
           </label>
           <div class="input-group">
-            <input type="email" formControlName="Email" placeholder="companyinc@mail.com" [disabled]="IsMailVerification" name="email" class="form-control" />
+            <input type="email" formControlName="Email" placeholder="companyinc@mail.com" [attr.disabled]="IsMailVerification ? '' : null" name="email" class="form-control" />
             <button class="btn color-blue"  type="button" (click)="sendEmailVerification()" *ngIf="!IsMailVerification">
              <u> Send Verification</u>
             </button>
