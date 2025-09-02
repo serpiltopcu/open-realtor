@@ -126,6 +126,8 @@ export class FormComponent implements OnInit, AfterViewInit {
   isLoading: boolean = false;
   pdfAttachment?: string;
   isBootstrapping = true;
+  hideReferralSource: boolean = false;
+
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
 
   constructor(
@@ -153,6 +155,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.checkHasOfferPreparationAsync().then(() => {
       this.currentStep = this.checkHasPreparation ? 1 : 0;
       this.isBootstrapping = false;
+      this.checkFirstOffer();
     });
   }
 
@@ -392,6 +395,8 @@ export class FormComponent implements OnInit, AfterViewInit {
           this.openPhoneVerification();
           return;
         }
+
+        this.checkFirstOffer();
       }
       this.currentStep++;
       this.cdr.detectChanges();
@@ -555,6 +560,15 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.formService.addPreparation().subscribe((res) => {
       if (res.Success) {
         this.isSavedPreparation = true;
+      }
+    });
+  }
+
+  checkFirstOffer() {
+    return this.formService.checkFirstOffer().subscribe((res) => {
+      if (res.Success) {
+        this.hideReferralSource = res.Result;
+        this.totalSteps = this.totalSteps-1;
       }
     });
   }

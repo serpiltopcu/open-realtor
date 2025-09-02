@@ -3,6 +3,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { AuthService } from '@open-realtor/login/data-access';
 import { SidebarService } from '@shared/common-methods';
 import { Subscription } from 'rxjs';
+import{AiService} from '@open-realtor/services/ai';
 
 @Component({
   selector: 'app-dashboard-header',
@@ -22,6 +23,7 @@ export class DashboardHeaderComponent {
     private router: Router,
     private elementRef: ElementRef,
     private sidebarService: SidebarService,
+    private chatService: AiService,
     public authService: AuthService
   ) {
     this.activeLink = '';
@@ -63,6 +65,10 @@ export class DashboardHeaderComponent {
 
   closeSidebar() {
     this.sidebarService.close();
+  }
+
+  openAI() {
+    this.chatService.toggleDialog();
   }
 
    @HostListener('document:click', ['$event'])

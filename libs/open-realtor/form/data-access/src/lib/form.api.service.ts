@@ -55,4 +55,9 @@ export class FormApiService {
       AddRatingRequestModel>('/api/Offer/AddRating', model);
   }
 
+  checkFirstOffer(): Observable<CustomHttpResponse<boolean>> {
+    return this.http.get<
+      CustomHttpResponse<boolean>>('/api/Offer/CheckFirstOffer', null);
+  }
+
 }

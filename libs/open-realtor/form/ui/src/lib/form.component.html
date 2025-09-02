@@ -1087,7 +1087,7 @@
       </div>
 
     </div>
-    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 9 || currentStep === 100"
+    <div class="bg-white card-box border-20 mt-40" *ngIf="(currentStep === 9 || currentStep === 100) && !hideReferralSource"
       formGroupName="step9">
       <div class="dash-input-wrapper mb-30">
         <div class="row">
@@ -1115,18 +1115,11 @@
             </div>
           </div>
         </div>
-        <div class="row mt-30" *ngIf="isReviewPdf">
-          <div class="col-md-6">
-            <label>Buyer's Signature</label>
-            <app-signature (signatureImage)="onBuyerSignatureChanged($event)"></app-signature>
-          </div>
-        </div>
       </div>
     </div>
     <div class="form-navigation mt-30">
       <div class="d-flex flex-column flex-md-row align-items-stretch w-100 gap-2 gap-md-3">
 
-        <!-- Sol tarafta Back -->
         <div class="d-flex flex-column flex-md-row justify-content-start flex-grow-1 gap-2 gap-md-3">
           <button type="button" (click)="prevStep()" [disabled]="currentStep < 1" [hidden]="currentStep < 2"
             class="btn dash-btn-one tran3s">
@@ -1134,21 +1127,17 @@
           </button>
         </div>
 
-        <!-- Sağ tarafta kalan butonlar -->
         <div class="d-flex flex-column flex-md-row justify-content-end flex-grow-1 gap-2 gap-md-3">
 
-          <!-- Save Draft -->
           <button type="button" (click)="saveDraft()" *ngIf="currentStep !== 0" class="btn dash-btn-two tran3s">
             Save Draft
           </button>
 
-          <!-- Next / Review -->
           <button type="button" (click)="nextStep()" *ngIf="currentStep !== 0" class="btn dash-btn-two tran3s">
             <span *ngIf="currentStep === totalSteps">Review to Sign</span>
             <span *ngIf="currentStep < totalSteps">Next</span>
           </button>
 
-          <!-- İlk adım CTA -->
           <button type="button" (click)="nextStep()" *ngIf="currentStep === 0" class="btn dash-btn-two tran3s">
             I am ready to make an offer
           </button>

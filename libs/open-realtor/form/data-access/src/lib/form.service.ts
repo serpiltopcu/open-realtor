@@ -63,4 +63,8 @@ export class FormService {
             .pipe(takeUntil(this.destroy$));
     }
 
+    checkFirstOffer(): Observable<CustomHttpResponse<boolean>> {
+        return this.formApiService.checkFirstOffer()
+            .pipe(takeUntil(this.destroy$));
+    }
 }

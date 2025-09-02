@@ -38,7 +38,6 @@ const routes: Routes = [
     MatChipsModule,
     MatAutocompleteModule,
     TagInputModule,
-    AiModule,
     DashboardSpinnerModule,
   ],
   providers: [FindFormHouseService],
