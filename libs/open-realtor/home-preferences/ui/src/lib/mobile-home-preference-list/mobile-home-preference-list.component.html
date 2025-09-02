@@ -1,0 +1,45 @@
+<div class="row g-3">
+    <div class="col-12" *ngFor="let item of data; let gi = index;">
+        <div class="card shadow-sm offer-card" (click)="goDetail(item.Id)">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                    <div class="fw-semibold small lh-sm">
+                        <div class="text-body-emphasis">
+                            <a href="javascript:void(0);" routerLink="/dashboard/home-preferences/detail/{{item.Id}}"
+                                class="property-name tran3s color-dark fw-500 stretched-link">
+                                ${{item.MinPrice | number:'1.0-0'}} - ${{item.MaxPrice | number:'1.0-0'}}
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <ng-container>
+                        <app-offer-status-badge [statusKey]="item.StatusKey"></app-offer-status-badge>
+                    </ng-container>
+                </div>
+
+                <div class="mt-2">
+                    <div class="d-flex justify-content-between align-items-baseline">
+                        <div class="text-muted small">Want to Live In</div>
+                        <div class="small">
+                            {{ item.WantToLiveIns }}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-baseline mt-1">
+                        <div class="text-muted small">Bedrooms/Bathrooms</div>
+                        <div class="small">{{item.BedroomCount}} BR /
+                            {{item.BathroomCount}} BA</div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <div class="mt-60" *ngIf=" data.length === 0">
+        <p class="text-center">No preferences found.</p>
+    </div>
+</div>
+
+<app-spinner *ngIf="isLoading"></app-spinner>

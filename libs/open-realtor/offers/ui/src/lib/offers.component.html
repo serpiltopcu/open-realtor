@@ -1,7 +1,7 @@
 <app-dashboard-navbar [Title]="'My Offers'"></app-dashboard-navbar>
 
 <h2 class="main-title d-block d-lg-none">My Offers</h2>
-<div class="d-sm-flex align-items-center justify-content-between mb-25">
+<div class="d-sm-flex align-items-center justify-content-between">
     <div class="d-flex ms-auto xs-mt-30">
 
     </div>
@@ -115,30 +115,23 @@
                 <ng-container *ngFor="let property of list; let x = index">
                     <tr *ngIf="property.List.length === 1">
                         <td>
-                            <div class=" d-lg-flex align-items-center position-relative">
+                            <div class="ps-lg-4 d-lg-flex align-items-center position-relative">
                                 <div class="text-center">
-                                    <button *ngIf="!property.List[0].IsCoBuyer" (click)="getDetail(property.List[0].Id)"
-                                        class="property-name tran3s color-dark fw-500 ">
+                                    <button type="button" class="property-name tran3s color-dark fw-500"
+                                        (click)="property.List[0].IsCoBuyer ? getPdfForCoBuyer(property.List[0].Id) : getDetail(property.List[0].Id)">
                                         {{ property.PropertyAddress }}
                                     </button>
-                                    <button *ngIf="property.List[0].IsCoBuyer"
-                                        (click)="getPdfForCoBuyer(property.List[0].Id)"
-                                        class="property-name tran3s color-dark fw-500 ">
-                                        {{ property.PropertyAddress }}
-                                    </button>
+
                                 </div>
                             </div>
                         </td>
                         <td class="accordion-content">
                             <div class="position-relative">
                                 <div class="text-center">
-                                    <button *ngIf="!property.List[0].IsCoBuyer" (click)="getDetail(property.List[0].Id)"
-                                        class="d-contents text-center">
-                                        <strong>${{ property.List[0].PurchasePrice | number:'1.0-0'}}</strong>
-                                    </button>
-                                    <button *ngIf="property.List[0].IsCoBuyer"
-                                        (click)="getPdfForCoBuyer(property.List[0].Id)" class="d-contents text-center">
-                                        <strong>${{ property.List[0].PurchasePrice | number:'1.0-0'}}</strong>
+
+                                    <button type="button" class="property-name tran3s color-dark fw-500"
+                                        (click)="property.List[0].IsCoBuyer ? getPdfForCoBuyer(property.List[0].Id) : getDetail(property.List[0].Id)">
+                                        ${{ property.List[0].PurchasePrice | number:'1.0-0'}}
                                     </button>
 
                                 </div>

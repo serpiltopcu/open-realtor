@@ -18,6 +18,7 @@ import { HomePreferenceService } from '@open-realtor/home-preferences/data-acces
 import { DashboardNavbarModule } from '@open-realtor/shared/ui/dashboard-navbar';
 import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader';
 import { DragDropModule } from '@angular/cdk/drag-drop';
+import { DashboardMobileHomePreferenceListComponent } from './mobile-home-preference-list/mobile-home-preference-list.component';
 
 const routes: Routes = [
   {
@@ -52,6 +53,7 @@ const routes: Routes = [
   declarations: [
     DashboardHomePreferencesComponent,
     DashboardUpdateHomePreferenceComponent,
+    DashboardMobileHomePreferenceListComponent
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [HomePreferenceService],

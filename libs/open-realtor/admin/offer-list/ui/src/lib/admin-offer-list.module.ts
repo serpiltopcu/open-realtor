@@ -31,7 +31,6 @@ const routes: Routes = [
     FormsModule,
     ReactiveFormsModule,
     DashboardLoaderModule,
-    NgSelectModule,
     RouterModule.forChild(routes),
     OfferStatusBadgeModule,
     DashboardSpinnerModule

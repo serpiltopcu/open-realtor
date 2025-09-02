@@ -128,7 +128,7 @@ export class DashboardOfferDetailComponent
     'step8.CoBuyer.Address',
   ];
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
-  preAppovalDocument: string = DocumentTypeModel.PreApproval;
+  preApprovalDocument: string = DocumentTypeModel.PreApproval;
   checkDocument: string = DocumentTypeModel.Check;
   editable = false;
   gmListeners: any[] = []; // Google listener
@@ -314,7 +314,7 @@ export class DashboardOfferDetailComponent
 
   openExistDocuments(type: string): void {
     this.dialogService.openDocumentSelector(type, (files) => {
-      if (type === this.preAppovalDocument) {
+      if (type === this.preApprovalDocument) {
         this.selectedPreApprovalFiles?.push(...files);
         this.setFormDocuments(
           'step5.PreApprovalDocuments',
@@ -335,7 +335,7 @@ export class DashboardOfferDetailComponent
 
   // -------------------- File Handling --------------------
   removeFile(index: number, type: any): void {
-    if (type === this.preAppovalDocument) {
+    if (type === this.preApprovalDocument) {
       this.selectedPreApprovalFiles = this.fileService.removeFile(
         index,
         this.selectedPreApprovalFiles ?? []
@@ -358,7 +358,7 @@ export class DashboardOfferDetailComponent
       const fileModels = await Promise.all(
         await this.fileService.handleFileSelection(event)
       );
-      if (type === this.preAppovalDocument) {
+      if (type === this.preApprovalDocument) {
         this.selectedPreApprovalFiles.push(...fileModels);
         this.setFormDocuments(
           'step5.PreApprovalDocuments',
@@ -424,6 +424,7 @@ export class DashboardOfferDetailComponent
     }
 
     this.isLoading = true;
+    debugger;
 
     const checkFiles$ = this.offerCommonMethodService.uploadNewAttachments(
       this.selectedFiles ?? [],

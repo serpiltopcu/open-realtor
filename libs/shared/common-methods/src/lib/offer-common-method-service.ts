@@ -1443,9 +1443,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   }
 
   uploadNewAttachments(attachments: AttachmentModel[], type: string) {
-    const alreadyUploaded = attachments.filter((x) => !!x.Id);
+    const alreadyUploaded = attachments.filter((x) => !!x.DocumentId);
 
-    const newFiles = attachments.filter((x) => !x.Id);
+    const newFiles = attachments.filter((x) => !x.DocumentId);
 
     if (newFiles.length === 0) {
       return of(attachments);

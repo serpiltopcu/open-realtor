@@ -8,6 +8,7 @@ import { FeedbackComponent } from './feedback.component';
 import { DialogModule } from '@angular/cdk/dialog';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { ThankYouFeedbackComponent } from './thank-you-feedback/thank-you-feedback.component';
 
 const routes: Routes = [
   {
@@ -27,7 +28,7 @@ const routes: Routes = [
     MatIconModule,
     RouterModule.forChild(routes),
   ],
-  providers: [FeedbackService],
-  declarations: [FeedbackComponent],
+  providers: [FeedbackService, ThankYouFeedbackComponent],
+  declarations: [FeedbackComponent, ThankYouFeedbackComponent],
 })
 export class FeedbackModule {}

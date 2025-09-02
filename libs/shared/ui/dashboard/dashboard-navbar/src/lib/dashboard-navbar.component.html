@@ -1,20 +1,29 @@
 <header class="dashboard-header">
     <div class="d-flex align-items-center justify-content-start ">
         <h4 class="m0 d-none d-lg-block">{{ Title }}</h4>
-
-
         <div class="logo d-block d-md-none">
             <a routerLink="/" class="d-flex align-items-center">
                 <img src="assets/images/logo/opentrue.png" alt="Opentrue Logo" class="img-fluid logo-img">
             </a>
+           
         </div>
-             <nav class="theme-main-menu navbar navbar-expand-lg p0 ms-lg-5 order-lg-2 d-block d-md-none ms-auto">
-                    <button class="navbar-toggler " type="button" (click)="toggleSidebar($event)" 
-                        aria-controls="navbarNav" [attr.aria-expanded]="sidebarService.isOpen"
-                        aria-label="Toggle navigation">
-                        <span></span>
-                    </button>
-             </nav>
+     <nav class="theme-main-menu navbar navbar-expand-lg p0 order-lg-2 d-block d-md-none ms-auto">
+  <div class="d-flex align-items-center justify-content-end gap-2 w-100">
+    <a routerLink="/form" class="btn-two btn-sm text-nowrap">
+      <span>Create an Offer</span>
+      <i class="fa-thin fa-arrow-up-right"></i>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            (click)="toggleSidebar($event)"
+            aria-controls="navbarNav"
+            [attr.aria-expanded]="(sidebarService.isOpen$ | async) ? 'true' : 'false'"
+            aria-label="Toggle navigation">
+      <span></span>
+    </button>
+  </div>
+</nav>
+
         <div class="d-none d-md-block ms-auto ">
             <a routerLink="/form" class="btn-two"><span>Create an Offer</span> <i
                     class="fa-thin fa-arrow-up-right"></i></a>

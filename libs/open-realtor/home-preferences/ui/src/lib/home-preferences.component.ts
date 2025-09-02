@@ -13,6 +13,11 @@ import { DashboardUpdateHomePreferenceComponent } from './update/update-home-pre
 @Component({
   selector: 'app-home-preferences',
   templateUrl: './home-preferences.component.html',
+  styles: [`  @media (min-width: 992px) {
+        .d-lg-table-block {
+          display: table !important;
+        }
+      }`]
 })
 export class DashboardHomePreferencesComponent implements OnInit, OnDestroy {
   list!: GetHomePreferenceListResponseModel[];

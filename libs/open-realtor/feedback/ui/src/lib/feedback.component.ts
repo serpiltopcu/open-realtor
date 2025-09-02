@@ -1,4 +1,4 @@
-import { DIALOG_DATA } from '@angular/cdk/dialog';
+import { Dialog, DIALOG_DATA } from '@angular/cdk/dialog';
 import { Component, Inject, OnInit } from '@angular/core';
 import { loadingFor } from '@ngneat/loadoff';
 import {
@@ -8,6 +8,7 @@ import {
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { ThankYouFeedbackComponent } from './thank-you-feedback/thank-you-feedback.component';
 @Component({
   selector: 'app-feedback',
   templateUrl: './feedback.component.html',
@@ -79,7 +80,8 @@ export class FeedbackComponent implements OnInit {
   constructor(
     private feedbackService: FeedbackService,
     private alertService: AlertService,
-   private fb: FormBuilder
+   private fb: FormBuilder,
+   private dialog: Dialog
   ) { }
 
 ngOnInit() {
@@ -115,10 +117,9 @@ ngOnInit() {
         next: () => {
           
           this.isLoading = false;
-          this.alertService.openDialog({
-            type: 'success',
-            message: 'Thank you for your feedback!',
-            isOpenDialog: true,
+           this.dialog.open(ThankYouFeedbackComponent, {
+            width: '30%',
+            disableClose: true,
           });
         },
       });

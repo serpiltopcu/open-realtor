@@ -59,6 +59,14 @@
                                 <div class="logo w-50 mt-40"><a routerLink="/home" class="d-block"><img
                                             src="assets/images/logo/opentrue.png" alt=""></a></div>
                             </li>
+                            <li class="nav-item dropdown d-block d-lg-none dashboard-btn" *ngIf="authService.isAuthenticated">
+                                <a class="nav-link d-flex align-items-center"
+                                    [routerLink]="authService.isAdmin ? '/dashboard/index' : '/dashboard/offers'"
+                                    routerLinkActive="active">
+                                    <img src="assets/dashboard-images/icon/icon_1_active.svg" alt="" class="me-2">
+                                    Dashboard
+                                </a>
+                            </li>
                             <li class="nav-item dropdown">
                                 <a class="nav-link" routerLink="/home" (click)="onNavItemClick()">Home
                                 </a>
@@ -78,32 +86,33 @@
                             <li class="nav-item dropdown" [class.show]="isResourcesOpen"
                                 (mouseenter)="handleDropdown(true, 'R')" (mouseleave)="handleDropdown(false,'R')">
 
-                                <a class="nav-link dropdown-toggle" href="javascript:void(0);" 
+                                <a class="nav-link dropdown-toggle" href="javascript:void(0);"
                                     (click)="toggleDropdown('R')">
                                     Resources
                                 </a>
 
                                 <ul class="dropdown-menu" [class.show]="isResourcesOpen">
-                                    <li><a routerLink="/purchase-steps" class="dropdown-item" (click)="onNavItemClick()">Home Purchasing Steps</a>
+                                    <li><a routerLink="/purchase-steps" class="dropdown-item"
+                                            (click)="onNavItemClick()">Home Purchasing Steps</a>
                                     </li>
-                                    <li><a routerLink="/calculator" class="dropdown-item" (click)="onNavItemClick()">Calculators</a></li>
-                                    <li><a routerLink="/faq" class="dropdown-item" (click)="onNavItemClick()">Questions & Answers</a></li>
-                                    <li><a routerLink="/service-provider" class="dropdown-item" (click)="onNavItemClick()">Service Providers</a>
+                                    <li><a routerLink="/calculator" class="dropdown-item"
+                                            (click)="onNavItemClick()">Calculators</a></li>
+                                    <li><a routerLink="/faq" class="dropdown-item" (click)="onNavItemClick()">Questions
+                                            & Answers</a></li>
+                                    <li><a routerLink="/service-provider" class="dropdown-item"
+                                            (click)="onNavItemClick()">Service Providers</a>
                                     </li>
                                 </ul>
                             </li>
-                            <li class="nav-item dropdown" >
+                            <li class="nav-item dropdown">
                                 <a class="nav-link" routerLink="/refer-a-friend" (click)="onNavItemClick()">Refer Friend
                                 </a>
                             </li>
-                            <li class="nav-item dropdown  d-block d-lg-none" *ngIf="authService.isAuthenticated">
-                                <a class="nav-link" routerLink="/dashboard/offers"
-                                    *ngIf="!authService.isAdmin">Dashboard</a>
-                                <a class="nav-link" routerLink="/dashboard/index"
-                                    *ngIf="authService.isAdmin">Dashboard</a>
-                            </li>
-                            <li class="nav-item dropdown  d-block d-lg-none logout-btn-li" *ngIf="authService.isAuthenticated">
-                                 <a  routerLink="/feedback" class="mb-20" *ngIf="authService.isAuthenticated" (click)="onNavItemClick()">Feedback
+
+                            <li class="nav-item dropdown  d-block d-lg-none logout-btn-li"
+                                *ngIf="authService.isAuthenticated">
+                                <a routerLink="/feedback" class="mb-20" *ngIf="authService.isAuthenticated"
+                                    (click)="onNavItemClick()">Feedback
                                 </a>
                                 <a href="javascript:void(0);" (click)="logout()"
                                     class="d-flex w-100 align-items-center logout-btn">

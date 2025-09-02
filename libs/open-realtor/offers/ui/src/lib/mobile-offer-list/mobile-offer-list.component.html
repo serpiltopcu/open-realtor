@@ -1,34 +1,60 @@
-<!-- offer-groups.component.html -->
 <div class="row g-3">
     <div class="col-12" *ngFor="let group of data; let gi = index;">
         <div class="card shadow-sm offer-card">
             <div class="card-body">
-                <!-- Üst kısım: adres + (tekli ise) durum rozeti -->
-                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+
+                <!-- Header line: TÜM SATIRA TIKLA → MENÜ AÇ -->
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 dropdown dropdown-container"
+                    (click)="toggleDropdown(group.List[0]?.Id, $event)">
                     <div class="fw-semibold small lh-sm">
                         <div class="text-body-emphasis">
-                            <a href="javascript:void(0);" *ngIf="!group.List[0].IsCoBuyer"
-                                (click)="getDetail(group.List[0].Id)"
-                                class="property-name tran3s color-dark fw-500 stretched-link">
+                            <span class="property-name tran3s color-dark fw-500">
                                 {{ group.PropertyAddress }}
-                            </a>
-                            <a href="javascript:void(0);" *ngIf="group.List[0].IsCoBuyer"
-                                (click)="getPdfForCoBuyer(group.List[0].Id)"
-                                class="property-name tran3s color-dark fw-500 stretched-link">
-                                {{ group.PropertyAddress }}
-                            </a>
-
+                            </span>
                         </div>
                     </div>
 
-                    <!-- Tekli ise burada status badge göster -->
+                    <!-- Single offer: status -->
                     <ng-container *ngIf="group.List.length === 1">
-                         <app-offer-status-badge [statusKey]="group.List[0].StatusKey"></app-offer-status-badge>
+                        <div class="d-flex align-items-center gap-2 ms-auto">
+                            <app-offer-status-badge [statusKey]="group.List[0].StatusKey"></app-offer-status-badge>
+                        </div>
+
+                        <!-- Dropdown MENU (satırın sağında) -->
+                        <ul class="dropdown-menu dropdown-menu-end" [class.show]="dropdownIndex === group.List[0].Id"
+                            (click)="$event.stopPropagation()">
+
+                            <li *ngIf="!group.List[0].IsCoBuyer">
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0);"
+                                    (click)="getDetail(group.List[0].Id)">
+                                    <img src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img icon-16">
+                                    <span>Revise</span>
+                                </a>
+                            </li>
+
+                            <li *ngIf="group.List[0].IsCoBuyer">
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0);"
+                                    (click)="getPdfForCoBuyer(group.List[0].Id)">
+                                    <img src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img icon-16">
+                                    <span>Preview&Sign</span>
+                                </a>
+                            </li>
+
+                            <li *ngIf="!group.List[0].IsCoBuyer && group.List[0].StatusKey === draftStatusKey">
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0);"
+                                    (click)="removeOffer(group.List[0].Id)">
+                                    <img src="assets/dashboard-images/icon/icon_21.svg" alt="" class="lazy-img icon-16">
+                                    <span>Delete</span>
+                                </a>
+                            </li>
+                        </ul>
+
+
                     </ng-container>
                 </div>
 
-                <!-- TEKLİ KART -->
-                <div *ngIf="group.List.length === 1" class="mt-2">
+                <!-- Single offer body -->
+                <div *ngIf="group.List.length === 1" class="mt-2" (click)="toggleDropdown(group.List[0]?.Id, $event)">
                     <div class="d-flex justify-content-between align-items-baseline">
                         <div class="text-muted small">Offer Price</div>
                         <div class="fs-5 fw-semibold">
@@ -57,11 +83,17 @@
                             <div [id]="panelId(gi)" class="accordion-collapse collapse"
                                 [class.show]="isOpen(group.PropertyAddress)">
                                 <div class="accordion-body pt-3">
+
                                     <div *ngFor="let item of group.List; let i = index; trackBy: trackItem"
-                                        class="pb-3 mb-3 border-bottom hint">
-                                        <div class="d-flex justify-content-between align-items-center mb-1 ">
-                                            <div class="fw-semibold">Offer {{ i + 1 }}</div>                                        
-                                             <app-offer-status-badge [statusKey]="item.StatusKey"></app-offer-status-badge>
+                                        class="pb-3 mb-3 border-bottom hint dropdown dropdown-container"
+                                        (click)="toggleDropdown(item.Id, $event)">
+
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <div class="fw-semibold">Offer {{ i + 1 }}</div>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <app-offer-status-badge
+                                                    [statusKey]="item.StatusKey"></app-offer-status-badge>
+                                            </div>
                                         </div>
 
                                         <div class="d-flex justify-content-between align-items-baseline">
@@ -75,9 +107,42 @@
                                             <div class="text-muted small">Offer Validity Date</div>
                                             <div class="small">{{ item.OfferValidityDate }}</div>
                                         </div>
+
+                                        <!-- Dropdown MENU (her item satırında) -->
+                                        <ul class="dropdown-menu dropdown-menu-end"
+                                            [class.show]="dropdownIndex === item.Id" (click)="$event.stopPropagation()">
+
+                                            <li *ngIf="!item.IsCoBuyer">
+                                                <a class="dropdown-item d-flex align-items-center gap-2"
+                                                    href="javascript:void(0);" (click)="getDetail(item.Id)">
+                                                    <img src="assets/dashboard-images/icon/icon_20.svg" alt=""
+                                                        class="lazy-img icon-16">
+                                                    <span>Revise</span>
+                                                </a>
+                                            </li>
+
+                                            <li *ngIf="item.IsCoBuyer">
+                                                <a class="dropdown-item d-flex align-items-center gap-2"
+                                                    href="javascript:void(0);" (click)="getPdfForCoBuyer(item.Id)">
+                                                    <img src="assets/dashboard-images/icon/icon_20.svg" alt=""
+                                                        class="lazy-img icon-16">
+                                                    <span>Preview&Sign</span>
+                                                </a>
+                                            </li>
+
+                                            <li *ngIf="!item.IsCoBuyer && item.StatusKey === draftStatusKey">
+                                                <a class="dropdown-item d-flex align-items-center gap-2"
+                                                    href="javascript:void(0);" (click)="removeOffer(item.Id)">
+                                                    <img src="assets/dashboard-images/icon/icon_21.svg" alt=""
+                                                        class="lazy-img icon-16">
+                                                    <span>Delete</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+
+
                                     </div>
 
-                                    <!-- son elemanın alt çizgisini kaldıralım -->
                                     <style>
                                         .accordion-body .border-bottom:last-of-type {
                                             border-bottom: 0 !important;
@@ -90,8 +155,12 @@
                         </div>
                     </div>
                 </div><!-- /multi -->
+
             </div>
         </div>
+    </div>
+     <div class="mt-60" *ngIf=" data.length === 0">
+            <p class="text-center">No offers available.</p>       
     </div>
 </div>
 

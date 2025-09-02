@@ -144,7 +144,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.tooltipFields = this.offerCommonMethodService.getTooltipField();
   }
 
-  ngOnInit(): void {
+  ngOnInit(): void {  
     this.date = moment(new Date());
     this.offerForm = this.offerCommonMethodService.initForm();
     this.offerValidityDateValueChanges();

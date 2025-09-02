@@ -14,7 +14,6 @@ export class DashboardNavbarComponent {
   constructor(private router: Router,
     public sidebarService: SidebarService
   ) {
-    // aktif route'u ikonlar için güncelle
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe((e: any) => (this.activeLink = e.urlAfterRedirects || e.url));

@@ -25,7 +25,7 @@ export class AddDocumentComponent {
     public alertService: AlertService
   ) {
     this.form = this.fb.group({
-      documentType: [null, Validators.required],
+      documentType: ['', Validators.required],
       fileName: [null],
       file: ['', Validators.required],
     });

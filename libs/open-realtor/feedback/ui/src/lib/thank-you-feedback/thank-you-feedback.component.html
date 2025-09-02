@@ -1,0 +1,23 @@
+<div class="justify-content-end right p-2">
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeDialog()"></button>
+</div>
+<div class="section-one dialog-background">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 m-auto">
+                <div class="mb-40 lg-mb-30">
+                    <h5 class="mt-50"><b>Thank You For Your Feedback!</b></h5>
+
+                    <p class="mt-30 fs-14">We appreciate your input and will use it to improve our services.</p>
+
+                        <div class="d-flex justify-content-center align-items-center mt-4">
+                            <button type="button" class="btn-two" (click)="closeDialog()">Back to Dashboard </button>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="overlay-spinner" *ngIf="isLoading">
+    <app-spinner></app-spinner>
+</div>

@@ -308,7 +308,7 @@
                         </div>
                         <div class="upload-btn d-inline-block position-relative me-4 right">
                             <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font"
-                                (click)="openExistDocuments(preAppovalDocument)">Use Existing</button>
+                                (click)="openExistDocuments(preApprovalDocument)">Use Existing</button>
                         </div>
 
                     </div>
@@ -317,7 +317,7 @@
                 <div *ngFor="let file of selectedPreApprovalFiles; let i = index">
                     <div class="attached-file d-flex align-items-center justify-content-between mb-15">
                         <span> {{ file.FileName }}</span>
-                        <button class="remove-btn" (click)="removeFile(i, preAppovalDocument)">
+                        <button class="remove-btn" (click)="removeFile(i, preApprovalDocument)">
                             <i class="bi bi-x"></i>
                         </button>
                     </div>

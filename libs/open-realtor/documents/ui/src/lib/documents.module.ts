@@ -10,6 +10,7 @@ import { AddDocumentComponent } from './add/add-document.component';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { DashboardDocumentsComponent } from './documents.component';
 import { EditDocumentComponent } from './edit/edit-document.component';
+import { DashboardMobileDocumentListComponent } from './mobile-document-list/mobile-document-list.component';
 
 const routes: Routes = [
   {
@@ -28,7 +29,7 @@ const routes: Routes = [
     NgSelectModule,
     RouterModule.forChild(routes),
   ],
-  declarations: [DashboardDocumentsComponent, AddDocumentComponent,  EditDocumentComponent],
+  declarations: [DashboardDocumentsComponent, AddDocumentComponent,  EditDocumentComponent, DashboardMobileDocumentListComponent],
   providers: [
     DocumentService
   ],

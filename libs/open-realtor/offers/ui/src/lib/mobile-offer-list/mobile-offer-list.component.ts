@@ -12,6 +12,7 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
 import {
   DialogService,
   OfferCommonMethodService,
+  OfferStatusEnumModel,
   StepNavigationService,
 } from '@shared/common-methods';
 import {
@@ -22,6 +23,7 @@ import {
   OffersService,
 } from '@open-realtor/offers/data-access';
 import { DashboardOfferDetailComponent } from '../offer-detail/offer-detail.component';
+import { ConfirmService } from '@open-realtor/shared/services/confirm/src';
 
 declare const google: any;
 
@@ -29,7 +31,10 @@ declare const google: any;
   selector: 'app-mobile-offer-list',
   templateUrl: './mobile-offer-list.component.html',
   styles: [
-    `.stretched-link::after{position:relative !important}
+    `
+      .stretched-link::after {
+        position: relative !important;
+      }
       .hint {
         background: #cfe2ff;
         padding: 4%;
@@ -42,19 +47,25 @@ declare const google: any;
       .accordion-button {
         border-radius: 10px !important;
       }
+      .offer-card {
+        cursor: pointer;
+      }
     `,
   ],
 })
 export class DashboardMobileOfferListComponent {
-  @Input() data: GetOfferListResponseModel = {} as GetOfferListResponseModel;
+  @Input() data: GetOfferListResponseModel[] =
+    [] as GetOfferListResponseModel[];
   isOpenMap: { [key: string]: boolean } = {};
   isLoading: boolean = false;
-
+  dropdownIndex: number | null = null;
+  draftStatusKey: string = OfferStatusEnumModel.Draft;
   constructor(
     private offersService: OffersService,
     private dialogService: DialogService,
     private alertService: AlertService,
     private dialog: Dialog,
+    private confirmService: ConfirmService
   ) {}
   togglePanel(id: string) {
     this.isOpenMap[id] = !this.isOpenMap[id];
@@ -64,12 +75,30 @@ export class DashboardMobileOfferListComponent {
     return !!this.isOpenMap[id];
   }
 
-
   accId(index: number): string {
     return `acc-${index}`;
   }
   panelId(index: number): string {
     return `acc-panel-${index}`;
+  }
+
+  toggleDropdown(id: number | undefined, ev: MouseEvent) {
+    if (!id) return;
+    ev.stopPropagation();
+    this.dropdownIndex = this.dropdownIndex === id ? null : id;
+  }
+
+  onAction(cb: () => void) {
+    try {
+      cb();
+    } finally {
+      this.dropdownIndex = null;
+    }
+  }
+
+  @HostListener('document:click')
+  closeAll() {
+    this.dropdownIndex = null;
   }
 
   getDetail(id: string) {
@@ -137,5 +166,32 @@ export class DashboardMobileOfferListComponent {
         this.alertService.open({ message: res.ResultText, type: 'warning' });
       }
     });
+  }
+
+  removeOffer(Id: string) {
+    this.confirmService
+      .confirm('Are you sure you want to remove this offer?')
+      .subscribe((response) => {
+        if (response) {
+          const data = {
+            Id: Id,
+          };
+
+          this.offersService.delete(data).subscribe((res: any) => {
+            if (res.Success) {
+              this.alertService.open({
+                message: res.ResultText,
+                type: 'success',
+                isOpenDialog: true,
+              });
+            } else {
+              this.alertService.open({
+                message: res.ResultText,
+                type: 'danger',
+              });
+            }
+          });
+        }
+      });
   }
 }

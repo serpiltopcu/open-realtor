@@ -13,10 +13,19 @@ import { SignatureComponent } from '@open-realtor/shared/ui/offer/signature/src/
 import { DraftListComponent } from '@open-realtor/open-realtor/form/ui/src/lib/draft-list/draft-list.component';
 import { PdfCoBuyerViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-cobuyer-view.component';
 import { PdfAdminViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-admin-view.component';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 
 @Injectable({ providedIn: 'root' })
 export class DialogService {
-  constructor(private dialog: Dialog) {}
+  isMobile: boolean;
+
+  constructor(private dialog: Dialog,
+    private bp: BreakpointObserver
+  ) {
+     this.isMobile =
+      this.bp.isMatched(Breakpoints.Handset) || this.bp.isMatched('(max-width: 768px)');
+
+  }
 
   openPdfForm(data: any, onSubmit: (res: any) => void) {
     const dialogRef = this.dialog.open(PdfViewComponent, {
@@ -58,9 +67,8 @@ export class DialogService {
   }
 
   openThankYou(data: { hasCoBuyer: boolean; isHideRating: boolean }) {
-    console.log('openThankYou', data);
     this.dialog.open(ThankYouFormComponent, {
-      width: data.isHideRating ? '60%' : '80%',
+      width: this.isMobile ? '90vw' : (data.isHideRating ? '60%' : '80%'),
       disableClose: true,
       data: data,
       closeOnNavigation: true,

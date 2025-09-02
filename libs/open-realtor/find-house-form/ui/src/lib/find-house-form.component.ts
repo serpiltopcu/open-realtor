@@ -19,6 +19,7 @@ import {
   StepNavigationService,
 } from '@shared/common-methods';
 import { AuthService } from '@open-realtor/login/data-access';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 
 @Component({
   selector: 'app-find-house-form',
@@ -153,6 +154,7 @@ export class FindHouseFormComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private findFormHouseService: FindFormHouseService,
     private homePreferenceCommonMethodService: HomePreferenceCommonMethodService,
+    private bp: BreakpointObserver,
     public alertService: AlertService,
     public dialog: Dialog,
     public stepNavigationService: StepNavigationService
@@ -327,6 +329,10 @@ export class FindHouseFormComponent implements OnInit {
       this.newAddedNiceOptions
     );
 
+     const isMobile =
+      this.bp.isMatched(Breakpoints.Handset) || this.bp.isMatched('(max-width: 768px)');
+
+  
     this.findFormHouseService
       .addFindHouseForm(model)
       .pipe(this.loader.save.track())
@@ -334,7 +340,8 @@ export class FindHouseFormComponent implements OnInit {
         this.isLoading = false;
         if (res.Success) {
           this.dialog.open(ThankYouFindHomeComponent, {
-            width: '80%',
+            width: isMobile ? '95vw' : '80vw',
+            maxWidth: '100vw',
             disableClose: true,
           });
           this.form.reset({

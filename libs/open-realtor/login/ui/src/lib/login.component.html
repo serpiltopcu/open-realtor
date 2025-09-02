@@ -150,9 +150,9 @@
                       </div>
 
                       <ul class="text-danger fs-12 mt-1"
-    *ngIf="registerForm.get('password')?.touched && passwordWarnings.length">
-  <li *ngFor="let w of passwordWarnings">{{ w }}</li>
-</ul>
+                        *ngIf="registerForm.get('password')?.touched && passwordWarnings.length">
+                        <li *ngFor="let w of passwordWarnings">{{ w }}</li>
+                      </ul>
                     </div>
                   </div>
 
@@ -166,15 +166,15 @@
                           <img src="assets/images/icon/icon_68.svg" alt="">
                         </span>
                       </span>
-                     <div class="text-danger fs-12 mt-1"
-       *ngIf="cp?.hasError('required') && (cp?.touched || cp?.dirty)">
-    Confirm New Password is required.
-  </div>
+                      <div class="text-danger fs-12 mt-1"
+                        *ngIf="cp?.hasError('required') && (cp?.touched || cp?.dirty)">
+                        Confirm New Password is required.
+                      </div>
 
-  <div class="text-danger fs-12 mt-1"
-       *ngIf="cp?.hasError('mismatch') && (cp?.touched || cp?.dirty)">
-    Not matching.
-  </div>
+                      <div class="text-danger fs-12 mt-1"
+                        *ngIf="cp?.hasError('mismatch') && (cp?.touched || cp?.dirty)">
+                        Not matching.
+                      </div>
                     </div>
                   </div>
 
@@ -241,7 +241,8 @@
 
           <div class="row" *ngIf="activeTab !== 'forgot'">
             <div class="col-sm-6">
-              <button id="google-button" [disabled]="loader.gmail.inProgress$ | async" (click)="initializeGoogleSignIn()"
+              <button id="google-button" [disabled]="loader.gmail.inProgress$ | async"
+                (click)="initializeGoogleSignIn()"
                 class="social-use-btn d-flex align-items-center justify-content-center tran3s w-100 mt-10">
 
                 <ng-container *ngIf="!(loader.gmail.inProgress$ | async); else gmailLoadingTpl">

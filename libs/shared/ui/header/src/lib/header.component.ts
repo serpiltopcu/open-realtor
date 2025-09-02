@@ -25,6 +25,11 @@ import { Router } from '@angular/router';
         font-weight: 500;
         line-height: initial;
       }
+
+      .dashboard-btn a{
+        background-color: black !important;
+        color: white !important;
+      }
     `,
   ],
 })
@@ -48,20 +53,18 @@ export class HeaderComponent {
   }
 
   logout() {
-     this.closeAllMenus();
+    this.closeAllMenus();
     this.authService.logout();
   }
 
   onNavItemClick(): void {
-    // Link’e tıklanınca da kapat
     this.closeAllMenus();
   }
 
   private closeAllMenus(): void {
-    this.isNavbarCollapsed = false; // collapse kapansın
-    this.isResourcesOpen = false; // dropdown kapansın
+    this.isNavbarCollapsed = false; 
+    this.isResourcesOpen = false; 
 
-    // Eğer body’ye mobil için özel bir class ekliyorsan, onu da temizle:
     document.body.classList.remove('menu-open', 'offcanvas-open');
   }
 

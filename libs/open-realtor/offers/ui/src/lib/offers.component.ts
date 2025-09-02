@@ -26,6 +26,7 @@ import {
 } from '@shared/common-methods';
 import { filter, Subject, Subscription, takeUntil } from 'rxjs';
 import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
+import { BreakpointObserver } from '@angular/cdk/layout';
 
 @Component({
   selector: 'app-offers',
@@ -44,6 +45,8 @@ import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
       .d-contents {
         display: contents;
       }
+
+   
     `,
   ],
 })
@@ -68,6 +71,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     private dialogService: DialogService,
     private route: ActivatedRoute,
     private router: Router,
+    private bp: BreakpointObserver,
     public dialog: Dialog,
     public offerCommonMethodService: OfferCommonMethodService
   ) {}

@@ -1,7 +1,7 @@
 <app-dashboard-navbar [Title]="'Home Preference List'"></app-dashboard-navbar>
 
 <h2 class="main-title d-block d-lg-none">Home Preference List</h2>
-<div class="d-sm-flex align-items-center justify-content-between mb-25">
+<div class="d-sm-flex align-items-center justify-content-between">
     <div class="d-flex  xs-mt-30">
         <input type="text" class="form-control" [formControl]="keyword" name="Keyword"
             placeholder="Search (min 3 chars)..." />
@@ -15,7 +15,7 @@
 </div>
 
 <div class="bg-white card-box p0 border-20 " *ngIf="list; else loadingTemplate">
-    <div class="table-responsive pt-25 pb-25 pe-4 ps-4  table-wrapper">
+    <div class="table-responsive mt-25 pt-25 pb-25 pe-4 ps-4  table-wrapper">
         <table class="table property-list-table">
             <thead>
                 <tr>

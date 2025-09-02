@@ -30,7 +30,7 @@ export class DashboardHeaderComponent {
         this.activeLink = event.urlAfterRedirects;
       }
     });
-    this.sub = this.sidebarService.sidebarOpen$.subscribe((state: boolean) => {
+    this.sub = this.sidebarService.isOpen$.subscribe((state: boolean) => {
       this.sidebarOpen = state;
        document.body.style.overflow = state ? 'hidden' : 'auto';
     });
@@ -42,8 +42,23 @@ export class DashboardHeaderComponent {
   }
 
   logout() {
+      this.closeAllMenus();
     this.authService.logout();
     this.router.navigate(['/']);
+  }
+
+  onNavItemClick(): void {
+    this.closeAllMenus();
+  }
+
+  private closeAllMenus(): void {
+    this.sidebarOpen = false; 
+
+    document.body.classList.remove('menu-open', 'offcanvas-open');
+  }
+
+    toggleNavbar() {
+    this.sidebarService.toggle();
   }
 
   closeSidebar() {
