@@ -146,7 +146,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.tooltipFields = this.offerCommonMethodService.getTooltipField();
   }
 
-  ngOnInit(): void {  
+  ngOnInit(): void {
     this.date = moment(new Date());
     this.offerForm = this.offerCommonMethodService.initForm();
     this.offerValidityDateValueChanges();
@@ -155,7 +155,6 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.checkHasOfferPreparationAsync().then(() => {
       this.currentStep = this.checkHasPreparation ? 1 : 0;
       this.isBootstrapping = false;
-      this.checkFirstOffer();
     });
   }
 
@@ -169,7 +168,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         resolve();
         return;
       }
-
+      this.checkFirstOffer();
       this.formService.checkHasOfferPreparation().subscribe(async (res) => {
         if (res.Success) {
           if (res.Result.HasPreparation) {
@@ -386,6 +385,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         if (!this.authService.isAuthenticated) {
           this.dialogService.openLogin(() => {
             this.checkHasOfferPreparation();
+             this.checkFirstOffer();
           });
 
           return;
@@ -395,8 +395,6 @@ export class FormComponent implements OnInit, AfterViewInit {
           this.openPhoneVerification();
           return;
         }
-
-        this.checkFirstOffer();
       }
       this.currentStep++;
       this.cdr.detectChanges();
@@ -447,7 +445,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   openExistDocuments(type: string): void {
-        this.dialogService.openDocumentSelector(type, (files) => {
+    this.dialogService.openDocumentSelector(type, (files) => {
       if (type === DocumentTypeModel.PreApproval) {
         this.selectedPreApprovalFiles?.push(...files);
         this.setFormDocuments(
@@ -568,7 +566,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     return this.formService.checkFirstOffer().subscribe((res) => {
       if (res.Success) {
         this.hideReferralSource = res.Result;
-        this.totalSteps = this.totalSteps-1;
+        this.totalSteps = this.totalSteps - 1;
       }
     });
   }
@@ -611,9 +609,10 @@ export class FormComponent implements OnInit, AfterViewInit {
               .subscribe((res) => {
                 this.isLoading = false;
                 if (res.Success) {
-                  this.dialogService.openThankYou(
-                    { hasCoBuyer: model.Buyer?.WillBuyWithSomeoneElse ?? false, isHideRating: false } as any
-                  );
+                  this.dialogService.openThankYou({
+                    hasCoBuyer: model.Buyer?.WillBuyWithSomeoneElse ?? false,
+                    isHideRating: false,
+                  } as any);
                   this.offerForm.reset();
                 } else {
                   this.alertService.open({
