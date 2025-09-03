@@ -367,6 +367,7 @@ export class DashboardUpdateHomePreferenceComponent implements OnInit {
           message: res.Success ? 'Saved your changed!' : res.ResultText,
           type: res.Success ? 'success' : 'warning',
           isOpenDialog: true,
+          redirectUrl: res.Success ? '/dashboard/home-preferences' : undefined
         });
       });
   }

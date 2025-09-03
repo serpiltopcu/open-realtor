@@ -424,7 +424,6 @@ export class DashboardOfferDetailComponent
     }
 
     this.isLoading = true;
-    debugger;
 
     const checkFiles$ = this.offerCommonMethodService.uploadNewAttachments(
       this.selectedFiles ?? [],

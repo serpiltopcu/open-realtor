@@ -27,8 +27,10 @@ export interface MatSnackBarData extends MessageData {
   verticalPosition?: MatSnackBarVerticalPosition;
   info?: string; 
   isOpenDialog?: boolean;
+  redirectUrl?: string;
 }
 
 export interface AlertDataModel extends MessageData {
   type: string;
+  redirectUrl?: string;
 }

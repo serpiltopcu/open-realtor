@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { MatSnackBar, MatSnackBarRef } from '@angular/material/snack-bar';
 import { MatSnackBarData, MatSnackBarType } from './alert.model';
 import { AlertComponent } from './alert/alert.component';
+import { debounce } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -20,7 +21,6 @@ export class AlertService {
       closeButton: true,
       okButton: true,
     };
-
     const defaultConfig = { ...defaultCloseButtonConfig, ...config };
 
     const translatedTitle = config.title
@@ -69,6 +69,7 @@ export class AlertService {
         closeButton: config.closeButton,
         info: config.info,
         subMessage: config.subMessage,
+        redirectUrl: config.redirectUrl,
       },
       disableClose: true,
     });

@@ -1,27 +1,26 @@
-
 <div class="error-dialog">
   <div class="icon-section" *ngIf="data.type === 'error'">
-    <div class="error-icon" >✖</div>
+    <div class="error-icon">✖</div>
   </div>
-   <div class="icon-section w-25" *ngIf="data.type === 'warning'">
-<div class="error-icon">
-  <img src="assets/images/icon/warning.png" alt="Warning Icon" class="img-fluid" />
-</div>
+  <div class="icon-section w-25" *ngIf="data.type === 'warning'">
+    <div class="error-icon">
+      <img src="assets/images/icon/warning.png" alt="Warning Icon" class="img-fluid" />
+    </div>
   </div>
   <div class="icon-section-success" *ngIf="data.type === 'success'">
-    <div class="success-icon" >&#10003;</div>
+    <div class="success-icon">&#10003;</div>
   </div>
   <div class="content-section">
     <h2>{{
       data.type === 'error'
-        ? 'Error'
-        : data.type === 'success'
-        ? 'Success'
-        : data.type === 'info'
-        ? 'Info'
-        : ''
-  }}</h2>
+      ? 'Error'
+      : data.type === 'success'
+      ? 'Success'
+      : data.type === 'info'
+      ? 'Info'
+      : ''
+      }}</h2>
     <p class="fs-16" [innerHtml]="data.message"></p>
-    <button class="ok-button"  (click)="dialogRef.close()">OK</button>
+    <button class="ok-button" (click)="onOkClick()">OK</button>
   </div>
 </div>
