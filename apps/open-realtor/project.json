@@ -23,7 +23,17 @@
         "tsConfig": "apps/open-realtor/tsconfig.app.json",
         "assets": [
           "apps/open-realtor/src/favicon.ico",
-          "apps/open-realtor/src/assets"
+          "apps/open-realtor/src/assets",
+            {
+            "glob": "**/*",
+            "input": "node_modules/pdfjs-dist/build",
+            "output": "assets/pdfjs/build"
+          },
+          {
+            "glob": "**/*",
+            "input": "node_modules/pdfjs-dist/web",
+            "output": "assets/pdfjs/web"
+          }
         ],
         "styles": [
           "apps/open-realtor/src/styles.scss",

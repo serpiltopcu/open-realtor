@@ -27,90 +27,125 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
   selector: 'app-pdf-view',
   template: `
     <div class="dialog-wrapper d-flex flex-column min-vh-100 position-relative">
+      <!-- HEADER -->
+      <header class="bg-dark text-white py-2">
+        <div
+          class="container-fluid d-flex align-items-center justify-content-between gap-2"
+        >
+          <button
+            type="button"
+            class="btn btn-light btn-sm d-inline-flex align-items-center gap-2"
+            (click)="close()"
+          >
+            <i class="bi bi-arrow-left"></i>
+            <span class="d-none d-sm-inline">Back to Form</span>
+          </button>
 
-  <!-- HEADER -->
-  <header class="bg-dark text-white py-2">
-    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
-      <button type="button"
+          <span class="fw-semibold text-center flex-grow-1">Opentrue</span>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <!-- Sign / Re-Sign -->
+            <button
+              type="button"
               class="btn btn-light btn-sm d-inline-flex align-items-center gap-2"
-              (click)="close()">
-        <i class="bi bi-arrow-left"></i>
-        <span class="d-none d-sm-inline">Back to Form</span>
-      </button>
+              (click)="openSignature()"
+              *ngIf="!signatureBase64"
+            >
+              <i class="bi bi-pen"></i>
+              <span class="d-none d-sm-inline">Click to Sign</span>
+            </button>
 
-      <span class="fw-semibold text-center flex-grow-1">Opentrue</span>
+            <button
+              type="button"
+              class="btn btn-light btn-sm d-inline-flex align-items-center gap-2"
+              (click)="openSignature()"
+              *ngIf="signatureBase64"
+            >
+              <i class="bi bi-pencil-square"></i>
+              <span class="d-none d-sm-inline">Re-Sign</span>
+            </button>
 
-      <div class="d-flex flex-wrap align-items-center gap-2">
-        <!-- Sign / Re-Sign -->
-        <button type="button"
-                class="btn btn-light btn-sm d-inline-flex align-items-center gap-2"
-                (click)="openSignature()" *ngIf="!signatureBase64">
-          <i class="bi bi-pen"></i>
-          <span class="d-none d-sm-inline">Click to Sign</span>
-        </button>
+            <!-- Download -->
+            <button
+              type="button"
+              class="btn btn-light btn-sm d-inline-flex align-items-center gap-2"
+              (click)="download()"
+            >
+              <i class="bi bi-download"></i>
+              <span class="d-none d-sm-inline">Download</span>
+            </button>
 
-        <button type="button"
-                class="btn btn-light btn-sm d-inline-flex align-items-center gap-2"
-                (click)="openSignature()" *ngIf="signatureBase64">
-          <i class="bi bi-pencil-square"></i>
-          <span class="d-none d-sm-inline">Re-Sign</span>
-        </button>
+            <!-- Submit -->
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              (click)="submit()"
+            >
+              Submit
+            </button>
+          </div>
+        </div>
+      </header>
 
-        <!-- Download -->
-        <button type="button"
-                class="btn btn-light btn-sm d-inline-flex align-items-center gap-2"
-                (click)="download()">
-          <i class="bi bi-download"></i>
-          <span class="d-none d-sm-inline">Download</span>
-        </button>
+      <!-- BODY -->
+      <div class="flex-grow-1 bg-body-tertiary position-relative">
+        <ng-container *ngIf="pdfUrl; else loading">
+          <iframe
+            [src]="pdfUrl"
+            width="100%"
+            height="100%"
+            class="w-100 h-100 border-0"
+          ></iframe>
+        </ng-container>
+        <ng-template #loading>
+          <p class="text-center pt-5">Please wait, preparing your PDF...</p>
+        </ng-template>
 
-        <!-- Submit -->
-        <button type="button" class="btn btn-primary btn-sm" (click)="submit()">Submit</button>
+        <!-- Overlays (mobile-friendly) -->
+        <div
+          class="position-absolute bottom-0 start-50 translate-middle-x mb-3 d-flex gap-2"
+        >
+          <button
+            type="button"
+            class="btn btn-dark bg-opacity-75 btn-sm"
+            *ngIf="!signatureBase64"
+            (click)="openSignature()"
+          >
+            👉 Click to Sign
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-dark bg-opacity-75 btn-sm"
+            *ngIf="signatureBase64"
+            (click)="openSignature()"
+          >
+            Re-Sign
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            *ngIf="signatureBase64"
+            (click)="submit()"
+          >
+            Submit
+          </button>
+        </div>
       </div>
     </div>
-  </header>
-
-  <!-- BODY -->
-  <div class="flex-grow-1 bg-body-tertiary position-relative">
-    <ng-container *ngIf="pdfUrl; else loading">
-      <iframe [src]="pdfUrl"      width="100%"
-          height="100%" class="w-100 h-100 border-0"></iframe>
-    </ng-container>
-    <ng-template #loading>
-      <p class="text-center pt-5">Please wait, preparing your PDF...</p>
-    </ng-template>
-
-    <!-- Overlays (mobile-friendly) -->
-    <div class="position-absolute bottom-0 start-50 translate-middle-x mb-3 d-flex gap-2">
-      <button type="button"
-              class="btn btn-dark bg-opacity-75 btn-sm"
-              *ngIf="!signatureBase64"
-              (click)="openSignature()">
-        👉 Click to Sign
-      </button>
-
-      <button type="button"
-              class="btn btn-dark bg-opacity-75 btn-sm"
-              *ngIf="signatureBase64"
-              (click)="openSignature()">
-        Re-Sign
-      </button>
-
-      <button type="button"
-              class="btn btn-primary btn-sm"
-              *ngIf="signatureBase64"
-              (click)="submit()">
-        Submit
-      </button>
-    </div>
-  </div>
-</div>
-
   `,
   styles: [
-    `.bg-body-tertiary { height: calc(100vh - 50px); }
-     :host { display:block; }
-.dialog-wrapper iframe { display:block; }
+    `
+      .bg-body-tertiary {
+        height: calc(100vh - 50px);
+      }
+      :host {
+        display: block;
+      }
+      .dialog-wrapper iframe {
+        display: block;
+      }
     `,
   ],
 })
@@ -143,9 +178,12 @@ export class PdfViewComponent implements OnInit {
     const filledPdf = await this.fillForm();
     const blob = new Blob([filledPdf], { type: 'application/pdf' });
     this.blobUrl = URL.createObjectURL(blob);
-
+    
+    const base = document.baseURI.replace(/\/$/, '');
     this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-      this.blobUrl + '#toolbar=0&scrollbar=0'
+      `${base}/assets/pdfjs/custom-viewer.html?file=${encodeURIComponent(
+        this.blobUrl
+      )}#zoom=page-width`
     );
 
     const reader = new FileReader();
@@ -356,12 +394,17 @@ export class PdfViewComponent implements OnInit {
         size: 7,
         font,
       });
-      page1.drawText(this.data.CoBuyer?.IsSameAddressWithBuyer ? this.data.Buyer.Address.substring(0,38) : this.data.CoBuyer!.Address.substring(0,38) , {
-        x: 310,
-        y: 223,
-        size: 9,
-        font,
-      });
+      page1.drawText(
+        this.data.CoBuyer?.IsSameAddressWithBuyer
+          ? this.data.Buyer.Address.substring(0, 38)
+          : this.data.CoBuyer!.Address.substring(0, 38),
+        {
+          x: 310,
+          y: 223,
+          size: 9,
+          font,
+        }
+      );
       page1.drawText('&  ', { x: 525, y: 222, size: 9, font });
       page1.drawText(this.formatPhoneNumber(this.data.CoBuyer!.PhoneNumber), {
         x: 534,
@@ -493,18 +536,21 @@ export class PdfViewComponent implements OnInit {
       });
 
       if (inspection.IsDefectAllowance)
-        page2.drawText(  formatCurrency(
-        inspection.DefectAllowance,
-        'en-US',
-        '',
-        'USD',
-        '1.0-0'
-      ), {
-          x: 260,
-          y: 490,
-          size: 9,
-          font,
-        });
+        page2.drawText(
+          formatCurrency(
+            inspection.DefectAllowance,
+            'en-US',
+            '',
+            'USD',
+            '1.0-0'
+          ),
+          {
+            x: 260,
+            y: 490,
+            size: 9,
+            font,
+          }
+        );
       else page2.drawText(this.noData, { x: 260, y: 490, size: 9, font });
     } else {
       page2.drawText(this.noData, { x: 370, y: 527, size: 9, font });
@@ -582,7 +628,7 @@ export class PdfViewComponent implements OnInit {
     const purchasePrice = this.data.PurchasePrice || 0;
     const downPayment = this.data.DownPayment || 0;
     return formatCurrency(
-      purchasePrice * (100 - downPayment) / 100,
+      (purchasePrice * (100 - downPayment)) / 100,
       'en-US',
       '',
       'USD',

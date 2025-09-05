@@ -16,110 +16,125 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
 @Component({
   selector: 'app-pdf-cobuyer-view',
   template: `
-    <div class="dialog-header">
-      <button (click)="close()" class="back-btn">← Back to Form</button>
-      <span class="title">Opentrue</span>
-      <div class="actions">
-        <button
-          class="download-btn"
-          (click)="openSignature()"
-          *ngIf="!signatureBase64"
+    <div class="dialog-wrapper d-flex flex-column min-vh-100 position-relative">
+      <!-- HEADER -->
+      <header class="bg-dark text-white py-2">
+        <div
+          class="container-fluid d-flex align-items-center justify-content-between gap-2"
         >
-          Click to Sign
-        </button>
-        <button
-          class="download-btn"
-          (click)="openSignature()"
-          *ngIf="signatureBase64"
-        >
-          Re-Sign
-        </button>
-        <button (click)="download()" class="download-btn">
-          <i class="fa fa-download" aria-hidden="true"></i>
-        </button>
-        <button (click)="submit()" class="download-btn">Submit</button>
-      </div>
-    </div>
-    <div class="pdf-container">
-      <ng-container *ngIf="pdfUrl; else loading">
-        <iframe
-          [src]="pdfUrl"
-          width="100%"
-          height="100%"
-          style="border: none;"
-        ></iframe>
-      </ng-container>
-      <ng-template #loading>
-        <p class="text-center pt-50">Please wait, preparing your PDF...</p>
-      </ng-template>
-      <div
-        class="sign-overlay-actions d-flex justify-content-center gap-2 mt-4"
-      >
-        <button
-          class="sign-overlay-btn"
-          *ngIf="!signatureBase64"
-          (click)="!openSignature()"
-        >
-          👉 Click to Sign
-        </button>
+          <button
+            type="button"
+            class="btn btn-light btn-sm d-inline-flex align-items-center gap-2"
+            (click)="close()"
+          >
+            <i class="bi bi-arrow-left"></i>
+            <span class="d-none d-sm-inline">Back to Form</span>
+          </button>
 
-        <button class="sign-overlay-btn" *ngIf="signatureBase64">
-          Re-Sign
-        </button>
-        <button class="sign-overlay-btn" *ngIf="signatureBase64">Submit</button>
+          <span class="fw-semibold text-center flex-grow-1">Opentrue</span>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <!-- Sign / Re-Sign -->
+            <button
+              type="button"
+              class="btn btn-light btn-sm d-inline-flex align-items-center gap-2"
+              (click)="openSignature()"
+              *ngIf="!signatureBase64"
+            >
+              <i class="bi bi-pen"></i>
+              <span class="d-none d-sm-inline">Click to Sign</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-light btn-sm d-inline-flex align-items-center gap-2"
+              (click)="openSignature()"
+              *ngIf="signatureBase64"
+            >
+              <i class="bi bi-pencil-square"></i>
+              <span class="d-none d-sm-inline">Re-Sign</span>
+            </button>
+
+            <!-- Download -->
+            <button
+              type="button"
+              class="btn btn-light btn-sm d-inline-flex align-items-center gap-2"
+              (click)="download()"
+            >
+              <i class="bi bi-download"></i>
+              <span class="d-none d-sm-inline">Download</span>
+            </button>
+
+            <!-- Submit -->
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              (click)="submit()"
+            >
+              Submit
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- BODY -->
+      <div class="flex-grow-1 bg-body-tertiary position-relative">
+        <ng-container *ngIf="pdfUrl; else loading">
+          <iframe
+            [src]="pdfUrl"
+            width="100%"
+            height="100%"
+            class="w-100 h-100 border-0"
+          ></iframe>
+        </ng-container>
+        <ng-template #loading>
+          <p class="text-center pt-5">Please wait, preparing your PDF...</p>
+        </ng-template>
+
+        <!-- Overlays (mobile-friendly) -->
+        <div
+          class="position-absolute bottom-0 start-50 translate-middle-x mb-3 d-flex gap-2"
+        >
+          <button
+            type="button"
+            class="btn btn-dark bg-opacity-75 btn-sm"
+            *ngIf="!signatureBase64"
+            (click)="openSignature()"
+          >
+            👉 Click to Sign
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-dark bg-opacity-75 btn-sm"
+            *ngIf="signatureBase64"
+            (click)="openSignature()"
+          >
+            Re-Sign
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            *ngIf="signatureBase64"
+            (click)="submit()"
+          >
+            Submit
+          </button>
+        </div>
       </div>
     </div>
   `,
   styles: [
     `
-      .sign-overlay-actions {
-        position: absolute;
-        bottom: 2%;
-        left: 0;
-        right: 0;
-        display: flex;
-        justify-content: center;
-        gap: 8px !important;
-      }
-      .sign-overlay-btn {
-        position: static;
-        bottom: 2%;
-        background: rgb(0 0 0 / 0.6);
-        color: #fff;
-        padding: 8px 12px;
-        border-radius: 4px;
-        cursor: pointer;
-      }
-      .dialog-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background-color: #1f1f1f;
-        color: #fff;
-        padding: 10px;
-      }
-      .back-btn,
-      .download-btn {
-        padding: 12px;
-        border-radius: 4px;
-        color: #343c6a;
-        background-color: #dadef3;
-        border: 0;
-        outline: 0;
-        font-size: 14px;
-        display: flex;
-        align-items: center;
-        cursor: pointer;
-        box-shadow: none;
-        transition: background-color 0.2s;
-      }
-      .pdf-container {
+      .bg-body-tertiary {
         height: calc(100vh - 50px);
-        background: #444;
       }
-      .actions {
-        display: flex;
-        gap: 8px;
+      :host {
+        display: block;
+      }
+      .dialog-wrapper iframe {
+        display: block;
       }
     `,
   ],
@@ -211,7 +226,12 @@ export class PdfCoBuyerViewComponent implements OnInit {
     const blob = new Blob([savedPdf], { type: 'application/pdf' });
 
     this.blobUrl = URL.createObjectURL(blob);
-    this.pdfUrl = this.sanitizeUrl(this.blobUrl);
+    const base = document.baseURI.replace(/\/$/, '');
+    this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+      `${base}/assets/pdfjs/custom-viewer.html?file=${encodeURIComponent(
+        this.blobUrl
+      )}#zoom=page-width`
+    );
     this.pdfBase64Data = await this.uint8ToBase64(savedPdf);
   }
 

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+    <title>PDF Lite Viewer</title>
+
+    <!-- pdf.js'in basit viewer CSS'i -->
+    <link rel="stylesheet" href="./web/pdf_viewer.css" />
+
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        #viewerContainer {
+            position: fixed;
+            inset: 0;
+            /* tüm sayfayı kapla */
+            overflow: auto;
+            background: rgb(40, 40, 40);
+        }
+
+        /* İsteğe bağlı küçük toolbar */
+        .toolbar {
+            position: fixed;
+            top: 8px;
+            right: 8px;
+            z-index: 10;
+            display: flex;
+            gap: 6px;
+            background: rgba(0, 0, 0, .55);
+            color: #fff;
+            border-radius: 8px;
+            padding: 6px 8px;
+            font: 12px/1.2 system-ui, sans-serif;
+        }
+
+        .toolbar button {
+            background: #fff;
+            color: #111;
+            border: 0;
+            border-radius: 6px;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="toolbar">
+        <button id="zoomOut">-</button>
+        <span id="scale">100%</span>
+        <button id="zoomIn">+</button>
+    </div>
+
+    <div id="viewerContainer">
+        <!-- pdf.js çok-sayfa viewer'ının içerik kökü -->
+        <div id="viewer" class="pdfViewer"></div>
+    </div>
+
+    <script type="module">
+        // pdf.js modülleri (v4)
+        import * as pdfjsLib from './build/pdf.mjs';
+        import * as pdfjsViewer from './web/pdf_viewer.mjs';
+
+        // Worker yolu (v4 için module worker)
+        const workerUrl = new URL('./build/pdf.worker.mjs', import.meta.url).toString();
+        pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
+
+        // Viewer kurulum
+        const eventBus = new pdfjsViewer.EventBus();
+        const linkService = new pdfjsViewer.PDFLinkService({ eventBus });
+        const findController = new pdfjsViewer.PDFFindController({ eventBus, linkService });
+
+        const container = document.getElementById('viewerContainer');
+        const viewer = new pdfjsViewer.PDFViewer({
+            container,
+            eventBus,
+            linkService,
+            findController,
+            textLayerMode: 2,
+            annotationMode: 2,
+            maxCanvasPixels: 16777216 * Math.max(1, Math.floor(window.devicePixelRatio || 1))
+        });
+        linkService.setViewer(viewer);
+
+        // Basit zoom
+        const scaleEl = document.getElementById('scale');
+
+        function setScaleVal(val) {
+            if (val === 'page-width' || val === 'auto' || val === 'page-fit') {
+                viewer.currentScaleValue = val;
+            } else {
+                viewer.currentScale = val;
+            }
+        }
+
+        document.getElementById('zoomIn').addEventListener('click', () => {
+            viewer.currentScale = Math.min(viewer.currentScale * 1.1, 3);
+        });
+        document.getElementById('zoomOut').addEventListener('click', () => {
+            viewer.currentScale = Math.max(viewer.currentScale / 1.1, 0.25);
+        });
+
+        async function openSrc(src) {
+            // src: { url: '...' } veya { data: Uint8Array/ArrayBuffer }
+            const loadingTask = pdfjsLib.getDocument(src);
+            const pdfDoc = await loadingTask.promise;
+
+            viewer.setDocument(pdfDoc);
+            linkService.setDocument(pdfDoc, /* baseUrl */ null);
+
+            setScaleVal('page-width');
+        }
+
+        // 1) ?file=… ile URL'den yüklemeyi destekle
+        const params = new URLSearchParams(location.search);
+        const fileParam = params.get('file');
+        if (fileParam) {
+            openSrc({ url: fileParam });
+        }
+
+        // 2) Parent'tan bytes ile yükleme (önerilen)
+        // parent.postMessage({ type: 'LOAD_PDF_BYTES', data: ArrayBuffer }, '*');
+        window.addEventListener('message', (ev) => {
+            const msg = ev.data || {};
+            if (msg.type === 'LOAD_PDF_BYTES') {
+                const buf = msg.data; // ArrayBuffer (tercihen transferable)
+                const bytes = buf instanceof ArrayBuffer ? new Uint8Array(buf) : new Uint8Array([]);
+                openSrc({ data: bytes });
+            }
+        });
+    </script>
+</body>
+
+</html>
