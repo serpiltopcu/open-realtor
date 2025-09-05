@@ -12,6 +12,8 @@ import { CustomTooltipModule } from '@open-realtor/shared/services/tooltip/src';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
+import { OfferStatusBadgeModule } from '@open-realtor/shared/ui/offer/offer-status-badge';
+import { DashboardMobileTaskTimelineListComponent } from './mobile-task-timeline-list/mobile-task-timeline-list.component';
 
 const routes: Routes = [
   {
@@ -28,15 +30,21 @@ const routes: Routes = [
     ReactiveFormsModule,
     DashboardLoaderModule,
     NgSelectModule,
-        MatTooltipModule,
-           MatMenuModule,
-            MatIconModule,
-      CustomTooltipModule,
+    MatTooltipModule,
+    MatMenuModule,
+    MatIconModule,
+    CustomTooltipModule,
     RouterModule.forChild(routes),
+    OfferStatusBadgeModule,
   ],
-  declarations: [DashboardTaskTimelineComponent, UpdateTaskTimelineStatusComponent],
+  declarations: [
+    DashboardTaskTimelineComponent,
+    UpdateTaskTimelineStatusComponent,
+    DashboardMobileTaskTimelineListComponent
+  ],
+  exports: [
+  ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [TaskTimelineService],
-
 })
-export class DashboardTaskTimelineModule { }
+export class DashboardTaskTimelineModule {}

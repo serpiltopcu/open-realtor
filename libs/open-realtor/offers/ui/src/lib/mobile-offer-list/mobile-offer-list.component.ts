@@ -108,8 +108,8 @@ export class DashboardMobileOfferListComponent {
         const data = res.Result;
 
         this.dialog.open(DashboardOfferDetailComponent, {
-          width: '80%',
-          height: '90%',
+          width: '95%',
+          height: '95%',
           disableClose: true,
           data: data,
         });

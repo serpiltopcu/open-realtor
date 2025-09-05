@@ -3,7 +3,7 @@
 <h2 class="main-title d-block d-lg-none">My Task & Timeline</h2>
 
 <div class=" p0 border-20 " *ngIf="list; else loadingTemplate">
-  <div class="bg-white card-box table-responsive pt-25 pb-25 pe-4 ps-4" *ngFor="let item of list;let x = index">
+  <div class="bg-white card-box table-responsive pt-25 pb-25 pe-4 ps-4 d-none d-lg-block" *ngFor="let item of list;let x = index">
     <div>
       <table class="table property-list-table">
         <thead>
@@ -23,10 +23,7 @@
                   <app-custom-tooltip [data]="getTooltipText(info.TypeKey)"></app-custom-tooltip>
                 </label></td>
               <td>
-                <div
-                  [ngClass]="{'property-status': true, 'blue': info.StatusKey=== 'IP', 'submitted': info.StatusKey === 'CNC', 'accepted': info.StatusKey === 'CMP', 'processing': info.StatusKey === 'P', 'counter-offer': info.StatusKey === 'CO', 'rejected': info.StatusKey === 'OH'}">
-                  {{ info.Status }}
-                </div>
+               <app-task-timeline-status-badge [statusKey]="info.StatusKey"></app-task-timeline-status-badge>
               </td>
               <td>{{ info.OfDays }}</td>
               <td>{{ info.DueDate | date:'MM/dd/yyyy' }}</td>
@@ -58,6 +55,8 @@
       </tr>
     </ng-container>
   </div>
+
+    <app-mobile-task-timeline-list class="d-block d-lg-none" [data]="list"></app-mobile-task-timeline-list>
 </div>
 
 <ng-template #loadingTemplate>

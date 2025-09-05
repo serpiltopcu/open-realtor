@@ -24,8 +24,7 @@
 										<li><a routerLink="/">Home</a></li>
 										<li><a routerLink="/about-us">About Company</a></li>
 										<li><a routerLink="/pricing">Pricing</a></li>
-										<li *ngIf="authService.isAuthenticated"><a routerLink="/profile"
-												target="_blank">Dashboard</a></li> 
+										
 									</ul>
 								</div>
 							</div>
@@ -40,10 +39,12 @@
 							</div>
 							<div class="col-lg-3 col-md-4">
 								<div class="footer-nav pt-30">
-									<h5 class="footer-title">Offers</h5>
+									<h5 class="footer-title">Buyers</h5>
 									<ul class="footer-nav-link style-none">
 										<li><a routerLink="/form">Create an Offer</a></li>
 										<li><a routerLink="/find-house">Find Your House</a></li>
+										<li *ngIf="authService.isAuthenticated"><a routerLink="/profile"
+												target="_blank">Dashboard</a></li> 
 									</ul>
 								</div>
 							</div>

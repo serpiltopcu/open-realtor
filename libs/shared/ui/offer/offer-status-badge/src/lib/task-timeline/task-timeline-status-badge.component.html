@@ -1,0 +1,30 @@
+<span [class]="classes" [attr.aria-label]="cfg.label">
+  <ng-container *ngIf="showIcon" [ngSwitch]="cfg.icon">
+    <!-- clock (Not Started) -->
+    <svg *ngSwitchCase="'clock'" class="badge__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2Zm1 11h5v-2h-4V7h-2v6Z"/>
+    </svg>
+
+    <!-- progress (In Progress) -->
+    <svg *ngSwitchCase="'progress'" class="badge__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d="M12 2a10 10 0 1 0 10 10h-2A8 8 0 1 1 12 4V2Z"/>
+    </svg>
+
+    <!-- check (Done) -->
+    <svg *ngSwitchCase="'check'" class="badge__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d="M9 16.17 4.83 12 3.41 13.41 9 19 21 7l-1.41-1.41Z"/>
+    </svg>
+
+    <!-- ban (Blocked) -->
+    <svg *ngSwitchCase="'ban'" class="badge__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2Zm6 10c0 1.6-.47 3.09-1.28 4.34L7.66 7.28A7.98 7.98 0 0 1 18 12ZM6 12c0-1.6.47-3.09 1.28-4.34l9.06 9.06A7.98 7.98 0 0 1 6 12Z"/>
+    </svg>
+
+    <!-- alert (Missed) -->
+    <svg *ngSwitchCase="'alert'" class="badge__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z"/>
+    </svg>
+  </ng-container>
+
+  {{ cfg.label }}
+</span>

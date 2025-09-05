@@ -14,17 +14,20 @@ import { DraftListComponent } from '@open-realtor/open-realtor/form/ui/src/lib/d
 import { PdfCoBuyerViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-cobuyer-view.component';
 import { PdfAdminViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-admin-view.component';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { Overlay } from '@angular/cdk/overlay';
 
 @Injectable({ providedIn: 'root' })
 export class DialogService {
   isMobile: boolean;
 
-  constructor(private dialog: Dialog,
-    private bp: BreakpointObserver
+  constructor(
+    private dialog: Dialog,
+    private bp: BreakpointObserver,
+    private overlay: Overlay
   ) {
-     this.isMobile =
-      this.bp.isMatched(Breakpoints.Handset) || this.bp.isMatched('(max-width: 768px)');
-
+    this.isMobile =
+      this.bp.isMatched(Breakpoints.Handset) ||
+      this.bp.isMatched('(max-width: 768px)');
   }
 
   openPdfForm(data: any, onSubmit: (res: any) => void) {
@@ -33,6 +36,7 @@ export class DialogService {
       height: '1000%',
       disableClose: true,
       data,
+      scrollStrategy: this.overlay.scrollStrategies.noop(),
     });
 
     dialogRef.closed.subscribe((result: any) => {
@@ -48,6 +52,7 @@ export class DialogService {
       height: '1000%',
       disableClose: true,
       data,
+      scrollStrategy: this.overlay.scrollStrategies.noop(),
     });
 
     dialogRef.closed.subscribe((result: any) => {
@@ -63,14 +68,16 @@ export class DialogService {
       height: '1000%',
       disableClose: true,
       data,
+      scrollStrategy: this.overlay.scrollStrategies.noop(),
     });
   }
 
   openThankYou(data: { hasCoBuyer: boolean; isHideRating: boolean }) {
     this.dialog.open(ThankYouFormComponent, {
-      width: this.isMobile ? '90vw' : (data.isHideRating ? '60%' : '80%'),
+      width: this.isMobile ? '90vw' : data.isHideRating ? '60%' : '80%',
       disableClose: true,
       data: data,
+      scrollStrategy: this.overlay.scrollStrategies.noop(),
       closeOnNavigation: true,
     });
   }
@@ -81,6 +88,7 @@ export class DialogService {
       width: '650px',
       disableClose: true,
       closeOnNavigation: true,
+      scrollStrategy: this.overlay.scrollStrategies.noop(),
     });
 
     dialogRef.closed.subscribe((result) => {
@@ -92,6 +100,7 @@ export class DialogService {
     const dialogRef = this.dialog.open(SignatureComponent, {
       width: '650px',
       disableClose: true,
+      scrollStrategy: this.overlay.scrollStrategies.noop(),
     });
 
     dialogRef.closed.subscribe((result: any) => {
@@ -106,6 +115,7 @@ export class DialogService {
       width: '650px',
       disableClose: true,
       data: drafts,
+      scrollStrategy: this.overlay.scrollStrategies.noop(),
     });
 
     dialogRef.closed.subscribe((result: any) => {
@@ -119,6 +129,7 @@ export class DialogService {
     const dialogRef = this.dialog.open(PhoneVerificationComponent, {
       width: '650px',
       disableClose: true,
+      scrollStrategy: this.overlay.scrollStrategies.noop(),
     });
 
     dialogRef.closed.subscribe((result) => {
@@ -134,6 +145,7 @@ export class DialogService {
       width: '650px',
       disableClose: true,
       data: type,
+      scrollStrategy: this.overlay.scrollStrategies.noop(),
     });
 
     dialogRef.closed.subscribe((selectedDocs) => {

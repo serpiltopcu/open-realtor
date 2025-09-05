@@ -32,7 +32,7 @@ export enum OfferStatusEnumModel {
   Draft = 'D',
 }
 
-export const EDITABLE_STATUSES = new Set([ 'WCS','D','RC' ]);
+export const EDITABLE_STATUSES = new Set(['WCS', 'D', 'RC']);
 
 @Injectable({
   providedIn: 'root',
@@ -827,7 +827,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       const maxOffer = this.toNum(maxCtrl.value);
       if (isNaN(purchase) || isNaN(maxOffer)) return null;
 
-      if(!isSelectCtrl?.value) return null;
+      if (!isSelectCtrl?.value) return null;
 
       if (maxOffer <= purchase) {
         maxCtrl.setErrors({
@@ -858,6 +858,47 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       });
     }
   }
+  // -------------------- Address Helper --------------------
+  getForPlaceAddress(
+    comp: any[] | undefined,
+    type: string,
+    which: 'long_name' | 'short_name' = 'long_name'
+  ): string | undefined {
+    return comp?.find((c) => c.types.includes(type))?.[which];
+  }
+
+  formatAddress(place: any, opts?: { hideUS?: boolean }): string {
+    const c = place.address_components ?? [];
+
+    const streetNumber = this.getForPlaceAddress(c, 'street_number'); // 233
+    const route =
+      this.getForPlaceAddress(c, 'route', 'short_name') ||
+      this.getForPlaceAddress(c, 'route'); // W Central St
+
+    const city =
+      this.getForPlaceAddress(c, 'locality') ||
+      this.getForPlaceAddress(c, 'postal_town') ||
+      this.getForPlaceAddress(c, 'sublocality') ||
+      this.getForPlaceAddress(c, 'administrative_area_level_3');
+    const state = this.getForPlaceAddress(
+      c,
+      'administrative_area_level_1',
+      'short_name'
+    ); // MA
+    const zip = this.getForPlaceAddress(c, 'postal_code'); // 01760
+    const zip4 = this.getForPlaceAddress(c, 'postal_code_suffix'); // 3757 (opsiyonel)
+
+    // line1: "233 W Central St"
+    const line1 = [streetNumber, route].filter(Boolean).join(' ');
+
+    // line2: "Natick, MA 01760-3757"
+    //const zipFull = [zip, zip4].filter(Boolean).join('-');
+    const line2 = [city, state, zip].filter(Boolean).join(', ');
+
+    return [line1, line2].filter(Boolean).join(', ');
+  }
+
+  // -------------------- End Address Helper --------------------
 
   findTooltipData(type: string) {
     return this.getTooltipField().find((t) => t.name === type)?.tooltip;
@@ -1266,9 +1307,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
       PropertyAddress: formValue.step1.PropertyAddress,
       PurchasePrice: this.convertPriceToNumber(formValue.step2.PurchasePrice),
-      OfferValidityDate: formValue.step2.OfferValidityDate ? new Date(
-        formValue.step2.OfferValidityDate
-      ).toISOString() : null,
+      OfferValidityDate: formValue.step2.OfferValidityDate
+        ? new Date(formValue.step2.OfferValidityDate).toISOString()
+        : null,
       OfferValidityTime:
         formValue.step2.OfferValidityTime +
         ' ' +
@@ -1279,8 +1320,12 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       AdditionalDeposit: this.convertPriceToNumber(
         formValue.step3.AdditionalDeposit
       ),
-      PSSignDate: formValue.step4.PSSignDate ? new Date(formValue.step4.PSSignDate).toISOString() : null,
-      ClosingDate: formValue.step4.ClosingDate ? new Date(formValue.step4.ClosingDate).toISOString() : null,
+      PSSignDate: formValue.step4.PSSignDate
+        ? new Date(formValue.step4.PSSignDate).toISOString()
+        : null,
+      ClosingDate: formValue.step4.ClosingDate
+        ? new Date(formValue.step4.ClosingDate).toISOString()
+        : null,
       ClosingTime:
         formValue.step4.ClosingTime + ' ' + formValue.step4.ClosingAmPm,
       PreApprovalDocuments: selectedPreApprovalFiles,

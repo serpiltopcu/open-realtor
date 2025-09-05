@@ -8,23 +8,23 @@
         <nav class="dasboard-main-nav pt-30 pb-30 bottom-line">
             <ul class="style-none">
                 <li class="plr" *ngIf="authService.isAdmin">
-                    <a routerLink="/dashboard/index" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"  (click)="onNavItemClick()"
-                        class="d-flex w-100 align-items-center">
+                    <a routerLink="/dashboard/index" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                        (click)="onNavItemClick()" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard-index' ? 'assets/dashboard-images/icon/icon_1_active.svg' : 'assets/dashboard-images/icon/icon_1.svg'"
                             alt="">
                         <span>Dashboard</span>
                     </a>
                 </li>
-                 <li class="plr" *ngIf="authService.isAdmin">
-                    <a routerLink="/dashboard/home-preference-list" routerLinkActive="active"  (click)="onNavItemClick()"
+                <li class="plr" *ngIf="authService.isAdmin">
+                    <a routerLink="/dashboard/home-preference-list" routerLinkActive="active" (click)="onNavItemClick()"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/home-preference-list' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"
                             alt="">
                         <span>Home Preference List</span>
                     </a>
                 </li>
-                   <li class="plr" *ngIf="authService.isAdmin">
-                    <a routerLink="/dashboard/offer-list" routerLinkActive="active"  (click)="onNavItemClick()"
+                <li class="plr" *ngIf="authService.isAdmin">
+                    <a routerLink="/dashboard/offer-list" routerLinkActive="active" (click)="onNavItemClick()"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/offer-list' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"
                             alt="">
@@ -32,7 +32,7 @@
                     </a>
                 </li>
                 <li class="plr" *ngIf="authService.isAdmin">
-                    <a routerLink="/dashboard/user-list" routerLinkActive="active"  (click)="onNavItemClick()"
+                    <a routerLink="/dashboard/user-list" routerLinkActive="active" (click)="onNavItemClick()"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/user-list' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"
                             alt="">
@@ -44,7 +44,7 @@
                     <div class="nav-title">Dashboard</div>
                 </li>
                 <li class="plr">
-                    <a routerLink="/dashboard/profile" routerLinkActive="active"  (click)="onNavItemClick()"
+                    <a routerLink="/dashboard/profile" routerLinkActive="active" (click)="onNavItemClick()"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/profile' ? 'assets/dashboard-images/icon/icon_3_active.svg' : 'assets/dashboard-images/icon/icon_3.svg'"
                             alt="">
@@ -52,15 +52,15 @@
                     </a>
                 </li>
                 <li class="plr">
-                    <a routerLink="/dashboard/documents" routerLinkActive="active"  (click)="onNavItemClick()"
+                    <a routerLink="/dashboard/documents" routerLinkActive="active" (click)="onNavItemClick()"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/documents' ? 'assets/dashboard-images/icon/document-active.png' : 'assets/dashboard-images/icon/document.png'"
                             alt="">
-                        <span>Documents</span>
+                        <span>My Documents</span>
                     </a>
                 </li>
                 <li class="plr">
-                    <a routerLink="/dashboard/home-preferences" routerLinkActive="active"  (click)="onNavItemClick()"
+                    <a routerLink="/dashboard/home-preferences" routerLinkActive="active" (click)="onNavItemClick()"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/home-preferences' ? 'assets/dashboard-images/icon/icon_5_active.svg' : 'assets/dashboard-images/icon/icon_5.svg'"
                             alt="">
@@ -68,7 +68,7 @@
                     </a>
                 </li>
                 <li class="plr">
-                    <a routerLink="/dashboard/offers" routerLinkActive="active"  (click)="onNavItemClick()"
+                    <a routerLink="/dashboard/offers" routerLinkActive="active" (click)="onNavItemClick()"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/offers' ? 'assets/dashboard-images/icon/icon_6_active.svg' : 'assets/dashboard-images/icon/icon_6.svg'"
                             alt="">
@@ -76,31 +76,31 @@
                     </a>
                 </li>
                 <li class="plr">
-                    <a routerLink="/dashboard/task-timeline" routerLinkActive="active"  (click)="onNavItemClick()"
+                    <a routerLink="/dashboard/task-timeline" routerLinkActive="active" (click)="onNavItemClick()"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
                         <img [src]="activeLink === '/dashboard/task-timeline' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"
                             alt="">
                         <span>My Task & Timeline</span>
                     </a>
                 </li>
-                  <li class="plr">
-                    <a   href="javascript:void(0);"  (click)="openAI()" class="d-flex w-100 align-items-center">
-
+                <li class="plr">
+                    <a href="javascript:void(0);" (click)="openAI()" class="d-flex w-100 align-items-center">
+                        <img src='assets/dashboard-images/icon/ai.png' alt="">
                         <span>OpentrueAI</span>
                     </a>
                 </li>
-                  <li class="bottom-line pt-30 lg-pt-20 mb-40 lg-mb-30"></li>
+                <li class="bottom-line pt-30 lg-pt-20 mb-40 lg-mb-30"></li>
                 <li class="plr">
-                    <a routerLink="/refer-a-friend" routerLinkActive="active"  (click)="onNavItemClick()"
+                    <a routerLink="/refer-a-friend" routerLinkActive="active" (click)="onNavItemClick()"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
-                        <img  src="assets/images/icon/refer-a-friend.png" alt="">
+                        <img src="assets/images/icon/refer-a-friend.png" alt="">
                         <span>Refer a Friend</span>
                     </a>
                 </li>
                 <li class="plr">
-                    <a routerLink="/feedback" routerLinkActive="active"  (click)="onNavItemClick()"
+                    <a routerLink="/feedback" routerLinkActive="active" (click)="onNavItemClick()"
                         [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
-                        <img  src="assets/images/icon/feedback.png" alt="">
+                        <img src="assets/images/icon/feedback.png" alt="">
                         <span>Feedback</span>
                     </a>
                 </li>

@@ -302,24 +302,27 @@ export class FormComponent implements OnInit, AfterViewInit {
         const place = autocomplete.getPlace();
         if (!place || !place.formatted_address) {
           return;
-        }
+        }debugger
 
         const controlName = this.addressControls[index];
+        const address = this.offerCommonMethodService.formatAddress(place);
+
         if (this.currentStep === 1) {
-          this.offerForm.get(controlName)?.setValue(place.formatted_address);
+          this.offerForm.get(controlName)?.setValue(address);
         } else if (this.currentStep === 8 && index === 0) {
           this.offerForm
             .get('step8.Address')
-            ?.setValue(place.formatted_address);
+            ?.setValue(address);
         } else if (this.currentStep === 8 && index === 1) {
           this.offerForm
             .get('step8.CoBuyer.Address')
-            ?.setValue(place.formatted_address);
+            ?.setValue(address);
         }
       });
     });
   }
 
+  
   // -------------------- Helpers --------------------
   onDateInput(event: Event, formPath: string): void {
     this.offerForm

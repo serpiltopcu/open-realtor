@@ -4,7 +4,7 @@ import {
   MatLegacySnackBarVerticalPosition as MatSnackBarVerticalPosition,
 } from '@angular/material/legacy-snack-bar';
 
-export declare type MatSnackBarType = 'success' | 'danger' | 'warning' | 'info';
+export declare type MatSnackBarType = 'success' | 'danger' | 'warning' | 'info' | 'error';
 
 export interface MessageData {
   message: string | NgIterable<string>;

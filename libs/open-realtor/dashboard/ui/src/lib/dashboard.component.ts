@@ -2,21 +2,30 @@ import { Component, OnInit } from '@angular/core';
 import {
   DashboardService,
   GetDashboardStatsResponseModel,
-  GetDashboardStatsRequest
+  GetDashboardStatsRequest,
 } from '@open-realtor/dashboard/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert';
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
-  styles: [`.icon .fa{    color: white;
-    width: 65px;
-    text-align: center;}`]
+  styles: [
+    `
+      .icon .fa {
+        color: white;
+        width: 65px;
+        text-align: center;
+      }
+      .dash-card-one:before {
+        background: none !important;
+      }
+    `,
+  ],
 })
 export class DashboardComponent implements OnInit {
   data = {} as GetDashboardStatsResponseModel;
   startDate: Date | null = null;
   endDate: Date | null = null;
-    loading = false;
+  loading = false;
 
   constructor(
     private dashboardService: DashboardService,
@@ -25,10 +34,10 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.setDefaultDatesLast30Days();
-       this.loadDashboard();
+    this.loadDashboard();
   }
 
-    setDefaultDatesLast30Days() {
+  setDefaultDatesLast30Days() {
     const end = new Date();
     const start = new Date();
     start.setDate(end.getDate() - 60);
@@ -36,8 +45,8 @@ export class DashboardComponent implements OnInit {
     this.endDate = end;
   }
 
-  loadDashboard(){
-     this.loading = true;
+  loadDashboard() {
+    this.loading = true;
 
     const startIso = this.toIsoDate(this.startDate);
     const endIso = this.toIsoDateEndOfDay(this.endDate);
@@ -55,10 +64,9 @@ export class DashboardComponent implements OnInit {
           type: 'danger',
         });
     });
-
   }
 
-    private toIsoDate(d: Date | null): string | null {
+  private toIsoDate(d: Date | null): string | null {
     if (!d) return null;
     // YYYY-MM-DDT00:00:00Z (sunucu TZ stratejine göre ayarla)
     const copy = new Date(d);

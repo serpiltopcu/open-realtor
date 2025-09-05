@@ -152,7 +152,6 @@ export class DashboardOfferDetailComponent
   }
 
   ngOnDestroy(): void {
-    // Google Maps event listener'larını temizle
     this.gmListeners.forEach((l) => l.remove());
     this.gmListeners = [];
   }
@@ -278,14 +277,15 @@ export class DashboardOfferDetailComponent
         }
       );
 
-      autocomplete.addListener('place_changed', () => {
+      autocomplete.addListener('place_changed', () => {debugger
         const place = autocomplete.getPlace();
         if (!place || !place.formatted_address) {
           return;
         }
 
         const controlName = this.addressControls[index];
-        this.offerForm.get(controlName)?.setValue(place.formatted_address);
+        const address = this.offerCommonMethodService.formatAddress(place);
+        this.offerForm.get(controlName)?.setValue(address);
       });
     });
   }

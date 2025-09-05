@@ -4,7 +4,7 @@ type Variant = 'badge' | 'button';
 
 interface StatusConfig {
   label: string;
-  classSuffix: string; // property-status + classSuffix (örn: 'submitted')
+  classSuffix: string; 
   icon: 'pencil' | 'users' | 'inbox' | 'paper-plane' | 'check' | 'layers' | 'x' | 'shuffle' | null;
 }
 
@@ -15,7 +15,7 @@ interface StatusConfig {
 })
 export class OfferStatusBadgeComponent {
   @Input() statusKey: string | null = null;
-  @Input() variant: Variant = 'badge';     // 'badge' | 'button'
+  @Input() variant: Variant = 'badge';    
   @Input() showIcon = true;
 
   private readonly map: Record<string, StatusConfig> = {
@@ -39,7 +39,6 @@ export class OfferStatusBadgeComponent {
   }
 
   get classes(): string {
-    // Base .property-status + özel sınıf
     return ['property-status-badge', this.cfg.classSuffix].filter(Boolean).join(' ');
   }
 }

@@ -16516,3 +16516,10 @@ input .ng-invalid {
   .property-status-badge.accepted-as-backup { background: var(--bg); color: var(--txt-light); }
   .property-status-badge.rejected { background: var(--clr-rejected); color: var(--txt-light); }
   .property-status-badge.counter-offer { background: var(--clr-counter); color: var(--txt-light); }
+
+  input:disabled {cursor: not-allowed; } 
+   @media (min-width: 992px) {
+        .d-lg-table-block {
+          display: table !important;
+        }
+      }
