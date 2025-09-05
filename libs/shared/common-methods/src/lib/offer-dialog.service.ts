@@ -74,7 +74,7 @@ export class DialogService {
 
   openThankYou(data: { hasCoBuyer: boolean; isHideRating: boolean }) {
     this.dialog.open(ThankYouFormComponent, {
-      width: this.isMobile ? '90vw' : data.isHideRating ? '60%' : '80%',
+      width: this.isMobile ? '95vw' : data.isHideRating ? '60%' : '80%',
       disableClose: true,
       data: data,
       scrollStrategy: this.overlay.scrollStrategies.noop(),

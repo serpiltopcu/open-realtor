@@ -13,6 +13,7 @@ import { Dialog } from '@angular/cdk/dialog';
   templateUrl: './thank-you-form.component.html',
   styles: [
     `
+    .text-justify{text-align: justify;}
       .mat-icon {
         width: auto;
         height: auto;

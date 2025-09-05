@@ -7,6 +7,7 @@ import { AiService } from '@open-realtor/services/ai';
   templateUrl: './thank-you-find-home.component.html',
 })
 export class ThankYouFindHomeComponent {
+  
   constructor(
     private dialogRef: DialogRef<ThankYouFindHomeComponent>,
     private chatService: AiService

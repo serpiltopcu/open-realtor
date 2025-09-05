@@ -1,6 +1,6 @@
 <div class="row g-3">
     <div class="col-12" *ngFor="let task of data; let x = index;">
-        <b>Task for{{task.Address}}</b>
+        <b>Tasks for {{task.Address}}</b>
         <div class="card shadow-sm offer-card" *ngFor="let info of task.List; let i = index;" (click)="toggleDropdown(x+'*'+i, $event)">
        
             <div class="card-body">
@@ -8,7 +8,6 @@
                     <div class="fw-semibold small lh-sm">
                         <div class="text-body-emphasis">
                                {{getLabelText(info.TypeKey)}}
-{{x+'*'+i}}
                         </div>
                     </div>
 
@@ -29,6 +28,10 @@
                 </div>
 
                 <div class="mt-2">
+                    <div class="d-flex justify-content-between align-items-baseline mt-1">
+                        <div class="text-muted small">When to Start</div>
+                        <div class="small">{{info.ActionDate | date:'shortDate'}}</div>
+                    </div>
                     <div class="d-flex justify-content-between align-items-baseline">
                         <div class="text-muted small"># Of Days</div>
                         <div class="small">

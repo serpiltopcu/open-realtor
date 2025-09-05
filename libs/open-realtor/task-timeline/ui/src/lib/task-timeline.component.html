@@ -1,6 +1,6 @@
-<app-dashboard-navbar [Title]="'My Task & Timeline'"></app-dashboard-navbar>
+<app-dashboard-navbar [Title]="'Tasks'"></app-dashboard-navbar>
 
-<h2 class="main-title d-block d-lg-none">My Task & Timeline</h2>
+<h2 class="main-title d-block d-lg-none">Tasks</h2>
 
 <div class=" p0 border-20 " *ngIf="list; else loadingTemplate">
   <div class="bg-white card-box table-responsive pt-25 pb-25 pe-4 ps-4 d-none d-lg-block" *ngFor="let item of list;let x = index">
@@ -8,8 +8,9 @@
       <table class="table property-list-table">
         <thead>
           <tr>
-            <th>Task for {{ item.Address }}</th>
+            <th>Tasks for {{ item.Address }}</th>
             <th>Status</th>
+            <th>Action Date</th>
             <th># Of Days</th>
             <th>Due Date</th>
             <th>Action</th>
@@ -23,8 +24,9 @@
                   <app-custom-tooltip [data]="getTooltipText(info.TypeKey)"></app-custom-tooltip>
                 </label></td>
               <td>
-               <app-task-timeline-status-badge [statusKey]="info.StatusKey"></app-task-timeline-status-badge>
+               <app-task-timeline-status-badge class="cursor-pointer" (click)="openUpdateStatus(info)" [statusKey]="info.StatusKey"></app-task-timeline-status-badge>
               </td>
+              <td>{{ info.ActionDate | date:'MM/dd/yyyy' }}</td>
               <td>{{ info.OfDays }}</td>
               <td>{{ info.DueDate | date:'MM/dd/yyyy' }}</td>
               <td>

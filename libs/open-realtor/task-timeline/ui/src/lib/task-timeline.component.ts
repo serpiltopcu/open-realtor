@@ -15,7 +15,9 @@ import { TaskTimelineHelperService } from './service/task-timeline.helper.servic
   styles: [`
       .d-contents {
         display: contents;
-      }`],
+      }.cursor-pointer {
+  cursor: pointer !important;
+}`],
 })
 export class DashboardTaskTimelineComponent implements OnInit, OnDestroy {
   list: GetTaskTimelineResponseModel[] = [];
