@@ -1,103 +1,133 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, HostListener, OnInit, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  AfterViewInit, Component, ElementRef, EventEmitter,
+  HostListener, OnDestroy, Output, ViewChild
+} from '@angular/core';
 import { DialogRef } from '@angular/cdk/dialog';
 
 @Component({
   selector: 'app-signature',
   templateUrl: './signature.component.html',
-  styles: [`.btn-close{z-index:100}.canvas-container{position:relative;width:100%;aspect-ratio:4 / 1;aspect-ratio:300 / 114}.canvas-container canvas{position:absolute;top:0;left:0;width:100%;height:100%;padding:5px}.canvas-container .btn-clear{position:absolute;bottom:10px;right:10px;z-index:10}.btn{height:30px}.btn-one{align-items:center;justify-content:center;display:inline-flex}
-`],
+  styles: [`
+  .canvas-container{position:relative;width:100%;border-radius:14px;overflow:hidden}
+  .btn-close{z-index:100}
+  .btn{height:30px}
+  .btn-one{align-items:center;justify-content:center;display:inline-flex}
+  
+      .canvas-container {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 1;
+        aspect-ratio: 300 / 114;
+      }
+      .canvas-container canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding: 5px;
+        touch-action:none;     
+    user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+      }
+      .canvas-container .btn-clear {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        z-index: 10;
+      }
+  `],
 })
-export class SignatureComponent implements OnInit, AfterViewInit {
+export class SignatureComponent implements AfterViewInit {
   @ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
   @Output() signatureImage = new EventEmitter<string | null>();
 
-  isDrawing: boolean = false;
-  sigPadElement: any;
-  ctx!: CanvasRenderingContext2D;
+  private ctx!: CanvasRenderingContext2D;
+  private drawing = false;
 
-  constructor(public dialogRef: DialogRef) { }
+  constructor(public dialogRef: DialogRef) {}
 
-  ngOnInit() {
-    this.sigPadElement = this.canvasRef.nativeElement;
-  }
+  ngAfterViewInit(): void { this.resizeCanvas(); }
 
-  ngAfterViewInit() {
-    this.resizeCanvas();
-    window.addEventListener('resize', () => this.resizeCanvas());
-  }
 
-  resizeCanvas() {
+  @HostListener('window:resize')
+  onWindowResize() { this.resizeCanvas(); }
+
+  private resizeCanvas() {
     const canvas = this.canvasRef.nativeElement;
-    const container = canvas.parentElement!;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
 
-    const rect = container.getBoundingClientRect();
-
-    canvas.width = rect.width;
-    canvas.height = rect.height;
+    // HiDPI: gerçek piksel boyutları
+    canvas.width  = Math.max(1, Math.floor(rect.width  * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
 
     this.ctx = canvas.getContext('2d')!;
-    this.ctx.lineWidth = 4;
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); 
+    this.ctx.lineWidth = 2.5;
     this.ctx.lineCap = 'round';
     this.ctx.lineJoin = 'round';
+    this.ctx.strokeStyle = '#111827';
   }
 
-  @HostListener('document:mouseup', ['$event'])
-  onMouseUp(e: any) {
-    if (this.isDrawing) {
-      this.isDrawing = false;
-      this.emitSignature();
-    }
+  private getPos(e: PointerEvent) {
+    const r = this.canvasRef.nativeElement.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
 
-  onMouseDown(e: any) {
-    this.isDrawing = true;
-    const coords = this.relativeCoords(e);
-    this.ctx.moveTo(coords.x, coords.y);
+  onPointerDown(e: PointerEvent) {
+    e.preventDefault();
+    const canvas = this.canvasRef.nativeElement;
+    canvas.setPointerCapture?.(e.pointerId);
+    const { x, y } = this.getPos(e);
+    this.ctx.beginPath();
+    this.ctx.moveTo(x, y);
+    this.drawing = true;
   }
 
-  onMouseMove(e: any) {
-    if (this.isDrawing) {
-      const coords = this.relativeCoords(e);
-      this.ctx.lineTo(coords.x, coords.y);
-      this.ctx.stroke();
-    }
+  onPointerMove(e: PointerEvent) {
+    if (!this.drawing) return;
+    const { x, y } = this.getPos(e);
+    this.ctx.lineTo(x, y);
+    this.ctx.stroke();
   }
 
-  relativeCoords(event: any) {
-    const bounds = event.target.getBoundingClientRect();
-    const x = event.clientX - bounds.left;
-    const y = event.clientY - bounds.top;
-    return { x: x, y: y };
+  onPointerUp(e: PointerEvent) {
+    if (!this.drawing) return;
+    this.drawing = false;
+    this.ctx.closePath();
+    this.canvasRef.nativeElement.releasePointerCapture?.(e.pointerId);
+    this.emitSignature(); 
   }
 
   clear() {
-    this.ctx.clearRect(0, 0, this.sigPadElement.width, this.sigPadElement.height);
+    const c = this.canvasRef.nativeElement;
+    this.ctx.clearRect(0, 0, c.width, c.height);
     this.ctx.beginPath();
     this.signatureImage.emit(null);
   }
 
   private emitSignature() {
-    const dataUrl = this.sigPadElement.toDataURL('image/png');
+    const dataUrl = this.canvasRef.nativeElement.toDataURL('image/png');
     this.signatureImage.emit(dataUrl);
   }
 
   save() {
-    if (this.isCanvasBlank(this.sigPadElement)) {
+    const c = this.canvasRef.nativeElement;
+    if (this.isCanvasBlank(c)) {
       this.signatureImage.emit(null);
       this.dialogRef.close(null);
     } else {
-      const dataUrl = this.sigPadElement.toDataURL('image/png');
+      const dataUrl = c.toDataURL('image/png');
       this.signatureImage.emit(dataUrl);
       this.dialogRef.close(dataUrl);
     }
   }
 
-  isCanvasBlank(canvas: HTMLCanvasElement): boolean {
+  private isCanvasBlank(canvas: HTMLCanvasElement): boolean {
+    // Boyut eşitleyip karşılaştır
     const blank = document.createElement('canvas');
     blank.width = canvas.width;
     blank.height = canvas.height;
-
     return canvas.toDataURL() === blank.toDataURL();
   }
 }
