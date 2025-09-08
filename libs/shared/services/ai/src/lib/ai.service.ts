@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { AiResponse } from './ai/ai.response';
 
 @Injectable({
   providedIn: 'root'
@@ -20,7 +21,7 @@ export class AiService {
     this._dialogOpen.next(false);
   }
 
-  sendMessage(message: string) {
-    return this.http.post<{ reply: string }>('http://localhost:5001/chat', { message });
+  sendMessage(query: string) {
+    return this.http.post<AiResponse>('https://rechatbotacr19233.azurewebsites.net/chat', { query });
   }
 }

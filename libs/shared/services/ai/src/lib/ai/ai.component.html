@@ -1,48 +1,73 @@
-<div class="chat-dialog shadow-lg rounded-4 d-flex flex-column"   *ngIf="ai.dialogOpen$ | async">
-  <div class="d-flex justify-content-between align-items-center p-3 ">
-    <button aria-label="Close"><i class="fa fa-bars"></i></button>
-    <button class="btn-close" (click)="close()" aria-label="Close"></button>
+<div class="chat-dialog shadow-lg rounded-4 d-flex flex-column" *ngIf="ai.dialogOpen$ | async">
+  <!-- Header -->
+  <div class="d-flex align-items-center p-3 border-bottom">
+    <h6 class="m-0">Chat</h6>
+    <button class="btn-close ms-auto" (click)="close()" aria-label="Close"></button>
   </div>
 
+  <!-- Body -->
   <div class="p-3 flex-grow-1 overflow-auto d-flex flex-column">
-    <div class="d-flex align-items-start mb-4">
-      <div class="me-2" style="width: 15px; height: 15px;"><img src="assets/images/icon/ai-technology.png" /></div>
+    <div class="d-flex align-items-start mb-4" *ngIf="chatMessages.length === 0 && !isTyping">
+      <div class="me-2" style="width:15px;height:15px;">
+        <img src="assets/images/icon/ai-technology.png" alt="AI" />
+      </div>
       <div>
         <p class="m-0 fw-medium">Hey there! 👋</p>
-        <p class="mb-1">I’m here to guide you through your home-buying journey. </p>
+        <p class="mb-1">I’m here to guide you through your home-buying journey.</p>
       </div>
     </div>
 
-    <div class="flex-grow-1 overflow-auto" style="min-height: 100px;">
+    <div class="flex-grow-1 overflow-auto" style="min-height:100px;">
+      <!-- Messages -->
       <div *ngFor="let msg of chatMessages" class="d-flex mb-3"
-        [ngClass]="msg.sender === 'user' ? 'flex-row-reverse text-end' : ''">
+           [ngClass]="msg.sender === 'user' ? 'flex-row-reverse text-end' : ''">
 
-        <div class=" me-2" [ngClass]="msg.sender === 'user' ? 'rounded-circle' : ''"
-          style="width: 15px; height: 15px; flex-shrink: 0;">
-          <img src="assets/images/icon/ai-technology.png" />
+        <div class="me-2" [ngClass]="msg.sender === 'user' ? 'rounded-circle' : ''"
+             style="width:15px;height:15px;flex-shrink:0;">
+          <img src="assets/images/icon/ai-technology.png" alt="Avatar" />
         </div>
+
         <div>
-          <p class="mb-1" [ngClass]="msg.sender === 'user' ? 'bg-primary text-white' : 'bg-light text-dark'"
-            style="display: inline-block; padding: 6px 12px; border-radius: 10px;">
-            {{ msg.text }}
+          <p class="mb-1 bubble"
+             [ngClass]="msg.sender === 'user' ? 'bg-primary text-white' : 'bg-light text-dark'"
+             [innerText]="msg.text">
           </p>
         </div>
       </div>
+
+      <!-- Typing / Loading (AI) -->
+      <div *ngIf="isTyping" class="d-flex mb-3">
+        <div class="me-2" style="width:15px;height:15px;flex-shrink:0;">
+          <img src="assets/images/icon/ai-technology.png" alt="AI" />
+        </div>
+        <div>
+          <div class="bubble bg-light text-dark d-inline-flex align-items-center gap-2">
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            <span class="typing-dots" aria-label="AI is typing">
+              Typing<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="d-flex flex-wrap gap-2 mt-3 justify-content-end">
+    <!-- Quick questions -->
 
-      <button class="btn btn-outline-secondary rounded-pill btn-sm  col-sm-3 "
-        (click)="showCommonQuestions = !showCommonQuestions" *ngFor="let q of commonQuestions"
-        (click)="onQuestionSelect(q.description)">
-        {{q.description}}
-      </button>
-    </div>
+<div class="row g-2 mt-3 justify-content-end">
+  <div class="col-12 col-sm-6 col-md-3" *ngFor="let q of commonQuestions">
+    <button class="btn btn-outline-secondary rounded-pill btn-sm w-100"
+            (click)="onQuestionSelect(q.description)">
+      {{ q.description }}
+    </button>
+  </div>
+</div>
+
   </div>
 
+  <!-- Footer -->
   <div class="border-top p-3 d-flex align-items-center">
     <input type="text" class="form-control border-0" placeholder="Ask anything about buying a home"
-      [(ngModel)]="userInput" (keyup.enter)="sendMessage()" />
+           [(ngModel)]="userInput" (keyup.enter)="sendMessage()" />
     <button class="btn btn-link ms-2 text-dark" (click)="sendMessage()">
       <i class="bi bi-send-fill fs-5"></i>
     </button>

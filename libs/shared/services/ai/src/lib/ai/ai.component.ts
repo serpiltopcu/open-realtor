@@ -1,6 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { AiService } from '../ai.service';
-import { debounce } from 'rxjs';
+import { delay, finalize, catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
+
+import { AiResponse } from './ai.response';
+
+interface ChatMessage {
+  sender: 'user' | 'bot';
+  text: string;
+}
 
 @Component({
   selector: 'app-chat',
@@ -52,13 +60,49 @@ import { debounce } from 'rxjs';
       .w-24 {
         width: 24%;
       }
+
+      .bubble {
+        font-size: medium;
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 10px;
+        white-space: pre-wrap; 
+        max-width: 640px;
+        text-align: left;
+      }
+
+      .typing-dots .dot {
+        display: inline-block;
+        animation: blink 1.2s infinite;
+      }
+      .typing-dots .dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing-dots .dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes blink {
+        0%,
+        20% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
     `,
   ],
 })
-export class AiComponent  {
+export class AiComponent {
   showCommonQuestions = false;
   userInput = '';
-  chatMessages: { sender: 'user' | 'bot'; text: string }[] = [];
+  isTyping = false;
+
+  chatMessages: ChatMessage[] = [];
 
   commonQuestions = [
     {
@@ -81,6 +125,7 @@ export class AiComponent  {
         'What if the home I made an offer gets appraised much lower compared to what my offer is?',
     },
   ];
+
   constructor(public ai: AiService) {}
 
   onQuestionSelect(question: string): void {
@@ -89,24 +134,42 @@ export class AiComponent  {
     this.showCommonQuestions = false;
   }
 
-  close() {
+  close(): void {
     this.ai.closeDialog();
   }
 
-  sendMessage() {
+  sendMessage(): void {
     const message = this.userInput.trim();
-    if (!message) return;
+    if (!message || this.isTyping) return;
 
-    this.chatMessages.push({
-      sender: 'user',
-      text: message,
-    });
-
-    this.chatMessages.push({
-      sender: 'bot',
-      text: 'Processing your request...',
-    });
-
+    // Kullanıcı mesajını ekle
+    this.chatMessages.push({ sender: 'user', text: message });
     this.userInput = '';
+
+    // Typing göstergesi
+    this.isTyping = true;
+
+    this.ai
+      .sendMessage(message)
+      .pipe(
+        // Biraz bekletmek istiyorsan:
+        delay(500),
+        catchError((err) => {
+          // Hata durumunda bot mesajı göster
+          this.chatMessages.push({
+            sender: 'bot',
+            text: 'Sorry, something went wrong. Please try again.',
+          });
+          return of({ answer: '' } as AiResponse);
+        }),
+        finalize(() => {
+          this.isTyping = false;
+        })
+      )
+      .subscribe((response: AiResponse) => {
+        if (response?.answer) {
+          this.chatMessages.push({ sender: 'bot', text: response.answer });
+        }
+      });
   }
 }
