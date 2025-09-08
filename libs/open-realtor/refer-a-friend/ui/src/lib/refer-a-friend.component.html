@@ -1,4 +1,3 @@
-
 <div class="blog-details border-top mt-130 xl-mt-100 pt-100 xl-pt-80 mb-150 xl-mb-100">
     <div class="container">
         <div class="row gx-xl-5">
@@ -9,7 +8,8 @@
                 </h1>
 
                 <p class="fs-5 mb-4">
-                    <span class="fw-semibold">Help your friends discover a better buying experience powered by technology, not commissions.</span>
+                    <span class="fw-semibold">Help your friends discover a better buying experience powered by
+                        technology, not commissions.</span>
                 </p>
 
                 <p class="mb-3">
@@ -24,7 +24,6 @@
                     But the real reward? Helping them buy better.
                 </p>
 
-                <!-- Illustration placeholder (replace with your SVG/IMG if you have one) -->
                 <div class="ai-illustration mt-4">
                     <img src="assets/images/refer-friend/refer-a-friend.png" alt="Refer a Friend Illustration"
                         class="img-fluid">
@@ -37,48 +36,95 @@
                     <div class="card-body p-4 p-lg-5">
                         <h2 class="h4 fw-bold mb-4">Refer a friend</h2>
 
-                        <form novalidate>
+                        <!-- REACTIVE FORM -->
+                        <form novalidate [formGroup]="form" (ngSubmit)="submit()">
                             <!-- Your name -->
                             <div class="mb-3">
                                 <label for="yourName" class="form-label">Your name <span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="yourName" placeholder="Your Name" required>
+                                <input type="text" id="yourName" class="form-control" placeholder="Your Name"
+                                    formControlName="yourName"
+                                    [class.is-invalid]="hasError('yourName','required') || hasError('yourName','maxlength')" />
+                                <div class="invalid-feedback" *ngIf="hasError('yourName','required')">
+                                    This field is required.
+                                </div>
+                                <div class="invalid-feedback" *ngIf="hasError('yourName','maxlength')">
+                                    {{ errorText('yourName') }}
+                                </div>
                             </div>
 
                             <!-- Your email -->
                             <div class="mb-3">
                                 <label for="yourEmail" class="form-label">Your email <span
                                         class="text-danger">*</span></label>
-                                <input type="email" class="form-control" id="yourEmail" placeholder="you@example.com"
-                                    required>
+                                <input type="email" id="yourEmail" class="form-control" placeholder="you@example.com"
+                                    formControlName="yourEmail"
+                                    [class.is-invalid]="hasError('yourEmail','required') || hasError('yourEmail','email') || hasError('yourEmail','pattern')" />
+                                <div class="invalid-feedback" *ngIf="hasError('yourEmail','required')">
+                                    This field is required.
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="hasError('yourEmail','email') || hasError('yourEmail','pattern')">
+                                    {{ errorText('yourEmail') }}
+                                </div>
                             </div>
 
                             <!-- Their name -->
                             <div class="mb-3">
                                 <label for="theirName" class="form-label">Their name <span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="theirName" placeholder="Their name"
-                                    required>
+                                <input type="text" id="theirName" class="form-control" placeholder="Their name"
+                                    formControlName="theirName"
+                                    [class.is-invalid]="hasError('theirName','required') || hasError('theirName','maxlength')" />
+                                <div class="invalid-feedback" *ngIf="hasError('theirName','required')">
+                                    This field is required.
+                                </div>
+                                <div class="invalid-feedback" *ngIf="hasError('theirName','maxlength')">
+                                    {{ errorText('theirName') }}
+                                </div>
                             </div>
 
                             <!-- Their email -->
                             <div class="mb-4">
                                 <label for="theirEmail" class="form-label">Their email <span
                                         class="text-danger">*</span></label>
-                                <input type="email" class="form-control" id="theirEmail"
-                                    placeholder="friend@example.com" required>
+                                <input type="email" id="theirEmail" class="form-control"
+                                    placeholder="friend@example.com" formControlName="theirEmail"
+                                    [class.is-invalid]="hasError('theirEmail','required') || hasError('theirEmail','email') || hasError('theirEmail','pattern') || sameEmailError" />
+                                <div class="invalid-feedback" *ngIf="hasError('theirEmail','required')">
+                                    This field is required.
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="hasError('theirEmail','email') || hasError('theirEmail','pattern')">
+                                    {{ errorText('theirEmail') }}
+                                </div>
+                                <div class="invalid-feedback" *ngIf="sameEmailError">
+                                    Your email and their email must be different.
+                                </div>
                             </div>
 
-                            <div class="d-grid">
-                                <button type="button" class="btn-two btn-lg" (click)="submit()">
+                            <div class="d-grid" *ngIf="!serverMessage; else successTpl">
+                                <button type="submit"
+                                    class="btn-two btn-lg d-inline-flex align-items-center justify-content-center"
+                                    [disabled]="!canSubmit">
+                                    <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"
+                                        aria-hidden="true"></span>
                                     Invite Friend
                                 </button>
+                                <p class="text-muted text-center small mt-3 mb-0">
+                                    We won't spam you or them
+                                </p>
                             </div>
 
-                            <p class="text-muted text-center small mt-3 mb-0">
-                                We won't spam you or them
-                            </p>
+                            <ng-template #successTpl>
+                                <div class="alert alert-success text-center mb-0 py-2">
+                                    {{ serverMessage }}
+                                </div>
+                            </ng-template>
+
+
                         </form>
+                        <!-- /REACTIVE FORM -->
                     </div>
                 </div>
             </div>

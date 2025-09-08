@@ -5,15 +5,12 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
 import {
   ReferAFriendRequest,
   ReferAFriendService,
 } from '@open-realtor/refer-a-friend/data-access';
 import { Subject } from 'rxjs';
-import { AlertService } from '@open-realtor/shared/services/alert';
 
-// Simple email regex for validation
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 @Component({
@@ -33,8 +30,6 @@ export class ReferAFriendComponent implements OnInit, OnDestroy {
 
   constructor(
     private fb: FormBuilder,
-    private alertService: AlertService,
-
     private referralService: ReferAFriendService
   ) {}
 
@@ -71,12 +66,10 @@ export class ReferAFriendComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  /** Form control kısa yolu */
   fc(path: string): AbstractControl | null {
     return this.form?.get(path) ?? null;
   }
 
-  /** Hata mesajı yardımcıları */
   hasError(path: string, error: string): boolean {
     const c = this.fc(path);
     if (!c) return false;
@@ -94,7 +87,6 @@ export class ReferAFriendComponent implements OnInit, OnDestroy {
     return null;
   }
 
-  /** yourEmail ve theirEmail aynı olmasın */
   private differentEmailsValidator(a: string, b: string) {
     return (group: AbstractControl) => {
       const ca = group.get(a);
@@ -108,7 +100,6 @@ export class ReferAFriendComponent implements OnInit, OnDestroy {
         cb.setErrors({ ...(cb.errors ?? {}), sameEmail: true });
         return { sameEmail: true };
       } else {
-        // sameEmail hatasını temizle (diğer hataları koru)
         if (cb.errors?.['sameEmail']) {
           const { sameEmail, ...rest } = cb.errors;
           cb.setErrors(Object.keys(rest).length ? rest : null);
@@ -118,13 +109,11 @@ export class ReferAFriendComponent implements OnInit, OnDestroy {
     };
   }
 
-  /** sameEmail için ayrı okuma (UI’da göstermek isterseniz) */
   get sameEmailError(): boolean {
     const cb = this.fc('theirEmail');
     return !!(cb?.touched && cb?.errors?.['sameEmail']);
   }
 
-  /** Güvenli payload oluşturma (null/undefined korumalı) */
   private buildPayload(): ReferAFriendRequest {
     const yourName = (this.fc('yourName')?.value ?? '').toString().trim();
     const yourEmail = (this.fc('yourEmail')?.value ?? '').toString().trim();
@@ -133,7 +122,6 @@ export class ReferAFriendComponent implements OnInit, OnDestroy {
 
     return { yourName, yourEmail, theirName, theirEmail };
   }
-
 
   submit(): void {
     this.submitted = true;
@@ -159,20 +147,15 @@ export class ReferAFriendComponent implements OnInit, OnDestroy {
     this.loading = true;
 
     this.referralService.referAFriend(payload).subscribe((res) => {
+      this.loading = false;
       if (!res) return;
+
       if (res.Success) {
-        this.alertService.open({
-          message: 'Thanks! Invitation sent.',
-          type: 'success',
-          isOpenDialog: true,
-        });
-        this.form.reset(); // formu temizle
+        this.serverMessage = 'Thanks! Invitation sent.';
+        this.form.reset();
         this.submitted = false;
       } else {
-        this.alertService.open({
-          message: 'Could not send invitation.',
-          type: 'warning',
-        });
+        this.serverMessage = 'Could not send invitation.';
       }
     });
   }
