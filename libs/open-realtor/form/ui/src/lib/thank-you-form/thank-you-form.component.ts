@@ -56,6 +56,8 @@ import { Dialog } from '@angular/cdk/dialog';
         width: 100%;
         margin-bottom: 16px;
       }
+
+     
     `,
   ],
 })
