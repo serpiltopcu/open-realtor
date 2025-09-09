@@ -53,4 +53,10 @@ export class AdminOffersService {
       .getPdfData(model)
       .pipe(takeUntil(this.destroy$));
   }
+
+  getDocumentListByOfferId(model: { userId: number, offerId: number }): Observable<CustomHttpResponse<GetOfferListResponseModel[]>> {
+      return this.adminOffersApiService
+        .getDocumentListByOfferId(model)
+        .pipe(takeUntil(this.destroy$));
+  }
 }

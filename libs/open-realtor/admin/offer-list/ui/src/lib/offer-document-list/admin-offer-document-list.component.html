@@ -1,0 +1,29 @@
+<div class="modal show d-block" tabindex="-1" aria-labelledby="draftModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" (click)="close()" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body" *ngIf="documents; else loadingTemplate">
+                <div *ngIf="documents.length === 0">
+                    <p>No documents found.</p>
+                </div>
+                <div class="list-group" *ngFor="let doc of documents">
+                    <label>{{doc.Type}}</label>
+                    <a href="javascript:void(0);" (click)="openDoc(doc)"
+                        class="property-name tran3s color-dark fw-500 stretched-link">
+                        {{ doc.FileName }}
+                    </a>
+
+                </div>
+            </div>
+
+
+            <ng-template #loadingTemplate>
+                <app-loader></app-loader>
+            </ng-template>
+        </div>
+    </div>
+</div>

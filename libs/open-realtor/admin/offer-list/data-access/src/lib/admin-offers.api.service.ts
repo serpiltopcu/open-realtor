@@ -44,4 +44,11 @@ export class AdminOffersApiService {
       model
     );
   }
+
+  getDocumentListByOfferId(model: { userId: number, offerId: number }):Observable<CustomHttpResponse<GetOfferListResponseModel[]>> {
+    return this.http.get<CustomHttpResponse<GetOfferListResponseModel[]>>(
+      '/api/Admin/GetDocumentListByOfferId',
+      model
+    );
+  }
 }

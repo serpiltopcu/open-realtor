@@ -14,3 +14,10 @@ export interface GetOfferListResponseModel {
 export interface GetPdfResponseModel{
     File:string;
 }
+
+export interface GetOfferListResponseModel {
+    File:string;
+    ContentType:string;
+    FileName:string;
+    Type:string;
+}

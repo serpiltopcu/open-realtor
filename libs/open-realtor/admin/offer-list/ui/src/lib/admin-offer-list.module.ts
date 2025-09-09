@@ -13,6 +13,7 @@ import { UpdateOfferStatusComponent } from './update-status/update-offer-status.
 import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
 import { OfferStatusBadgeModule } from '@open-realtor/shared/ui/offer/offer-status-badge';
 import { DashboardSpinnerModule } from '@open-realtor/shared/ui/dashboard/spinner/src';
+import { AdminOfferDocumentListComponent } from './offer-document-list/admin-offer-document-list.component';
 const routes: Routes = [
   {
     path: '',
@@ -33,12 +34,13 @@ const routes: Routes = [
     DashboardLoaderModule,
     RouterModule.forChild(routes),
     OfferStatusBadgeModule,
-    DashboardSpinnerModule
+    DashboardSpinnerModule,
   ],
   providers: [AdminOffersService],
   declarations: [
     AdminOfferListComponent,
     UpdateOfferStatusComponent,
+    AdminOfferDocumentListComponent,
     SendOfferMailComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

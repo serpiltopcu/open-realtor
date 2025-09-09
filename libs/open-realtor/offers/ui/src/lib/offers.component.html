@@ -162,10 +162,11 @@
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end"
                                     [ngClass]="{ 'show': dropdownIndex === property.List[0].Id }">
-                                    <li *ngIf="!property.List[0].IsCoBuyer"><a class="dropdown-item"
-                                            href="javascript:void(0);" (click)="getDetail(property.List[0].Id)"><img
+                                    <li *ngIf="!property.List[0].IsCoBuyer">
+                                        <a class="dropdown-item" href="javascript:void(0);" (click)="getDetail(property.List[0].Id)"><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
-                                            Revise</a></li>
+                                            Revise</a>
+                                    </li>
                                     <li *ngIf="property.List[0].IsCoBuyer"><a class="dropdown-item"
                                             href="javascript:void(0);"
                                             (click)="getPdfForCoBuyer(property.List[0].Id)"><img

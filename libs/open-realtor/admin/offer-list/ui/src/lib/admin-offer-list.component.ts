@@ -8,9 +8,7 @@ import {
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { Dialog } from '@angular/cdk/dialog';
-import {
-  DialogService,
-} from '@shared/common-methods';
+import { DialogService } from '@shared/common-methods';
 import {
   AdminOffersService,
   GetOfferListResponseModel,
@@ -21,9 +19,8 @@ import { UpdateOfferStatusComponent } from './update-status/update-offer-status.
 import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
 import { FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
-import { OffersService } from '@open-realtor/offers/data-access';
-import { DashboardOfferDetailComponent } from '@open-realtor/offers/ui';
-
+import { AdminOfferDocumentListComponent } from './offer-document-list/admin-offer-document-list.component';
+import { user } from '@angular/fire/auth';
 
 @Component({
   selector: 'app-admin-offer-list',
@@ -172,20 +169,29 @@ export class AdminOfferListComponent implements OnInit {
     });
   }
 
+  openOfferDocuments(userId: number, offerId: number) {
+    this.dialog.open(AdminOfferDocumentListComponent, {
+      width: '1000px',
+      disableClose: false,
+      data: {
+        userId: userId,
+        offerId: offerId,
+      },
+    });
+  }
+
   openPdf(id: number) {
     this.isLoading = true;
     this.adminOffersService.getPdfData({ OfferId: id }).subscribe((res) => {
-      if (res.Success) {       
-        let pdfResponse = res.Result ;
+      if (res.Success) {
+        let pdfResponse = res.Result;
 
-        if(pdfResponse.File === null || pdfResponse.File === undefined) {
+        if (pdfResponse.File === null || pdfResponse.File === undefined) {
           this.alertService.open({
-          message: 'PDF file not found',
-          type: 'warning',
-        });
-        }
-        else
-        this.dialogService.openAdminPdfForm(pdfResponse.File);
+            message: 'PDF file not found',
+            type: 'warning',
+          });
+        } else this.dialogService.openAdminPdfForm(pdfResponse.File);
       } else {
         this.alertService.open({
           message: res.ResultText,
@@ -196,7 +202,7 @@ export class AdminOfferListComponent implements OnInit {
     });
   }
 
-    getDetail(id: string) {
+  getDetail(id: string) {
     this.isLoading = false;
     // this.offersService.getDetail({ Id: id }).subscribe((res) => {
     //   if (res.Success) {
