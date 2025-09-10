@@ -27,6 +27,7 @@ export class AuthService {
     this.cookieService.set('access_token', data.Token, 365, '/');
     this.cookieService.set('refresh_token', data.Token, 365, '/');
     this.cookieService.set('NameSurname', data.User.Name, 365, '/');
+    this.cookieService.set('Surname', data.User.SurName, 365, '/');
     if (data.User.PhoneNumber)
       this.cookieService.set('PhoneNumber', data.User.PhoneNumber, 365, '/');
     this.cookieService.set('Email', data.User.Email, 365, '/');
@@ -74,11 +75,15 @@ export class AuthService {
     return this.cookieService.get('NameSurname');
   }
 
+  getSurname(): string | null {
+    return this.cookieService.get('Surname');
+  }
+
   getPhoneNumber(): string | null {
     return this.cookieService.get('PhoneNumber') || null;
   }
 
-  getEmail(): string | null {
+  getUserEmail(): string | null {
     return this.cookieService.get('Email') ?? null;
   }
 
@@ -105,6 +110,7 @@ export class AuthService {
     this.cookieService.delete('access_token');
     this.cookieService.delete('refresh_token');
     this.cookieService.delete('NameSurname');
+    this.cookieService.delete('Surname');
     this.cookieService.delete('PhoneNumber');
     this.cookieService.delete('Email');
     this.cookieService.delete('session_start_time');

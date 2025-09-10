@@ -10,6 +10,7 @@ import {
   ReferAFriendService,
 } from '@open-realtor/refer-a-friend/data-access';
 import { Subject } from 'rxjs';
+import { AuthService } from '@open-realtor/login/data-access';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -20,25 +21,27 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export class ReferAFriendComponent implements OnInit, OnDestroy {
   form!: FormGroup;
 
-  /** UI durumları */
   loading = false;
   submitted = false;
   serverMessage: string | null = null;
 
-  /** unsubscribe için */
   private destroy$ = new Subject<void>();
 
   constructor(
     private fb: FormBuilder,
-    private referralService: ReferAFriendService
+    private referralService: ReferAFriendService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
     this.form = this.fb.group(
       {
-        yourName: ['', [Validators.required, Validators.maxLength(100)]],
+        yourName: [
+          (this.authService.getUserName() + ' ' + this.authService.getSurname()).trim(),
+          [Validators.required, Validators.maxLength(100)],
+        ],
         yourEmail: [
-          '',
+          this.authService.getUserEmail(),
           [
             Validators.required,
             Validators.email,
@@ -59,6 +62,13 @@ export class ReferAFriendComponent implements OnInit, OnDestroy {
         validators: [this.differentEmailsValidator('yourEmail', 'theirEmail')],
       }
     );
+
+    if (this.form.get('yourName')?.value.trim()) {
+      this.form.get('yourName')?.disable();
+    }
+    if (this.form.get('yourEmail')?.value) {
+      this.form.get('yourEmail')?.disable();
+    }
   }
 
   ngOnDestroy(): void {
