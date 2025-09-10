@@ -39,6 +39,22 @@
                         <span>User List</span>
                     </a>
                 </li>
+                 <li class="plr" *ngIf="authService.isAdmin">
+                    <a routerLink="/dashboard/refer-a-friend" routerLinkActive="active" (click)="onNavItemClick()"
+                        [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/refer-a-friend' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"
+                            alt="">
+                        <span>Refer A Friend List</span>
+                    </a>
+                </li>
+                 <li class="plr" *ngIf="authService.isAdmin">
+                    <a routerLink="/dashboard/feedback" routerLinkActive="active" (click)="onNavItemClick()"
+                        [routerLinkActiveOptions]="{exact: true}" class="d-flex w-100 align-items-center">
+                        <img [src]="activeLink === '/dashboard/feedback' ? 'assets/dashboard-images/icon/icon_9_active.svg' : 'assets/dashboard-images/icon/icon_9.svg'"
+                            alt="">
+                        <span>Feedback List</span>
+                    </a>
+                </li>
                 <li class="bottom-line pt-30 lg-pt-20 mb-40 lg-mb-30" *ngIf="authService.isAdmin"></li>
                 <li>
                     <div class="nav-title">Dashboard</div>

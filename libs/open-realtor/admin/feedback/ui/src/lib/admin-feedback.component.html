@@ -1,0 +1,40 @@
+<app-dashboard-navbar [Title]="'Feedback List'"></app-dashboard-navbar>
+
+<h2 class="main-title d-block d-lg-none">Feedback List</h2>
+
+<div class="bg-white card-box p0 border-20 " *ngIf="list; else loadingTemplate">
+    <div class="table-responsive mt-25 pt-25 pb-25 pe-4 ps-4  table-wrapper">
+        <table class="table property-list-table">
+            <thead>
+                <tr>
+                    <th scope="col" class="text-center">User Name</th>
+                    <th scope="col" class="text-center">Rate</th>
+                    <th scope="col" class="text-center">Message</th>
+                    <th scope="col" class="text-center">Created Date</th>
+                </tr>
+            </thead>
+            <tbody class="border-0">
+
+                <ng-container *ngFor="let item of list; let x = index">
+                    <tr>
+                        <td class="text-center"> {{ item.Name }}</td>
+                        <td class="text-center"> {{ item.Rate }}</td>
+                        <td class="text-center"> {{ item.Message }}</td>
+                        <td class="text-center"> {{ item.CreatedDate | date: 'short' }}</td>
+                    </tr>
+                </ng-container>
+
+                <ng-container *ngIf="list.length === 0">
+                    <tr>
+                        <td colspan="6" class="text-center">No feedback available</td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<ng-template #loadingTemplate>
+    <app-loader></app-loader>
+</ng-template>

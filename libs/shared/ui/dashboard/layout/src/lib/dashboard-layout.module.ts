@@ -111,6 +111,22 @@ const routes: Routes = [
           ),
         canActivate: [AdminGuard],
       },
+      {
+        path: 'refer-a-friend',
+        loadChildren: () =>
+          import('@open-realtor/admin/refer-a-friend/ui').then(
+            (m) => m.AdminReferAFriendModule
+          ),
+        canActivate: [AdminGuard],
+      },
+      {
+        path: 'feedback',
+        loadChildren: () =>
+          import('@open-realtor/admin/feedback/ui').then(
+            (m) => m.AdminFeedbackModule
+          ),
+        canActivate: [AdminGuard],
+      },
     ],
   },
 ];

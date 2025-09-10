@@ -1,0 +1,42 @@
+<app-dashboard-navbar [Title]="'Refer a Friend List'"></app-dashboard-navbar>
+
+<h2 class="main-title d-block d-lg-none">Refer a Friend List</h2>
+
+<div class="bg-white card-box p0 border-20 " *ngIf="list; else loadingTemplate">
+    <div class="table-responsive mt-25 pt-25 pb-25 pe-4 ps-4  table-wrapper">
+        <table class="table property-list-table">
+            <thead>
+                <tr>
+                    <th scope="col" class="text-center">Referrer Name</th>
+                    <th scope="col" class="text-center">Referrer Email</th>
+                    <th scope="col" class="text-center">Friend Name</th>
+                    <th scope="col" class="text-center">Friend Email</th>
+                    <th scope="col" class="text-center">Created Date</th>
+                </tr>
+            </thead>
+            <tbody class="border-0">
+
+                <ng-container *ngFor="let item of list; let x = index">
+                    <tr>
+                        <td class="text-center"> {{ item.YourName }}</td>
+                        <td class="text-center"> {{ item.YourEmail }}</td>
+                        <td class="text-center"> {{ item.TheirName }}</td>
+                        <td class="text-center"> {{ item.TheirEmail }}</td>
+                        <td class="text-center"> {{ item.CreatedDate | date: 'short' }}</td>
+                    </tr>
+                </ng-container>
+
+                <ng-container *ngIf="list.length === 0">
+                    <tr>
+                        <td colspan="6" class="text-center">No refer a friend requests available</td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<ng-template #loadingTemplate>
+    <app-loader></app-loader>
+</ng-template>

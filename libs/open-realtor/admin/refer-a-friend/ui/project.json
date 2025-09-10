@@ -1,0 +1,9 @@
+{
+  "name": "open-realtor-admin-refer-a-friend-ui",
+  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/open-realtor/admin/refer-a-friend/ui/src",
+  "prefix": "lib",
+  "tags": [],
+  "projectType": "library",
+  "targets": {}
+}
