@@ -237,6 +237,24 @@ export class DashboardOfferDetailComponent
     return !!statusKey && EDITABLE_STATUSES.has(statusKey.toUpperCase());
   }
 
+  openDoc(doc: any) {
+    const contentType = doc.ContentType;
+    const base64Data = doc.File;
+
+    const byteCharacters = atob(base64Data);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) {
+      byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+    const byteArray = new Uint8Array(byteNumbers);
+
+    const blob = new Blob([byteArray], { type: contentType });
+
+    const blobUrl = URL.createObjectURL(blob);
+
+    window.open(blobUrl, '_blank');
+  }
+
   patchOfferForm(): void {
     this.offerForm = this.offerCommonMethodService.patchOfferForm(
       this.data,
@@ -277,7 +295,8 @@ export class DashboardOfferDetailComponent
         }
       );
 
-      autocomplete.addListener('place_changed', () => {debugger
+      autocomplete.addListener('place_changed', () => {
+        debugger;
         const place = autocomplete.getPlace();
         if (!place || !place.formatted_address) {
           return;
@@ -460,10 +479,10 @@ export class DashboardOfferDetailComponent
           .subscribe((res) => {
             this.isLoading = false;
             if (res.Success) {
-              this.dialogService.openThankYou(
-                { hasCoBuyer: model.Buyer?.WillBuyWithSomeoneElse ?? false, 
-                  isHideRating: true } as any
-              );
+              this.dialogService.openThankYou({
+                hasCoBuyer: model.Buyer?.WillBuyWithSomeoneElse ?? false,
+                isHideRating: true,
+              } as any);
             } else {
               this.alertService.open({
                 message: res.ResultText,

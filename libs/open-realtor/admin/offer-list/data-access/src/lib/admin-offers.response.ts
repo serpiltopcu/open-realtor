@@ -1,5 +1,8 @@
+import { OfferDataModel } from '@open-realtor/open-realtor/form/data-access/src';
+
 export interface GetOfferListResponseModel {
   Id: number;
+  IdStr: string;
   UserId: number;
   UserName: string;
   PropertyAddress: string;
@@ -15,9 +18,13 @@ export interface GetPdfResponseModel{
     File:string;
 }
 
-export interface GetOfferListResponseModel {
+export interface GetOfferDocumentListResponseModel {
     File:string;
     ContentType:string;
     FileName:string;
     Type:string;
+}
+
+export interface GetOfferDetailResponseModel extends OfferDataModel{
+    Id:string;
 }

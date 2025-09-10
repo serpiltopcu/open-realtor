@@ -1,4 +1,4 @@
-import { OfferRequestModel } from "@open-realtor/open-realtor/form/data-access/src";
+import { OfferRequestModel } from "@open-realtor/form/data-access";
 
 
 export interface GetOfferListRequest {

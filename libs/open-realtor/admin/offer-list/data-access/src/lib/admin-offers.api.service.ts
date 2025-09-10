@@ -5,12 +5,15 @@ import {
 } from '@open-realtor/shared/http-client';
 import { Observable } from 'rxjs';
 import {
+  GetOfferDetailResponseModel,
+  GetOfferDocumentListResponseModel,
   GetOfferListResponseModel,
   GetPdfResponseModel,
 } from './admin-offers.response';
 import {
   GetAdminOfferListRequest,
   SendOfferMailRequest,
+  UpdateOfferRequest,
   UpdateOfferStatusRequest,
 } from './admin-offers.request';
 
@@ -26,6 +29,13 @@ export class AdminOffersApiService {
 
   delete(model: { Id: string }): Observable<CustomHttpResponse> {
     return this.http.post('/api/Admin/OfferDelete', model);
+  }
+
+  updateOffer(model: UpdateOfferRequest): Observable<CustomHttpResponse> {
+    return this.http.post<CustomHttpResponse, UpdateOfferRequest>(
+      '/api/Offer/UpdateOffer',
+      model
+    );
   }
 
   updateStatus(
@@ -45,9 +55,18 @@ export class AdminOffersApiService {
     );
   }
 
-  getDocumentListByOfferId(model: { userId: number, offerId: number }):Observable<CustomHttpResponse<GetOfferListResponseModel[]>> {
-    return this.http.get<CustomHttpResponse<GetOfferListResponseModel[]>>(
-      '/api/Admin/GetDocumentListByOfferId',
+  getDocumentListByOfferId(model: {
+    userId: number;
+    offerId: number;
+  }): Observable<CustomHttpResponse<GetOfferDocumentListResponseModel[]>> {
+    return this.http.get<
+      CustomHttpResponse<GetOfferDocumentListResponseModel[]>
+    >('/api/Admin/GetDocumentListByOfferId', model);
+  }
+
+  getDetail(model: { Id: string }) {
+    return this.http.get<CustomHttpResponse<GetOfferDetailResponseModel>>(
+      '/api/Offer/GetDetail',
       model
     );
   }

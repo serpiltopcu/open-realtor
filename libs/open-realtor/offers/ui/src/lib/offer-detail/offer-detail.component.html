@@ -316,7 +316,7 @@
 
                 <div *ngFor="let file of selectedPreApprovalFiles; let i = index">
                     <div class="attached-file d-flex align-items-center justify-content-between mb-15">
-                        <span> {{ file.FileName }}</span>
+                         <a href="javascript:void(0);" (click)="openDoc(file)">{{ file.FileName }}</a>
                         <button class="remove-btn" (click)="removeFile(i, preApprovalDocument)">
                             <i class="bi bi-x"></i>
                         </button>
@@ -362,7 +362,7 @@
 
                 <div *ngFor="let file of selectedFiles; let i = index">
                     <div class="attached-file d-flex align-items-center justify-content-between mb-15">
-                        <span> {{ file.FileName }}</span>
+                        <a href="javascript:void(0);" (click)="openDoc(file)">{{ file.FileName }}</a>
                         <button class="remove-btn" (click)="removeFile(i, checkDocument)">
                             <i class="bi bi-x"></i>
                         </button>

@@ -3,12 +3,15 @@ import { Injectable } from '@angular/core';
 import { Observable, Subject, takeUntil } from 'rxjs';
 import { AdminOffersApiService } from './admin-offers.api.service';
 import {
+  GetOfferDetailResponseModel,
+  GetOfferDocumentListResponseModel,
   GetOfferListResponseModel,
   GetPdfResponseModel,
 } from './admin-offers.response';
 import {
   GetAdminOfferListRequest,
   SendOfferMailRequest,
+  UpdateOfferRequest,
   UpdateOfferStatusRequest,
 } from './admin-offers.request';
 
@@ -54,9 +57,26 @@ export class AdminOffersService {
       .pipe(takeUntil(this.destroy$));
   }
 
-  getDocumentListByOfferId(model: { userId: number, offerId: number }): Observable<CustomHttpResponse<GetOfferListResponseModel[]>> {
-      return this.adminOffersApiService
-        .getDocumentListByOfferId(model)
-        .pipe(takeUntil(this.destroy$));
+  getDocumentListByOfferId(model: {
+    userId: number;
+    offerId: number;
+  }): Observable<CustomHttpResponse<GetOfferDocumentListResponseModel[]>> {
+    return this.adminOffersApiService
+      .getDocumentListByOfferId(model)
+      .pipe(takeUntil(this.destroy$));
+  }
+
+  getDetail(model: {
+    Id: string;
+  }): Observable<CustomHttpResponse<GetOfferDetailResponseModel>> {
+    return this.adminOffersApiService
+      .getDetail(model)
+      .pipe(takeUntil(this.destroy$));
+  }
+
+  updateOffer(model: UpdateOfferRequest): Observable<CustomHttpResponse> {
+    return this.adminOffersApiService
+      .updateOffer(model)
+      .pipe(takeUntil(this.destroy$));
   }
 }

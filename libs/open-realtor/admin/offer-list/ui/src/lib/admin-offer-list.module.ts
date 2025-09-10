@@ -14,6 +14,18 @@ import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.compon
 import { OfferStatusBadgeModule } from '@open-realtor/shared/ui/offer/offer-status-badge';
 import { DashboardSpinnerModule } from '@open-realtor/shared/ui/dashboard/spinner/src';
 import { AdminOfferDocumentListComponent } from './offer-document-list/admin-offer-document-list.component';
+import { AdminOfferDetailComponent } from './offer-detail/admin-offer-detail.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { DialogModule } from '@angular/cdk/dialog';
+import { CurrencyFormatModule } from '@open-realtor/shared/directives/currency-format/src';
+import { CustomTooltipModule } from '@open-realtor/shared/services/tooltip/src';
+import { HttpClientModule } from '@angular/common/http';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatIconModule } from '@angular/material/icon';
+import { MatNativeDateModule } from '@angular/material/core';
 const routes: Routes = [
   {
     path: '',
@@ -30,11 +42,21 @@ const routes: Routes = [
     MatTableModule,
     MatSortModule,
     FormsModule,
-    ReactiveFormsModule,
     DashboardLoaderModule,
     RouterModule.forChild(routes),
     OfferStatusBadgeModule,
     DashboardSpinnerModule,
+    MatTooltipModule,
+    MatSnackBarModule,
+    DialogModule,
+    CurrencyFormatModule,
+    CustomTooltipModule,
+    HttpClientModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatIconModule
   ],
   providers: [AdminOffersService],
   declarations: [
@@ -42,6 +64,7 @@ const routes: Routes = [
     UpdateOfferStatusComponent,
     AdminOfferDocumentListComponent,
     SendOfferMailComponent,
+    AdminOfferDetailComponent
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

@@ -13,7 +13,7 @@ import { DocumentService } from '@open-realtor/documents/data-access';
 import { map } from 'rxjs/operators';
 import {
   AdminOffersService,
-  GetOfferListResponseModel,
+  GetOfferDocumentListResponseModel,
 } from '@open-realtor/admin/offer-list/data-access';
 
 @Component({
@@ -21,7 +21,7 @@ import {
   templateUrl: './admin-offer-document-list.component.html',
 })
 export class AdminOfferDocumentListComponent implements OnInit {
-  documents?: GetOfferListResponseModel[];
+  documents?: GetOfferDocumentListResponseModel[];
   modalInstance: any;
 
   constructor(

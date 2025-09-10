@@ -14,6 +14,7 @@ import {
   GetOfferListResponseModel,
   GetAdminOfferListRequest,
   SendOfferMailPageModel,
+  GetOfferDetailResponseModel,
 } from '@open-realtor/admin/offer-list/data-access';
 import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
 import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
@@ -21,6 +22,7 @@ import { FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
 import { AdminOfferDocumentListComponent } from './offer-document-list/admin-offer-document-list.component';
 import { user } from '@angular/fire/auth';
+import { AdminOfferDetailComponent } from './offer-detail/admin-offer-detail.component';
 
 @Component({
   selector: 'app-admin-offer-list',
@@ -28,7 +30,7 @@ import { user } from '@angular/fire/auth';
 })
 export class AdminOfferListComponent implements OnInit {
   list!: GetOfferListResponseModel[];
-  data!: GetOfferListResponseModel;
+  data!: GetOfferDetailResponseModel;
   dropdownIndex: number | null = null;
   isLoading: boolean = false;
   keyword = new FormControl('');
@@ -106,6 +108,30 @@ export class AdminOfferListComponent implements OnInit {
       }
     });
   }
+
+  getDetail(id: string) {
+    this.isLoading = true;
+    this.adminOffersService.getDetail({ Id: id }).subscribe((res) => {
+      if (res.Success) {
+        this.data = res.Result;
+
+        this.dialog.open(AdminOfferDetailComponent, {
+          width: '80%',
+          height: '90%',
+          disableClose: true,
+          data: this.data,
+          closeOnNavigation: true,
+        });
+      } else {
+        this.alertService.open({
+          message: res.ResultText,
+          type: 'warning',
+        });
+      }
+      this.isLoading = false;
+    });
+  }
+
 
   removeOffer(Id: string) {
     this.confirmService
@@ -200,29 +226,6 @@ export class AdminOfferListComponent implements OnInit {
       }
       this.isLoading = false;
     });
-  }
-
-  getDetail(id: string) {
-    this.isLoading = false;
-    // this.offersService.getDetail({ Id: id }).subscribe((res) => {
-    //   if (res.Success) {
-    //     const data = res.Result;
-    //     data.IsEditable = true;
-    //     data.IsAdmin = true;
-    //     this.dialog.open(DashboardOfferDetailComponent, {
-    //       width: '80%',
-    //       height: '90%',
-    //       disableClose: true,
-    //       data: data,
-    //     });
-    //   } else {
-    //     this.alertService.open({
-    //       message: res.ResultText,
-    //       type: 'warning',
-    //     });
-    //   }
-    //   this.isLoading = false;
-    // });
   }
 
   openSendMail(Id: number, hasCoBuyer: boolean) {

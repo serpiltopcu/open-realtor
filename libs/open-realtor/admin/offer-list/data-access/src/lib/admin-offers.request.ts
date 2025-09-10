@@ -1,3 +1,5 @@
+import { OfferRequestModel } from "@open-realtor/form/data-access";
+
 export interface GetAdminOfferListRequest {
   Keyword: string;
   Take: number;
@@ -5,6 +7,10 @@ export interface GetAdminOfferListRequest {
   StatusKey: string;
   Sort: string;
   Type: string;
+}
+
+export interface UpdateOfferRequest extends OfferRequestModel {
+    id: string
 }
 
 export interface UpdateOfferStatusRequest {
