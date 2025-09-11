@@ -7,7 +7,7 @@ import { DialogService } from '@shared/common-methods';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 
 @Component({
-  selector: 'app-pdf-admin-view',
+  selector: 'app-pdf-only-view',
   template: `
     <div class="dialog-header">
       <button (click)="close()" class="back-btn">← Back to List</button>
@@ -27,7 +27,7 @@ import { AlertService } from '@open-realtor/shared/services/alert/src';
   `,
   styles: [`.sign-overlay-btn{position:absolute;bottom:2%;background:rgb(0 0 0 / .6);color:#fff;padding:8px 12px;border-radius:4px;cursor:pointer}.dialog-header{display:flex;justify-content:space-between;align-items:center;background-color:#1f1f1f;color:#fff;padding:10px}.back-btn,.download-btn{padding:12px;border-radius:4px;color:#343c6a;background-color:#dadef3;border:0;outline:0;font-size:14px;display:flex;align-items:center;cursor:pointer;box-shadow:none;transition:background-color .2s}.pdf-container{height:calc(100vh - 50px);background:#444}.actions{display:flex;gap:8px}`]
 })
-export class PdfAdminViewComponent implements OnInit {
+export class PdfOnlyViewComponent implements OnInit {
   @ViewChild('pdfContent', { static: false }) pdfContent: any;
   @Output() pdfBase64 = new EventEmitter<string>();
 
@@ -86,18 +86,5 @@ export class PdfAdminViewComponent implements OnInit {
     this.dialogRef.close('');
   }
 
-  private async uint8ToBase64(uint8Array: Uint8Array): Promise<string> {
-    const blob = new Blob([uint8Array], { type: 'application/pdf' });
-    return new Promise<string>((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const result = reader.result as string;
-        const base64 = result.split(',')[1];
-        resolve(base64);
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
-    });
-  }
 
 }

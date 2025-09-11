@@ -26,3 +26,10 @@ export interface GetOfferDetailResponseModel extends OfferDataModel{
 export interface GetPdfDocumentResponseModel{
     File:string;
 }
+
+export interface GetOfferDocumentListResponseModel {
+    File:string;
+    ContentType:string;
+    FileName:string;
+    Type:string;
+}

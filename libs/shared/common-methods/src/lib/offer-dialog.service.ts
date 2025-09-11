@@ -12,7 +12,7 @@ import { ThankYouFormComponent } from '@open-realtor/open-realtor/form/ui/src/li
 import { SignatureComponent } from '@open-realtor/shared/ui/offer/signature/src/lib/signature.component';
 import { DraftListComponent } from '@open-realtor/open-realtor/form/ui/src/lib/draft-list/draft-list.component';
 import { PdfCoBuyerViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-cobuyer-view.component';
-import { PdfAdminViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-admin-view.component';
+import { PdfOnlyViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-only-view.component';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Overlay } from '@angular/cdk/overlay';
 
@@ -62,8 +62,8 @@ export class DialogService {
     });
   }
 
-  openAdminPdfForm(data: any) {
-    this.dialog.open(PdfAdminViewComponent, {
+  openPdfOnlyView(data: any) {
+    this.dialog.open(PdfOnlyViewComponent, {
       width: '100%',
       height: '1000%',
       disableClose: true,

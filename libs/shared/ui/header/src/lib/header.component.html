@@ -109,11 +109,14 @@
                                 </a>
                             </li>
 
-                            <li class="nav-item dropdown  d-block d-lg-none logout-btn-li"
-                                *ngIf="authService.isAuthenticated">
-                                <a routerLink="/feedback" class="mb-20" *ngIf="authService.isAuthenticated"
+                            <li class="nav-item dropdown" *ngIf="authService.isAuthenticated">
+                                 <a routerLink="/feedback" class="nav-link"
                                     (click)="onNavItemClick()">Feedback
                                 </a>
+                            </li>
+
+                            <li class="nav-item dropdown  d-block d-lg-none logout-btn-li"
+                                *ngIf="authService.isAuthenticated">
                                 <a href="javascript:void(0);" (click)="logout()"
                                     class="d-flex w-100 align-items-center logout-btn">
                                     <div

@@ -27,6 +27,7 @@ import { MatSortModule } from '@angular/material/sort';
 import { DashboardSpinnerModule } from '@open-realtor/shared/ui/dashboard/spinner';
 import { DashboardMobileOfferListComponent } from './mobile-offer-list/mobile-offer-list.component';
 import { OfferStatusBadgeModule } from '@open-realtor/shared/ui/offer/offer-status-badge';
+import { OfferDocumentListComponent } from './offer-document-list/offer-document-list.component';
 
 const routes: Routes = [
   {
@@ -68,6 +69,7 @@ const routes: Routes = [
     DashboardOffersComponent,
     DashboardOfferDetailComponent,
     DashboardMobileOfferListComponent,
+    OfferDocumentListComponent
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

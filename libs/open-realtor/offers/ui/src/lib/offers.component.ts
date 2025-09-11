@@ -27,13 +27,13 @@ import {
 import { filter, Subject, Subscription, takeUntil } from 'rxjs';
 import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { OfferDocumentListComponent } from './offer-document-list/offer-document-list.component';
 
 @Component({
   selector: 'app-offers',
   templateUrl: './offers.component.html',
   styles: [
     `
-     
       .accordion-row td {
         background-color: var(--soft-blue);
       }
@@ -41,8 +41,6 @@ import { BreakpointObserver } from '@angular/cdk/layout';
       .d-contents {
         display: contents;
       }
-
-   
     `,
   ],
 })
@@ -62,12 +60,10 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     private confirmService: ConfirmService,
     private offersService: OffersService,
     private alertService: AlertService,
-    private renderer: Renderer2,
     private refreshService: DashboardCommonMethodService,
     private dialogService: DialogService,
     private route: ActivatedRoute,
     private router: Router,
-    private bp: BreakpointObserver,
     public dialog: Dialog,
     public offerCommonMethodService: OfferCommonMethodService
   ) {}
@@ -152,6 +148,25 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
       });
   }
 
+  openPdfOnlyView(id: string) {
+    this.dropdownIndex = null;
+    this.isLoading = true;
+    this.offersService
+      .getPdfDocumentByOfferId({ OfferId: id })
+      .subscribe((res) => {
+        if (res.Success) {
+          let pdfResponse = res.Result as GetPdfDocumentResponseModel;
+          this.dialogService.openPdfOnlyView(pdfResponse.File);
+        } else {
+          this.alertService.open({
+            message: res.ResultText,
+            type: 'warning',
+          });
+        }
+        this.isLoading = false;
+      });
+  }
+
   submitForCoBuyer(id: string, pdf: string) {
     this.isLoading = true;
     var model = {
@@ -171,6 +186,15 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
       } else {
         this.alertService.open({ message: res.ResultText, type: 'warning' });
       }
+    });
+  }
+
+  getDocumentList(id: string) {
+    this.dropdownIndex = null;
+    this.dialog.open(OfferDocumentListComponent, {
+      width: '80%',
+      disableClose: true,
+      data: id,
     });
   }
 

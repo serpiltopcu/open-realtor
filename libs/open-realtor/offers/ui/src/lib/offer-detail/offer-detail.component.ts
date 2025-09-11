@@ -233,9 +233,7 @@ export class DashboardOfferDetailComponent
     });
   }
 
-  canEditStatus(statusKey?: string): boolean {
-    return !!statusKey && EDITABLE_STATUSES.has(statusKey.toUpperCase());
-  }
+
 
   openDoc(doc: any) {
     const contentType = doc.ContentType;
@@ -260,10 +258,11 @@ export class DashboardOfferDetailComponent
       this.data,
       true
     );
+    
     if (this.data.IsAdmin) {
       this.hidePreview = true;
       this.editable = this.data.IsEditable ? true : false;
-    } else this.editable = this.canEditStatus(this.data.StatusKey);
+    } else this.editable = this.offerCommonMethodService.canEditStatus(this.data.StatusKey);
 
     this.selectedFiles = this.data.CheckDocuments ?? [];
     this.selectedPreApprovalFiles = this.data.PreApprovalDocuments ?? [];

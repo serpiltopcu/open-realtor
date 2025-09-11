@@ -1,18 +1,28 @@
-import { Injectable } from "@angular/core";
-import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
-import { AddPdfDocumentRequestModel, GetOfferListRequest, UpdateOfferRequest } from "./offers.request";
-import { Observable } from "rxjs";
-import { GetOfferDetailResponseModel, GetOfferListResponseModel, GetPdfDocumentResponseModel } from "./offers.response";
-
-
+import { Injectable } from '@angular/core';
+import {
+  CustomHttpResponse,
+  HttpService,
+} from '@open-realtor/shared/http-client';
+import {
+  AddPdfDocumentRequestModel,
+  GetOfferListRequest,
+  UpdateOfferRequest,
+} from './offers.request';
+import { Observable } from 'rxjs';
+import {
+  GetOfferDetailResponseModel,
+  GetOfferDocumentListResponseModel,
+  GetOfferListResponseModel,
+  GetPdfDocumentResponseModel,
+} from './offers.response';
 
 @Injectable({ providedIn: 'root' })
 export class OffersApiService {
-  constructor(
-    private http: HttpService
-  ) { }
+  constructor(private http: HttpService) {}
 
-  getList(model: GetOfferListRequest): Observable<CustomHttpResponse<GetOfferListResponseModel[]>> {
+  getList(
+    model: GetOfferListRequest
+  ): Observable<CustomHttpResponse<GetOfferListResponseModel[]>> {
     return this.http.get('/api/Offer/GetList', model);
   }
 
@@ -28,9 +38,10 @@ export class OffersApiService {
   }
 
   updateOffer(model: UpdateOfferRequest): Observable<CustomHttpResponse> {
-    return this.http.post<
-      CustomHttpResponse,
-      UpdateOfferRequest>('/api/Offer/UpdateOffer', model);
+    return this.http.post<CustomHttpResponse, UpdateOfferRequest>(
+      '/api/Offer/UpdateOffer',
+      model
+    );
   }
 
   getPdfDocumentByOfferId(model: { OfferId: string }) {
@@ -40,7 +51,16 @@ export class OffersApiService {
     );
   }
 
-  addCoBuyerPdfDocument(model: AddPdfDocumentRequestModel): Observable<CustomHttpResponse> {
+  getDocumentListByOfferId(model: { OfferId: string }) {
+    return this.http.get<CustomHttpResponse<GetOfferDocumentListResponseModel[]>>(
+      '/api/Offer/GetDocumentListByOfferId',
+      model
+    );
+  }
+
+  addCoBuyerPdfDocument(
+    model: AddPdfDocumentRequestModel
+  ): Observable<CustomHttpResponse> {
     return this.http.post('/api/Offer/AddCoBuyerPdfDocument', model);
   }
 }

@@ -1,0 +1,39 @@
+<div class="modal show d-block" tabindex="-1" aria-labelledby="draftModalLabel" aria-modal="true" role="dialog">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title" id="draftModalLabel">Documents</h5>
+        <button type="button" class="btn-close" (click)="close()" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body" *ngIf="documents; else loadingTemplate">
+        <div *ngIf="documents.length === 0" class="text-center text-muted py-5">
+          No documents found.
+        </div>
+
+        <ul class="list-group list-group-flush rounded border" *ngIf="documents.length">
+          <li class="list-group-item" *ngFor="let doc of documents; trackBy: trackByDoc">
+            <a href="javascript:void(0)"
+               (click)="openDoc(doc)"
+               class="doc-link text-decoration-none d-block">
+              <div class="small text-muted mb-1">{{ doc.Type || 'Other' }}</div>
+              <div class="fw-semibold filename-ellipsis" [title]="doc.FileName">
+                {{ doc.FileName }}
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <ng-template #loadingTemplate>
+        <div class="modal-body d-flex justify-content-center align-items-center py-5">
+          <app-loader></app-loader>
+        </div>
+      </ng-template>
+
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-secondary" (click)="close()" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

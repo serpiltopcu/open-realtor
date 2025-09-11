@@ -814,6 +814,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return form;
   }
 
+  canEditStatus(statusKey?: string): boolean {
+    return !!statusKey && EDITABLE_STATUSES.has(statusKey.toUpperCase());
+  }
+
   toNum = (v: any) => Number(String(v ?? '').replace(/[^\d.-]/g, ''));
 
   maxOfferNotExceedPurchase(): ValidatorFn {

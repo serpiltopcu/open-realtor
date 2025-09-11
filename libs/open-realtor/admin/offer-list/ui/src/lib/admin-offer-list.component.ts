@@ -217,7 +217,7 @@ export class AdminOfferListComponent implements OnInit {
             message: 'PDF file not found',
             type: 'warning',
           });
-        } else this.dialogService.openAdminPdfForm(pdfResponse.File);
+        } else this.dialogService.openPdfOnlyView(pdfResponse.File);
       } else {
         this.alertService.open({
           message: res.ResultText,
