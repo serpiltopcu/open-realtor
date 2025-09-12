@@ -50,14 +50,13 @@
         </tbody>
       </table>
 
-    </div> <ng-container *ngIf="list.length === 0">
-      <tr>
-        <td colspan="7" class="text-center">No tasks or timeline are currently available. This table will be populated
-          once your offer is accepted.</td>
-      </tr>
-    </ng-container>
+    </div> 
+   
   </div>
-
+ <ng-container *ngIf="list.length === 0">
+        <p colspan="7" class="text-center bg-white card-box">No tasks or timeline are currently available. This table will be populated
+          once your offer is accepted.</p>   
+    </ng-container>
     <app-mobile-task-timeline-list class="d-block d-lg-none" [data]="list"></app-mobile-task-timeline-list>
 </div>
 
