@@ -4,8 +4,9 @@ import { RouterModule, Routes } from '@angular/router';
 import { CustomHttpClientModule } from '@open-realtor/shared/http-client';
 import { ResetPasswordComponent } from './reset-password.component';
 import { ResetPasswordService } from '@open-realtor/reset-password/data-access';
-import {DashboardLoaderModule} from '@open-realtor/shared/ui/dashboard/loader';
-
+import { DashboardLoaderModule } from '@open-realtor/shared/ui/dashboard/loader';
+import { DashboardSpinnerModule } from '@open-realtor/shared/ui/dashboard/spinner';
+import { ReactiveFormsModule } from '@angular/forms';
 const routes: Routes = [
   {
     path: '',
@@ -13,14 +14,16 @@ const routes: Routes = [
   },
 ];
 
-
 @NgModule({
-  imports: [CommonModule,
+  imports: [
+    CommonModule,
     CustomHttpClientModule,
     DashboardLoaderModule,
+    DashboardSpinnerModule,
+    ReactiveFormsModule,
     RouterModule.forChild(routes),
   ],
   providers: [ResetPasswordService],
-  declarations: [ResetPasswordComponent]
+  declarations: [ResetPasswordComponent],
 })
 export class ResetPasswordModule {}

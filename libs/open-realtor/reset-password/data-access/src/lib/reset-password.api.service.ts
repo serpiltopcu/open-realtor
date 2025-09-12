@@ -14,8 +14,8 @@ export class ResetPasswordApiService {
         return this.http.post('/api/User/ResetPassword', model);
     }
 
-    checkToken(model: { token: string }): Observable<CustomHttpResponse> {
-        return this.http.post('/api/User/CheckToken', model);
+    checkResetPasswordToken(model: { token: string }): Observable<CustomHttpResponse> {
+        return this.http.get('/api/User/CheckResetPasswordToken', model);
     }
 
 }
