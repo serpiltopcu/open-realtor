@@ -21,6 +21,7 @@ const routes: Routes = [
     DashboardLoaderModule,
     DashboardSpinnerModule,
     ReactiveFormsModule,
+    RouterModule,
     RouterModule.forChild(routes),
   ],
   providers: [ResetPasswordService],

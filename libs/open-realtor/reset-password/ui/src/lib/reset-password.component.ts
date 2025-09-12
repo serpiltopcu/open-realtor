@@ -15,7 +15,6 @@ export class ResetPasswordComponent implements OnInit {
   statusMessage = '';
   success = false;
   isValidToken = false;
-
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
@@ -41,11 +40,6 @@ export class ResetPasswordComponent implements OnInit {
       { validators: this.passwordsMatchValidator }
     );
 
-    if (!this.token) {
-      this.statusMessage = '❌ Invalid reset link.';
-      return;
-    }
-
     this.checkToken();
 
     this.resetForm.get('password')?.valueChanges.subscribe(() => {
@@ -68,9 +62,7 @@ export class ResetPasswordComponent implements OnInit {
     this.statusMessage = '';
 
     if (!this.token) {
-      this.loading = false;
-      this.statusMessage = '❌ Invalid reset link.';
-      return;
+      this.router.navigate(['/']);
     }
 
     const model = { token: this.token };
@@ -79,16 +71,12 @@ export class ResetPasswordComponent implements OnInit {
       next: (res: any) => {
         this.loading = false;
         if (!res.Success) {
-          this.statusMessage = '❌ Invalid reset link.';
-          this.isValidToken = false;
-          return;
+          this.router.navigate(['/']);
         }
         this.isValidToken = true;
       },
       error: () => {
-        this.loading = false;
-        this.statusMessage = '❌ Something went wrong.';
-        this.isValidToken = false;
+        this.router.navigate(['/']);
       },
     });
   }
@@ -106,7 +94,7 @@ export class ResetPasswordComponent implements OnInit {
   get passwordWarnings(): string[] {
     const v: string = this.resetForm.get('password')?.value || '';
     const list: string[] = [];
-    if (!v) return list; 
+    if (!v) return list;
     if (v.length < 6)
       list.push('Consider 6+ characters for stronger security.');
     if (!/[A-Z]/.test(v)) list.push('Add at least one uppercase letter.');
