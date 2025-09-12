@@ -4,10 +4,10 @@
 
 <div class=" p0 border-20 " *ngIf="list; else loadingTemplate">
   <div class="bg-white card-box table-responsive pt-25 pb-25 pe-4 ps-4 d-none d-lg-block" *ngFor="let item of list;let x = index">
-    <div>
+   <div class="table-responsive table-scroll">
       <table class="table property-list-table">
-        <thead>
-          <tr>
+        <thead class="bg-white">
+          <tr class="sticky-top" >
             <th>Tasks for {{ item.Address }}</th>
             <th>Status</th>
             <th>Action Date</th>

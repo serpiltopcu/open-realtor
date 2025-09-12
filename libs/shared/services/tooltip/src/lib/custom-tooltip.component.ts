@@ -25,6 +25,12 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
         opacity: 1;
         border-radius: 7px;
       }
+      ::ng-deep .mat-mdc-menu-panel {
+        background: none !important;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), none, none,
+          -4px 0 8px rgba(0, 0, 0, 0.05) !important;
+      }
+
       .icon-info {
         cursor: pointer;
         margin-right: 8px;

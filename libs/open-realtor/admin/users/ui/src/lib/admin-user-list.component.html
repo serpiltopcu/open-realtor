@@ -23,7 +23,7 @@
     <div class="table-responsive mt-25 pt-25 pb-25 pe-4 ps-4  table-wrapper">
         <table class="table property-list-table">
             <thead>
-                <tr>
+                <tr  class="sticky-top">
                     <th scope="col" (click)="onSortChange('User')">User Id
                         <span *ngIf="sortField === 'User' && sortDirection === 'asc'">▲</span>
                         <span *ngIf="(sortField === 'User' && sortDirection != 'asc') || sortField === 'Id'">▼</span>

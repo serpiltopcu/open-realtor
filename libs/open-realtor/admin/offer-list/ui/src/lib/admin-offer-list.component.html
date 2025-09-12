@@ -22,7 +22,7 @@
     <div class="table-responsive mt-25 pt-25 pb-25 pe-4 ps-4  table-wrapper">
         <table class="table property-list-table">
             <thead>
-                <tr>
+                <tr  class="sticky-top">
                     <th scope="col" (click)="onSortChange('User')">User
                         <span *ngIf="sortField === 'User' && sortDirection === 'asc'">▲</span>
                         <span *ngIf="(sortField === 'User' && sortDirection != 'asc') || sortField === 'Id'">▼</span>
@@ -96,7 +96,7 @@
                                 <ul class="dropdown-menu dropdown-menu-end" [ngClass]="{ 'show': dropdownIndex === x }">
                                      <li><a class="dropdown-item" href="javascript:void(0);" (click)="getDetail(property.IdStr)" ><img
                                                src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
-                                            Edit</a></li>
+                                            Review/Edit</a></li>
                                     <li><a class="dropdown-item" href="javascript:void(0);" (click)="openPdf(property.Id)" ><img
                                                src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
                                             Open Pdf</a></li>

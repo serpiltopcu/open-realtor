@@ -31,7 +31,11 @@ declare const google: any;
   selector: 'app-mobile-offer-list',
   templateUrl: './mobile-offer-list.component.html',
   styles: [
-    `
+    ` .accordion-body .border-bottom:last-of-type {
+                                            border-bottom: 0 !important;
+                                            margin-bottom: 0 !important;
+                                            padding-bottom: 0 !important;
+                                        }
       .stretched-link::after {
         position: relative !important;
       }

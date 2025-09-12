@@ -1,23 +1,39 @@
 import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
-import {
-  GetTaskTimelineResponseModel,
-} from '@open-realtor/task-timeline/data-access';
+import { GetTaskTimelineResponseModel } from '@open-realtor/task-timeline/data-access';
 import { DashboardCommonMethodService } from '@shared/common-methods';
 import { Subscription } from 'rxjs';
 import { Dialog } from '@angular/cdk/dialog';
 import { UpdateTaskTimelineStatusComponent } from './update-status/update-task-timeline-status.component';
 import { TaskTimelineHelperService } from './service/task-timeline.helper.service';
 
-
 @Component({
   selector: 'app-task-timeline',
   templateUrl: './task-timeline.component.html',
-  styles: [`
+  styles: [
+    `
       .d-contents {
         display: contents;
-      }.cursor-pointer {
-  cursor: pointer !important;
-}`],
+      }
+      .cursor-pointer {
+        cursor: pointer !important;
+      }
+
+      .table-scroll {
+  position: relative;   /* stacking context */
+  max-height: 460px;    /* ihtiyacına göre değiştir */
+  overflow-y: auto;
+}
+
+
+.property-list-table th.sticky-top {
+  top: 0;             
+  z-index: 5;          
+  background: #fff;    
+  box-shadow: 0 2px 2px rgba(0,0,0,.05);
+}
+
+    `,
+  ],
 })
 export class DashboardTaskTimelineComponent implements OnInit, OnDestroy {
   list: GetTaskTimelineResponseModel[] = [];
@@ -26,12 +42,16 @@ export class DashboardTaskTimelineComponent implements OnInit, OnDestroy {
 
   constructor(
     private refreshService: DashboardCommonMethodService,
-    public helper: TaskTimelineHelperService,   
+    public helper: TaskTimelineHelperService,
     public dialog: Dialog
   ) {}
 
   ngOnInit(): void {
-    this.sub.add(this.helper.items$.subscribe((items: GetTaskTimelineResponseModel[]) => this.list = items));
+    this.sub.add(
+      this.helper.items$.subscribe(
+        (items: GetTaskTimelineResponseModel[]) => (this.list = items)
+      )
+    );
 
     this.getList();
 
@@ -43,15 +63,15 @@ export class DashboardTaskTimelineComponent implements OnInit, OnDestroy {
   }
 
   getTooltipText(type: string) {
-    return this.helper.getTooltip(type); 
+    return this.helper.getTooltip(type);
   }
 
   getLabelText(type: string) {
-    return this.helper.getLabel(type);  
+    return this.helper.getLabel(type);
   }
 
   toggleDropdown(index: string): void {
-    this.dropdownIndex = (this.dropdownIndex === index) ? null : index;
+    this.dropdownIndex = this.dropdownIndex === index ? null : index;
   }
 
   @HostListener('document:click', ['$event'])
@@ -61,7 +81,7 @@ export class DashboardTaskTimelineComponent implements OnInit, OnDestroy {
   }
 
   getList(): void {
-    this.helper.load({ skip: 0, take: 10 }); 
+    this.helper.load({ skip: 0, take: 10 });
   }
 
   openUpdateStatus(arg: GetTaskTimelineResponseModel) {
@@ -71,8 +91,10 @@ export class DashboardTaskTimelineComponent implements OnInit, OnDestroy {
       data: { Id: arg.Id, StatusKey: arg.StatusKey },
     });
 
-    this.sub.add(dialogRef.closed.subscribe((result) => {
-      if (result === 'submit') this.getList();
-    }));
+    this.sub.add(
+      dialogRef.closed.subscribe((result) => {
+        if (result === 'submit') this.getList();
+      })
+    );
   }
 }

@@ -11,7 +11,7 @@
     <div class="table-responsive pt-25 pb-25 pe-4 ps-4  table-wrapper">
         <table class="table property-list-table d-none d-lg-table-block">
             <thead>
-                <tr>
+                <tr  class="sticky-top">
                     <th scope="col" (click)="sortData('PropertyAddress')">Property
                         <span *ngIf="sortDirection['PropertyAddress'] === 'asc'">▲</span>
                         <span *ngIf="sortDirection['PropertyAddress'] != 'asc'">▼</span>
@@ -98,7 +98,7 @@
                                                     class="icon-preview fa fa-eye"></i>
                                                 Pdf Preview</a>
                                         </li>
-                                         <li *ngIf="!offerCommonMethodService.canEditStatus(item.StatusKey)">
+                                        <li *ngIf="!offerCommonMethodService.canEditStatus(item.StatusKey)">
                                             <a class="dropdown-item" href="javascript:void(0);"
                                                 (click)="getDocumentList(item.Id)"><i
                                                     class="icon-preview fa fa-file"></i>
@@ -109,14 +109,16 @@
                                             <a class="dropdown-item" href="javascript:void(0);"
                                                 (click)="getDetail(item.Id)"><img
                                                     src="assets/dashboard-images/icon/icon_20.svg" alt=""
-                                                    class="lazy-img"> Revise</a></li>
+                                                    class="lazy-img"> Revise</a>
+                                        </li>
                                         <li
                                             *ngIf="item.IsCoBuyer && offerCommonMethodService.canEditStatus(item.StatusKey)">
                                             <a class="dropdown-item" href="javascript:void(0);"
                                                 (click)="getPdfForCoBuyer(item.Id)"><img
                                                     src="assets/dashboard-images/icon/icon_20.svg" alt=""
                                                     class="lazy-img">
-                                                Preview&Sign</a></li>
+                                                Preview&Sign</a>
+                                        </li>
                                         <li *ngIf="!item.IsCoBuyer && item.StatusKey === draftStatusKey"><a
                                                 class="dropdown-item" href="javascript:void(0);"
                                                 (click)="removeOffer(item.Id)"><img
@@ -184,7 +186,7 @@
                                                 class="icon-preview fa fa-eye"></i>
                                             Pdf Preview</a>
                                     </li>
-                                      <li *ngIf="!offerCommonMethodService.canEditStatus(property.List[0].StatusKey)">
+                                    <li *ngIf="!offerCommonMethodService.canEditStatus(property.List[0].StatusKey)">
                                         <a class="dropdown-item" href="javascript:void(0);"
                                             (click)="getDocumentList(property.List[0].Id)"><i
                                                 class="icon-preview fa fa-file"></i>
@@ -202,7 +204,8 @@
                                         <a class="dropdown-item" href="javascript:void(0);"
                                             (click)="getPdfForCoBuyer(property.List[0].Id)"><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
-                                            Preview&Sign</a></li>
+                                            Preview&Sign</a>
+                                    </li>
                                     <li
                                         *ngIf="!property.List[0].IsCoBuyer && property.List[0].StatusKey === draftStatusKey">
                                         <a class="dropdown-item" href="javascript:void(0);"
