@@ -148,6 +148,7 @@ export class AiComponent {
 
     // Typing göstergesi
     this.isTyping = true;
+    this.commonQuestions = [];
 
     this.ai
       .sendMessage(message)

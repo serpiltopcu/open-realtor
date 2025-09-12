@@ -23,8 +23,8 @@
 									<ul class="footer-nav-link style-none">
 										<li><a routerLink="/">Home</a></li>
 										<li><a routerLink="/about-us">About Company</a></li>
-										<li><a routerLink="/pricing">Pricing</a></li>
-										
+										<li><a routerLink="/contact-us">Contract Us</a></li>
+
 									</ul>
 								</div>
 							</div>
@@ -32,7 +32,8 @@
 								<div class="footer-nav pt-30">
 									<h5 class="footer-title">Legal</h5>
 									<ul class="footer-nav-link style-none">
-										<li><a class="clickable-link" (click)="openPrivacyPolicy()">Privacy policy</a></li>
+										<li><a class="clickable-link" (click)="openPrivacyPolicy()">Privacy policy</a>
+										</li>
 										<li><a routerLink="/faq">Questions & Answers</a></li>
 									</ul>
 								</div>
@@ -43,8 +44,8 @@
 									<ul class="footer-nav-link style-none">
 										<li><a routerLink="/form">Create an Offer</a></li>
 										<li><a routerLink="/find-house">Find Your House</a></li>
-										<li *ngIf="authService.isAuthenticated"><a routerLink="/dashboard/profile"
-												>Dashboard</a></li> 
+										<li *ngIf="authService.isAuthenticated"><a
+												routerLink="/dashboard/profile">Dashboard</a></li>
 									</ul>
 								</div>
 							</div>
@@ -59,13 +60,12 @@
 		</div>
 
 		<div class="bottom-footer">
-			<div class="d-md-flex justify-content-center justify-content-md-between align-items-center">
-				<ul class="style-none bottom-nav d-flex flex-wrap justify-content-center">
-					<li><a (click)="openPrivacyPolicy()">Privacy &amp; Terms</a></li>
-					<li><a routerLink="/contact-us">Contact Us</a></li>
-				</ul>
-				<p class="mb-15 text-center text-lg-start order-md-first">Copyright &#64;2025 Opentrue</p>
+			<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between">
+				<p class="mb-0 text-center flex-grow-1 order-md-1">
+					Copyright &#64;2025 Opentrue
+				</p>
 			</div>
 		</div>
+
 	</div>
 </div>
