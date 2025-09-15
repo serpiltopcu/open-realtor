@@ -9,6 +9,7 @@ import { OfferCommonMethodService } from '@shared/common-methods';
 export class SavingCalculatorComponent {
   purchasePrice: any;
   opentrueSaving: string = '';
+commissionRate: number = 3;
 
   constructor(
     private dialogRef: DialogRef<SavingCalculatorComponent>,
@@ -26,10 +27,11 @@ export class SavingCalculatorComponent {
     let numericValue = this.offerCommonMethodService.convertStringPrice(
       this.purchasePrice
     );
-    if (numericValue === null) return;
+
+    if (numericValue === null || !this.commissionRate) {this.opentrueSaving = ''; return};
 
     if (!isNaN(numericValue)) {
-      this.opentrueSaving = (numericValue * 0.03).toLocaleString('en-US', {
+      this.opentrueSaving = (numericValue * this.commissionRate/100).toLocaleString('en-US', {
         style: 'currency',
         currency: 'USD',
         minimumFractionDigits: 0,
@@ -43,6 +45,30 @@ export class SavingCalculatorComponent {
     }
 
     this.cdRef.detectChanges();
+  }
+
+   onDownPaymentInput(event: any): void {
+    const inputElement = event.target as HTMLInputElement;
+    let value = inputElement.value;
+
+    value = value.replace(/\D/g, '');
+
+    if (value.length > 2) {
+      value = value.slice(0, 2);
+    }
+
+    const number = Number(value);
+
+    if (!isNaN(number)) {
+      inputElement.value = number.toString();
+    } else {
+      inputElement.value = '';
+    }
+
+    const cursorPosition = inputElement.value.length - 1;
+    setTimeout(() => {
+      inputElement.setSelectionRange(cursorPosition, cursorPosition);
+    });
   }
 
   closeDialog(): void {

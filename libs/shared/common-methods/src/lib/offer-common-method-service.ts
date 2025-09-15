@@ -510,7 +510,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       {
         name: 'LeadPaintIsSelect',
         tooltip: {
-          text: '(Optional) Allows you to test for lead-based paint in older homes and cancel or renegotiate if hazardous levels are found.',
+          text: 'Allows you to test for lead-based paint in older homes and cancel or renegotiate if hazardous levels are found.',
           more: `
         <p><strong>Lead-based paint</strong> was commonly used in homes built before 1978, but it can pose serious health risks—especially to children and pregnant individuals. If the paint is peeling, chipping, or disturbed during renovations, it can release toxic lead dust into the home.</p>
 
@@ -1128,8 +1128,6 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     data: GetOfferDetailResponseModel,
     isDetail: boolean = false
   ): FormGroup {
-    // this.getUserProfile();
-
     const offerForm = this.fb.group(
       {
         step1: this.fb.group({

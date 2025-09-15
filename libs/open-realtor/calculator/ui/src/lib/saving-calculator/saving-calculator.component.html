@@ -16,6 +16,11 @@
                         <input id="PurchasePrice" placeholder="$" [(ngModel)]="purchasePrice"
                             name="purchasePrice" (ngModelChange)="calculateSaving()" appCurrencyFormat />
                     </div>
+                    <div class="col-md-12">
+                        <label for="CommissionRate">Commission Rate %</label>
+                        <input id="CommissionRate"   (input)="onDownPaymentInput($event)"  placeholder="3" type="text" maxlength="2"  [(ngModel)]="commissionRate"
+                             (ngModelChange)="calculateSaving()"  />
+                    </div>
                     <hr>
                     <div class="col-md-12 mt-15">
                         <label for="OpentrueSaving">Opentrue Saving</label>

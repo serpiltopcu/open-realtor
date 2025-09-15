@@ -20,7 +20,7 @@
 
   <form [formGroup]="form" class="dashboard-form">
 
-    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 1 || currentStep === 10"
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 1 "
       formGroupName="step1">
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
@@ -71,7 +71,7 @@
       </div>
     </div>
 
-    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 2 || currentStep === 10"
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 2 "
       formGroupName="step2">
 
       <div class="row">
@@ -97,7 +97,7 @@
       </div>
     </div>
 
-    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 3 || currentStep === 10"
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 3 "
       formGroupName="step3">
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
@@ -123,7 +123,7 @@
       </div>
     </div>
 
-    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 4 || currentStep === 10"
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 4 "
       formGroupName="step4">
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
@@ -134,25 +134,43 @@
         <div class="col-12 col-md-6">
           <h4 class="dash-title-three">Where would you like to buy your home?</h4>
           <span>We are only operational in Massachusetts right now</span>
-          <div class="justify-content-center gx-xxl-5 planning-part">
-            <div class="mt-30 tag-input tag-input-container">
-              <i class="material-icons search-icon">search</i>
-              <tag-input class="custom-tag-input" formControlName="WantToLiveIn" [placeholder]="'Enter city names'"
-                [secondaryPlaceholder]="'Enter city names'" theme="minimal">
-                <tag-input-dropdown [autocompleteItems]="homePreferenceCommonMethodService.allTowns"
-                  [showDropdownIfEmpty]="true" [dynamicUpdate]="false"></tag-input-dropdown>
-              </tag-input>
-            </div>
-            <div class="text-danger small"
-              *ngIf="form.get('step4.WantToLiveIn')?.invalid && form.get('step4.WantToLiveIn')?.touched">
-              Please add at least one city.
-            </div>
-          </div>
+         <div class="planning-part justify-content-center gx-xxl-5">
+  <div class="mt-30 position-relative">
+
+    <!-- Arama ikonu -->
+    <i class="material-icons position-absolute start-0 top-50 translate-middle-y ms-2 pe-none z-1">
+      search
+    </i>
+
+    <!-- Çerçeve + iç boşluk + ikon için soldan padding -->
+    <div class="border rounded-3 py-2 ps-5 pe-3">
+      <tag-input
+        class="w-100 d-block"
+        formControlName="WantToLiveIn"
+        [placeholder]="'Enter city names'"
+        [secondaryPlaceholder]="'Enter city names'"
+        theme="minimal">
+        <tag-input-dropdown
+          [autocompleteItems]="homePreferenceCommonMethodService.allTowns"
+          [showDropdownIfEmpty]="true"
+          [dynamicUpdate]="false">
+        </tag-input-dropdown>
+      </tag-input>
+    </div>
+
+  </div>
+
+  <div class="text-danger small"
+       *ngIf="form.get('step4.WantToLiveIn')?.invalid && form.get('step4.WantToLiveIn')?.touched">
+    Please add at least one city.
+  </div>
+</div>
+
         </div>
       </div>
     </div>
 
-    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 5 || currentStep === 10"
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 5 "
       formGroupName="step5">
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
@@ -198,7 +216,7 @@
       </div>
     </div>
 
-    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 6 || currentStep === 10"
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 6 "
       formGroupName="step6">
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
@@ -239,7 +257,7 @@
       </div>
     </div>
 
-    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 7 || currentStep === 10"
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 7 "
       formGroupName="step7">
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">
@@ -278,7 +296,7 @@
       </div>
     </div>
 
-    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 8 || currentStep === 10"
+    <div class="bg-white card-box border-20 mt-40" *ngIf="currentStep === 8 "
       formGroupName="step8">
       <div class="row">
         <div class="d-none d-md-block col-md-6 listing-card-seven">

@@ -66,7 +66,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
-                        <label for="">Purchase Price
+                        <label for="">Purchase Price ( Offer Price) 
                             <app-custom-tooltip
                                 [data]="offerCommonMethodService.findTooltipData('PurchasePrice')"></app-custom-tooltip>
                         </label>
@@ -144,7 +144,7 @@
                         <app-custom-tooltip
                             [data]="offerCommonMethodService.findTooltipData('DownPayment')"></app-custom-tooltip>
                     </label>
-                    <input type="text" formControlName="DownPayment" maxlength="2" placeholder="e.g. 30" />
+                    <input type="text" (input)="offerCommonMethodService.onDownPaymentInput($event)" formControlName="DownPayment" maxlength="2" placeholder="e.g. 30" />
                     <div *ngIf="offerForm.get('step2.PayOptionType')?.value=== 'Loan' && offerForm.get('step2.DownPayment')?.invalid && offerForm.get('step2.DownPayment')?.touched"
                         class="text-danger small">
                         * Required field

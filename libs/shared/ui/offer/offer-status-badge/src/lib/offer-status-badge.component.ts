@@ -19,9 +19,9 @@ export class OfferStatusBadgeComponent {
   @Input() showIcon = true;
 
   private readonly map: Record<string, StatusConfig> = {
-    'D':   { label: 'Draft',                    classSuffix: 'draft',                       icon: 'pencil' },
+    'D':   { label: 'Draft',                   classSuffix: 'draft',                       icon: 'pencil' },
     'WCS': { label: 'Waiting Co-Buyer Signature', classSuffix: 'waiting-co-buyer-signature', icon: 'users'  },
-    'RC':  { label: 'Received',                classSuffix: 'received',                    icon: 'inbox'  },
+    'RC':  { label: 'Opentrue is reviewing',   classSuffix: 'received',                    icon: 'inbox'  },
     'A':   { label: 'Accepted',                classSuffix: 'accepted',                    icon: 'check'  },
     'AB':  { label: 'Accepted (Backup)',       classSuffix: 'accepted-as-backup',          icon: 'layers' },
     'S':   { label: 'Submitted',               classSuffix: 'submitted',                   icon: 'paper-plane' },
