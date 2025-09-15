@@ -28,24 +28,27 @@ export abstract class DocumentsActionsBase implements OnDestroy {
   protected abstract getList(): void;
 
   async openAddDocument(): Promise<void> {
-    const ref = this.dialog.open(AddDocumentComponent,
-      { width: '1000px', disableClose: true }
-    );
+    const ref = this.dialog.open(AddDocumentComponent, {
+      width: '1000px',
+      disableClose: true,
+    });
     this.sub.add(
-      ref.closed.subscribe((r) => { if (r === 'submit') this.getList(); })
+      ref.closed.subscribe((r) => {
+        if (r === 'submit') this.getList();
+      })
     );
   }
 
   async openUpdateName(arg: GetDocumentListInfoResponseModel): Promise<void> {
-    const ref = this.dialog.open(EditDocumentComponent,
-      {
-        width: '1000px',
-        disableClose: true,
-        data: { FileName: arg.FileName, DocumentId: arg.Id },
-      }
-    );
+    const ref = this.dialog.open(EditDocumentComponent, {
+      width: '1000px',
+      disableClose: true,
+      data: { FileName: arg.FileName, DocumentId: arg.Id },
+    });
     this.sub.add(
-      ref.closed.subscribe((r) => { if (r === 'submit') this.getList(); })
+      ref.closed.subscribe((r) => {
+        if (r === 'submit') this.getList();
+      })
     );
   }
 
@@ -66,7 +69,6 @@ export abstract class DocumentsActionsBase implements OnDestroy {
     );
   }
 
-  
   openDoc(doc: any) {
     const contentType = doc.ContentType;
     const base64Data = doc.File;
@@ -84,5 +86,4 @@ export abstract class DocumentsActionsBase implements OnDestroy {
 
     window.open(blobUrl, '_blank');
   }
-
 }

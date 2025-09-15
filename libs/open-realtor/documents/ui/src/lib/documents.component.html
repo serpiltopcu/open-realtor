@@ -1,26 +1,37 @@
 <app-dashboard-navbar [Title]="'My Documents'"></app-dashboard-navbar>
 
 <h2 class="main-title d-block d-lg-none">My Documents</h2>
-<div class="d-sm-flex align-items-center justify-content-between">
-    <div class="xs-mt-30">
-        <a href="javascript:void(0);" class="dash-btn-one" (click)="openAddDocument()">
-            <i class="bi bi-plus"></i> Add New Document
-        </a>
-    </div>
 
-    <div class="d-flex  xs-mt-30 ">
-        <select class="form-select w-auto" [(ngModel)]="statusFilterValue" (change)="getList()">
-            <option value="PreApproval">Pre-Approval</option>
-            <option value="InitialDeposit">Initial-Deposit</option>
-            <option value="Others">Others</option>
-            <option value="all">All</option>
-        </select>
-    </div>
+<div class="d-flex align-items-center justify-content-between flex-nowrap">
+  <div class="me-2">
+    <a href="javascript:void(0);" class="dash-btn-one d-inline-flex align-items-center"
+       (click)="openAddDocument()">
+      <i class="bi bi-plus me-1"></i> Add New Document
+    </a>
+  </div>
+
+  <div>
+    <select class="form-select form-select-sm w-auto ms-2 flex-shrink-0"
+            [(ngModel)]="statusFilterValue" (change)="getList()">
+      <option value="PreApproval">Pre-Approval</option>
+      <option value="InitialDeposit">Initial-Deposit</option>
+      <option value="Others">Others</option>
+      <option value="all">All</option>
+    </select>
+  </div>
 </div>
 
 
-<div class="bg-white card-box p0 border-20" *ngIf="list; else loadingTemplate">
-    <div class="table-responsive mt-25 pt-25 pb-25 pe-4 ps-4  table-wrapper">
+<div class="bg-white card-box p0 border-20" *ngIf="list && list.length>0; else loadingTemplate">
+    <div class="table-toolbar d-flex justify-content-end mt-25 mb-2">
+        <div class="d-flex justify-content-end gap-2 mt-20 pe-4 d-none d-lg-block">
+            <label class="mb-0 small text-muted">Items per page:</label>
+            <select class="form-select form-select-sm w-auto" [(ngModel)]="pageSize" (change)="onPageSizeChange()">
+                <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }}</option>
+            </select>
+        </div>
+    </div>
+    <div class="table-responsive mt-25 pt-25 pb-25 pe-4 ps-4 table-wrapper">
         <table class="table property-list-table d-none d-lg-table-block">
             <thead>
                 <tr>
@@ -31,12 +42,11 @@
                     <th scope="col">Action</th>
                 </tr>
             </thead>
+
             <tbody class="border-0">
-                <ng-container *ngFor="let doc of list; let i = index">
+                <ng-container *ngFor="let doc of list; let i = index; trackBy: trackById">
                     <tr>
-                        <td>
-                            <b>{{i+1}}</b>
-                        </td>
+                        <td><b>{{ i + 1 + pageIndex * pageSize }}</b></td>
                         <td>
                             <div class="d-lg-flex align-items-center position-relative">
                                 <div class="ps-lg-4 md-pt-10">
@@ -49,7 +59,6 @@
                         </td>
                         <td>{{ doc.Type }}</td>
                         <td>{{ doc.Date }}</td>
-
                         <td>
                             <div class="action-dots float-end dropdown">
                                 <button class="action-btn dropdown-toggle" type="button"
@@ -74,17 +83,19 @@
                                     </li>
                                     <li>
                                         <a class="dropdown-item" href="javascript:void(0);"
-                                            (click)="removeDocument(doc.Id)"><img
-                                                src="assets/dashboard-images/icon/icon_21.svg" alt=""
+                                            (click)="removeDocument(doc.Id)">
+                                            <img src="assets/dashboard-images/icon/icon_21.svg" alt=""
                                                 class="lazy-img" />
-                                            Delete</a>
+                                            Delete
+                                        </a>
                                     </li>
                                 </ul>
                             </div>
                         </td>
                     </tr>
                 </ng-container>
-                <ng-container *ngIf="list.length === 0">
+
+                <ng-container *ngIf="total === 0">
                     <tr>
                         <td colspan="5" class="text-center">No document</td>
                     </tr>
@@ -92,10 +103,19 @@
             </tbody>
         </table>
 
+        <!-- Mobile list -->
         <app-mobile-document-list class="d-block d-lg-none" [data]="list"></app-mobile-document-list>
+
+        <!-- Paginator -->
+        <div class="paginator-wrapper d-flex justify-content-end mt-2 d-none d-lg-block">
+            <mat-paginator [length]="total" [pageIndex]="pageIndex" [pageSize]="pageSize"
+                [pageSizeOptions]="pageSizeOptions" [hidePageSize]="true" [showFirstLastButtons]="true"
+                (page)="onPageChange($event)">
+            </mat-paginator>
+        </div>
     </div>
 </div>
 
 <ng-template #loadingTemplate>
-    <app-loader></app-loader>
+    <app-loader ></app-loader>
 </ng-template>

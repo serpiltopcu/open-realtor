@@ -1,14 +1,16 @@
 import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
-import { Subscription } from 'rxjs';
+import { Subscription, take } from 'rxjs';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { DashboardCommonMethodService } from '@shared/common-methods';
 import {
   DocumentService,
   GetDocumentListInfoResponseModel,
+  GetDocumentListRequestModel,
 } from '@open-realtor/documents/data-access';
 import { DocumentsActionsBase } from './shared/document-list.base';
+import { PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-documents',
@@ -31,6 +33,11 @@ export class DashboardDocumentsComponent
   expandedItemId: number | null = null;
   list!: GetDocumentListInfoResponseModel[];
   statusFilterValue: string = 'all';
+  total = 0;
+  pageIndex = 0;
+  pageSize = 5;
+  pageSizeOptions = [5, 10, 25, 50];
+  trackById = (_: number, item: GetDocumentListInfoResponseModel) => item.Id;
 
   constructor(
     confirmService: ConfirmService,
@@ -48,11 +55,19 @@ export class DashboardDocumentsComponent
   }
 
   protected getList() {
+    this.list = [];
+    const model : GetDocumentListRequestModel={
+      Type : this.statusFilterValue,
+      Skip:  this.pageIndex,
+      Take: this.pageSize
+    }
     this.documentService
-      .getList({ type: this.statusFilterValue })
+      .getList(model)
       .subscribe((res) => {
         if (res.Success) {
           this.list = res.Result;
+          this.total = res.TotalCount;
+           this.dropdownIndex = null;
         } else {
           this.list = [];
           this.alertService.open({ message: res.ResultText, type: 'warning' });
@@ -60,7 +75,13 @@ export class DashboardDocumentsComponent
       });
   }
 
-  // Dropdown açık/kapalı kontrolün burada kalabilir (istersen base'e de alabiliriz)
+
+  onPageChange(event: PageEvent): void {
+    this.pageIndex = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.getList();
+  }
+
   toggleDropdown(index: number) {
     this.dropdownIndex = this.dropdownIndex === index ? null : index;
   }

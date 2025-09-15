@@ -3,7 +3,7 @@ import { Component } from "@angular/core";
 @Component({
   selector: 'app-loader',
   template: `
-<div class="content-loader content-loader-lg">
+<div class="content-loader content-loader-lg mt-25">
   <div class="content-loader-item"></div>
   <div class="content-loader-item"></div>
   <div class="content-loader-item"></div>

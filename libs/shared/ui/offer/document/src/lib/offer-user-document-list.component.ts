@@ -22,7 +22,8 @@ export class OfferUserDocumentListComponent implements OnInit {
         public dialogRef: DialogRef) { }
 
     ngOnInit() {
-        this.documentService.getList({type: this.data}).subscribe(docs => {
+        
+        this.documentService.getList({Type: this.data} as any).subscribe(docs => {
             this.documents = docs.Result.map(doc => ({
                 ...doc,
                 Selected: false

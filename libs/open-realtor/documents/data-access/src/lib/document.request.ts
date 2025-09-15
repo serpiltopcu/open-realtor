@@ -9,3 +9,10 @@ export interface UpdateDocumentNameRequestModel {
     DocumentId: string;
     FileName: string;
 }
+
+
+export interface GetDocumentListRequestModel {
+    Type: string;
+    Skip: number;
+    Take: number;
+}

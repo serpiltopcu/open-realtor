@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
-import { CustomHttpResponse } from "@open-realtor/shared/http-client";
+import { CustomHttpResponse, CustomTotalCountHttpResponse } from "@open-realtor/shared/http-client";
 import { Observable, Subject, takeUntil } from "rxjs";
 import { DocumentApiService } from "./document.api.service";
 import { GetDocumentListInfoResponseModel } from "./document.response";
-import { AddDocumentRequestModel, UpdateDocumentNameRequestModel } from "./document.request";
+import { AddDocumentRequestModel, GetDocumentListRequestModel, UpdateDocumentNameRequestModel } from "./document.request";
 @Injectable({ providedIn: 'any' })
 export class DocumentService {
     destroy$: Subject<boolean> = new Subject<boolean>();
@@ -12,7 +12,7 @@ export class DocumentService {
         private documentApiService: DocumentApiService
     ) { }
 
-    getList(model:{type:string}): Observable<CustomHttpResponse<GetDocumentListInfoResponseModel[]>> {
+    getList(model:GetDocumentListRequestModel): Observable<CustomTotalCountHttpResponse<GetDocumentListInfoResponseModel[]>> {
         return this.documentApiService.getList(model)
             .pipe(takeUntil(this.destroy$));
     }

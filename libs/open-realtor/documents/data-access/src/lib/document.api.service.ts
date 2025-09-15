@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
-import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
+import { CustomHttpResponse, CustomTotalCountHttpResponse, HttpService } from "@open-realtor/shared/http-client";
 import { Observable } from "rxjs";
 import { GetDocumentListInfoResponseModel } from "./document.response";
-import { AddDocumentRequestModel, UpdateDocumentNameRequestModel } from "./document.request";
+import { AddDocumentRequestModel, GetDocumentListRequestModel, UpdateDocumentNameRequestModel } from "./document.request";
 
 
 
@@ -12,7 +12,7 @@ export class DocumentApiService {
     private http: HttpService
   ) { }
 
-  getList(model:{type:string}): Observable<CustomHttpResponse<GetDocumentListInfoResponseModel[]>> {
+  getList(model:GetDocumentListRequestModel): Observable<CustomTotalCountHttpResponse<GetDocumentListInfoResponseModel[]>> {
     return this.http.get('/api/Document/GetAllList', model);
   }
 
