@@ -1,8 +1,8 @@
 export const environment = {
-  production: false,
+  production: true,
+  name:'prod',
   baseUrl:
     'https://opentrue-api-drd5dnbzdmexbucq.canadacentral-01.azurewebsites.net',
-  localhost: 'https://localhost:7148',
   firebaseConfig: {
     apiKey: 'AIzaSyDduOwpkaovsi4l8nvbp8HLUk4_PI2DM20',
     authDomain: 'opentrue-3ab62.firebaseapp.com',
@@ -16,7 +16,7 @@ export const environment = {
     clientId: '24477297945228692',
     ReturnUri: 'https://www.opentrue.ai/facebook-callback',
   },
-  googleApiKey: 'AIzaSyA960EPW8IPEsAIl7RlhCtzf3QDsvI-NDc',
+  googleApiKey: 'AIzaSyB4U29vdkE6KTBw9xQSmxz9GGIMglW_HME',
   googleClientId:
-    '818652287808-342i1if1tg8ds0tsml2c9do76m4bm31g.apps.googleusercontent.com',
+    '198665873069-uo86qr3b69vvqtr5nnf3cgl0s6jr7upl.apps.googleusercontent.com',
 };

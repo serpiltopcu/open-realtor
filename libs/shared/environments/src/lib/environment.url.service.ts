@@ -5,24 +5,15 @@ import { environment } from './environment';
 @Injectable({ providedIn: 'root' })
 export class EnvironmentUrlService {
   constructor(private cookie: CookieService) {}
-  localhost: string = environment.localhost;
   api: string = environment.baseUrl;
 
-  isProduction: boolean = environment.production;
+  isProduction: boolean = environment.name == 'prod';
 
   getEnvironmentURL(url: string) {
-    if (!this.isProduction) {
-      return this.localhost + url;
-    } else {
-      return this.api + url;
-    }
+    return this.api + url;
   }
 
   getBaseEnvironmentURL() {
-    if (!this.isProduction) {
-      return this.localhost;
-    } else {
-      return this.api;
-    }
+    return this.api;
   }
 }

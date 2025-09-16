@@ -55,7 +55,7 @@
             {
               "type": "initial",
               "maximumWarning": "2.5mb",
-              "maximumError": "3mb"
+              "maximumError": "5mb"
             },
             {
               "type": "anyComponentStyle",
@@ -63,7 +63,13 @@
               "maximumError": "4kb"
             }
           ],
-          "outputHashing": "all"
+          "outputHashing": "all",
+          "fileReplacements": [
+            {
+              "replace": "libs/shared/environments/src/lib/environment.ts",
+              "with": "libs/shared/environments/src/lib/environment.prod.ts"
+            }
+          ]
         },
         "development": {
           "buildOptimizer": false,
