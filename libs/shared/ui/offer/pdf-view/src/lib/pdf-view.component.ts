@@ -1,10 +1,7 @@
 import {
-  AfterViewInit,
   Component,
-  ElementRef,
   EventEmitter,
   Inject,
-  numberAttribute,
   OnInit,
   Output,
   ViewChild,
@@ -12,11 +9,10 @@ import {
 import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import {
   OfferDataForViewModel,
-  OfferRequestModel,
 } from '@open-realtor/form/data-access';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { PDFDocument, PDFImage, PDFPage, rgb, StandardFonts } from 'pdf-lib';
+import { PDFDocument, PDFImage, PDFPage, rgb } from 'pdf-lib';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { formatCurrency } from '@angular/common';
 import fontkit from '@pdf-lib/fontkit';
@@ -155,8 +151,8 @@ export class PdfViewComponent implements OnInit {
 
   pdfUrl?: SafeResourceUrl;
   blobUrl!: string;
-  noData: string = 'N/A';
-  owner: string = 'Owner(s) of Record';
+  noData = 'N/A';
+  owner = 'Owner(s) of Record';
   signatureBase64?: string;
   signDate?: string;
   pdfBase64Data?: string;
@@ -189,7 +185,7 @@ export class PdfViewComponent implements OnInit {
     const reader = new FileReader();
     reader.readAsDataURL(blob);
     reader.onloadend = () => {
-      let ppdfBase64Data = reader.result as string;
+      const ppdfBase64Data = reader.result as string;
       this.pdfBase64.emit(ppdfBase64Data);
       this.pdfBase64Data = ppdfBase64Data.split(',')[1];
     };
@@ -492,7 +488,7 @@ export class PdfViewComponent implements OnInit {
     });
 
     //Mortgage
-    var mortgage = this.data.ContingencyData?.Mortgage;
+    const mortgage = this.data.ContingencyData?.Mortgage;
     if (mortgage?.IsSelect) {
       checkBox(5, 650);
 
@@ -521,7 +517,7 @@ export class PdfViewComponent implements OnInit {
     }
 
     //inspection
-    var inspection = this.data.ContingencyData?.Inspection;
+    const inspection = this.data.ContingencyData?.Inspection;
     if (inspection?.IsSelect) {
       checkBox(5, 538);
       page2.drawText(
@@ -559,7 +555,7 @@ export class PdfViewComponent implements OnInit {
     }
 
     //radon
-    var radon = this.data.ContingencyData?.Radon;
+    const radon = this.data.ContingencyData?.Radon;
     if (radon?.IsSelect) {
       checkBox(5, 452);
       page2.drawText(new Date(radon.FromDate).toLocaleDateString('en-US'), {
@@ -573,7 +569,7 @@ export class PdfViewComponent implements OnInit {
     }
 
     //pest
-    var pest = this.data.ContingencyData?.Pest;
+    const pest = this.data.ContingencyData?.Pest;
     if (pest?.IsSelect) {
       checkBox(5, 378);
       page2.drawText(new Date(pest.FromDate).toLocaleDateString('en-US'), {
@@ -594,7 +590,7 @@ export class PdfViewComponent implements OnInit {
     }
 
     //leadPaint
-    var leadPaint = this.data.ContingencyData?.LeadPaint;
+    const leadPaint = this.data.ContingencyData?.LeadPaint;
     if (leadPaint?.IsSelect) {
       checkBox(5, 303);
     }

@@ -1,13 +1,12 @@
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { Component, Inject } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { loadingFor } from '@ngneat/loadoff';
 import {
   AdminOffersService,
   SendOfferMailPageModel,
-  SendOfferMailRequest,
-  UpdateOfferStatusRequest,
+  SendOfferMailRequest
 } from '@open-realtor/admin/offer-list/data-access';
-import { loadingFor } from '@ngneat/loadoff';
-import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AlertService } from '@open-realtor/shared/services/alert';
 
 @Component({

@@ -1,14 +1,14 @@
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { Component, Inject } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { loadingFor } from '@ngneat/loadoff';
 import {
   AdminOffersService,
   OFFER_STATUS_LABELS,
   UpdateOfferStatusRequest,
 } from '@open-realtor/admin/offer-list/data-access';
-import { loadingFor } from '@ngneat/loadoff';
-import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AlertService } from '@open-realtor/shared/services/alert';
 import { OfferStatusEnumModel } from '@open-realtor/shared/common-methods/src';
+import { AlertService } from '@open-realtor/shared/services/alert';
 
 @Component({
   selector: 'app-update-offer-status',

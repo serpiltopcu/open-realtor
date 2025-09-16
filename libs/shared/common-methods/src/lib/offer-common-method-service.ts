@@ -923,7 +923,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   /** --------------------------------
    *  DYNAMIC VALIDATION
    *--------------------------------*/
-  private setupDynamicValidations(form: FormGroup, isDetail: boolean = false) {
+  private setupDynamicValidations(form: FormGroup, isDetail = false) {
     const step9 = form.get('step9') as FormGroup;
     const referralSource = step9.get('ReferralSource');
     const referralOther = step9.get('ReferralSourceOther');
@@ -1104,7 +1104,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     daysToAdd: number,
     options?: { business?: boolean; asString?: boolean }
   ): Date | string {
-    let result = new Date(startDate);
+    const result = new Date(startDate);
 
     result.setDate(result.getDate() + daysToAdd);
 
@@ -1126,7 +1126,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
   patchOfferForm(
     data: GetOfferDetailResponseModel,
-    isDetail: boolean = false
+    isDetail = false
   ): FormGroup {
     const offerForm = this.fb.group(
       {

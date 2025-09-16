@@ -1,6 +1,6 @@
 import {
   AfterViewInit, Component, ElementRef, EventEmitter,
-  HostListener, OnDestroy, Output, ViewChild
+  HostListener, Output, ViewChild
 } from '@angular/core';
 import { DialogRef } from '@angular/cdk/dialog';
 

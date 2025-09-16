@@ -3,7 +3,6 @@ import { Component } from '@angular/core';
 import { AuthService } from '@open-realtor/login/data-access';
 import {
   PrivacyPolicyComponent,
-  CookieBannerComponent,
 } from '@open-realtor/layout/ui';
 @Component({
   selector: 'app-footer',

@@ -1,5 +1,4 @@
 import { Component, Inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { DialogData } from '../confirm.model';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 

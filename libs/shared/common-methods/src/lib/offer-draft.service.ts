@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormService } from '@open-realtor/form/data-access';
-import { Observable, of } from 'rxjs';
-import { AddDraftRequestModel, GetDraftDetailResponseModel, AttachmentModel } from '@open-realtor/form/data-access';
+import { Observable } from 'rxjs';
+import { AddDraftRequestModel, GetDraftDetailResponseModel } from '@open-realtor/form/data-access';
 
 @Injectable({ providedIn: 'root' })
 export class DraftService {

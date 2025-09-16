@@ -9,7 +9,6 @@ import { FindFormHouseRequest } from '@open-realtor/find-house-form/data-access'
 
 import {
   GetHomePreferenceDataResponseModel,
-  GetHomePreferenceDetailResponseModel,
 } from '@open-realtor/home-preferences/data-access';
 
 @Injectable({
@@ -553,7 +552,7 @@ export class HomePreferenceCommonMethodService {
   }
 
   onPhoneInput(event: any): string {
-    let digits = event.target.value.replace(/\D/g, '').slice(0, 10);
+    const digits = event.target.value.replace(/\D/g, '').slice(0, 10);
     let formatted = '';
 
     if (digits.length > 0) formatted += '(' + digits.slice(0, 3);
@@ -699,9 +698,9 @@ export class HomePreferenceCommonMethodService {
 
   onMaxPriceInput(event: Event): string {
     const input = event.target as HTMLInputElement;
-    let raw = input.value;
+    const raw = input.value;
 
-    let numeric = Number(raw.replace(/[^0-9]/g, ''));
+    const numeric = Number(raw.replace(/[^0-9]/g, ''));
 
     if (numeric >= this.sliderMaxValue) {
       input.value = '$' + this.sliderMaxValue.toLocaleString() + '+';
@@ -730,7 +729,7 @@ export class HomePreferenceCommonMethodService {
     newAddedMustOptions: string[],
     newAddedNiceOptions: string[]
   ): FindFormHouseRequest {
-    let model: FindFormHouseRequest = {
+    const model: FindFormHouseRequest = {
       MinPrice: this.convertStringPrice(
         this.getFormValue(form, 'step1.minPrice')
       ),

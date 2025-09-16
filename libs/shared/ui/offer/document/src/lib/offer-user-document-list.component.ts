@@ -1,8 +1,7 @@
-import { Component, ElementRef, EventEmitter, Inject, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Inject, OnInit, Output } from '@angular/core';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { DocumentItem, FormService } from '@open-realtor/form/data-access';
+import { DocumentItem } from '@open-realtor/form/data-access';
 import { DocumentService } from '@open-realtor/documents/data-access';
-import { map } from 'rxjs/operators';
 
 
 @Component({

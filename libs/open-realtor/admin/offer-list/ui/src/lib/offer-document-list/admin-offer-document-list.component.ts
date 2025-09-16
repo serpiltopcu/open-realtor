@@ -1,16 +1,9 @@
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import {
   Component,
-  ElementRef,
-  EventEmitter,
   Inject,
-  OnInit,
-  Output,
-  ViewChild,
+  OnInit
 } from '@angular/core';
-import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { DocumentItem, FormService } from '@open-realtor/form/data-access';
-import { DocumentService } from '@open-realtor/documents/data-access';
-import { map } from 'rxjs/operators';
 import {
   AdminOffersService,
   GetOfferDocumentListResponseModel,

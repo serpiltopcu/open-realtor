@@ -1,5 +1,4 @@
 import { Component, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { DashboardCommonMethodService } from '@shared/common-methods';
 
 @Component({
@@ -7,7 +6,7 @@ import { DashboardCommonMethodService } from '@shared/common-methods';
   templateUrl: './dashboard-layout.component.html',
 })
 export class DashboardLayoutComponent {
-  scrollVisible: boolean = false;
+  scrollVisible = false;
   isSidebarOpen = false;
 
   constructor(private refreshService: DashboardCommonMethodService) {}
