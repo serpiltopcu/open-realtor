@@ -233,13 +233,12 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         tooltip: {
           text: 'The day when the sale is finalized—ownership transfers, funds are paid, and you get the keys.',
           more: `
-  <p>The <strong>Closing Date</strong> is the scheduled day when the buyer and seller complete the transaction.</p>
-
-  <ul>
-    <li>On this day, the buyer signs final loan documents, pays closing costs, and the title officially transfers.</li>
-    <li>The closing date is negotiable and typically occurs 30–45 days after signing the purchase agreement (or sooner for cash deals).</li>
-  </ul>
-
+    <p>The <strong>Closing Date</strong> is the scheduled day when the buyer and seller complete the transaction.</p>
+    <p><b>If less than 30 days (mortgage buyer):</b></p>
+    <p>“Warning: Closing in less than 30 days may not allow enough time for mortgage approval and processing.”</p>
+    <p><b>If more than 45 days:</b></p>
+    <p>“Warning: Closing beyond 45 days may weaken your offer and reduce seller confidence.”</p>
+  
   <p><strong>Example:</strong><br>
   If your offer is accepted on <strong>May 15</strong> and you request a closing date of <strong>June 20</strong>, that gives time for inspections, appraisals, loan processing, and final walkthroughs.</p>
 `,
@@ -308,13 +307,14 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         tooltip: {
           text: 'The date you plan to formally apply for your mortgage. This is usually required within a few days of offer acceptance.',
           more: `
-        <p>The <strong>Loan Application Date</strong> is when you agree to submit your full mortgage application to your lender—typically within 3 to 5 business days after your offer is accepted.</p>
+        <p>The <strong>Loan Application Date</strong> is when you agree to submit your full mortgage application to your lender—typically within 1 to 2 business days after your Sales agreement is signed.</p>
         <ul>
           <li>It helps the seller and their agent track financing progress.</li>
           <li>Delays in applying can push back the entire closing timeline.</li>
         </ul>
         <p><strong>Example:</strong><br>
-        Your offer is accepted on <strong>June 1</strong>. If you enter <strong>June 4</strong> as your loan application date, it shows you're on track to meet financing deadlines and avoid delays.</p>
+        <p>Your  P&S date is on June 1. If you enter June 2 as your loan application date, it shows you're on track to meet financing deadlines and avoid delays.</p>
+</p>
       `,
         },
       },
@@ -323,14 +323,15 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         tooltip: {
           text: 'The deadline by which your lender must provide a formal mortgage commitment. This confirms your financing is fully approved.',
           more: `
-        <p>The <strong>Loan Commitment Date</strong> is the day your lender is expected to issue a binding commitment to fund your mortgage—meaning underwriting is complete and all major conditions have been met.</p>
+        <p>The <strong>Loan Commitment Date</strong> is when your lender is expected to issue a binding mortgage commitment — meaning underwriting is complete and major conditions are cleared.</p>
         <ul>
-          <li>This gives the seller confidence that financing is on track.</li>
-          <li>If you don’t meet this date, the seller may cancel the agreement unless an extension is granted.</li>
+          <li><b>Default:</b> 7 days before the closing date.</li>
+          <li>Typically falls about <b> 3 weeks after your loan application </b></li>
+          <li>This reassures the seller that financing is on track.</li>
+          <li>If not met, the seller may cancel the agreement unless an extension is granted.</li>
         </ul>
-        <p>Typical timeline: 21–30 days after the offer is accepted.</p>
         <p><strong>Example:</strong><br>
-        Your offer is accepted on <strong>June 1</strong>, and you set a Loan Commitment Date of <strong>June 25</strong>. That means your lender must issue final approval by then, or you risk breaching the contract.</p>
+       <p>If your P&S agreement is signed on June 1, you apply for your loan right away, and your closing date is July 1, the default Loan Commitment Date would be June 24. That gives about 3 weeks from loan application to final approval.</p></p>
       `,
         },
       },
@@ -528,9 +529,11 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         </ul>
 
         <p>In most U.S. states, sellers are legally required to disclose known lead hazards and provide buyers with a federal lead-based paint disclosure form for homes built before 1978.</p>
-
-        <p><strong>Example:</strong><br>
-          You're buying a home built in 1965. You add a lead paint contingency and have a certified inspector conduct a test. If lead is found in deteriorating paint, you can ask the seller to remove it professionally—or walk away from the deal.</p>
+<p>Please see link below for </p>
+<p><a href="https://www.mass.gov/doc/property-transfer-lead-paint-notification-property-transfer-certification-form/download" target="_blank">CHILDHOOD LEAD POISONING PREVENTION PROGRAM (CLPPP) PROPERTY TRANSFER LEAD PAINT NOTIFICATION</a></p>
+<p>CLPPP posts lead inspection histories for homes on our <a href="https://www.mass.gov/info-details/find-your-homes-lead-history" target="_blank"><b>Lead Safe Homes</b></a></p>
+        <p><strong>Example:</strong>
+          <p>You're buying a home built in 1965. You add a lead paint contingency and have a certified inspector conduct a test. If lead is found in deteriorating paint, you can ask the seller to remove it professionally—or walk away from the deal.</p></p>
       `,
         },
       },
@@ -807,15 +810,108 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       },
       { validators: [this.maxOfferNotExceedPurchase()] }
     );
-
     this.setupDynamicValidations(form);
-
+    this.offerValidityDateValueChanges(form);
+       this.setDefaultFormValues(form);
     this.getUserProfile(form);
+
     return form;
   }
 
+    offerValidityDateValueChanges(offerForm: FormGroup) {
+      offerForm
+        .get('step2.OfferValidityDate')
+        ?.valueChanges.subscribe((offerDate: Date) => {
+          if (offerDate && offerDate.getFullYear() >= new Date().getFullYear()) {
+            offerForm.get('step4.PSSignDate')?.setValue(
+              this.addDynamicDays(offerDate, 9, {
+                business: true,
+                asString: true,
+              })
+            );
+  
+            var psDate = new Date(offerForm.get('step4.PSSignDate')?.value);
+            offerForm.get('step4.ClosingDate')?.setValue(
+              this.addDynamicDays(psDate, 30, {
+                business: true,
+                asString: true,
+              })
+            );
+            offerForm.get('step6.Mortgage.FromDate')?.setValue(
+              this.addDynamicDays(psDate, 1, {
+                asString: true,
+              })
+            );
+            offerForm.get('step6.Mortgage.ToDate')?.setValue(
+              this.addDynamicDays(psDate, 7, {
+                asString: true,
+              })
+            );
+            offerForm.get('step6.Inspection.FromDate')?.setValue(
+              this.addDynamicDays(offerDate, 4, {
+                asString: true,
+              })
+            );
+            offerForm.get('step6.Inspection.ToDate')?.setValue(
+              this.addDynamicDays(offerDate, 8, {
+                asString: true,
+              })
+            );
+            offerForm.get('step6.Pest.FromDate')?.setValue(
+              this.addDynamicDays(offerDate, 4, {
+                asString: true,
+              })
+            );
+            offerForm.get('step6.Pest.ToDate')?.setValue(
+              this.addDynamicDays(offerDate, 8, {
+                asString: true,
+              })
+            );
+            offerForm.get('step6.Radon.FromDate')?.setValue(
+              this.addDynamicDays(offerDate, 4, {
+                asString: true,
+              })
+            );
+            offerForm.get('step6.Radon.ToDate')?.setValue(
+              this.addDynamicDays(offerDate, 8, {
+                asString: true,
+              })
+            );
+          }
+        });
+    }
+
   canEditStatus(statusKey?: string): boolean {
     return !!statusKey && EDITABLE_STATUSES.has(statusKey.toUpperCase());
+  }
+
+  setDefaultFormValues(offerForm: FormGroup) {
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    let initalDeposit = 1000;
+
+    offerForm.get('step2.OfferValidityDate')?.setValue(tomorrow);
+    offerForm.get('step3.InitialDeposit')?.setValue(initalDeposit);
+  }
+
+  setDefaultAdditionalDeposit(offerForm: FormGroup) {
+    let purchasePrice = this.convertPriceToNumber(
+      offerForm.get('step2.PurchasePrice')?.value
+    );
+    let initalDeposit = this.convertPriceToNumber(
+      offerForm.get('step3.InitialDeposit')?.value
+    );
+    let additionalDeposit = this.convertPriceToNumber(
+      offerForm.get('step3.AdditionalDeposit')?.value
+    );
+
+    if (!additionalDeposit)
+      offerForm
+        .get('step3.AdditionalDeposit')
+        ?.setValue((purchasePrice * 5) / 100 - initalDeposit);
+
+    return offerForm;
   }
 
   toNum = (v: any) => Number(String(v ?? '').replace(/[^\d.-]/g, ''));
@@ -1277,6 +1373,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     );
 
     this.setupDynamicValidations(offerForm, isDetail);
+        this.offerValidityDateValueChanges(offerForm);
     return offerForm;
   }
 

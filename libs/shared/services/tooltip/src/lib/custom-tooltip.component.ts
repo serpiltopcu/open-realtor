@@ -75,8 +75,7 @@ export class CustomTooltipComponent {
 
     this.dialog.open(TooltipReadMoreComponent, {
       data: content,
-      width: isMobile ? '90vw' : '50vw',
-      maxWidth: '100vw',
+      width: isMobile ? '90vw' : '70vw',
     });
   }
 }
