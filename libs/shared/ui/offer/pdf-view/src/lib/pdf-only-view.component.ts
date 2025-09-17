@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Inject, OnInit, Output, ViewChild } from '@angular/core';
 import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { PDFDocument, PDFImage, PDFPage, rgb } from 'pdf-lib';
+import { PDFDocument } from 'pdf-lib';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import fontkit from '@pdf-lib/fontkit';
 import { DialogService } from '@shared/common-methods';

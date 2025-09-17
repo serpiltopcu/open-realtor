@@ -66,7 +66,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
-                        <label for="">Purchase Price ( Offer Price) 
+                        <label for="">Purchase Price (Offer Price) 
                             <app-custom-tooltip
                                 [data]="offerCommonMethodService.findTooltipData('PurchasePrice')"></app-custom-tooltip>
                         </label>
@@ -232,6 +232,7 @@
                             you expect faster acceptance or have a specific timeline in mind, please revise.
                         </small>
                     </div>
+                                          <small class="fs-12">Default is 9 days after the offer validity date. Can be revised, but less than 7 days is not recommended.</small>
                 </div>
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
@@ -427,7 +428,7 @@
                                     * Required field
                                 </div>
                                 <small class="text-muted d-block footnote">
-                                    Pre-filled as 7 days after the Sales Agreement Date to align with typical lender
+                                    Pre-filled as 1 days after the Sales Agreement Date to align with typical lender
                                     requirements. Adjust
                                     this if you've already applied or need more time. </small>
                             </div>
@@ -454,9 +455,8 @@
                                     * Required field
                                 </div>
                                 <small class="text-muted d-block">
-                                    Pre-filled as 21 days after the Sales Agreement Date—this is the expected date for
-                                    full lender
-                                    approval. You may modify if your lender requires a different timeline.
+                                    Pre-filled as 7 days after the Sales Agreement Date—this is the expected date for
+                                    full lender approval. You may modify if your lender requires a different timeline.
                                 </small>
                             </div>
                         </div>
@@ -507,7 +507,7 @@
                                     * Required field
                                 </div>
                                 <small class="text-muted d-block">
-                                    Pre-filled as 7 days after your Offer Validity Date, giving time for scheduling once
+                                    Pre-filled as 4 days after your Offer Validity Date, giving time for scheduling once
                                     the offer is
                                     accepted. You can update this to match your availability.
                                 </small>
@@ -533,7 +533,7 @@
                                     class="text-danger small">
                                     * Required field
                                 </div>
-                                <small class="text-muted d-block">Pre-filled as 13 days after your Offer Validity Date,
+                                <small class="text-muted d-block">Pre-filled as 8 days after your Offer Validity Date,
                                     giving you time
                                     to respond to the inspection findings. Adjust this if your inspection is earlier or
                                     later.</small>
@@ -627,7 +627,7 @@
                                     * Required field
                                 </div>
                                 <small class="text-muted d-block">
-                                    Pre-filled as 7 days after your Offer Validity Date. This gives time to schedule a
+                                    Pre-filled as 4 days after your Offer Validity Date. This gives time to schedule a
                                     pest inspection
                                     after offer acceptance.
                                 </small>
@@ -652,7 +652,7 @@
                                     class="text-danger small">
                                     * Required field
                                 </div>
-                                <small class="text-muted d-block">Pre-filled as 13 days after your Offer Validity Date
+                                <small class="text-muted d-block">Pre-filled as 8 days after your Offer Validity Date
                                     to allow time to
                                     review pest report and decide next steps. Adjust if needed.</small>
                             </div>
@@ -703,7 +703,7 @@
                                     * Required field
                                 </div>
                                 <small class="text-muted d-block">
-                                    Pre-filled as 7 days after your Offer Validity Date. Adjust this if you already have
+                                    Pre-filled as 4 days after your Offer Validity Date. Adjust this if you already have
                                     a radon test
                                     scheduled or need more time.
                                 </small>
@@ -728,7 +728,7 @@
                                     class="text-danger small">
                                     * Required field
                                 </div>
-                                <small class="text-muted d-block">Pre-filled as 14 days after your Offer Validity Date,
+                                <small class="text-muted d-block">Pre-filled as 8 days after your Offer Validity Date,
                                     giving you time
                                     to receive and evaluate the radon test results. You may change this based on your
                                     testing

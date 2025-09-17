@@ -98,7 +98,7 @@
       <div class="row">
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
-            <label for="">Purchase Price ( Offer Price)
+            <label for="">Purchase Price (Offer Price)
               <app-custom-tooltip
                 [data]="offerCommonMethodService.findTooltipData('PurchasePrice')"></app-custom-tooltip>
             </label>
@@ -126,7 +126,8 @@
                   <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                   <mat-datepicker #picker></mat-datepicker>
                 </mat-form-field>
-                <ng-container *ngIf="offerForm.get('step2.OfferValidityDate')?.touched && offerForm.get('step2.OfferValidityDate') as c">
+                <ng-container
+                  *ngIf="offerForm.get('step2.OfferValidityDate')?.touched && offerForm.get('step2.OfferValidityDate') as c">
                   <mat-error *ngIf="c.hasError('required')" class="small">
                     This field is required.
                   </mat-error>
@@ -160,6 +161,7 @@
                   * Required field
                 </div>
               </div>
+              <small class="fs-12">Default is next day at 5:00 pm. You can adjust if needed.</small>
             </div>
           </div>
         </div>
@@ -189,7 +191,8 @@
           <label for="">Down Payment %
             <app-custom-tooltip [data]="offerCommonMethodService.findTooltipData('DownPayment')"></app-custom-tooltip>
           </label>
-          <input type="text" (input)="offerCommonMethodService.onDownPaymentInput($event)" formControlName="DownPayment" maxlength="2" placeholder="e.g. 30" />
+          <input type="text" (input)="offerCommonMethodService.onDownPaymentInput($event)" formControlName="DownPayment"
+            maxlength="2" placeholder="e.g. 30" />
           <div
             *ngIf="offerForm.get('step2.PayOptionType')?.value=== 'Loan' && offerForm.get('step2.DownPayment')?.invalid && offerForm.get('step2.DownPayment')?.touched"
             class="text-danger small">
@@ -229,6 +232,8 @@
                 [data]="offerCommonMethodService.findTooltipData('InitialDeposit')"></app-custom-tooltip>
             </label>
             <input type="text" formControlName="InitialDeposit" appCurrencyFormat placeholder="$" />
+            <small class="fs-12">We set $1,000 as default. You can change it — higher deposits may strengthen your
+              offer.</small>
             <div
               *ngIf="(offerForm.get('step3.InitialDeposit')?.invalid || offerForm.get('step3.InitialDeposit').value === '$') && offerForm.get('step3.InitialDeposit')?.touched"
               class="text-danger small">
@@ -243,6 +248,9 @@
                 [data]="offerCommonMethodService.findTooltipData('AdditionalDeposit')"></app-custom-tooltip>
             </label>
             <input type="text" formControlName="AdditionalDeposit" appCurrencyFormat placeholder="$" />
+            <small class="fs-12">Default is 5% of the offer price minus the initial deposit. You can change it — a
+              higher deposit may strengthen your offer.</small>
+
             <div
               *ngIf="(offerForm.get('step3.AdditionalDeposit')?.invalid || offerForm.get('step3.AdditionalDeposit').value === '$') && offerForm.get('step3.AdditionalDeposit')?.touched"
               class="text-danger small">
@@ -287,11 +295,11 @@
                 This date cannot be selected.
               </mat-error>
             </ng-container>
-            <small class="text-muted d-block footnote">
-              Pre-filled as 15 days after your Offer Validity Date, assuming the seller accepts the offer by then. If
-              you expect faster acceptance or have a specific timeline in mind, please revise.
+            <small class="text-muted d-block footnote">Default is 9 days after the offer validity date. Can be revised, but less than 7 days is not recommended.
             </small>
           </div>
+            
+
         </div>
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
@@ -310,7 +318,8 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerClosingDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerClosingDate></mat-datepicker>
                 </mat-form-field>
-                <ng-container *ngIf="offerForm.get('step4.ClosingDate').touched && offerForm.get('step4.ClosingDate') as c">
+                <ng-container
+                  *ngIf="offerForm.get('step4.ClosingDate').touched && offerForm.get('step4.ClosingDate') as c">
                   <mat-error *ngIf="c.hasError('required')">
                     This field is required.
                   </mat-error>
@@ -421,7 +430,8 @@
                 accept=".pdf,.jpeg,.jpg" (change)="onFilesSelected($event, checkDocument)" />
             </div>
             <div class="upload-btn d-inline-block position-relative me-4 right">
-              <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font" (click)="openExistDocuments(checkDocument)">Use Existing</button>
+              <button class="px-2 px-sm-3 px-md-4 px-lg-5 btn-font" (click)="openExistDocuments(checkDocument)">Use
+                Existing</button>
             </div>
           </div>
         </div>
@@ -490,7 +500,7 @@
                   * Required field
                 </div>
                 <small class="text-muted d-block footnote">
-                  Pre-filled as 7 days after the Sales Agreement Date to align with typical lender requirements. Adjust
+                  Pre-filled as 1 days after the Sales Agreement Date to align with typical lender requirements. Adjust
                   this if you've already applied or need more time. </small>
               </div>
             </div>
@@ -515,7 +525,7 @@
                   * Required field
                 </div>
                 <small class="text-muted d-block">
-                  Pre-filled as 21 days after the Sales Agreement Date—this is the expected date for full lender
+                  Pre-filled as 7 days after the Sales Agreement Date—this is the expected date for full lender
                   approval. You may modify if your lender requires a different timeline.
                 </small>
               </div>
@@ -568,7 +578,7 @@
                   * Required field
                 </div>
                 <small class="text-muted d-block">
-                  Pre-filled as 7 days after your Offer Validity Date, giving time for scheduling once the offer is
+                  Pre-filled as 4 days after your Offer Validity Date, giving time for scheduling once the offer is
                   accepted. You can update this to match your availability.
                 </small>
               </div>
@@ -593,7 +603,7 @@
                   class="text-danger small">
                   * Required field
                 </div>
-                <small class="text-muted d-block">Pre-filled as 13 days after your Offer Validity Date, giving you time
+                <small class="text-muted d-block">Pre-filled as 8 days after your Offer Validity Date, giving you time
                   to respond to the inspection findings. Adjust this if your inspection is earlier or later.</small>
               </div>
             </div>
@@ -683,7 +693,7 @@
                   * Required field
                 </div>
                 <small class="text-muted d-block">
-                  Pre-filled as 7 days after your Offer Validity Date. This gives time to schedule a pest inspection
+                  Pre-filled as 4 days after your Offer Validity Date. This gives time to schedule a pest inspection
                   after offer acceptance.
                 </small>
               </div>
@@ -701,11 +711,12 @@
                   <mat-datepicker-toggle matSuffix [for]="pickerPestToDate"></mat-datepicker-toggle>
                   <mat-datepicker #pickerPestToDate></mat-datepicker>
                 </mat-form-field>
-                <div *ngIf="offerForm.get('step6.Pest.ToDate')?.invalid && (offerForm.get('step6.Pest.ToDate')?.touched || offerForm.get('step6.Pest.ToDate')?.dirty)"
+                <div
+                  *ngIf="offerForm.get('step6.Pest.ToDate')?.invalid && (offerForm.get('step6.Pest.ToDate')?.touched || offerForm.get('step6.Pest.ToDate')?.dirty)"
                   class="text-danger small">
                   * Required field
                 </div>
-                <small class="text-muted d-block">Pre-filled as 13 days after your Offer Validity Date to allow time to
+                <small class="text-muted d-block">Pre-filled as 8 days after your Offer Validity Date to allow time to
                   review pest report and decide next steps. Adjust if needed.</small>
               </div>
             </div>
@@ -752,7 +763,7 @@
                   * Required field
                 </div>
                 <small class="text-muted d-block">
-                  Pre-filled as 7 days after your Offer Validity Date. Adjust this if you already have a radon test
+                  Pre-filled as 4 days after your Offer Validity Date. Adjust this if you already have a radon test
                   scheduled or need more time.
                 </small>
               </div>
@@ -775,7 +786,7 @@
                   class="text-danger small">
                   * Required field
                 </div>
-                <small class="text-muted d-block">Pre-filled as 14 days after your Offer Validity Date, giving you time
+                <small class="text-muted d-block">Pre-filled as 8 days after your Offer Validity Date, giving you time
                   to receive and evaluate the radon test results. You may change this based on your testing
                   schedule.</small>
               </div>
@@ -1087,8 +1098,8 @@
       </div>
 
     </div>
-    <div class="bg-white card-box border-20 mt-40" *ngIf="(currentStep === 9 || currentStep === 100) && !hideReferralSource"
-      formGroupName="step9">
+    <div class="bg-white card-box border-20 mt-40"
+      *ngIf="(currentStep === 9 || currentStep === 100) && !hideReferralSource" formGroupName="step9">
       <div class="dash-input-wrapper mb-30">
         <div class="row">
           <div class="col-sm-6">

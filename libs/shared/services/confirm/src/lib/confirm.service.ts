@@ -12,8 +12,8 @@ export class ConfirmService {
 
   public confirm(
     message: string ,
-    okText: string = "Yes",
-    cancelText: string ="No"
+    okText = "Yes",
+    cancelText ="No"
   ) {
     const modalRef = this.dialog.open(ConfirmComponent, {
       data: {

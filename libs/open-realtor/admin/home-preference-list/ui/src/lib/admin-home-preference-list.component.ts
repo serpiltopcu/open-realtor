@@ -1,14 +1,14 @@
-import { Component, HostListener, OnInit, Renderer2 } from '@angular/core';
-import { ConfirmService } from '@open-realtor/shared/services/confirm';
-import { AlertService } from '@open-realtor/shared/services/alert';
 import { Dialog } from '@angular/cdk/dialog';
+import { Component, HostListener, OnInit, Renderer2 } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
 import {
   AdminHomePreferenceService,
   GetAdminHomePreferenceListRequest,
   GetAdminHomePreferenceListResponseModel,
 } from '@open-realtor/admin/home-preference-list/data-access';
+import { AlertService } from '@open-realtor/shared/services/alert';
+import { ConfirmService } from '@open-realtor/shared/services/confirm';
+import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
 @Component({
   selector: 'app-admin-home-preference-list',
   templateUrl: './admin-home-preference-list.component.html',

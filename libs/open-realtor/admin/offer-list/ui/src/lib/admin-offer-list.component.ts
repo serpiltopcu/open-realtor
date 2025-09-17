@@ -1,28 +1,25 @@
+import { Dialog } from '@angular/cdk/dialog';
 import {
   Component,
   HostListener,
-  OnDestroy,
-  OnInit,
-  Renderer2,
+  OnInit
 } from '@angular/core';
-import { ConfirmService } from '@open-realtor/shared/services/confirm';
-import { AlertService } from '@open-realtor/shared/services/alert';
-import { Dialog } from '@angular/cdk/dialog';
-import { DialogService } from '@shared/common-methods';
+import { FormControl } from '@angular/forms';
 import {
   AdminOffersService,
-  GetOfferListResponseModel,
   GetAdminOfferListRequest,
-  SendOfferMailPageModel,
   GetOfferDetailResponseModel,
+  GetOfferListResponseModel,
+  SendOfferMailPageModel,
 } from '@open-realtor/admin/offer-list/data-access';
-import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
-import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
-import { FormControl } from '@angular/forms';
+import { AlertService } from '@open-realtor/shared/services/alert';
+import { ConfirmService } from '@open-realtor/shared/services/confirm';
+import { DialogService } from '@shared/common-methods';
 import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
-import { AdminOfferDocumentListComponent } from './offer-document-list/admin-offer-document-list.component';
-import { user } from '@angular/fire/auth';
 import { AdminOfferDetailComponent } from './offer-detail/admin-offer-detail.component';
+import { AdminOfferDocumentListComponent } from './offer-document-list/admin-offer-document-list.component';
+import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
+import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
 
 @Component({
   selector: 'app-admin-offer-list',

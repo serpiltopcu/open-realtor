@@ -167,7 +167,7 @@ export class DashboardOfferDetailComponent
           d.getFullYear() >= new Date().getFullYear()
         ) {
           this.offerForm.get('step4.PSSignDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 15, {
+            this.offerCommonMethodService.addDynamicDays(d, 9, {
               business: true,
               asString: true,
             })
@@ -180,42 +180,42 @@ export class DashboardOfferDetailComponent
             })
           );
           this.offerForm.get('step6.Mortgage.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(ps, 7, {
+            this.offerCommonMethodService.addDynamicDays(ps, 1, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Mortgage.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(ps, 21, {
+            this.offerCommonMethodService.addDynamicDays(ps, 7, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Inspection.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 7, {
+            this.offerCommonMethodService.addDynamicDays(d, 4, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Inspection.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 13, {
+            this.offerCommonMethodService.addDynamicDays(d, 8, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Pest.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 7, {
+            this.offerCommonMethodService.addDynamicDays(d, 4, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Pest.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 13, {
+            this.offerCommonMethodService.addDynamicDays(d, 8, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Radon.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 7, {
+            this.offerCommonMethodService.addDynamicDays(d, 4, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Radon.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 14, {
+            this.offerCommonMethodService.addDynamicDays(d, 8, {
               asString: true,
             })
           );
@@ -295,7 +295,6 @@ export class DashboardOfferDetailComponent
       );
 
       autocomplete.addListener('place_changed', () => {
-        debugger;
         const place = autocomplete.getPlace();
         if (!place || !place.formatted_address) {
           return;

@@ -1,3 +1,4 @@
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import {
   AfterViewInit,
   Component,
@@ -11,14 +12,19 @@ import {
   ViewChild,
   ViewChildren,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup } from '@angular/forms';
-import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { loadingFor } from '@ngneat/loadoff';
 import {
   AttachmentModel,
   DocumentTypeModel,
   OfferDataForViewModel,
 } from '@open-realtor/form/data-access';
+import {
+  GetOfferDetailResponseModel,
+  UpdateOfferRequest
+} from '@open-realtor/offers/data-access';
+import { AdminOffersService } from '@open-realtor/open-realtor/admin/offer-list/data-access/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import {
   DialogService,
@@ -28,14 +34,7 @@ import {
   OfferCommonMethodService,
   StepNavigationService,
 } from '@shared/common-methods';
-import {
-  GetOfferDetailResponseModel,
-  OffersService,
-  UpdateOfferRequest,
-} from '@open-realtor/offers/data-access';
 import { forkJoin } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AdminOffersService } from '@open-realtor/open-realtor/admin/offer-list/data-access/src';
 declare const google: any;
 
 @Component({

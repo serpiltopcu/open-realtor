@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { AiService } from '../ai.service';
 import { delay, finalize, catchError } from 'rxjs/operators';
 import { of } from 'rxjs';

@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
-import { AlertService } from '@open-realtor/shared/services/alert';
+import { Component, OnInit } from '@angular/core';
 import {
   AdminFeedbackService,
   GetFeedbackResponseModel,
 } from '@open-realtor/admin/feedback/data-access';
+import { AlertService } from '@open-realtor/shared/services/alert';
 
 @Component({
   selector: 'app-admin-feedback',

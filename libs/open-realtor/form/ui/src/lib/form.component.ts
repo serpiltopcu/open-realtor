@@ -149,7 +149,8 @@ export class FormComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.date = moment(new Date());
     this.offerForm = this.offerCommonMethodService.initForm();
-    this.offerValidityDateValueChanges();
+    
+ 
 
     this.isBootstrapping = true;
     this.checkHasOfferPreparationAsync().then(() => {
@@ -191,68 +192,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     });
   }
 
-  offerValidityDateValueChanges() {
-    this.offerForm
-      .get('step2.OfferValidityDate')
-      ?.valueChanges.subscribe((offerDate: Date) => {
-        if (offerDate && offerDate.getFullYear() >= new Date().getFullYear()) {
-          this.offerForm.get('step4.PSSignDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 15, {
-              business: true,
-              asString: true,
-            })
-          );
 
-          var psDate = new Date(this.offerForm.get('step4.PSSignDate')?.value);
-          this.offerForm.get('step4.ClosingDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(psDate, 30, {
-              business: true,
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Mortgage.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(psDate, 7, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Mortgage.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(psDate, 21, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Inspection.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 7, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Inspection.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 13, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Pest.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 7, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Pest.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 13, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Radon.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 7, {
-              asString: true,
-            })
-          );
-          this.offerForm.get('step6.Radon.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(offerDate, 14, {
-              asString: true,
-            })
-          );
-        }
-      });
-  }
 
   ngAfterViewInit(): void {
     this.googleMapsLoader.load().then(() => {
@@ -280,7 +220,6 @@ export class FormComponent implements OnInit, AfterViewInit {
 
     this.selectedFiles = data.CheckDocuments ?? [];
     this.selectedPreApprovalFiles = data.PreApprovalDocuments ?? [];
-    this.offerValidityDateValueChanges();
   }
 
   onBuyerSignatureChanged(signatureBase64: string | null) {
@@ -302,7 +241,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         const place = autocomplete.getPlace();
         if (!place || !place.formatted_address) {
           return;
-        }debugger
+        }
 
         const controlName = this.addressControls[index];
         const address = this.offerCommonMethodService.formatAddress(place);
@@ -310,19 +249,14 @@ export class FormComponent implements OnInit, AfterViewInit {
         if (this.currentStep === 1) {
           this.offerForm.get(controlName)?.setValue(address);
         } else if (this.currentStep === 8 && index === 0) {
-          this.offerForm
-            .get('step8.Address')
-            ?.setValue(address);
+          this.offerForm.get('step8.Address')?.setValue(address);
         } else if (this.currentStep === 8 && index === 1) {
-          this.offerForm
-            .get('step8.CoBuyer.Address')
-            ?.setValue(address);
+          this.offerForm.get('step8.CoBuyer.Address')?.setValue(address);
         }
       });
     });
   }
 
-  
   // -------------------- Helpers --------------------
   onDateInput(event: Event, formPath: string): void {
     this.offerForm
@@ -361,7 +295,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       return;
     }
 
-    if (this.currentStep === this.totalSteps || this.currentStep === 100) {
+    if (this.currentStep === this.totalSteps) {
       this.viewModel = this.offerCommonMethodService.convertToModel(
         this.offerForm,
         [],
@@ -388,7 +322,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         if (!this.authService.isAuthenticated) {
           this.dialogService.openLogin(() => {
             this.checkHasOfferPreparation();
-             this.checkFirstOffer();
+            this.checkFirstOffer();
           });
 
           return;
@@ -400,6 +334,11 @@ export class FormComponent implements OnInit, AfterViewInit {
         }
       }
       this.currentStep++;
+      if (this.currentStep == 3)
+        this.offerCommonMethodService.setDefaultAdditionalDeposit(
+          this.offerForm
+        );
+
       this.cdr.detectChanges();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -702,7 +641,6 @@ export class FormComponent implements OnInit, AfterViewInit {
             res.Result
           );
           this.currentStep = res.Result.CurrentStep;
-          this.offerValidityDateValueChanges();
           this.isLoading = false;
         }
       });
