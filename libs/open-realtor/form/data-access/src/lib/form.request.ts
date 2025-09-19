@@ -1,5 +1,4 @@
-export interface OfferRequestModel extends OfferDataModel {
-}
+export interface OfferRequestModel extends OfferDataModel {}
 
 export interface AddDraftRequestModel extends OfferDataModel {
   DraftId?: string | null;
@@ -14,6 +13,7 @@ export interface OfferDataModel {
   OfferValidityDate: string;
   OfferValidityTime: string;
   PayOptionTypeKey: string;
+  BuyerCommissionRate: string;
   DownPayment: number;
   InitialDeposit: number;
   AdditionalDeposit: number;
@@ -23,7 +23,11 @@ export interface OfferDataModel {
   PreApprovalDocuments?: AttachmentModel[] | null;
   CheckDocuments?: AttachmentModel[] | null;
   ContingencyData?: ContingencyModel | null;
-  EscalationClause?: { IsSelect: boolean, MaximumOfferPrice: number, IncrementAmount: number } | null;
+  EscalationClause?: {
+    IsSelect: boolean;
+    MaximumOfferPrice: number;
+    IncrementAmount: number;
+  } | null;
   Buyer?: BuyerModel | null;
   CoBuyer?: CoBuyerModel | null;
   ReferralSource: string;
@@ -32,14 +36,16 @@ export interface OfferDataModel {
   StatusKey?: string;
 }
 
-
 export interface ContingencyModel {
-  Inspection: ContingencyInfoModel & { DefectAllowance: number, IsDefectAllowance: boolean };
+  Inspection: ContingencyInfoModel & {
+    DefectAllowance: number;
+    IsDefectAllowance: boolean;
+  };
   Mortgage: ContingencyInfoModel;
   Pest: ContingencyInfoModel;
   Radon: ContingencyInfoModel;
   LeadPaint: { IsSelect: boolean };
-  CustomContingency: { IsSelect: boolean, Address: string };
+  CustomContingency: { IsSelect: boolean; Address: string };
 }
 
 export interface CoBuyerModel extends BuyerInfoModel {
@@ -66,8 +72,8 @@ export interface ContingencyInfoModel {
 }
 
 export interface AttachmentModel {
-  Id?:string;
-  DocumentId?:string;
+  Id?: string;
+  DocumentId?: string;
   File?: string;
   ContentType?: string;
   FileName?: string;
@@ -77,7 +83,7 @@ export interface AddPhoneVerificationRequestModel {
   PhoneNumber: string;
 }
 
-export interface AddRatingRequestModel  {
+export interface AddRatingRequestModel {
   Rating: number;
   Comment: string;
 }

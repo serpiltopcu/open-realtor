@@ -111,7 +111,7 @@ export class HomePreferenceCommonMethodService {
       value: '010',
     },
     {
-      label: 'Good School District',
+      label: 'School District',
       img: 'assets/images/find-house/FindHome-School.png',
       value: '011',
     },

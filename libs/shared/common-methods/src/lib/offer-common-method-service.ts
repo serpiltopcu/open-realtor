@@ -3,23 +3,24 @@ import {
   AbstractControl,
   FormBuilder,
   FormGroup,
+  ValidationErrors,
   ValidatorFn,
   Validators,
 } from '@angular/forms';
 import {
-  AttachmentModel,
-  OfferRequestModel,
-} from '@open-realtor/form/data-access';
-import { GetOfferDetailResponseModel } from '@open-realtor/offers/data-access';
-import {
   AddDocumentRequestModel,
   DocumentService,
 } from '@open-realtor/documents/data-access';
-import { catchError, forkJoin, map, of } from 'rxjs';
+import {
+  AttachmentModel,
+  OfferRequestModel,
+} from '@open-realtor/form/data-access';
 import {
   AuthService,
   GetProfileResponse,
 } from '@open-realtor/login/data-access';
+import { GetOfferDetailResponseModel } from '@open-realtor/offers/data-access';
+import { catchError, forkJoin, map, of } from 'rxjs';
 
 export enum OfferStatusEnumModel {
   WaitingCoBuyerSignature = 'WCS',
@@ -723,6 +724,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
               Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/),
             ],
           ],
+          BuyerCommissionRate: [
+            '2.5',
+            [Validators.required, this.rateRangeValidator(0, 3.5)],
+          ],
           OfferValidityAmPm: ['PM', Validators.required],
           PayOptionType: ['', Validators.required],
           DownPayment: [''],
@@ -812,74 +817,179 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     );
     this.setupDynamicValidations(form);
     this.offerValidityDateValueChanges(form);
-       this.setDefaultFormValues(form);
+    this.setDefaultFormValues(form);
     this.getUserProfile(form);
 
     return form;
   }
 
-    offerValidityDateValueChanges(offerForm: FormGroup) {
-      offerForm
-        .get('step2.OfferValidityDate')
-        ?.valueChanges.subscribe((offerDate: Date) => {
-          if (offerDate && offerDate.getFullYear() >= new Date().getFullYear()) {
-            offerForm.get('step4.PSSignDate')?.setValue(
-              this.addDynamicDays(offerDate, 9, {
-                business: true,
-                asString: true,
-              })
-            );
-  
-            var psDate = new Date(offerForm.get('step4.PSSignDate')?.value);
-            offerForm.get('step4.ClosingDate')?.setValue(
-              this.addDynamicDays(psDate, 30, {
-                business: true,
-                asString: true,
-              })
-            );
-            offerForm.get('step6.Mortgage.FromDate')?.setValue(
-              this.addDynamicDays(psDate, 1, {
-                asString: true,
-              })
-            );
-            offerForm.get('step6.Mortgage.ToDate')?.setValue(
-              this.addDynamicDays(psDate, 7, {
-                asString: true,
-              })
-            );
-            offerForm.get('step6.Inspection.FromDate')?.setValue(
-              this.addDynamicDays(offerDate, 4, {
-                asString: true,
-              })
-            );
-            offerForm.get('step6.Inspection.ToDate')?.setValue(
-              this.addDynamicDays(offerDate, 8, {
-                asString: true,
-              })
-            );
-            offerForm.get('step6.Pest.FromDate')?.setValue(
-              this.addDynamicDays(offerDate, 4, {
-                asString: true,
-              })
-            );
-            offerForm.get('step6.Pest.ToDate')?.setValue(
-              this.addDynamicDays(offerDate, 8, {
-                asString: true,
-              })
-            );
-            offerForm.get('step6.Radon.FromDate')?.setValue(
-              this.addDynamicDays(offerDate, 4, {
-                asString: true,
-              })
-            );
-            offerForm.get('step6.Radon.ToDate')?.setValue(
-              this.addDynamicDays(offerDate, 8, {
-                asString: true,
-              })
-            );
-          }
-        });
+  rateRangeValidator(min: number, max: number): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      if (control.value == null || control.value === '') {
+        return null;
+      }
+
+      const value = parseFloat(control.value.toString().replace(',', '.'));
+
+      if (isNaN(value) || value < min || value > max) {
+        return { rateOutOfRange: { min, max } };
+      }
+      return null;
+    };
+  }
+
+  calculateCommissionRate(form: FormGroup) {
+    let offerPrice = this.convertPriceToNumber(
+      form.get('step2.PurchasePrice')?.value
+    );
+    let rate = Number(form.get('step2.BuyerCommissionRate')?.value);
+
+    if (offerPrice == 0) return 0;
+    return this.calcRebate(offerPrice, rate);
+  }
+
+  calcRebate(offerPrice: number, rateInput: string | number): number {
+    const parsed = parseFloat(String(rateInput).replace(',', '.'));
+
+    const minRateByPolicy = 2.0;
+    const maxRateByPolicy = 3.5;
+
+    // (Opsiyonel) 1500 tabanı için gereken oran alt sınırı
+    // rebate >= 1500 -> rate >= (3000 / offerPrice) * 100
+    const minRateFor1500 = (3000 / offerPrice) * 100;
+
+    // Nihai min oran: politika min’i ile 1500 tabanının gerektirdiği min’in maksimumu
+    const effectiveMinRate = Math.max(minRateByPolicy, minRateFor1500);
+
+    // Oranı aralığa sıkıştır
+    const rate = Math.min(
+      maxRateByPolicy,
+      Math.max(effectiveMinRate, parsed || 0)
+    );
+
+    // 3) Rebate hesapla
+    const raw = offerPrice * (rate / 100) - 1500;
+
+    // 4) Minimum $1,500 tabanı uygula (iş kuralın buysa)
+    const rebate = Math.max(1500, raw);
+
+    // İki ondalıkla döndür
+    return Math.round(rebate * 100) / 100;
+  }
+
+  getCommissionRateText(form: FormGroup) {
+     const raw = String(form.get('step2.BuyerCommissionRate')?.value ?? '');
+  const sanitized = raw.replace(',', '.').replace(/[^0-9.]/g, '');
+  const rate = parseFloat(sanitized);
+    if (rate < 2) return 'We don’t recommend going below 2%';
+
+    if (rate > 3)
+      return 'We don’t recommend going above 3% —it can make your offer less desirable.';
+
+    let rebate = this.calculateCommissionRate(form);
+
+    const rebateFormatted = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+    }).format(rebate!);
+
+    const returnText = `Default is 2.5% and can be adjusted. Based on ${rate}%`;
+    if (rebate > 0)
+      return `${returnText}, you’ll receive ${rebateFormatted} as your rebate.`;
+    else return `${returnText}.`;
+  }
+
+  onBuyerCommissionRateInput(event: any, form: FormGroup): void {
+    const inputElement = event.target as HTMLInputElement;
+    let value = inputElement.value;
+
+    value = value.replace(/[^0-9.]/g, '');
+
+    const firstDotIndex = value.indexOf('.');
+    if (firstDotIndex !== -1) {
+      value =
+        value.slice(0, firstDotIndex + 1) +
+        value.slice(firstDotIndex + 1).replace(/\./g, '');
     }
+
+    const regex = /^\d{0,1}(\.\d{0,1})?$/;
+    if (!regex.test(value)) {
+      value = value.slice(0, -1);
+    }
+
+    inputElement.value = value;
+
+    const cursorPosition = inputElement.value.length;
+    setTimeout(() => {
+      inputElement.setSelectionRange(cursorPosition, cursorPosition);
+    });
+
+    this.getCommissionRateText(form);
+  }
+
+  private offerValidityDateValueChanges(offerForm: FormGroup) {
+    offerForm
+      .get('step2.OfferValidityDate')
+      ?.valueChanges.subscribe((offerDate: Date) => {
+        if (offerDate && offerDate.getFullYear() >= new Date().getFullYear()) {
+          offerForm.get('step4.PSSignDate')?.setValue(
+            this.addDynamicDays(offerDate, 9, {
+              business: true,
+              asString: true,
+            })
+          );
+
+          var psDate = new Date(offerForm.get('step4.PSSignDate')?.value);
+          offerForm.get('step4.ClosingDate')?.setValue(
+            this.addDynamicDays(psDate, 30, {
+              business: true,
+              asString: true,
+            })
+          );
+          offerForm.get('step6.Mortgage.FromDate')?.setValue(
+            this.addDynamicDays(psDate, 1, {
+              asString: true,
+            })
+          );
+          offerForm.get('step6.Mortgage.ToDate')?.setValue(
+            this.addDynamicDays(psDate, 7, {
+              asString: true,
+            })
+          );
+          offerForm.get('step6.Inspection.FromDate')?.setValue(
+            this.addDynamicDays(offerDate, 4, {
+              asString: true,
+            })
+          );
+          offerForm.get('step6.Inspection.ToDate')?.setValue(
+            this.addDynamicDays(offerDate, 8, {
+              asString: true,
+            })
+          );
+          offerForm.get('step6.Pest.FromDate')?.setValue(
+            this.addDynamicDays(offerDate, 4, {
+              asString: true,
+            })
+          );
+          offerForm.get('step6.Pest.ToDate')?.setValue(
+            this.addDynamicDays(offerDate, 8, {
+              asString: true,
+            })
+          );
+          offerForm.get('step6.Radon.FromDate')?.setValue(
+            this.addDynamicDays(offerDate, 4, {
+              asString: true,
+            })
+          );
+          offerForm.get('step6.Radon.ToDate')?.setValue(
+            this.addDynamicDays(offerDate, 8, {
+              asString: true,
+            })
+          );
+        }
+      });
+  }
 
   canEditStatus(statusKey?: string): boolean {
     return !!statusKey && EDITABLE_STATUSES.has(statusKey.toUpperCase());
@@ -1241,6 +1351,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
             this.getAmPmFromTime(data.OfferValidityTime),
             Validators.required,
           ],
+          BuyerCommissionRate: [
+            data.BuyerCommissionRate,
+            [Validators.required, this.rateRangeValidator(0, 3.5)],
+          ],
           PayOptionType: [data.PayOptionTypeKey, Validators.required],
           DownPayment: [data.DownPayment.toString()],
         }),
@@ -1373,7 +1487,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     );
 
     this.setupDynamicValidations(offerForm, isDetail);
-        this.offerValidityDateValueChanges(offerForm);
+    this.offerValidityDateValueChanges(offerForm);
     return offerForm;
   }
 
@@ -1414,6 +1528,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         ' ' +
         formValue.step2.OfferValidityAmPm,
       PayOptionTypeKey: formValue.step2.PayOptionType,
+      BuyerCommissionRate: formValue.step2.BuyerCommissionRate,
       DownPayment: this.convertPriceToNumber(formValue.step2.DownPayment),
       InitialDeposit: this.convertPriceToNumber(formValue.step3.InitialDeposit),
       AdditionalDeposit: this.convertPriceToNumber(
@@ -1510,6 +1625,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       OfferValidityTime:
         formValue.step2.OfferValidityTime + formValue.step2.OfferValidityAmPm,
       PayOptionTypeKey: formValue.step2.PayOptionType,
+      BuyerCommissionRate: formValue.step2.BuyerCommissionRate,
       DownPayment: formValue.step2.DownPayment,
       InitialDeposit: this.convertStringPrice(
         formValue.step3.InitialDeposit?.toString()

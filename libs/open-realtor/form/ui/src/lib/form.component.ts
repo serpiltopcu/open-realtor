@@ -150,9 +150,8 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.date = moment(new Date());
     this.offerForm = this.offerCommonMethodService.initForm();
     
- 
-
     this.isBootstrapping = true;
+    
     this.checkHasOfferPreparationAsync().then(() => {
       this.currentStep = this.checkHasPreparation ? 1 : 0;
       this.isBootstrapping = false;
