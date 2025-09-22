@@ -171,19 +171,21 @@
           <label for="">Buyer Commission Rate %
           </label>
           <div class="time-input-wrapper d-flex gap-2">
-            <input type="text" formControlName="BuyerCommissionRate" (input)="offerCommonMethodService.onBuyerCommissionRateInput($event, offerForm)" maxlength="3" class="form-control" />
+            <input type="text" formControlName="BuyerCommissionRate"
+              (input)="offerCommonMethodService.onBuyerCommissionRateInput($event, offerForm)" maxlength="3"
+              class="form-control" />
           </div>
-         
+
           <small class="fs-12"> {{offerCommonMethodService.getCommissionRateText(offerForm)}}</small>
-           <ng-container
-                  *ngIf="offerForm.get('step2.BuyerCommissionRate')?.touched && offerForm.get('step2.BuyerCommissionRate') as c">
-                  <mat-error *ngIf="c.hasError('required')" class="small">
-                    This field is required.
-                  </mat-error>
-                  <mat-error *ngIf="c.hasError('rateOutOfRange')" class="small">
-                    Rate must be between 0 and 3.5%.
-                  </mat-error>
-                </ng-container>
+          <ng-container
+            *ngIf="offerForm.get('step2.BuyerCommissionRate')?.touched && offerForm.get('step2.BuyerCommissionRate') as c">
+            <mat-error *ngIf="c.hasError('required')" class="small">
+              This field is required.
+            </mat-error>
+            <mat-error *ngIf="c.hasError('rateOutOfRange')" class="small">
+              Rate must be between 0 and 3.5%.
+            </mat-error>
+          </ng-container>
         </div>
       </div>
 

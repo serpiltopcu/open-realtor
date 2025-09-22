@@ -1,5 +1,5 @@
 import { DialogRef } from '@angular/cdk/dialog';
-import { Component, Optional, ChangeDetectorRef } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { OfferCommonMethodService } from '@shared/common-methods';
 
 @Component({
@@ -9,7 +9,7 @@ import { OfferCommonMethodService } from '@shared/common-methods';
 export class SavingCalculatorComponent {
   purchasePrice: any;
   opentrueSaving: string = '';
-commissionRate: number = 3;
+  commissionRate: number | null= 3;
 
   constructor(
     private dialogRef: DialogRef<SavingCalculatorComponent>,
@@ -20,7 +20,6 @@ commissionRate: number = 3;
   calculateSaving() {
     if (this.purchasePrice === '$') {
       this.cdRef.detectChanges();
-
       return;
     }
 
@@ -28,10 +27,16 @@ commissionRate: number = 3;
       this.purchasePrice
     );
 
-    if (numericValue === null || !this.commissionRate) {this.opentrueSaving = ''; return};
+    if (numericValue === null || !this.commissionRate) {
+      this.opentrueSaving = '';
+      return;
+    }
 
-    if (!isNaN(numericValue)) {
-      this.opentrueSaving = (numericValue * this.commissionRate/100).toLocaleString('en-US', {
+    if (!isNaN(numericValue) && !isNaN(this.commissionRate)) {
+      this.opentrueSaving = (
+        (numericValue * this.commissionRate) /
+        100
+      ).toLocaleString('en-US', {
         style: 'currency',
         currency: 'USD',
         minimumFractionDigits: 0,
@@ -47,28 +52,31 @@ commissionRate: number = 3;
     this.cdRef.detectChanges();
   }
 
-   onDownPaymentInput(event: any): void {
+  onCommissionRateInput(event: any): void {
     const inputElement = event.target as HTMLInputElement;
     let value = inputElement.value;
+    value = value.replace(/[^0-9.,]/g, '');
 
-    value = value.replace(/\D/g, '');
-
-    if (value.length > 2) {
-      value = value.slice(0, 2);
+    const firstSepIndex = value.search(/[.,]/);
+    if (firstSepIndex !== -1) {
+      value =
+        value.slice(0, firstSepIndex + 1) +
+        value.slice(firstSepIndex + 1).replace(/[.,]/g, '');
     }
 
-    const number = Number(value);
-
-    if (!isNaN(number)) {
-      inputElement.value = number.toString();
-    } else {
-      inputElement.value = '';
+    const regex = /^\d{0,1}([.,]\d{0,1})?$/;
+    if (!regex.test(value)) {
+      value = value.slice(0, -1);
     }
 
-    const cursorPosition = inputElement.value.length - 1;
+    inputElement.value = value;
+    this.commissionRate = value ? parseFloat(value) : null;
+    const cursorPosition = inputElement.value.length;
     setTimeout(() => {
       inputElement.setSelectionRange(cursorPosition, cursorPosition);
     });
+
+    this.calculateSaving();
   }
 
   closeDialog(): void {

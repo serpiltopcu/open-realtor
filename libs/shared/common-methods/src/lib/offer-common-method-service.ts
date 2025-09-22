@@ -878,9 +878,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   }
 
   getCommissionRateText(form: FormGroup) {
-     const raw = String(form.get('step2.BuyerCommissionRate')?.value ?? '');
-  const sanitized = raw.replace(',', '.').replace(/[^0-9.]/g, '');
-  const rate = parseFloat(sanitized);
+    const raw = String(form.get('step2.BuyerCommissionRate')?.value ?? '');
+    const sanitized = raw.replace(',', '.').replace(/[^0-9.]/g, '');
+    const rate = parseFloat(sanitized);
     if (rate < 2) return 'We don’t recommend going below 2%';
 
     if (rate > 3)
