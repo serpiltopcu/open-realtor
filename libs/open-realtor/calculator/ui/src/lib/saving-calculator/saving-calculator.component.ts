@@ -61,10 +61,10 @@ export class SavingCalculatorComponent {
     if (firstSepIndex !== -1) {
       value =
         value.slice(0, firstSepIndex + 1) +
-        value.slice(firstSepIndex + 1).replace(/[.,]/g, '');
+        value.slice(firstSepIndex + 1).replace(/\./g, '');
     }
 
-    const regex = /^\d{0,1}([.,]\d{0,1})?$/;
+    const regex = /^\d{0,1}(\.\d{0,1})?$/;
     if (!regex.test(value)) {
       value = value.slice(0, -1);
     }

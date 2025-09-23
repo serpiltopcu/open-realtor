@@ -66,7 +66,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
-                        <label for="">Purchase Price (Offer Price) 
+                        <label for="">Purchase Price (Offer Price)
                             <app-custom-tooltip
                                 [data]="offerCommonMethodService.findTooltipData('PurchasePrice')"></app-custom-tooltip>
                         </label>
@@ -118,6 +118,29 @@
                 </div>
             </div>
 
+            <div class="dash-input-wrapper mb-30 row gap-2">
+                <div class="col-md-6 col-sm-12">
+                    <label for="">Buyer Commission Rate %
+                    </label>
+                    <div class="time-input-wrapper d-flex gap-2">
+                        <input type="text" formControlName="BuyerCommissionRate"
+                            (input)="offerCommonMethodService.onBuyerCommissionRateInput($event, offerForm)"
+                            maxlength="3" class="form-control" />
+                    </div>
+
+                    <small class="fs-12"> {{offerCommonMethodService.getCommissionRateText(offerForm)}}</small>
+                    <ng-container
+                        *ngIf="offerForm.get('step2.BuyerCommissionRate')?.touched && offerForm.get('step2.BuyerCommissionRate') as c">
+                        <mat-error *ngIf="c.hasError('required')" class="small">
+                            This field is required.
+                        </mat-error>
+                        <mat-error *ngIf="c.hasError('rateOutOfRange')" class="small">
+                            Rate must be between 0 and 3.5%.
+                        </mat-error>
+                    </ng-container>
+                </div>
+            </div>
+
             <div class="dash-input-wrapper mb-30">
                 <label for="">Pay Option
                     <app-custom-tooltip
@@ -144,7 +167,8 @@
                         <app-custom-tooltip
                             [data]="offerCommonMethodService.findTooltipData('DownPayment')"></app-custom-tooltip>
                     </label>
-                    <input type="text" (input)="offerCommonMethodService.onDownPaymentInput($event)" formControlName="DownPayment" maxlength="2" placeholder="e.g. 30" />
+                    <input type="text" (input)="offerCommonMethodService.onDownPaymentInput($event)"
+                        formControlName="DownPayment" maxlength="2" placeholder="e.g. 30" />
                     <div *ngIf="offerForm.get('step2.PayOptionType')?.value=== 'Loan' && offerForm.get('step2.DownPayment')?.invalid && offerForm.get('step2.DownPayment')?.touched"
                         class="text-danger small">
                         * Required field
@@ -177,7 +201,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
-                        <label for="">Initial Deposit
+                        <label for="">Initial Deposit(Earnest Money)
                             <app-custom-tooltip
                                 [data]="offerCommonMethodService.findTooltipData('InitialDeposit')"></app-custom-tooltip>
                         </label>
@@ -190,7 +214,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
-                        <label for="">Additional deposit upon signed purchase agreement
+                        <label for="">Additional Deposit (upon signed purchase agreement)
                             <app-custom-tooltip
                                 [data]="offerCommonMethodService.findTooltipData('AdditionalDeposit')"></app-custom-tooltip>
                         </label>
@@ -232,7 +256,8 @@
                             you expect faster acceptance or have a specific timeline in mind, please revise.
                         </small>
                     </div>
-                                          <small class="fs-12">Default is 9 days after the offer validity date. Can be revised, but less than 7 days is not recommended.</small>
+                    <small class="fs-12">Default is 9 days after the offer validity date. Can be revised, but less than
+                        7 days is not recommended.</small>
                 </div>
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
@@ -317,7 +342,7 @@
 
                 <div *ngFor="let file of selectedPreApprovalFiles; let i = index">
                     <div class="attached-file d-flex align-items-center justify-content-between mb-15">
-                         <a href="javascript:void(0);" (click)="openDoc(file)">{{ file.FileName }}</a>
+                        <a href="javascript:void(0);" (click)="openDoc(file)">{{ file.FileName }}</a>
                         <button class="remove-btn" (click)="removeFile(i, preApprovalDocument)">
                             <i class="bi bi-x"></i>
                         </button>
@@ -840,7 +865,8 @@
                                         * This field is required.
                                     </mat-error>
 
-                                   <mat-error class="small" *ngIf="(c.touched || c.dirty) &&  c.hasError('maxByPurchase')">
+                                    <mat-error class="small"
+                                        *ngIf="(c.touched || c.dirty) &&  c.hasError('maxByPurchase')">
                                         <span
                                             *ngIf="isNumber(offerForm.get('step2.PurchasePrice')?.value); else rawValue">
                                             Must be > {{ offerForm.get('step2.PurchasePrice')?.value |

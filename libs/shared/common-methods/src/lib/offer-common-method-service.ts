@@ -180,34 +180,33 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       {
         name: 'InitialDeposit',
         tooltip: {
-          text: `A good-faith deposit(earnest money) you offer when making an offer, showing the seller you're serious. It’s typically 1% of the purchase price.`,
+          text: `An earnest deposit showing you’re serious. Typically $1,000.`,
           more: `
-  <p>The <strong>Initial Deposit</strong> (or <em>Earnest Money Deposit</em>) is the amount you put down when submitting your offer to show your commitment. It’s held in escrow and later applied toward your closing costs or down payment.</p>
+  <p>The Initial Deposit (Earnest Money) is a good-faith deposit you put down with your offer. It’s held in escrow and applied toward your down payment or closing costs.</p>
 
   <ul>
-    <li>This money is refundable if the deal falls through due to a contingency (e.g., inspection or financing).</li>
-    <li>It’s non-refundable if you back out for reasons not protected by a contingency.</li>
+    <li>Refundable if the deal falls through due to contingencies (inspection, financing, etc.).</li>
+    <li>Non-refundable if you cancel for reasons not covered by contingencies.</li>
+    <li>If your offer is accepted, you must usually deliver the deposit (check or wire) to the seller’s brokerage or attorney <strong>within 1 business day</strong>.</li>
   </ul>
 
-  <p><strong>Example:</strong><br>
-  For a <strong>$500,000</strong> home, a typical earnest deposit might be <strong>$10,000</strong>. If your offer is accepted, that $10K is held in escrow. If the deal closes, it goes toward your costs. If you cancel for a non-contingent reason, you may lose it.</p>
-`,
+  <p><strong>Example:</strong>For a $500,000 home, a typical deposit is about $1,000. If accepted, it’s held in escrow and applied at closing.</p>`,
         },
       },
       {
         name: 'AdditionalDeposit',
         tooltip: {
-          text: 'A second deposit made after your offer is accepted, at the time the purchase agreement is signed. It further confirms your commitment.',
+          text: 'A second deposit due when the purchase agreement is signed. Typically 5% of the price minus your initial deposit.',
           more: `
-  <p>This <strong>Additional Deposit</strong> is a follow-up earnest money payment you make once the seller formally accepts your offer and both parties sign the purchase agreement. It increases the total escrowed amount, showing stronger intent to close.</p>
+  <p>The Additional Deposit is a follow-up earnest money payment you make once the seller formally accepts your offer and both parties sign the purchase agreement. This strengthens your commitment by increasing the total amount held in escrow.</p>
 
   <ul>
-    <li>Combined with your initial deposit, it contributes to your down payment or closing costs.</li>
-    <li>It's often negotiated and can range from 1–3% of the purchase price depending on local customs.</li>
+    <li>Applied toward your down payment or closing costs at closing.</li>
+    <li>Default is 5% of the purchase price minus your initial deposit, but you may adjust it.</li>
+    <li>A higher deposit can make your offer more competitive.</li>
   </ul>
 
-  <p><strong>Example:</strong><br>
-  You offer <strong>$500,000</strong> with a <strong>$5,000</strong> initial deposit. Once the offer is accepted, you agree to add another <strong>$10,000</strong> within 3 business days. Your total deposit becomes <strong>$15,000</strong>, applied to your final payment at closing.</p>
+  <p><strong>Example:</strong>If you offer $500,000 with a $1,000 initial deposit, you would add about $24,000 when the purchase agreement is signed. This makes your total deposit $25,000, which will be credited toward your final payment at closing.</p>
 `,
         },
       },
@@ -881,23 +880,23 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     const raw = String(form.get('step2.BuyerCommissionRate')?.value ?? '');
     const sanitized = raw.replace(',', '.').replace(/[^0-9.]/g, '');
     const rate = parseFloat(sanitized);
-    if (rate < 2) return 'We don’t recommend going below 2%';
-
-    if (rate > 3)
-      return 'We don’t recommend going above 3% —it can make your offer less desirable.';
 
     let rebate = this.calculateCommissionRate(form);
 
     const rebateFormatted = new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
-      minimumFractionDigits: 2,
+      minimumFractionDigits: 0,
     }).format(rebate!);
 
-    const returnText = `Default is 2.5% and can be adjusted. Based on ${rate}%`;
-    if (rebate > 0)
-      return `${returnText}, you’ll receive ${rebateFormatted} as your rebate.`;
-    else return `${returnText}.`;
+    const returnText = `Default is 2.5% and can be adjusted. Based on ${rate}%, you’ll receive ${rebateFormatted} as your rebate.`;
+
+    if (rate < 2) return `${returnText}. We don’t recommend going below 2%`;
+
+    if (rate > 3)
+      return `${returnText}. We don’t recommend going above 3% —it can make your offer less desirable.`;
+
+    return returnText;
   }
 
   onBuyerCommissionRateInput(event: any, form: FormGroup): void {

@@ -1,11 +1,11 @@
+import { Dialog } from '@angular/cdk/dialog';
 import {
   Component,
   HostListener,
   OnDestroy,
-  OnInit,
-  Renderer2,
+  OnInit
 } from '@angular/core';
-import { ConfirmService } from '@open-realtor/shared/services/confirm';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
   AddPdfDocumentRequestModel,
   DocumentTypeKeyModel,
@@ -16,8 +16,7 @@ import {
   OffersService,
 } from '@open-realtor/offers/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert';
-import { Dialog } from '@angular/cdk/dialog';
-import { DashboardOfferDetailComponent } from './offer-detail/offer-detail.component';
+import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import {
   DashboardCommonMethodService,
   DialogService,
@@ -25,8 +24,7 @@ import {
   OfferStatusEnumModel,
 } from '@shared/common-methods';
 import { filter, Subject, Subscription, takeUntil } from 'rxjs';
-import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
-import { BreakpointObserver } from '@angular/cdk/layout';
+import { DashboardOfferDetailComponent } from './offer-detail/offer-detail.component';
 import { OfferDocumentListComponent } from './offer-document-list/offer-document-list.component';
 
 @Component({
