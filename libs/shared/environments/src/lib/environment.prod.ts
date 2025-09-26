@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  name:'prod',
+  name: 'prod',
   baseUrl:
     'https://opentrue-api-drd5dnbzdmexbucq.canadacentral-01.azurewebsites.net',
   firebaseConfig: {
@@ -19,4 +19,5 @@ export const environment = {
   googleApiKey: 'AIzaSyB4U29vdkE6KTBw9xQSmxz9GGIMglW_HME',
   googleClientId:
     '198665873069-uo86qr3b69vvqtr5nnf3cgl0s6jr7upl.apps.googleusercontent.com',
+  commission: 1500,
 };

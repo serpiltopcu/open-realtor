@@ -149,9 +149,9 @@ export class FormComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.date = moment(new Date());
     this.offerForm = this.offerCommonMethodService.initForm();
-    
+
     this.isBootstrapping = true;
-    
+
     this.checkHasOfferPreparationAsync().then(() => {
       this.currentStep = this.checkHasPreparation ? 1 : 0;
       this.isBootstrapping = false;
@@ -190,8 +190,6 @@ export class FormComponent implements OnInit, AfterViewInit {
       });
     });
   }
-
-
 
   ngAfterViewInit(): void {
     this.googleMapsLoader.load().then(() => {

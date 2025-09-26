@@ -1,25 +1,21 @@
-import { Options } from '@angular-slider/ngx-slider';
+import { Dialog } from '@angular/cdk/dialog';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {
-  FormBuilder,
   FormControl,
-  FormGroup,
-  Validators,
+  FormGroup
 } from '@angular/forms';
-import { AlertService } from '@open-realtor/shared/services/alert/src';
-import { ThankYouFindHomeComponent } from './thank-you-find-home/thank-you-find-home.component';
-import { Dialog } from '@angular/cdk/dialog';
-import {
-  FindFormHouseRequest,
-  FindFormHouseService,
-} from '@open-realtor/find-house-form/data-access';
 import { loadingFor } from '@ngneat/loadoff';
+import {
+  FindFormHouseService
+} from '@open-realtor/find-house-form/data-access';
+import { AiService } from '@open-realtor/shared/services/ai/src';
+import { AlertService } from '@open-realtor/shared/services/alert/src';
 import {
   HomePreferenceCommonMethodService,
   StepNavigationService,
 } from '@shared/common-methods';
-import { AuthService } from '@open-realtor/login/data-access';
-import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { ThankYouFindHomeComponent } from './thank-you-find-home/thank-you-find-home.component';
 
 @Component({
   selector: 'app-find-house-form',
@@ -152,6 +148,7 @@ export class FindHouseFormComponent implements OnInit {
 
   constructor(
     private cdr: ChangeDetectorRef,
+    private chatService: AiService,
     private findFormHouseService: FindFormHouseService,
     private homePreferenceCommonMethodService: HomePreferenceCommonMethodService,
     private bp: BreakpointObserver,
@@ -329,21 +326,25 @@ export class FindHouseFormComponent implements OnInit {
       this.newAddedNiceOptions
     );
 
-     const isMobile =
-      this.bp.isMatched(Breakpoints.Handset) || this.bp.isMatched('(max-width: 768px)');
+    const isMobile =
+      this.bp.isMatched(Breakpoints.Handset) ||
+      this.bp.isMatched('(max-width: 768px)');
 
-  
     this.findFormHouseService
       .addFindHouseForm(model)
       .pipe(this.loader.save.track())
       .subscribe((res) => {
         this.isLoading = false;
         if (res.Success) {
-          this.dialog.open(ThankYouFindHomeComponent, {
-            width: isMobile ? '95vw' : '80vw',
-            maxWidth: '100vw',
-            disableClose: true,
-          });
+          this.dialog
+            .open(ThankYouFindHomeComponent, {
+              width: isMobile ? '95vw' : '80vw',
+              maxWidth: '100vw',
+              disableClose: true,
+            })
+            .closed.subscribe(
+              (result) => result === 'openAi' && this.chatService.toggleDialog()
+            );
           this.form.reset({
             step6: { MustToHaves: [], NewMustOptions: '' },
             step7: { NiceToHaves: [], NewNiceOptions: '' },

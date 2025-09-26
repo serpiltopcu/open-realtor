@@ -76,11 +76,18 @@ export class DashboardDocumentsComponent
   }
 
 
-  onPageChange(event: PageEvent): void {
-    this.pageIndex = event.pageIndex;
-    this.pageSize = event.pageSize;
-    this.getList();
+onPageChange(ev: PageEvent | Event): void {
+  if (ev && typeof (ev as PageEvent).pageIndex === 'number') {
+    const pe = ev as PageEvent;
+    this.pageIndex = pe.pageIndex;
+    this.pageSize  = pe.pageSize;
+  } else {
+    const select = (ev as Event).target as HTMLSelectElement;
+    this.pageIndex = 0;
+    this.pageSize  = Number(select?.value ?? this.pageSize);
   }
+  this.getList();
+}
 
   toggleDropdown(index: number) {
     this.dropdownIndex = this.dropdownIndex === index ? null : index;

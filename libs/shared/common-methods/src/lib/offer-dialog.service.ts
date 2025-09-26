@@ -79,8 +79,8 @@ export class DialogService {
       data: data,
       scrollStrategy: this.overlay.scrollStrategies.noop(),
       closeOnNavigation: true,
-         hasBackdrop: true,
-          backdropClass: 'backdrop-level',
+      hasBackdrop: true,
+      backdropClass: 'backdrop-level',
     });
   }
 
@@ -89,8 +89,8 @@ export class DialogService {
     const dialogRef = this.dialog.open(LoginComponent, {
       width: '650px',
       disableClose: true,
-      closeOnNavigation: true,
-      scrollStrategy: this.overlay.scrollStrategies.noop(),
+      autoFocus: false,
+      restoreFocus: false,
     });
 
     dialogRef.closed.subscribe((result) => {

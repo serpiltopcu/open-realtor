@@ -26,7 +26,7 @@ import { Router } from '@angular/router';
         line-height: initial;
       }
 
-      .dashboard-btn a{
+      .dashboard-btn a {
         background-color: black !important;
         color: white !important;
       }
@@ -49,6 +49,9 @@ export class HeaderComponent {
   openLogin() {
     this.dialog.open(LoginComponent, {
       width: '650px',
+      disableClose: true,
+      autoFocus: false,
+      restoreFocus: false,
     });
   }
 
@@ -62,8 +65,8 @@ export class HeaderComponent {
   }
 
   private closeAllMenus(): void {
-    this.isNavbarCollapsed = false; 
-    this.isResourcesOpen = false; 
+    this.isNavbarCollapsed = false;
+    this.isResourcesOpen = false;
 
     document.body.classList.remove('menu-open', 'offcanvas-open');
   }

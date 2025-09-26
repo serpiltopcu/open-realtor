@@ -1,6 +1,5 @@
 import {  Component} from '@angular/core';
 import { DialogRef } from '@angular/cdk/dialog';
-import { AiService } from '@open-realtor/services/ai';
 
 @Component({
   selector: 'app-thank-you-find-home',
@@ -9,13 +8,11 @@ import { AiService } from '@open-realtor/services/ai';
 export class ThankYouFindHomeComponent {
   
   constructor(
-    private dialogRef: DialogRef<ThankYouFindHomeComponent>,
-    private chatService: AiService
-  ) {}
+    private dialogRef: DialogRef
+    ) {}
 
   openChat() {
-   // this.dialogRef.close();
-    this.chatService.toggleDialog();
+    this.dialogRef.close('openAi');
   }
 
   closeDialog(): void {

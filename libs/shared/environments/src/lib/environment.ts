@@ -18,4 +18,5 @@ export const environment = {
   googleApiKey: 'AIzaSyA960EPW8IPEsAIl7RlhCtzf3QDsvI-NDc',
   googleClientId:
     '818652287808-342i1if1tg8ds0tsml2c9do76m4bm31g.apps.googleusercontent.com',
+  commission: 1500,
 };

@@ -3,35 +3,34 @@
 <h2 class="main-title d-block d-lg-none">My Documents</h2>
 
 <div class="d-flex align-items-center justify-content-between flex-nowrap">
-  <div class="me-2">
-    <a href="javascript:void(0);" class="dash-btn-one d-inline-flex align-items-center"
-       (click)="openAddDocument()">
-      <i class="bi bi-plus me-1"></i> Add New Document
-    </a>
-  </div>
+    <div class="me-2">
+        <a href="javascript:void(0);" class="dash-btn-one d-inline-flex align-items-center" (click)="openAddDocument()">
+            <i class="bi bi-plus me-1"></i> Add New Document
+        </a>
+    </div>
 
-  <div>
-    <select class="form-select form-select-sm w-auto ms-2 flex-shrink-0"
-            [(ngModel)]="statusFilterValue" (change)="getList()">
-      <option value="PreApproval">Pre-Approval</option>
-      <option value="InitialDeposit">Initial-Deposit</option>
-      <option value="Others">Others</option>
-      <option value="all">All</option>
-    </select>
-  </div>
+    <div>
+        <select class="form-select form-select-sm w-auto ms-2 flex-shrink-0" [(ngModel)]="statusFilterValue"
+            (change)="getList()">
+            <option value="PreApproval">Pre-Approval</option>
+            <option value="InitialDeposit">Initial-Deposit</option>
+            <option value="Others">Others</option>
+            <option value="all">All</option>
+        </select>
+    </div>
 </div>
 
 
 <div class="bg-white card-box p0 border-20" *ngIf="list && list.length>0; else loadingTemplate">
     <div class="table-toolbar d-flex justify-content-end mt-25 mb-2">
-        <div class="d-flex justify-content-end gap-2 mt-20 pe-4 d-none d-lg-block">
+        <div class="d-flex align-items-center gap-2 mt-20 pe-4 d-none d-lg-flex">
             <label class="mb-0 small text-muted">Items per page:</label>
-            <select class="form-select form-select-sm w-auto" [(ngModel)]="pageSize" (change)="onPageSizeChange()">
+            <select class="form-select form-select-sm w-auto" [(ngModel)]="pageSize" (change)="onPageChange($event)">
                 <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }}</option>
             </select>
         </div>
     </div>
-    <div class="table-responsive mt-25 pt-25 pb-25 pe-4 ps-4 table-wrapper">
+    <div class="table-responsive mt-25 pb-25 pe-4 ps-4 table-wrapper">
         <table class="table property-list-table d-none d-lg-table-block">
             <thead>
                 <tr>
@@ -117,5 +116,5 @@
 </div>
 
 <ng-template #loadingTemplate>
-    <app-loader ></app-loader>
+    <app-loader></app-loader>
 </ng-template>

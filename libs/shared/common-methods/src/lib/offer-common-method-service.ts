@@ -21,6 +21,7 @@ import {
 } from '@open-realtor/login/data-access';
 import { GetOfferDetailResponseModel } from '@open-realtor/offers/data-access';
 import { catchError, forkJoin, map, of } from 'rxjs';
+import { environment } from '@open-realtor/shared/environments';
 
 export enum OfferStatusEnumModel {
   WaitingCoBuyerSignature = 'WCS',
@@ -725,7 +726,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           ],
           BuyerCommissionRate: [
             '2.5',
-            [Validators.required, this.rateRangeValidator(0, 3.5)],
+            [
+              Validators.required,
+              this.rateRangeValidatorDynamic('PurchasePrice', 3.5),
+            ],
           ],
           OfferValidityAmPm: ['PM', Validators.required],
           PayOptionType: ['', Validators.required],
@@ -756,6 +760,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
             IsSelect: [null, Validators.required],
             FromDate: [null],
             ToDate: [null],
+            IsView: [false],
             IsDefectAllowance: [false],
             DefectAllowance: [null],
           }),
@@ -776,6 +781,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           }),
           LeadPaint: this.fb.group({
             IsSelect: [null, Validators.required],
+            IsView: [false],
           }),
         }),
         step7: this.fb.group({
@@ -822,6 +828,28 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return form;
   }
 
+  rateRangeValidatorDynamic(
+    purchasePriceControlName: string,
+    max: number
+  ): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      if (!control.parent) return null;
+      const purchasePriceCtrl = control.parent.get(purchasePriceControlName);
+      const purchasePrice = this.convertPriceToNumber(
+        purchasePriceCtrl?.value || 0
+      );
+
+      const min = purchasePrice > 0 ? 1500 / purchasePrice : 0;
+      const value = Number(control.value);
+
+      if (isNaN(value)) return { invalidNumber: true };
+      if (value < min || value > max) {
+        return { rangeError: { min, max, actual: value } };
+      }
+      return null;
+    };
+  }
+
   rateRangeValidator(min: number, max: number): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       if (control.value == null || control.value === '') {
@@ -850,30 +878,11 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   calcRebate(offerPrice: number, rateInput: string | number): number {
     const parsed = parseFloat(String(rateInput).replace(',', '.'));
 
-    const minRateByPolicy = 2.0;
-    const maxRateByPolicy = 3.5;
+    const raw = offerPrice * (parsed / 100) - 1500;
 
-    // (Opsiyonel) 1500 tabanı için gereken oran alt sınırı
-    // rebate >= 1500 -> rate >= (3000 / offerPrice) * 100
-    const minRateFor1500 = (3000 / offerPrice) * 100;
+    const rebate = Math.max(0, raw);
 
-    // Nihai min oran: politika min’i ile 1500 tabanının gerektirdiği min’in maksimumu
-    const effectiveMinRate = Math.max(minRateByPolicy, minRateFor1500);
-
-    // Oranı aralığa sıkıştır
-    const rate = Math.min(
-      maxRateByPolicy,
-      Math.max(effectiveMinRate, parsed || 0)
-    );
-
-    // 3) Rebate hesapla
-    const raw = offerPrice * (rate / 100) - 1500;
-
-    // 4) Minimum $1,500 tabanı uygula (iş kuralın buysa)
-    const rebate = Math.max(1500, raw);
-
-    // İki ondalıkla döndür
-    return Math.round(rebate * 100) / 100;
+    return rebate;
   }
 
   getCommissionRateText(form: FormGroup) {
@@ -891,10 +900,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
 
     const returnText = `Default is 2.5% and can be adjusted. Based on ${rate}%, you’ll receive ${rebateFormatted} as your rebate.`;
 
-    if (rate < 2) return `${returnText}. We don’t recommend going below 2%`;
+    if (rate < 2) return `${returnText} We don’t recommend going below 2%.`;
 
     if (rate > 3)
-      return `${returnText}. We don’t recommend going above 3% —it can make your offer less desirable.`;
+      return `${returnText} We don’t recommend going above 3% —it can make your offer less desirable.`;
 
     return returnText;
   }
@@ -988,6 +997,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           );
         }
       });
+
+    offerForm.get('step2.PurchasePrice')?.valueChanges.subscribe(() => {
+      offerForm.get('step2.BuyerCommissionRate')?.updateValueAndValidity();
+    });
   }
 
   canEditStatus(statusKey?: string): boolean {
@@ -1150,7 +1163,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       {
         path: 'step6.Inspection',
         trigger: 'IsSelect',
-        fields: ['FromDate', 'ToDate'],
+        fields: ['FromDate', 'ToDate', 'IsView'],
       },
       {
         path: 'step6.Inspection',
@@ -1171,6 +1184,11 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         path: 'step6.Radon',
         trigger: 'IsSelect',
         fields: ['FromDate', 'ToDate'],
+      },
+      {
+        path: 'step6.LeadPaint',
+        trigger: 'IsSelect',
+        fields: ['IsView'],
       },
       {
         path: 'step7.CustomContingency',
@@ -1248,8 +1266,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       requiredFields.forEach((field) => {
         const ctrl = parent.get(field);
         if (!ctrl) return;
-        if (selected) ctrl.setValidators([Validators.required]);
-        else ctrl.clearValidators();
+        if (selected) {
+          if (field === 'IsView') ctrl.setValidators([Validators.requiredTrue]);
+          else ctrl.setValidators([Validators.required]);
+        } else ctrl.clearValidators();
         ctrl.updateValueAndValidity();
       });
     });
@@ -1352,7 +1372,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           ],
           BuyerCommissionRate: [
             data.BuyerCommissionRate,
-            [Validators.required, this.rateRangeValidator(0, 3.5)],
+            [
+              Validators.required,
+              this.rateRangeValidatorDynamic('PurchasePrice', 3.5),
+            ],
           ],
           PayOptionType: [data.PayOptionTypeKey, Validators.required],
           DownPayment: [data.DownPayment.toString()],
@@ -1386,6 +1409,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
               data.ContingencyData?.Inspection?.IsSelect,
               Validators.required,
             ],
+            IsView: [data.ContingencyData?.Inspection?.IsSelect ?? false],
             FromDate: [data.ContingencyData?.Inspection?.FromDate],
             ToDate: [data.ContingencyData?.Inspection?.ToDate],
             IsDefectAllowance: [
@@ -1424,6 +1448,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
               data.ContingencyData?.LeadPaint?.IsSelect,
               Validators.required,
             ],
+            IsView: [data.ContingencyData?.LeadPaint?.IsSelect ?? false],
           }),
         }),
         step7: this.fb.group({
