@@ -1,3 +1,4 @@
+import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import {
   Component,
   EventEmitter,
@@ -6,12 +7,11 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
-import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { PDFDocument, PDFImage, PDFPage, rgb } from 'pdf-lib';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { AlertService } from '@open-realtor/shared/services/alert/src';
 import fontkit from '@pdf-lib/fontkit';
 import { DialogService } from '@shared/common-methods';
-import { AlertService } from '@open-realtor/shared/services/alert/src';
+import { PDFDocument, PDFImage, PDFPage, rgb } from 'pdf-lib';
 
 @Component({
   selector: 'app-pdf-cobuyer-view',
@@ -173,8 +173,8 @@ export class PdfCoBuyerViewComponent implements OnInit {
     const font = await pdfDoc.embedFont(fontBytes);
 
     const pages = pdfDoc.getPages();
-    const page1 = pages[0];
     const page2 = pages[1];
+    const page3 = pages[2];
 
     const addImage = async (
       imageUrl: string,
@@ -189,37 +189,54 @@ export class PdfCoBuyerViewComponent implements OnInit {
     };
 
     if (this.signatureBase64) {
-      page1.drawText('Signed at:', {
-        x: 500,
-        y: 253,
-        size: 7,
-        font,
-        color: rgb(0, 0, 1),
-      });
-      page1.drawText(this.signDate ?? '', {
-        x: 500,
-        y: 245,
-        size: 7,
-        font,
-        color: rgb(0, 0, 1),
-      });
-      await addImage(this.signatureBase64, 325, 230, page1);
-
       page2.drawText('Signed at:', {
-        x: 450,
-        y: 170,
+        x: 500,
+        y: 733,
         size: 7,
         font,
         color: rgb(0, 0, 1),
       });
       page2.drawText(this.signDate ?? '', {
-        x: 450,
-        y: 160,
+        x: 500,
+        y: 723,
         size: 7,
         font,
         color: rgb(0, 0, 1),
       });
-      await addImage(this.signatureBase64, 325, 150, page2);
+      await addImage(this.signatureBase64, 325, 705, page2);
+
+      page3.drawText('Signed at:', {
+        x: 500,
+        y: 117,
+        size: 7,
+        font,
+        color: rgb(0, 0, 1),
+      });
+      page3.drawText(this.signDate ?? '', {
+        x: 500,
+        y: 107,
+        size: 7,
+        font,
+        color: rgb(0, 0, 1),
+      });
+      await addImage(this.signatureBase64, 365, 100, page3);
+    }else{
+
+       page2.drawText('Signature required', {
+        x: 435,
+        y: 730,
+        size: 7,
+        font,
+        color: rgb(0, 0, 0),
+      });
+
+       page3.drawText('Signature required', {
+        x: 465,
+        y: 107,
+        size: 7,
+        font,
+        color: rgb(0, 0, 0),
+      });
     }
 
     const savedPdf = await pdfDoc.save();

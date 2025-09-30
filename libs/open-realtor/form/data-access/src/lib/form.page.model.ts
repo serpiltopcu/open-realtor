@@ -1,4 +1,4 @@
-import {  OfferRequestModel } from "./form.request";
+import { OfferRequestModel } from './form.request';
 
 export interface TooltipContent {
   text: string;
@@ -6,8 +6,8 @@ export interface TooltipContent {
   name: string;
 }
 
-
 export interface OfferDataForViewModel extends OfferRequestModel {
+  IsFirstOffer: boolean;
 }
 
 export interface DocumentItem {
@@ -19,7 +19,7 @@ export interface DocumentItem {
   Selected: boolean;
 }
 
-export enum DocumentTypeModel{
-  PreApproval ='PreApproval',
-  Check = 'Check'
+export enum DocumentTypeModel {
+  PreApproval = 'PreApproval',
+  Check = 'Check',
 }

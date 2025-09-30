@@ -32,7 +32,7 @@ export class AdminFeedbackComponent implements OnInit {
         this.list = res.Result;
       } else {
         this.list = [];
-        this.alertService.open({ message: res.ResultText, type: 'warning' });
+        this.alertService.open({ message: res.ResultText ?? 'Failure request', type: 'warning' });
       }
     });
   }

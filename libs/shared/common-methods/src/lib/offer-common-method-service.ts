@@ -20,8 +20,8 @@ import {
   GetProfileResponse,
 } from '@open-realtor/login/data-access';
 import { GetOfferDetailResponseModel } from '@open-realtor/offers/data-access';
-import { catchError, forkJoin, map, of } from 'rxjs';
 import { environment } from '@open-realtor/shared/environments';
+import { catchError, forkJoin, map, of } from 'rxjs';
 
 export enum OfferStatusEnumModel {
   WaitingCoBuyerSignature = 'WCS',
@@ -41,6 +41,7 @@ export const EDITABLE_STATUSES = new Set(['WCS', 'D', 'RC']);
 })
 export class OfferCommonMethodService {
   userProfile: GetProfileResponse | null = null;
+  opentrueRate = environment.commission;
 
   constructor(
     private fb: FormBuilder,
@@ -839,7 +840,12 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         purchasePriceCtrl?.value || 0
       );
 
-      const min = purchasePrice > 0 ? 1500 / purchasePrice : 0;
+      const ceilTo = (val: number, decimals = 2) =>
+        Math.ceil(val * 10 ** decimals) / 10 ** decimals;
+
+      const raw =
+        purchasePrice > 0 ? (this.opentrueRate / purchasePrice) * 100 : 0;
+      const min = ceilTo(raw, 2);
       const value = Number(control.value);
 
       if (isNaN(value)) return { invalidNumber: true };
@@ -869,7 +875,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     let offerPrice = this.convertPriceToNumber(
       form.get('step2.PurchasePrice')?.value
     );
-    let rate = Number(form.get('step2.BuyerCommissionRate')?.value);
+    let rate = Number(
+      this.regexNumber(form.get('step2.BuyerCommissionRate')?.value)
+    );
 
     if (offerPrice == 0) return 0;
     return this.calcRebate(offerPrice, rate);
@@ -886,7 +894,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   }
 
   getCommissionRateText(form: FormGroup) {
-    const raw = String(form.get('step2.BuyerCommissionRate')?.value ?? '');
+    const raw = this.regexNumber(form.get('step2.BuyerCommissionRate')?.value);
     const sanitized = raw.replace(',', '.').replace(/[^0-9.]/g, '');
     const rate = parseFloat(sanitized);
 
@@ -908,12 +916,8 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return returnText;
   }
 
-  onBuyerCommissionRateInput(event: any, form: FormGroup): void {
-    const inputElement = event.target as HTMLInputElement;
-    let value = inputElement.value;
-
+  regexNumber(value: string): string {
     value = value.replace(/[^0-9.]/g, '');
-
     const firstDotIndex = value.indexOf('.');
     if (firstDotIndex !== -1) {
       value =
@@ -925,6 +929,14 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     if (!regex.test(value)) {
       value = value.slice(0, -1);
     }
+    return value;
+  }
+
+  onBuyerCommissionRateInput(event: any, form: FormGroup): void {
+    const inputElement = event.target as HTMLInputElement;
+    let value = inputElement.value;
+
+    value = this.regexNumber(value);
 
     inputElement.value = value;
 
@@ -932,6 +944,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     setTimeout(() => {
       inputElement.setSelectionRange(cursorPosition, cursorPosition);
     });
+    if (value === '') form.get('step2.BuyerCommissionRate')?.setValue(0);
 
     this.getCommissionRateText(form);
   }

@@ -1,3 +1,4 @@
+import { Dialog } from '@angular/cdk/dialog';
 import {
   AfterViewInit,
   ChangeDetectorRef,
@@ -9,8 +10,6 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { Dialog } from '@angular/cdk/dialog';
-import moment from 'moment';
 import { loadingFor } from '@ngneat/loadoff';
 import {
   AddDraftRequestModel,
@@ -21,7 +20,9 @@ import {
   GetDraftDetailResponseModel,
   OfferDataForViewModel,
 } from '@open-realtor/form/data-access';
+import { AuthService } from '@open-realtor/login/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
+import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import {
   DialogService,
   FileService,
@@ -29,8 +30,7 @@ import {
   OfferCommonMethodService,
   StepNavigationService,
 } from '@shared/common-methods';
-import { ConfirmService } from '@open-realtor/shared/services/confirm';
-import { AuthService } from '@open-realtor/login/data-access';
+import moment from 'moment';
 import { firstValueFrom, forkJoin } from 'rxjs';
 
 declare const google: any;
@@ -297,7 +297,8 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.offerForm,
         [],
         []
-      );
+      ) as OfferDataForViewModel;
+      this.viewModel.IsFirstOffer = true;
       this.dialogService.openPdfForm(this.viewModel, (pdf: any) => {
         this.pdfAttachment = pdf;
         this.submit();

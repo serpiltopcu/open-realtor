@@ -134,10 +134,11 @@
                         *ngIf="offerForm.get('step2.BuyerCommissionRate')?.touched && offerForm.get('step2.BuyerCommissionRate') as c">
                         <mat-error *ngIf="c.hasError('required')" class="small">
                             This field is required.
-                        </mat-error>
-                        <mat-error *ngIf="c.hasError('rangeError')" class="small">
-                            Rate must be between {{c.errors?.['rangeError']?.min}}% and
-                            {{c.errors?.['rangeError']?.max}}%
+
+                            <label *ngIf="c.hasError('rangeError')" class="small">
+                                Rate must be between {{c.errors?.['rangeError']?.min}}% and
+                                {{c.errors?.['rangeError']?.max}}%
+                            </label>
                         </mat-error>
                     </ng-container>
                 </div>
@@ -574,7 +575,7 @@
                                 <span>
                                     I acknowledge receipt of the Home Inspectors Consumer Fact Sheet.
                                     <a href="https://drive.google.com/file/d/19_3o6ifG1FMDbXyC4t4kBaO83lx7I0lP/view?usp=drive_link"
-                                        target="_blank"><u>View Fact Sheet</u>
+                                        target="_blank"><u class="text-primary">View Fact Sheet</u>
                                     </a>
                                 </span>
                             </label>
@@ -814,7 +815,7 @@
                                     provided.
                                     I have received, read, and understand the form.
                                     <a href="https://www.mass.gov/doc/property-transfer-lead-paint-notification-property-transfer-certification-form/download"
-                                        target="_blank"><u>View</u>
+                                        target="_blank"><u class="text-primary">View</u>
                                     </a>
                                 </span>
                             </label>

@@ -1,3 +1,6 @@
+import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { formatCurrency } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import {
   Component,
   EventEmitter,
@@ -6,18 +9,13 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
-import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import {
-  OfferDataForViewModel,
-} from '@open-realtor/form/data-access';
-import { HttpClient } from '@angular/common/http';
-import { firstValueFrom } from 'rxjs';
-import { PDFDocument, PDFImage, PDFPage, rgb } from 'pdf-lib';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { formatCurrency } from '@angular/common';
+import { OfferDataForViewModel } from '@open-realtor/form/data-access';
+import { AlertService } from '@open-realtor/shared/services/alert/src';
 import fontkit from '@pdf-lib/fontkit';
 import { DialogService } from '@shared/common-methods';
-import { AlertService } from '@open-realtor/shared/services/alert/src';
+import { PDFDocument, PDFFont, PDFImage, PDFPage, rgb } from 'pdf-lib';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-pdf-view',
@@ -156,6 +154,11 @@ export class PdfViewComponent implements OnInit {
   signatureBase64?: string;
   signDate?: string;
   pdfBase64Data?: string;
+
+  offerPdfPath = 'assets/forms/real-estate-purchase.pdf';
+  buyerAggrementPdfPath = 'assets/forms/buyer-aggrement.pdf';
+  licenseConsumerPdfPath = 'assets/forms/ma-real-estate-license-consumer.pdf';
+
   constructor(
     @Inject(DIALOG_DATA) public data: OfferDataForViewModel,
     private http: HttpClient,
@@ -171,10 +174,12 @@ export class PdfViewComponent implements OnInit {
   }
 
   async initPdf() {
-    const filledPdf = await this.fillForm();
+    const mergedPdfBytes = await this.mergePDFs();
+
+    const filledPdf = await this.fillForms(mergedPdfBytes);
     const blob = new Blob([filledPdf], { type: 'application/pdf' });
     this.blobUrl = URL.createObjectURL(blob);
-    
+
     const base = document.baseURI.replace(/\/$/, '');
     this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
       `${base}/assets/pdfjs/custom-viewer.html?file=${encodeURIComponent(
@@ -191,42 +196,226 @@ export class PdfViewComponent implements OnInit {
     };
   }
 
-  async fillForm(): Promise<Uint8Array> {
-    const pdfBytes = await firstValueFrom(
-      this.http.get('assets/forms/real-estate-purchase.pdf', {
-        responseType: 'arraybuffer',
-      })
+  async mergePDFs() {
+    const mergedPdf = await PDFDocument.create();
+
+    if (this.data.IsFirstOffer) {
+      const pdf1 = await PDFDocument.load(
+        await this.getPdfBytes(this.licenseConsumerPdfPath)
+      );
+      const pdf2 = await PDFDocument.load(
+        await this.getPdfBytes(this.buyerAggrementPdfPath)
+      );
+      const pdf1Pages = await mergedPdf.copyPages(pdf1, pdf1.getPageIndices());
+      pdf1Pages.forEach((page) => mergedPdf.addPage(page));
+
+      const pdf2Pages = await mergedPdf.copyPages(pdf2, pdf2.getPageIndices());
+      pdf2Pages.forEach((page) => mergedPdf.addPage(page));
+    }
+    const pdf3 = await PDFDocument.load(
+      await this.getPdfBytes(this.offerPdfPath)
     );
+
+    const pdf3Pages = await mergedPdf.copyPages(pdf3, pdf3.getPageIndices());
+    pdf3Pages.forEach((page) => mergedPdf.addPage(page));
+
+    const mergedPdfBytes = await mergedPdf.save();
+    return mergedPdfBytes;
+  }
+
+  async fillForms(pdfBytes: Uint8Array): Promise<Uint8Array> {
     const pdfDoc = await PDFDocument.load(pdfBytes);
     pdfDoc.registerFontkit(fontkit);
+
+    let page1 = null,
+      page2 = null,
+      page3 = null,
+      page4 = null,
+      page5 = null,
+      page6 = null,
+      page7 = null,
+      page8 = null;
+
+    const pages = pdfDoc.getPages();
+
+    page1 = pages[0];
+    page2 = pages[1];
+    page3 = pages[2];
+
+    if (this.data.IsFirstOffer) {
+      page4 = pages[3];
+      page5 = pages[4];
+      page6 = pages[5];
+      page7 = pages[6];
+      page8 = pages[7];
+
+      await this.fillLicenseConsumer(page1, pdfDoc);
+      await this.fillBuyerAggrement([page3, page4, page5], pdfDoc);
+      await this.fillOfferFormPage([page6, page7, page8], pdfDoc);
+    } else {
+      await this.fillOfferFormPage([page1, page2, page3], pdfDoc);
+    }
+
+    return await pdfDoc.save();
+  }
+
+  async fillLicenseConsumer(page: PDFPage, pdfDoc: PDFDocument) {
+    const fontBytes = await fetch('/assets/fonts/OpenSans-Bold.ttf').then(
+      (res) => res.arrayBuffer()
+    );
+    const font = await pdfDoc.embedFont(fontBytes);
+
+    this.drawCheck(page, 195, 340, 10);
+    this.drawCheck(page, 310, 294, 10);
+    this.drawCheck(page, 348, 269, 10);
+
+    page.drawText('Opentrue', { x: 190, y: 171, size: 9, font });
+    page.drawText('Licence', { x: 300, y: 171, size: 9, font });
+    this.drawCheck(page, 437, 170, 9);
+    page.drawText('Opentrue Real Estate', { x: 17, y: 145, size: 9, font });
+
+    page.drawText('Number', { x: 190, y: 145, size: 9, font });
+
+    if (this.data.Buyer?.WillBuyWithSomeoneElse) {
+      page.drawText(this.data.CoBuyer!.FullName, {
+        x: 190,
+        y: 90,
+        size: 9,
+        font,
+      });
+    }
+    page.drawText(this.data.Buyer?.FullName ?? '', {
+      x: 190,
+      y: 115,
+      size: 9,
+      font,
+    });
+
+    this.drawCheck(page, 399, 116, 9);
+
+    if (this.signatureBase64) {
+      page.drawText('Signed at:', {
+        x: 90,
+        y: 123,
+        size: 7,
+        font,
+        color: rgb(0, 0, 1),
+      });
+      page.drawText(this.signDate ?? '', {
+        x: 90,
+        y: 115,
+        size: 7,
+        font,
+        color: rgb(0, 0, 1),
+      });
+      await this.addImage(this.signatureBase64 ?? '', 10, 105, page, pdfDoc);
+    } else {
+      page.drawText('Signature required', {
+        x: 30,
+        y: 115,
+        size: 8,
+        font,
+        color: rgb(0, 0, 0),
+      });
+    }
+
+    return page;
+  }
+
+  async fillBuyerAggrement(pages: PDFPage[], pdfDoc: PDFDocument) {
+    const fontBytes = await fetch('/assets/fonts/OpenSans-Bold.ttf').then(
+      (res) => res.arrayBuffer()
+    );
+    const font = await pdfDoc.embedFont(fontBytes);
+
+    const page1 = pages[0];
+    const page2 = pages[1];
+    const page3 = pages[2];
+
+    //page1
+
+    page1.drawText('Opentrue', { x: 30, y: 692, size: 9, font });
+    page1.drawText('date1', { x: 330, y: 637, size: 9, font });
+    page1.drawText('date2', { x: 460, y: 637, size: 9, font });
+
+    if (this.data.Buyer?.WillBuyWithSomeoneElse) {
+      page1.drawText(
+        this.data.Buyer.FullName + ' & ' + this.data.CoBuyer?.FullName,
+        { x: 70, y: 705, size: 9, font }
+      );
+    } else {
+      page1.drawText(this.data.Buyer?.FullName ?? '', {
+        x: 70,
+        y: 705,
+        size: 9,
+        font,
+      });
+    }
+
+    //page2
+    this.drawCheck(page2, 46, 563, 10);
+    this.drawCheck(page2, 120, 509, 10);
+    page2.drawText('1.500', { x: 220, y: 509, size: 9, font });
+
+    //page3
+    // if (this.signatureBase64) {
+    //   page3.drawText('Signed at:', {
+    //     x: 217,
+    //     y: 253,
+    //     size: 7,
+    //     font,
+    //     color: rgb(0, 0, 1),
+    //   });
+    //   page3.drawText(this.signDate ?? '', {
+    //     x: 217,
+    //     y: 245,
+    //     size: 7,
+    //     font,
+    //     color: rgb(0, 0, 1),
+    //   });
+    //   await this.addImage(this.signatureBase64 ?? '', 80, 235, page3, pdfDoc);
+    // } else {
+    //   page3.drawText('Signature required', {
+    //     x: 80,
+    //     y: 248,
+    //     size: 7,
+    //     font,
+    //     color: rgb(0, 0, 0),
+    //   });
+    // }
+  }
+
+  async fillOfferFormPage(pages: PDFPage[], pdfDoc: PDFDocument) {
     const fontBytes = await fetch('/assets/fonts/OpenSans-Regular.ttf').then(
       (res) => res.arrayBuffer()
     );
 
     const font = await pdfDoc.embedFont(fontBytes);
 
-    const pages = pdfDoc.getPages();
-    const page1 = pages[0];
-    const page2 = pages[1];
+    await this.fillOfferFormPage1(pages[0], font, pdfDoc);
+    await this.fillOfferFormPage2(pages[1], font, pdfDoc);
+    await this.fillOfferFormPage3(pages[2], font, pdfDoc);
+  }
 
-    page1.drawText(this.owner, { x: 120, y: 718, size: 9, font });
+  async fillOfferFormPage1(page1: PDFPage, font: PDFFont, pdfDoc: PDFDocument) {
+    page1.drawText(this.owner, { x: 120, y: 702, size: 9, font });
     page1.drawText(new Date().toLocaleDateString(), {
       x: 480,
-      y: 715,
+      y: 700,
       size: 11,
       font,
     });
-    page1.drawText(this.data.PropertyAddress, { x: 70, y: 700, size: 9, font });
+    page1.drawText(this.data.PropertyAddress, { x: 70, y: 683, size: 9, font });
 
     if (this.data.Buyer?.WillBuyWithSomeoneElse) {
       page1.drawText(
         this.data.Buyer.FullName + ' & ' + this.data.CoBuyer?.FullName,
-        { x: 425, y: 700, size: 9, font }
+        { x: 470, y: 684, size: 9, font }
       );
     } else {
       page1.drawText(this.data.Buyer?.FullName ?? '', {
-        x: 425,
-        y: 700,
+        x: 470,
+        y: 684,
         size: 9,
         font,
       });
@@ -235,44 +424,41 @@ export class PdfViewComponent implements OnInit {
     if (this.data.PayOptionTypeKey === 'Cash') {
       page1.drawText('X', {
         x: 370,
-        y: 555,
-        size: 13,
+        y: 528,
+        size: 9,
         font,
         color: rgb(0, 0, 0),
       });
     } else {
       page1.drawText('X', {
         x: 370,
-        y: 570,
-        size: 13,
+        y: 544,
+        size: 9,
         font,
         color: rgb(0, 0, 0),
       });
     }
 
-    page1.drawText('(represent ourself)', { x: 425, y: 690, size: 9, font });
+    page1.drawText('(represent ourself)', { x: 472, y: 670, size: 9, font });
     page1.drawText(this.data.PropertyAddress, {
-      x: 230,
-      y: 667,
+      x: 240,
+      y: 642,
       size: 9,
       font,
     });
     page1.drawText(
       formatCurrency(this.data.PurchasePrice, 'en-US', '', 'USD', '1.0-0'),
-      { x: 108, y: 571, size: 9, font }
+      { x: 113, y: 544, size: 9, font }
     );
     page1.drawText(
       formatCurrency(this.data.InitialDeposit, 'en-US', '', 'USD', '1.0-0'),
-      { x: 52, y: 556, size: 9, font }
+      { x: 52, y: 529, size: 9, font }
     );
     page1.drawText(
       formatCurrency(this.data.AdditionalDeposit, 'en-US', '', 'USD', '1.0-0'),
-      { x: 52, y: 540, size: 9, font }
+      { x: 52, y: 512, size: 9, font }
     );
-    page1.drawText(
-      formatCurrency(this.data.PurchasePrice, 'en-US', '', 'USD', '1.0-0'),
-      { x: 52, y: 478, size: 9, font }
-    );
+
     page1.drawText(
       formatCurrency(
         this.calculateToBePaidAmount(),
@@ -281,12 +467,17 @@ export class PdfViewComponent implements OnInit {
         'USD',
         '1.0-0'
       ),
-      { x: 52, y: 523, size: 9, font }
+      { x: 52, y: 495, size: 9, font }
+    );
+
+    page1.drawText(
+      formatCurrency(this.data.PurchasePrice, 'en-US', '', 'USD', '1.0-0'),
+      { x: 52, y: 450, size: 9, font }
     );
 
     page1.drawText(this.data.OfferValidityTime, {
       x: 135,
-      y: 468,
+      y: 394,
       size: 9,
       font,
     });
@@ -295,36 +486,36 @@ export class PdfViewComponent implements OnInit {
         month: 'long',
         day: 'numeric',
       }),
-      { x: 300, y: 467, size: 9, font }
+      { x: 300, y: 394, size: 9, font }
     );
     page1.drawText(
       new Date(this.data.OfferValidityDate).getFullYear().toString().slice(2),
-      { x: 405, y: 468, size: 9, font }
+      { x: 405, y: 394, size: 9, font }
     );
     page1.drawText(
       new Date(this.data.PSSignDate).toLocaleDateString('en-US', {
         month: 'long',
         day: 'numeric',
       }),
-      { x: 280, y: 435, size: 9, font }
+      { x: 280, y: 347, size: 9, font }
     );
     page1.drawText(
       new Date(this.data.PSSignDate).getFullYear().toString().slice(2),
-      { x: 385, y: 435, size: 9, font }
+      { x: 385, y: 347, size: 9, font }
     );
     page1.drawText(
       new Date(this.data.ClosingDate).toLocaleDateString('en-US', {
-        month: 'long',
+        month: 'numeric',
         day: 'numeric',
       }),
-      { x: 472, y: 403, size: 9, font }
+      { x: 510, y: 300, size: 9, font }
     );
     page1.drawText(
       new Date(this.data.ClosingDate).getFullYear().toString().slice(2),
-      { x: 550, y: 403, size: 9, font }
+      { x: 552, y: 300, size: 9, font }
     );
 
-    page1.drawText('Listing Brokerage', { x: 150, y: 371, size: 9, font });
+    page1.drawText('Listing Brokerage', { x: 180, y: 254, size: 9, font });
 
     if (
       this.data.EscalationClause != null &&
@@ -348,7 +539,7 @@ export class PdfViewComponent implements OnInit {
             '1.0-0'
           ) +
           '. Seller must provide a copy of the competing offer. If no competing offer exists, the',
-        { x: 33, y: 293, size: 7, font }
+        { x: 33, y: 123, size: 7, font }
       );
       page1.drawText(
         ' purchase price remains ' +
@@ -360,111 +551,103 @@ export class PdfViewComponent implements OnInit {
             '1.0-0'
           ) +
           '.',
-        { x: 33, y: 278, size: 7, font }
+        { x: 33, y: 108, size: 7, font }
       );
     }
 
-    const addImage = async (
-      imageUrl: string,
-      x: number,
-      y: number,
-      pdfPage: PDFPage
-    ) => {
-      if (imageUrl) {
-        pdfPage.drawImage(await this.embedPhoto(imageUrl, pdfDoc), {
-          x,
-          y,
-          width: 90,
-          height: 30,
-        });
-      }
-    };
+    return page1;
+  }
 
-    page1.drawText(this.data.Buyer!.FullName, { x: 50, y: 235, size: 7, font });
-    page1.drawText(this.data.Buyer!.Address, { x: 20, y: 223, size: 9, font });
+  async fillOfferFormPage2(page: PDFPage, font: PDFFont, pdfDoc: PDFDocument) {
+    page.drawText(this.data.Buyer!.FullName, { x: 80, y: 715, size: 7, font });
+    page.drawText(this.data.Buyer!.Address, { x: 18, y: 700, size: 9, font });
 
     if (this.data.Buyer?.WillBuyWithSomeoneElse) {
-      page1.drawText(this.data.CoBuyer!.FullName, {
+      page.drawText(this.data.CoBuyer!.FullName, {
         x: 340,
-        y: 235,
+        y: 715,
         size: 7,
         font,
       });
-      page1.drawText(
+      page.drawText(
         this.data.CoBuyer?.IsSameAddressWithBuyer
           ? this.data.Buyer.Address.substring(0, 38)
           : this.data.CoBuyer!.Address.substring(0, 38),
         {
           x: 310,
-          y: 223,
+          y: 700,
           size: 9,
           font,
         }
       );
-      page1.drawText('&  ', { x: 525, y: 222, size: 9, font });
-      page1.drawText(this.formatPhoneNumber(this.data.CoBuyer!.PhoneNumber), {
-        x: 534,
-        y: 222,
-        size: 9,
+      page.drawText(this.formatPhoneNumber(this.data.CoBuyer!.PhoneNumber), {
+        x: 536,
+        y: 700,
+        size: 8,
         font,
       });
     }
 
-    page1.drawText(this.formatPhoneNumber(this.data.Buyer!.PhoneNumber), {
-      x: 465,
-      y: 222,
-      size: 9,
+    page.drawText(this.formatPhoneNumber(this.data.Buyer!.PhoneNumber), {
+      x: 467,
+      y: 700,
+      size: 8,
       font,
     });
 
-    const checkBox = (x: number, y: number) => {
-      page2.drawText('X', { x, y, size: 13, font, color: rgb(0, 0, 0) });
-    };
-
     if (this.signatureBase64) {
-      page1.drawText('Signed at:', {
+      page.drawText('Signed at:', {
         x: 217,
-        y: 253,
+        y: 731,
         size: 7,
         font,
         color: rgb(0, 0, 1),
       });
-      page1.drawText(this.signDate ?? '', {
+      page.drawText(this.signDate ?? '', {
         x: 217,
-        y: 245,
+        y: 723,
         size: 7,
         font,
         color: rgb(0, 0, 1),
       });
-      await addImage(this.signatureBase64 ?? '', 80, 235, page1);
-
-      page2.drawText('Signed at:', {
-        x: 210,
-        y: 170,
-        size: 7,
-        font,
-        color: rgb(0, 0, 1),
-      });
-      page2.drawText(this.signDate ?? new Date().toLocaleString(), {
-        x: 210,
-        y: 160,
-        size: 7,
-        font,
-        color: rgb(0, 0, 1),
-      });
-      await addImage(this.signatureBase64 ?? '', 120, 150, page2);
+      await this.addImage(this.signatureBase64 ?? '', 80, 715, page, pdfDoc);
     } else {
-      page1.drawText('Signature required', {
-        x: 80,
-        y: 248,
+      page.drawText('Signature required', {
+        x: 40,
+        y: 730,
         size: 7,
         font,
         color: rgb(0, 0, 0),
       });
+    }
+    return page;
+  }
 
-      page2.drawText('Signature required', {
-        x: 140,
-        y: 165,
+  async fillOfferFormPage3(page: PDFPage, font: PDFFont, pdfDoc: PDFDocument) {
+    const checkBox = (x: number, y: number) => {
+      page.drawText('X', { x, y, size: 9, font, color: rgb(0, 0, 0) });
+    };
+
+    if (this.signatureBase64) {
+      page.drawText('Signed at:', {
+        x: 260,
+        y: 115,
+        size: 7,
+        font,
+        color: rgb(0, 0, 1),
+      });
+      page.drawText(this.signDate ?? new Date().toLocaleString(), {
+        x: 260,
+        y: 105,
+        size: 7,
+        font,
+        color: rgb(0, 0, 1),
+      });
+      await this.addImage(this.signatureBase64 ?? '', 160, 98, page, pdfDoc);
+    } else {
+      page.drawText('Signature required', {
+        x: 165,
+        y: 107,
         size: 7,
         font,
         color: rgb(0, 0, 0),
@@ -472,17 +655,17 @@ export class PdfViewComponent implements OnInit {
     }
 
     if (this.data.Buyer?.WillBuyWithSomeoneElse) {
-      page2.drawText(this.data.CoBuyer?.FullName ?? '', {
-        x: 342,
-        y: 125,
+      page.drawText(this.data.CoBuyer?.FullName ?? '', {
+        x: 390,
+        y: 87,
         size: 9,
         font,
       });
     }
 
-    page2.drawText(this.data.Buyer?.FullName ?? '', {
-      x: 55,
-      y: 125,
+    page.drawText(this.data.Buyer?.FullName ?? '', {
+      x: 90,
+      y: 87,
       size: 9,
       font,
     });
@@ -490,49 +673,87 @@ export class PdfViewComponent implements OnInit {
     //Mortgage
     const mortgage = this.data.ContingencyData?.Mortgage;
     if (mortgage?.IsSelect) {
-      checkBox(5, 650);
+      checkBox(20, 673);
 
-      page2.drawText(this.calculateMortgageAmount(), {
-        x: 103,
-        y: 627,
+      page.drawText(this.calculateMortgageAmount(), {
+        x: 120,
+        y: 648,
         size: 9,
         font,
       });
-      page2.drawText(new Date(mortgage.FromDate).toLocaleDateString('en-US'), {
-        x: 320,
-        y: 615,
-        size: 9,
-        font,
-      });
-      page2.drawText(new Date(mortgage.ToDate).toLocaleDateString('en-US'), {
-        x: 295,
-        y: 555,
-        size: 9,
-        font,
-      });
+
+      page.drawText(
+        new Date(mortgage.FromDate).toLocaleDateString('en-US', {
+          month: 'long',
+          day: 'numeric',
+        }),
+        { x: 310, y: 636, size: 9, font }
+      );
+
+      page.drawText(
+        new Date(mortgage.FromDate).getFullYear().toString().slice(2),
+        { x: 390, y: 636, size: 9, font }
+      );
+
+      page.drawText(
+        new Date(mortgage.ToDate).toLocaleDateString('en-US', {
+          month: 'long',
+          day: 'numeric',
+        }),
+        {
+          x: 100,
+          y: 578,
+          size: 9,
+          font,
+        }
+      );
+
+      page.drawText(
+        new Date(mortgage.ToDate).getFullYear().toString().slice(2),
+        { x: 195, y: 578, size: 9, font }
+      );
     } else {
-      page2.drawText(this.noData, { x: 150, y: 627, size: 9, font });
-      page2.drawText(this.noData, { x: 320, y: 615, size: 9, font });
-      page2.drawText(this.noData, { x: 295, y: 555, size: 9, font });
+      page.drawText(this.noData, { x: 150, y: 647, size: 9, font });
+      page.drawText(this.noData, { x: 320, y: 635, size: 9, font });
+      page.drawText(this.noData, { x: 110, y: 578, size: 9, font });
     }
 
     //inspection
     const inspection = this.data.ContingencyData?.Inspection;
     if (inspection?.IsSelect) {
-      checkBox(5, 538);
-      page2.drawText(
-        new Date(inspection.FromDate).toLocaleDateString('en-US'),
-        { x: 370, y: 527, size: 9, font }
+      checkBox(21, 555);
+      page.drawText(
+        new Date(inspection.FromDate).toLocaleDateString('en-US', {
+          month: 'long',
+          day: 'numeric',
+        }),
+        { x: 360, y: 541, size: 9, font }
       );
-      page2.drawText(new Date(inspection.ToDate).toLocaleDateString('en-US'), {
-        x: 90,
-        y: 466,
-        size: 9,
-        font,
-      });
+      page.drawText(
+        new Date(inspection.FromDate).getFullYear().toString().slice(2),
+        { x: 445, y: 541, size: 9, font }
+      );
 
+      page.drawText(
+        new Date(inspection.ToDate).toLocaleDateString('en-US', {
+          month: 'long',
+          day: 'numeric',
+        }),
+        {
+          x: 410,
+          y: 495,
+          size: 9,
+          font,
+        }
+      );
+
+      page.drawText(
+        new Date(inspection.ToDate).getFullYear().toString().slice(2),
+        { x: 515, y: 495, size: 9, font }
+      );
+        
       if (inspection.IsDefectAllowance)
-        page2.drawText(
+        page.drawText(
           formatCurrency(
             inspection.DefectAllowance,
             'en-US',
@@ -541,61 +762,115 @@ export class PdfViewComponent implements OnInit {
             '1.0-0'
           ),
           {
-            x: 260,
-            y: 490,
+            x: 170,
+            y: 507,
             size: 9,
             font,
           }
         );
-      else page2.drawText(this.noData, { x: 260, y: 490, size: 9, font });
+      else page.drawText(this.noData, { x: 200, y: 505, size: 9, font });
     } else {
-      page2.drawText(this.noData, { x: 370, y: 527, size: 9, font });
-      page2.drawText(this.noData, { x: 90, y: 466, size: 9, font });
-      page2.drawText(this.noData, { x: 260, y: 490, size: 9, font });
+      page.drawText(this.noData, { x: 380, y: 540, size: 9, font });
+      page.drawText(this.noData, { x: 190, y: 505, size: 9, font });
+      page.drawText(this.noData, { x: 430, y: 495, size: 9, font });
     }
 
     //radon
     const radon = this.data.ContingencyData?.Radon;
     if (radon?.IsSelect) {
-      checkBox(5, 452);
-      page2.drawText(new Date(radon.FromDate).toLocaleDateString('en-US'), {
-        x: 100,
-        y: 393,
+      checkBox(20, 460);
+      page.drawText(
+        new Date(radon.FromDate).toLocaleDateString('en-US', {
+          month: 'long',
+          day: 'numeric',
+        }),
+        {
+          x: 360,
+          y: 447,
+          size: 9,
+          font,
+        }
+      );
+      page.drawText(
+        new Date(radon.FromDate).getFullYear().toString().slice(2),
+        { x: 437, y: 447, size: 9, font }
+      );
+
+      page.drawText(
+        new Date(radon.ToDate).toLocaleDateString('en-US', {
+          month: 'long',
+          day: 'numeric',
+        }),
+        {
+          x: 90,
+          y: 400,
+          size: 9,
+          font,
+        }
+      );
+      page.drawText(new Date(radon.ToDate).getFullYear().toString().slice(2), {
+        x: 175,
+        y: 400,
         size: 9,
         font,
       });
     } else {
-      page2.drawText(this.noData, { x: 100, y: 393, size: 9, font });
+      page.drawText(this.noData, { x: 350, y: 445, size: 9, font });
+      page.drawText(this.noData, { x: 100, y: 400, size: 9, font });
     }
 
     //pest
     const pest = this.data.ContingencyData?.Pest;
     if (pest?.IsSelect) {
-      checkBox(5, 378);
-      page2.drawText(new Date(pest.FromDate).toLocaleDateString('en-US'), {
-        x: 350,
-        y: 368,
-        size: 9,
-        font,
-      });
-      page2.drawText(new Date(pest.ToDate).toLocaleDateString('en-US'), {
-        x: 100,
-        y: 318,
+      checkBox(21, 376);
+      page.drawText(
+        new Date(pest.FromDate).toLocaleDateString('en-US', {
+          month: 'long',
+          day: 'numeric',
+        }),
+        {
+          x: 340,
+          y: 363,
+          size: 9,
+          font,
+        }
+      );
+
+      page.drawText(
+        new Date(pest.FromDate).getFullYear().toString().slice(2),
+        { x: 420, y: 363, size: 9, font }
+      );
+
+      page.drawText(
+        new Date(pest.ToDate).toLocaleDateString('en-US', {
+          month: 'long',
+          day: 'numeric',
+        }),
+        {
+          x: 410,
+          y: 328,
+          size: 9,
+          font,
+        }
+      );
+
+      page.drawText(new Date(pest.ToDate).getFullYear().toString().slice(2), {
+        x: 505,
+        y: 328,
         size: 9,
         font,
       });
     } else {
-      page2.drawText(this.noData, { x: 350, y: 368, size: 9, font });
-      page2.drawText(this.noData, { x: 100, y: 318, size: 9, font });
+      page.drawText(this.noData, { x: 350, y: 363, size: 9, font });
+      page.drawText(this.noData, { x: 410, y: 328, size: 9, font });
     }
 
     //leadPaint
     const leadPaint = this.data.ContingencyData?.LeadPaint;
     if (leadPaint?.IsSelect) {
-      checkBox(5, 303);
+      checkBox(21, 293);
     }
 
-    return await pdfDoc.save();
   }
 
   async embedPhoto(url: string, pdfDoc: PDFDocument): Promise<PDFImage> {
@@ -606,6 +881,44 @@ export class PdfViewComponent implements OnInit {
       return await pdfDoc.embedPng(signatureImageBytes);
     }
     return pdfDoc.embedPng('');
+  }
+
+  addImage = async (
+    imageUrl: string,
+    x: number,
+    y: number,
+    pdfPage: PDFPage,
+    pdfDoc: PDFDocument
+  ) => {
+    if (imageUrl) {
+      pdfPage.drawImage(await this.embedPhoto(imageUrl, pdfDoc), {
+        x,
+        y,
+        width: 90,
+        height: 30,
+      });
+    }
+  };
+
+  async getPdfBytes(pdfPath: string) {
+    return await firstValueFrom(
+      this.http.get(pdfPath, {
+        responseType: 'arraybuffer',
+      })
+    );
+  }
+
+  drawCheck(page: PDFPage, x: number, y: number, size = 10) {
+    page.drawLine({
+      start: { x: x + size * 0.15, y: y + size * 0.45 },
+      end: { x: x + size * 0.4, y: y + size * 0.2 },
+      thickness: 1.2,
+    });
+    page.drawLine({
+      start: { x: x + size * 0.4, y: y + size * 0.2 },
+      end: { x: x + size * 0.85, y: y + size * 0.8 },
+      thickness: 1.2,
+    });
   }
 
   calculateToBePaidAmount(): number {
