@@ -9,6 +9,7 @@ import { AiModule } from '@open-realtor/services/ai';
 import { FacebookCallbackComponent } from './facebook-callback/facebook-callback.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { CookieBannerComponent } from './cookie-banner/cookie-banner.component';
+import { DataDeletionComponent } from './data-deletion/data-deletion.component';
 
 const routes: Routes = [
   {
@@ -97,12 +98,18 @@ const routes: Routes = [
             (m) => m.ReferAFriendModule
           ),
       },
-        {
+      {
+        path: 'privacy-policy',
+        component: PrivacyPolicyComponent,
+      },
+      {
+        path: 'data-deletion',
+        component: DataDeletionComponent,
+      },
+      {
         path: 'feedback',
         loadChildren: () =>
-          import('@open-realtor/feedback/ui').then(
-            (m) => m.FeedbackModule
-          ),
+          import('@open-realtor/feedback/ui').then((m) => m.FeedbackModule),
       },
       {
         path: 'facebook-callback',
@@ -127,6 +134,7 @@ const routes: Routes = [
     FacebookCallbackComponent,
     PrivacyPolicyComponent,
     CookieBannerComponent,
+    DataDeletionComponent,
   ],
   providers: [PrivacyPolicyComponent, CookieBannerComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

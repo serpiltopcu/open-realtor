@@ -1,24 +1,15 @@
-import { DialogRef } from '@angular/cdk/dialog';
-import { Component, OnInit } from '@angular/core';
-
+import { isPlatformBrowser } from '@angular/common';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import AOS from 'aos';
 @Component({
   selector: 'app-privacy-policy',
   templateUrl: './privacy-policy.component.html',
 })
-export class PrivacyPolicyComponent implements OnInit {
-  isVisible = false;
-  constructor(private dialogRef: DialogRef<PrivacyPolicyComponent>) {}
-  ngOnInit(): void {
-    const accepted = localStorage.getItem('cookiesAccepted');
-    this.isVisible = accepted !== 'true';
-  }
+export class PrivacyPolicyComponent {
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
 
-  acceptCookies(): void {
-    localStorage.setItem('cookiesAccepted', 'true');
-    this.isVisible = false;
-  }
-
-  closeDialog(): void {
-    this.dialogRef.close();
+  ngOnInit() {
+    if (isPlatformBrowser(this.platformId))
+      AOS.init({ duration: 800, easing: 'ease', once: true, mirror: false });
   }
 }
