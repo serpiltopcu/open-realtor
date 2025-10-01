@@ -24,7 +24,7 @@ export class MortgagePaymentCalculatorComponent {
       return;
     }
 
-    let principal = this.offerCommonMethodService.convertStringPrice(
+    let principal = this.offerCommonMethodService.convertPriceToNumber(
       this.loanAmount
     );
     if (principal === null) return;

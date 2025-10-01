@@ -734,7 +734,15 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           ],
           OfferValidityAmPm: ['PM', Validators.required],
           PayOptionType: ['', Validators.required],
-          DownPayment: [''],
+          DownPayment: [
+            '',
+            [
+              Validators.required,
+              Validators.min(0),
+              Validators.max(100),
+              Validators.pattern(/^\d{1,3}([.,]\d{1,2})?$/),
+            ],
+          ],
         }),
         step3: this.fb.group({
           InitialDeposit: ['', Validators.required],
@@ -825,8 +833,18 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     this.offerValidityDateValueChanges(form);
     this.setDefaultFormValues(form);
     this.getUserProfile(form);
-
+    this.subscribePurchasePriceChange(form);
     return form;
+  }
+
+  subscribePurchasePriceChange(form: FormGroup) {
+    form.get('step2.PurchasePrice')?.valueChanges.subscribe(() => {
+      this.setDefaultAdditionalDeposit(form);
+    });
+
+    form.get('step3.InitialDeposit')?.valueChanges.subscribe(() => {
+      this.setDefaultAdditionalDeposit(form);
+    });
   }
 
   rateRangeValidatorDynamic(
@@ -917,6 +935,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
   }
 
   regexNumber(value: string): string {
+    if(value === null)
+      return '';
+
     value = value.replace(/[^0-9.]/g, '');
     const firstDotIndex = value.indexOf('.');
     if (firstDotIndex !== -1) {
@@ -1037,14 +1058,9 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     let initalDeposit = this.convertPriceToNumber(
       offerForm.get('step3.InitialDeposit')?.value
     );
-    let additionalDeposit = this.convertPriceToNumber(
-      offerForm.get('step3.AdditionalDeposit')?.value
-    );
 
-    if (!additionalDeposit)
-      offerForm
-        .get('step3.AdditionalDeposit')
-        ?.setValue((purchasePrice * 5) / 100 - initalDeposit);
+    var additional = (purchasePrice * 5) / 100 - initalDeposit;
+    offerForm.get('step3.AdditionalDeposit')?.setValue(additional);
 
     return offerForm;
   }
@@ -1076,6 +1092,25 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       return null;
     };
   }
+
+ purchasePrice(form:FormGroup): number {
+  return this.convertPriceToNumber(
+    form.get('step2.PurchasePrice')?.value
+  ) || 0;
+}
+
+ downPaymentRate(form:FormGroup): number {
+  const v = form.get('step2.DownPayment')?.value;
+  return typeof v === 'number' && isFinite(v) ? v : Number(v) || 0;
+}
+
+ downPaymentAmount(form:FormGroup): number {
+  return this.purchasePrice(form) * (this.downPaymentRate(form) / 100);
+}
+
+ loanAmount(form:FormGroup): number {
+  return this.purchasePrice(form) - this.downPaymentAmount(form);
+}
 
   getUserProfile(fb: FormGroup): void {
     if (this.authService.isAuthenticated) {
@@ -1288,11 +1323,6 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     });
   }
 
-  convertStringPrice(price: string | null): number | null {
-    if (price === null || price === undefined || price === '0') return null;
-    return Number(price.replace(/[$,]/g, ''));
-  }
-
   onDownPaymentInput(event: any): void {
     const inputElement = event.target as HTMLInputElement;
     let value = inputElement.value;
@@ -1391,7 +1421,15 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
             ],
           ],
           PayOptionType: [data.PayOptionTypeKey, Validators.required],
-          DownPayment: [data.DownPayment.toString()],
+          DownPayment: [
+            data.DownPayment.toString(),
+            [
+              Validators.required,
+              Validators.min(0),
+              Validators.max(100),
+              Validators.pattern(/^\d{1,3}([.,]\d{1,2})?$/),
+            ]
+          ],
         }),
         step3: this.fb.group({
           InitialDeposit: [data.InitialDeposit, Validators.required],
@@ -1537,9 +1575,20 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return 'PM';
   }
 
-  convertPriceToNumber(price?: string): number {
-    if (price === null) return 0;
-    return Number(price?.toString()?.replace(/[^0-9]/g, ''));
+  convertPriceToNumber(price: string | null | undefined): number {
+    if (price === null || price === undefined || price === '') {
+      return 0;
+    }
+
+    let cleaned = price.toString().replace(/[^0-9.,]/g, '');
+
+    cleaned = cleaned.replace(',', '.');
+
+    const num = Number(cleaned);
+
+    if (isNaN(num)) return 0;
+
+    return num;
   }
 
   getClosingTime(time: string) {
@@ -1655,7 +1704,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
     return {
       PropertyAddress: formValue.step1.PropertyAddress,
       PropertyUsingTypeKey: formValue.step1.PropertyUsingType,
-      PurchasePrice: this.convertStringPrice(
+      PurchasePrice: this.convertPriceToNumber(
         formValue.step2.PurchasePrice?.toString()
       ),
       OfferValidityDate: formValue.step2.OfferValidityDate,
@@ -1664,10 +1713,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       PayOptionTypeKey: formValue.step2.PayOptionType,
       BuyerCommissionRate: formValue.step2.BuyerCommissionRate,
       DownPayment: formValue.step2.DownPayment,
-      InitialDeposit: this.convertStringPrice(
+      InitialDeposit: this.convertPriceToNumber(
         formValue.step3.InitialDeposit?.toString()
       ),
-      AdditionalDeposit: this.convertStringPrice(
+      AdditionalDeposit: this.convertPriceToNumber(
         formValue.step3.AdditionalDeposit?.toString()
       ),
       PSSignDate: formValue.step4.PSSignDate,
@@ -1708,10 +1757,10 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       },
       EscalationClause: {
         IsSelect: formValue.step7.EscalationClause.IsSelect,
-        MaximumOfferPrice: this.convertStringPrice(
+        MaximumOfferPrice: this.convertPriceToNumber(
           formValue.step7.EscalationClause.MaximumOfferPrice?.toString()
         ),
-        IncrementAmount: this.convertStringPrice(
+        IncrementAmount: this.convertPriceToNumber(
           formValue.step7.EscalationClause.IncrementAmount?.toString()
         ),
       },

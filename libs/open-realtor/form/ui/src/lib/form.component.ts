@@ -298,7 +298,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         [],
         []
       ) as OfferDataForViewModel;
-      this.viewModel.IsFirstOffer = true;
+      this.viewModel.IsFirstOffer = !this.hideReferralSource;
       this.dialogService.openPdfForm(this.viewModel, (pdf: any) => {
         this.pdfAttachment = pdf;
         this.submit();

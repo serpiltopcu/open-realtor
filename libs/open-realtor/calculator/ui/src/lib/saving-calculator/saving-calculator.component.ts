@@ -62,7 +62,7 @@ export class SavingCalculatorComponent {
     if (input === '$' || input === null || input === undefined) return null;
     if (typeof input === 'number') return isFinite(input) ? input : null;
 
-    const numeric = this.offerCommonMethodService.convertStringPrice(input);
+    const numeric = this.offerCommonMethodService.convertPriceToNumber(input);
     return typeof numeric === 'number' && isFinite(numeric) ? numeric : null;
   }
 

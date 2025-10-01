@@ -181,12 +181,12 @@
             {{offerCommonMethodService.getCommissionRateText(offerForm)}}</small>
           <ng-container
             *ngIf="offerForm.get('step2.BuyerCommissionRate')?.touched && offerForm.get('step2.BuyerCommissionRate') as c">
-            <mat-error *ngIf="c.hasError('required')" class="small">
+            <mat-error *ngIf="c.hasError('required') || c.hasError('rangeError')" class="small">
               This field is required.
-   
-            <label *ngIf="c.hasError('rangeError')" class="small">
-              Rate must be between {{c.errors?.['rangeError']?.min}}% and {{c.errors?.['rangeError']?.max}}%
-            </label>
+
+              <span *ngIf="c.hasError('rangeError')">
+                Rate must be between {{c.errors?.['rangeError']?.min}}% and {{c.errors?.['rangeError']?.max}}%
+              </span>
             </mat-error>
           </ng-container>
         </div>
@@ -213,15 +213,17 @@
       </div>
       <div class="col-md-6">
         <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'Loan'">
-          <label for="">Down Payment %
+          <label for="">Down Payment
             <app-custom-tooltip [data]="offerCommonMethodService.findTooltipData('DownPayment')"></app-custom-tooltip>
           </label>
-          <input type="text" (input)="offerCommonMethodService.onDownPaymentInput($event)" formControlName="DownPayment"
-            maxlength="2" placeholder="e.g. 30" />
+          <input appPercentFormat formControlName="DownPayment" placeholder="e.g. 30%" />
           <div
-            *ngIf="offerForm.get('step2.PayOptionType')?.value=== 'Loan' && offerForm.get('step2.DownPayment')?.invalid && offerForm.get('step2.DownPayment')?.touched"
-            class="text-danger small">
-            * Required field
+            *ngIf="offerForm.get('step2.PayOptionType')?.value=== 'Loan' && offerForm.get('step2.DownPayment')?.invalid && offerForm.get('step2.DownPayment')?.touched">
+
+            <small class="text-danger" *ngIf="f.Rate?.errors?.['required']"> * Required field</small>
+            <small class="text-danger" *ngIf="f.Rate?.errors?.['min']">Min 0</small>
+            <small class="text-danger" *ngIf="f.Rate?.errors?.['max']">Max 100</small>
+            <small class="text-danger" *ngIf="f.Rate?.errors?.['pattern']">Geçersiz format</small>
           </div>
         </div>
       </div>
@@ -229,19 +231,13 @@
 
       <div class="row" *ngIf="
           offerForm.get('step2.PayOptionType')?.value=== 'Loan'      ">
+
         <p>
-          <b>Here’s your offer setup: </b>Down Payment <b> {{
-            ( offerCommonMethodService.convertStringPrice (offerForm.get('step2.PurchasePrice')?.value) *
-            offerForm.get('step2.DownPayment')?.value/100)|
-            currency:'USD':'symbol':'1.0-0'
-            }}</b>
-          , Loan Amount <b>{{
-            offerCommonMethodService.convertStringPrice
-            (offerForm.get('step2.PurchasePrice')?.value)-(offerCommonMethodService.convertStringPrice
-            (offerForm.get('step2.PurchasePrice')?.value)
-            *
-            offerForm.get('step2.DownPayment')?.value/100) | currency:'USD':'symbol':'1.0-0'
-            }}</b>
+          <b>Here’s your offer setup: </b>
+          Down Payment
+          <b>{{ offerCommonMethodService.downPaymentAmount(offerForm) | currency:'USD':'symbol':'1.0-0' }}</b>,
+          Loan Amount
+          <b>{{ offerCommonMethodService.loanAmount(offerForm) | currency:'USD':'symbol':'1.0-0' }}</b>
         </p>
       </div>
     </div>

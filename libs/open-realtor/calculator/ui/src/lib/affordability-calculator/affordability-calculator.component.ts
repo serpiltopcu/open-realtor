@@ -35,13 +35,13 @@ export class AffordabilityCalculatorComponent {
       return;
     }
 
-    const annualIncomeNum = this.offerCommonMethodService.convertStringPrice(
+    const annualIncomeNum = this.offerCommonMethodService.convertPriceToNumber(
       this.annualIncome
     );
-    const monthlyDebtsNum = this.offerCommonMethodService.convertStringPrice(
+    const monthlyDebtsNum = this.offerCommonMethodService.convertPriceToNumber(
       this.monthlyDebts
     );
-    const downPaymentNum = this.offerCommonMethodService.convertStringPrice(
+    const downPaymentNum = this.offerCommonMethodService.convertPriceToNumber(
       this.downPayment || '0'
     );
 
