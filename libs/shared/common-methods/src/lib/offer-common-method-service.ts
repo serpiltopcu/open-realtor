@@ -769,7 +769,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
             IsSelect: [null, Validators.required],
             FromDate: [null],
             ToDate: [null],
-            IsView: [false],
+            IsView: [false,Validators.requiredTrue],
             IsDefectAllowance: [false],
             DefectAllowance: [null],
           }),
@@ -790,7 +790,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
           }),
           LeadPaint: this.fb.group({
             IsSelect: [null, Validators.required],
-            IsView: [false],
+            IsView: [false, Validators.requiredTrue],
           }),
         }),
         step7: this.fb.group({
@@ -1211,7 +1211,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
       {
         path: 'step6.Inspection',
         trigger: 'IsSelect',
-        fields: ['FromDate', 'ToDate', 'IsView'],
+        fields: ['FromDate', 'ToDate'],
       },
       {
         path: 'step6.Inspection',
@@ -1232,11 +1232,6 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         path: 'step6.Radon',
         trigger: 'IsSelect',
         fields: ['FromDate', 'ToDate'],
-      },
-      {
-        path: 'step6.LeadPaint',
-        trigger: 'IsSelect',
-        fields: ['IsView'],
       },
       {
         path: 'step7.CustomContingency',
@@ -1315,8 +1310,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
         const ctrl = parent.get(field);
         if (!ctrl) return;
         if (selected) {
-          if (field === 'IsView') ctrl.setValidators([Validators.requiredTrue]);
-          else ctrl.setValidators([Validators.required]);
+          ctrl.setValidators([Validators.required]);
         } else ctrl.clearValidators();
         ctrl.updateValueAndValidity();
       });
@@ -1460,7 +1454,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
               data.ContingencyData?.Inspection?.IsSelect,
               Validators.required,
             ],
-            IsView: [data.ContingencyData?.Inspection?.IsSelect ?? false],
+            IsView: [ false,Validators.requiredTrue],
             FromDate: [data.ContingencyData?.Inspection?.FromDate],
             ToDate: [data.ContingencyData?.Inspection?.ToDate],
             IsDefectAllowance: [
@@ -1499,7 +1493,7 @@ A higher down payment (like 20%) can get you better loan rates and help you avoi
               data.ContingencyData?.LeadPaint?.IsSelect,
               Validators.required,
             ],
-            IsView: [data.ContingencyData?.LeadPaint?.IsSelect ?? false],
+            IsView: [false, Validators.requiredTrue],
           }),
         }),
         step7: this.fb.group({

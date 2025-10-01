@@ -558,21 +558,41 @@
           </div>
         </div>
         <hr>
-        <div class="dash-input-wrapper mb-30" formGroupName="Inspection">
-          <label for="">Would you like to add Inspection Contingency ?
-            <app-custom-tooltip
-              [data]="offerCommonMethodService.findTooltipData('InspectionIsSelect')"></app-custom-tooltip>
-          </label>
-          <ul class="style-none d-flex flex-wrap filter-input">
-            <li>
-              <input type="radio" formControlName="IsSelect" id="InspectionIsSelectT" [value]="true" />
-              <label class="radio-label" for="InspectionIsSelectT">Yes</label>
-            </li>
-            <li>
-              <input type="radio" formControlName="IsSelect" id="InspectionIsSelectF" [value]="false" />
-              <label class="radio-label" for="InspectionIsSelectF">No</label>
-            </li>
-          </ul>
+        <div class="dash-input-wrapper mb-30 row" formGroupName="Inspection">
+          <div class="col-12 col-md-6">
+            <label for="">Would you like to add Inspection Contingency ?
+              <app-custom-tooltip
+                [data]="offerCommonMethodService.findTooltipData('InspectionIsSelect')"></app-custom-tooltip>
+            </label>
+            <ul class="style-none d-flex flex-wrap filter-input filter-input-check">
+              <li>
+                <input type="radio" formControlName="IsSelect" id="InspectionIsSelectT" [value]="true" />
+                <label class="radio-label" for="InspectionIsSelectT">Yes</label>
+              </li>
+              <li>
+                <input type="radio" formControlName="IsSelect" id="InspectionIsSelectF" [value]="false" />
+                <label class="radio-label" for="InspectionIsSelectF">No</label>
+              </li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="dash-input-wrapper">
+              <div class="d-flex align-items-start gap-2 fw-normal">
+                <input type="checkbox" formControlName="IsView" id="InspectionIsView" class="mt-1" />
+                <label for="InspectionIsView">
+                  I acknowledge receipt of the Home Inspectors Consumer Fact Sheet.
+                  <a href="https://drive.google.com/file/d/19_3o6ifG1FMDbXyC4t4kBaO83lx7I0lP/view?usp=drive_link"
+                    target="_blank"><u class="text-primary">View Fact Sheet</u>
+                  </a>
+                </label>
+              </div>
+              <ng-container *ngIf="offerForm.get('step6.Inspection.IsView') as c">
+                <div *ngIf="(c.touched || c.dirty) && c.invalid" class="text-danger small">
+                  * Required field
+                </div>
+              </ng-container>
+            </div>
+          </div>
           <div
             *ngIf="offerForm.get('step6.Inspection.IsSelect')?.invalid && offerForm.get('step6.Inspection.IsSelect')?.touched"
             class="text-danger small">
@@ -632,22 +652,7 @@
                   to respond to the inspection findings. Adjust this if your inspection is earlier or later.</small>
               </div>
             </div>
-            <div class="dash-input-wrapper">
-              <label class="d-flex align-items-start gap-2 fw-normal">
-                <input type="checkbox" formControlName="IsView" class="mt-1" />
-                <span>
-                  I acknowledge receipt of the Home Inspectors Consumer Fact Sheet.
-                  <a href="https://drive.google.com/file/d/19_3o6ifG1FMDbXyC4t4kBaO83lx7I0lP/view?usp=drive_link"
-                    target="_blank"><u class="text-primary">View Fact Sheet</u>
-                  </a>
-                </span>
-              </label>
-              <ng-container *ngIf="offerForm.get('step6.Inspection.IsView') as c">
-                <div *ngIf="(c.touched || c.dirty) && c.invalid" class="text-danger small">
-                  * Required field
-                </div>
-              </ng-container>
-            </div>
+
             <div class="dash-input-wrapper mt-10">
               <label>
                 Do want to add a defect allowance? (it is not very common to put
@@ -693,6 +698,7 @@
               </div>
             </div>
           </div>
+
         </div>
         <hr>
         <div class="dash-input-wrapper mb-30" formGroupName="Pest">
@@ -837,45 +843,47 @@
           </div>
         </div>
         <hr>
-        <div class="dash-input-wrapper mb-30" formGroupName="LeadPaint">
-          <label for="">Would you like to add Lead Paint Contingency ?
-            <app-custom-tooltip
-              [data]="offerCommonMethodService.findTooltipData('LeadPaintIsSelect')"></app-custom-tooltip>
-          </label>
-          <ul class="style-none d-flex flex-wrap filter-input">
-            <li>
-              <input type="radio" formControlName="IsSelect" id="LeadPaintIsSelectT" [value]="true" />
-              <label class="radio-label" for="LeadPaintIsSelectT">Yes</label>
-            </li>
-            <li>
-              <input type="radio" formControlName="IsSelect" id="LeadPaintIsSelectF" [value]="false" />
-              <label class="radio-label" for="LeadPaintIsSelectF">No</label>
-            </li>
-          </ul>
-          <div
-            *ngIf="offerForm.get('step6.LeadPaint.IsSelect')?.invalid && offerForm.get('step6.LeadPaint.IsSelect')?.touched"
-            class="text-danger small">
-            * Required field
+        <div class="dash-input-wrapper mb-30 row" formGroupName="LeadPaint">
+          <div class="col-12 col-md-6">
+            <label for="">Would you like to add Lead Paint Contingency ?
+              <app-custom-tooltip
+                [data]="offerCommonMethodService.findTooltipData('LeadPaintIsSelect')"></app-custom-tooltip>
+            </label>
+            <ul class="style-none d-flex flex-wrap filter-input filter-input-check">
+              <li>
+                <input type="radio" formControlName="IsSelect" id="LeadPaintIsSelectT" [value]="true" />
+                <label class="radio-label" for="LeadPaintIsSelectT">Yes</label>
+              </li>
+              <li>
+                <input type="radio" formControlName="IsSelect" id="LeadPaintIsSelectF" [value]="false" />
+                <label class="radio-label" for="LeadPaintIsSelectF">No</label>
+              </li>
+            </ul>
           </div>
-          <div class="row" *ngIf="offerForm.get('step6.LeadPaint.IsSelect')?.value === true">
+          <div class="col-12 col-md-6">
             <div class="dash-input-wrapper mb-30 mt-20">
-              <label class="d-flex align-items-start gap-2 fw-normal">
-                <input type="checkbox" formControlName="IsView" class="mt-1" />
-                <span>
+              <div class="d-flex align-items-start gap-2 fw-normal">
+                <input type="checkbox" formControlName="IsView" id="LeadPaintIsView" class="mt-1" />
+                <label for="LeadPaintIsView">
                   I acknowledge that if the property was built before 1978, a Lead Paint Disclosure Form must be
                   provided.
                   I have received, read, and understand the form.
                   <a href="https://www.mass.gov/doc/property-transfer-lead-paint-notification-property-transfer-certification-form/download"
                     target="_blank"><u class="text-primary">View</u>
                   </a>
-                </span>
-              </label>
+                </label>
+              </div>
               <ng-container *ngIf="offerForm.get('step6.LeadPaint.IsView') as c">
                 <div *ngIf="(c.touched || c.dirty) && c.invalid" class="text-danger small">
                   * Required field
                 </div>
               </ng-container>
             </div>
+          </div>
+          <div
+            *ngIf="offerForm.get('step6.LeadPaint.IsSelect')?.invalid && offerForm.get('step6.LeadPaint.IsSelect')?.touched"
+            class="text-danger small">
+            * Required field
           </div>
 
         </div>

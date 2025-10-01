@@ -40,6 +40,7 @@ declare const google: any;
   templateUrl: './form.component.html',
   styles: [
     `
+    .filter-input-check li{    width: calc(40% - 20px) !important; }
       .upload-btn-label,
       .upload-btn-label:active {
         color: #0082e6 !important;
