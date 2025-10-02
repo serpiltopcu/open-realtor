@@ -22,11 +22,21 @@ import {
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import {
   DialogService,
-  EDITABLE_STATUSES,
-  FileService,
   GoogleMapsLoaderService,
   OfferCommonMethodService,
   StepNavigationService,
+  buyerCommissionRateInput,
+  formatAddress,
+  onDateInput,
+  isWeekday,
+  addDynamicDays,
+  toOfferModel,
+  AttachmentUploaderService,
+  findTooltipData,
+  commissionText,
+  downPaymentAmount,
+  loanAmount,
+  isNumber,
 } from '@shared/common-methods';
 import {
   GetOfferDetailResponseModel,
@@ -134,12 +144,20 @@ export class DashboardOfferDetailComponent
   gmListeners: any[] = []; // Google listener
   destroyRef = inject(DestroyRef);
   hidePreview: boolean = false;
+  readonly findTooltipData = findTooltipData;
+  readonly commissionText = commissionText;
+  readonly buyerCommissionRateInput = buyerCommissionRateInput;
+  readonly isWeekday = isWeekday;
+  readonly downPaymentAmount = downPaymentAmount;
+  readonly loanAmount = loanAmount;
+  readonly isNumber = isNumber;
+
   constructor(
     @Inject(DIALOG_DATA) public data: GetOfferDetailResponseModel,
     private offersService: OffersService,
     private googleMapsLoader: GoogleMapsLoaderService,
     private dialogService: DialogService,
-    private fileService: FileService,
+    private attachmentUploaderService: AttachmentUploaderService,
     public stepNavigationService: StepNavigationService,
     public offerCommonMethodService: OfferCommonMethodService,
     public dialogRef: DialogRef,
@@ -167,55 +185,55 @@ export class DashboardOfferDetailComponent
           d.getFullYear() >= new Date().getFullYear()
         ) {
           this.offerForm.get('step4.PSSignDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 9, {
+            addDynamicDays(d, 9, {
               business: true,
               asString: true,
             })
           );
           const ps = new Date(this.offerForm.get('step4.PSSignDate')?.value);
           this.offerForm.get('step4.ClosingDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(ps, 30, {
+            addDynamicDays(ps, 30, {
               business: true,
               asString: true,
             })
           );
           this.offerForm.get('step6.Mortgage.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(ps, 1, {
+            addDynamicDays(ps, 1, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Mortgage.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(ps, 7, {
+            addDynamicDays(ps, 7, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Inspection.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 4, {
+            addDynamicDays(d, 4, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Inspection.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 8, {
+            addDynamicDays(d, 8, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Pest.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 4, {
+            addDynamicDays(d, 4, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Pest.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 8, {
+            addDynamicDays(d, 8, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Radon.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 4, {
+            addDynamicDays(d, 4, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Radon.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 8, {
+            addDynamicDays(d, 8, {
               asString: true,
             })
           );
@@ -233,7 +251,11 @@ export class DashboardOfferDetailComponent
     });
   }
 
-
+  onDateInput(event: Event, formPath: string): void {
+    this.offerForm.get(formPath)?.setValue(onDateInput(event), {
+      emitEvent: false,
+    });
+  }
 
   openDoc(doc: any) {
     const contentType = doc.ContentType;
@@ -258,11 +280,18 @@ export class DashboardOfferDetailComponent
       this.data,
       true
     );
-    
+
     if (this.data.IsAdmin) {
       this.hidePreview = true;
       this.editable = this.data.IsEditable ? true : false;
-    } else this.editable = this.offerCommonMethodService.canEditStatus(this.data.StatusKey);
+    } else
+      this.editable = this.offerCommonMethodService.canEditStatus(
+        this.data.StatusKey
+      );
+
+      let isDraft = this.data.StatusKey === 'D';
+    this.offerForm.get('step6.Inspection.IsView')?.setValue(!isDraft);
+    this.offerForm.get('step6.LeadPaint.IsView')?.setValue(!isDraft);
 
     this.selectedFiles = this.data.CheckDocuments ?? [];
     this.selectedPreApprovalFiles = this.data.PreApprovalDocuments ?? [];
@@ -301,30 +330,19 @@ export class DashboardOfferDetailComponent
         }
 
         const controlName = this.addressControls[index];
-        const address = this.offerCommonMethodService.formatAddress(place);
+        const address = formatAddress(place);
         this.offerForm.get(controlName)?.setValue(address);
       });
     });
-  }
-
-  // -------------------- Helpers --------------------
-  onDateInput(event: Event, formPath: string): void {
-    this.offerForm
-      .get(formPath)
-      ?.setValue(this.offerCommonMethodService.onDateInput(event, formPath), {
-        emitEvent: false,
-      });
   }
 
   updatePSSignDate(): void {
     const start = this.offerForm.get('step2.OfferValidityDate')?.value;
     if (start) {
       const startDate = new Date(start);
-      const endDate = this.offerCommonMethodService.addDynamicDays(
-        startDate,
-        30,
-        { asString: true }
-      ) as string;
+      const endDate = addDynamicDays(startDate, 30, {
+        asString: true,
+      }) as string;
       this.offerForm.get('step4.PSSignDate')?.setValue(endDate.split('T')[0]);
     }
   }
@@ -353,7 +371,7 @@ export class DashboardOfferDetailComponent
   // -------------------- File Handling --------------------
   removeFile(index: number, type: any): void {
     if (type === this.preApprovalDocument) {
-      this.selectedPreApprovalFiles = this.fileService.removeFile(
+      this.selectedPreApprovalFiles = this.attachmentUploaderService.removeFile(
         index,
         this.selectedPreApprovalFiles ?? []
       );
@@ -362,7 +380,7 @@ export class DashboardOfferDetailComponent
         this.selectedPreApprovalFiles ?? []
       );
     } else {
-      this.selectedFiles = this.fileService.removeFile(
+      this.selectedFiles = this.attachmentUploaderService.removeFile(
         index,
         this.selectedFiles ?? []
       );
@@ -373,7 +391,7 @@ export class DashboardOfferDetailComponent
   async onFilesSelected(event: Event, type: string): Promise<void> {
     try {
       const fileModels = await Promise.all(
-        await this.fileService.handleFileSelection(event)
+        await this.attachmentUploaderService.handleFileSelection(event)
       );
       if (type === this.preApprovalDocument) {
         this.selectedPreApprovalFiles.push(...fileModels);
@@ -398,11 +416,7 @@ export class DashboardOfferDetailComponent
     }
 
     this.isReviewPdf = true;
-    let dat = this.offerCommonMethodService.convertToModel(
-      this.offerForm,
-      [],
-      []
-    );
+    let dat = toOfferModel(this.offerForm, [], []);
     this.dialogService.openPdfForm(dat, (pdf: any) => {
       this.pdfAttachment = pdf;
       this.submit();
@@ -411,10 +425,6 @@ export class DashboardOfferDetailComponent
 
   close() {
     this.dialogRef.close();
-  }
-
-  isNumber(value: any): boolean {
-    return typeof value === 'number' && !isNaN(value);
   }
 
   submit() {
@@ -442,23 +452,22 @@ export class DashboardOfferDetailComponent
 
     this.isLoading = true;
 
-    const checkFiles$ = this.offerCommonMethodService.uploadNewAttachments(
+    const checkFiles$ = this.attachmentUploaderService.uploadNew(
       this.selectedFiles ?? [],
       DocumentTypeModel.Check
     );
 
-    const preApprovalFiles$ =
-      this.offerCommonMethodService.uploadNewAttachments(
-        this.selectedPreApprovalFiles ?? [],
-        DocumentTypeModel.PreApproval
-      );
+    const preApprovalFiles$ = this.attachmentUploaderService.uploadNew(
+      this.selectedPreApprovalFiles ?? [],
+      DocumentTypeModel.PreApproval
+    );
 
     forkJoin([checkFiles$, preApprovalFiles$]).subscribe(
       ([updatedCheckFiles, updatedPreApprovalIds]) => {
         this.selectedFiles = updatedCheckFiles;
         this.selectedPreApprovalFiles = updatedPreApprovalIds;
 
-        let model = this.offerCommonMethodService.convertToModel(
+        let model = toOfferModel(
           this.offerForm,
           this.selectedPreApprovalFiles ?? [],
           this.selectedFiles ?? []

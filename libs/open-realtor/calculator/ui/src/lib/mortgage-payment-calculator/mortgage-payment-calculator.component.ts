@@ -1,6 +1,6 @@
 import { DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectorRef, Component, Optional } from '@angular/core';
-import { OfferCommonMethodService } from '@open-realtor/shared/common-methods/src';
+import { convertPriceToNumber, OfferCommonMethodService } from '@open-realtor/shared/common-methods/src';
 
 @Component({
   selector: 'app-mortgage-payment-calculator',
@@ -24,7 +24,7 @@ export class MortgagePaymentCalculatorComponent {
       return;
     }
 
-    let principal = this.offerCommonMethodService.convertPriceToNumber(
+    let principal = convertPriceToNumber(
       this.loanAmount
     );
     if (principal === null) return;

@@ -1,6 +1,6 @@
 import { DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectorRef, Component } from '@angular/core';
-import { OfferCommonMethodService } from '@shared/common-methods';
+import { convertPriceToNumber, OfferCommonMethodService } from '@shared/common-methods';
 import { environment } from '@open-realtor/shared/environments';
 
 @Component({
@@ -62,7 +62,7 @@ export class SavingCalculatorComponent {
     if (input === '$' || input === null || input === undefined) return null;
     if (typeof input === 'number') return isFinite(input) ? input : null;
 
-    const numeric = this.offerCommonMethodService.convertPriceToNumber(input);
+    const numeric = convertPriceToNumber(input);
     return typeof numeric === 'number' && isFinite(numeric) ? numeric : null;
   }
 
@@ -74,7 +74,7 @@ export class SavingCalculatorComponent {
       this.opentrueSaving = '';
       this.cdRef.detectChanges();
       return;
-    }debugger
+    }
     const gross = (price * rate) / 100;
 
     const saving = Math.max(0, gross - this.openTrueCommission);

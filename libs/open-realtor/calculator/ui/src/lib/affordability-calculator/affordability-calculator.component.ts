@@ -4,7 +4,7 @@ import {
   Component,
 } from '@angular/core';
 import { DialogRef } from '@angular/cdk/dialog';
-import { OfferCommonMethodService } from '@open-realtor/shared/common-methods/src';
+import { convertPriceToNumber, OfferCommonMethodService } from '@open-realtor/shared/common-methods/src';
 
 @Component({
   selector: 'app-affordability-calculator',
@@ -35,13 +35,13 @@ export class AffordabilityCalculatorComponent {
       return;
     }
 
-    const annualIncomeNum = this.offerCommonMethodService.convertPriceToNumber(
+    const annualIncomeNum = convertPriceToNumber(
       this.annualIncome
     );
-    const monthlyDebtsNum = this.offerCommonMethodService.convertPriceToNumber(
+    const monthlyDebtsNum = convertPriceToNumber(
       this.monthlyDebts
     );
-    const downPaymentNum = this.offerCommonMethodService.convertPriceToNumber(
+    const downPaymentNum = convertPriceToNumber(
       this.downPayment || '0'
     );
 

@@ -24,11 +24,25 @@ import { AuthService } from '@open-realtor/login/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import {
+  buyerCommissionRateInput,
   DialogService,
-  FileService,
+  findTooltipDatas,
+  formatAddress,
   GoogleMapsLoaderService,
   OfferCommonMethodService,
+  onDateInput,
+  setDefaultAdditionalDeposit,
   StepNavigationService,
+  isWeekday,
+  addDynamicDays,
+  toOfferModel,
+  convertPriceToNumber,
+  AttachmentUploaderService,
+  findTooltipData,
+  commissionText,
+  downPaymentAmount,
+  loanAmount,
+  isNumber
 } from '@shared/common-methods';
 import moment from 'moment';
 import { firstValueFrom, forkJoin } from 'rxjs';
@@ -40,7 +54,9 @@ declare const google: any;
   templateUrl: './form.component.html',
   styles: [
     `
-    .filter-input-check li{    width: calc(40% - 20px) !important; }
+      .filter-input-check li {
+        width: calc(40% - 20px) !important;
+      }
       .upload-btn-label,
       .upload-btn-label:active {
         color: #0082e6 !important;
@@ -128,23 +144,28 @@ export class FormComponent implements OnInit, AfterViewInit {
   pdfAttachment?: string;
   isBootstrapping = true;
   hideReferralSource: boolean = false;
-
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
-
+  readonly findTooltipData = findTooltipData;
+  readonly commissionText = commissionText;
+  readonly buyerCommissionRateInput = buyerCommissionRateInput;
+  readonly isWeekday = isWeekday;
+  readonly downPaymentAmount = downPaymentAmount;
+  readonly loanAmount =loanAmount ;
+  readonly isNumber=isNumber;
   constructor(
     private formService: FormService,
     private googleMapsLoader: GoogleMapsLoaderService,
     private authService: AuthService,
     private confirmService: ConfirmService,
     private dialogService: DialogService,
-    private fileService: FileService,
     private cdr: ChangeDetectorRef,
+    private attachmentUploaderService: AttachmentUploaderService,
     public stepNavigationService: StepNavigationService,
     public offerCommonMethodService: OfferCommonMethodService,
     public dialog: Dialog,
     public alertService: AlertService
   ) {
-    this.tooltipFields = this.offerCommonMethodService.getTooltipField();
+    this.tooltipFields = findTooltipDatas();
   }
 
   ngOnInit(): void {
@@ -159,9 +180,6 @@ export class FormComponent implements OnInit, AfterViewInit {
     });
   }
 
-  isNumber(value: any): boolean {
-    return typeof value === 'number' && !isNaN(value);
-  }
 
   private checkHasOfferPreparationAsync(): Promise<void> {
     return new Promise((resolve) => {
@@ -203,13 +221,13 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   clampMaxToPurchase() {
-    const max = this.offerCommonMethodService.convertPriceToNumber(
+    const max = convertPriceToNumber(
       this.offerForm.get('step2.PurchasePrice')!.value
     );
     const ctrl = this.offerForm.get(
       'step7.EscalationClause.MaximumOfferPrice'
     )!;
-    const v = this.offerCommonMethodService.convertPriceToNumber(ctrl.value);
+    const v = convertPriceToNumber(ctrl.value);
     if (!isNaN(max) && !isNaN(v) && v > max) return;
   }
 
@@ -242,7 +260,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         }
 
         const controlName = this.addressControls[index];
-        const address = this.offerCommonMethodService.formatAddress(place);
+        const address = formatAddress(place);
 
         if (this.currentStep === 1) {
           this.offerForm.get(controlName)?.setValue(address);
@@ -257,22 +275,18 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   // -------------------- Helpers --------------------
   onDateInput(event: Event, formPath: string): void {
-    this.offerForm
-      .get(formPath)
-      ?.setValue(this.offerCommonMethodService.onDateInput(event, formPath), {
-        emitEvent: false,
-      });
+    this.offerForm.get(formPath)?.setValue(onDateInput(event), {
+      emitEvent: false,
+    });
   }
 
   updatePSSignDate(): void {
     const start = this.offerForm.get('step2.OfferValidityDate')?.value;
     if (start) {
       const startDate = new Date(start);
-      const endDate = this.offerCommonMethodService.addDynamicDays(
-        startDate,
-        30,
-        { asString: true }
-      ) as string;
+      const endDate = addDynamicDays(startDate, 30, {
+        asString: true,
+      }) as string;
       this.offerForm.get('step4.PSSignDate')?.setValue(endDate.split('T')[0]);
     }
   }
@@ -294,7 +308,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     }
 
     if (this.currentStep === this.totalSteps) {
-      this.viewModel = this.offerCommonMethodService.convertToModel(
+      this.viewModel = toOfferModel(
         this.offerForm,
         [],
         []
@@ -333,10 +347,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         }
       }
       this.currentStep++;
-      if (this.currentStep == 3)
-        this.offerCommonMethodService.setDefaultAdditionalDeposit(
-          this.offerForm
-        );
+      if (this.currentStep == 3) setDefaultAdditionalDeposit(this.offerForm);
 
       this.cdr.detectChanges();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -371,7 +382,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       );
       return !!res;
     } catch {
-      return false; // dialog kapatılırsa vs.
+      return false; 
     }
   }
 
@@ -407,7 +418,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   // -------------------- File Handling --------------------
   removeFile(index: number, type: any): void {
     if (type === this.preApprovalDocument) {
-      this.selectedPreApprovalFiles = this.fileService.removeFile(
+      this.selectedPreApprovalFiles = this.attachmentUploaderService.removeFile(
         index,
         this.selectedPreApprovalFiles ?? []
       );
@@ -416,7 +427,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         this.selectedPreApprovalFiles ?? []
       );
     } else {
-      this.selectedFiles = this.fileService.removeFile(
+      this.selectedFiles = this.attachmentUploaderService.removeFile(
         index,
         this.selectedFiles ?? []
       );
@@ -425,7 +436,9 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   async onFilesSelected(event: Event, type: string): Promise<void> {
-    const fileModels = await this.fileService.handleFileSelection(event);
+    const fileModels = await this.attachmentUploaderService.handleFileSelection(
+      event
+    );
 
     if (type === this.preApprovalDocument) {
       this.selectedPreApprovalFiles ??= [];
@@ -521,23 +534,21 @@ export class FormComponent implements OnInit, AfterViewInit {
     )!;
     if (this.currentFormGroup.valid) {
       {
-        const checkFiles$ = this.offerCommonMethodService.uploadNewAttachments(
+        const checkFiles$ = this.attachmentUploaderService.uploadNew(
           this.selectedFiles ?? [],
           DocumentTypeModel.Check
         );
 
-        const preApprovalFiles$ =
-          this.offerCommonMethodService.uploadNewAttachments(
-            this.selectedPreApprovalFiles ?? [],
-            DocumentTypeModel.PreApproval
-          );
+        const preApprovalFiles$ = this.attachmentUploaderService.uploadNew(
+          this.selectedPreApprovalFiles ?? [],
+          DocumentTypeModel.PreApproval
+        );
 
         forkJoin([checkFiles$, preApprovalFiles$]).subscribe(
           ([updatedCheckFiles, updatedPreApprovalIds]) => {
             this.selectedFiles = updatedCheckFiles;
             this.selectedPreApprovalFiles = updatedPreApprovalIds;
-
-            let model = this.offerCommonMethodService.convertToModel(
+            let model = toOfferModel(
               this.offerForm,
               this.selectedPreApprovalFiles ?? [],
               this.selectedFiles ?? []
@@ -589,7 +600,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       CurrentStep: this.currentStep,
       DraftId: this.draftId,
       IsDraft: true,
-      ...this.offerCommonMethodService.convertToModel(
+      ...toOfferModel(
         this.offerForm,
         this.selectedPreApprovalFiles ?? [],
         this.selectedFiles ?? []

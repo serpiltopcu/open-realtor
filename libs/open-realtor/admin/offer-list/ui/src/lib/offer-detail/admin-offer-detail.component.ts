@@ -22,17 +22,27 @@ import {
 } from '@open-realtor/form/data-access';
 import {
   GetOfferDetailResponseModel,
-  UpdateOfferRequest
+  UpdateOfferRequest,
 } from '@open-realtor/offers/data-access';
 import { AdminOffersService } from '@open-realtor/open-realtor/admin/offer-list/data-access/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import {
   DialogService,
   EDITABLE_STATUSES,
-  FileService,
+  formatAddress,
   GoogleMapsLoaderService,
   OfferCommonMethodService,
+  onDateInput,
   StepNavigationService,
+  isWeekday,
+  addDynamicDays,
+  AttachmentUploaderService,
+  toOfferModel,
+  findTooltipData,
+  commissionText,
+  buyerCommissionRateInput,
+  downPaymentAmount,
+  loanAmount 
 } from '@shared/common-methods';
 import { forkJoin } from 'rxjs';
 declare const google: any;
@@ -136,12 +146,18 @@ export class AdminOfferDetailComponent
   gmListeners: any[] = [];
   destroyRef = inject(DestroyRef);
   hidePreview: boolean = false;
+  readonly findTooltipData = findTooltipData;
+  readonly commissionText = commissionText;
+  readonly buyerCommissionRateInput = buyerCommissionRateInput;
+  readonly isWeekday = isWeekday;
+  readonly downPaymentAmount = downPaymentAmount;
+  readonly loanAmount =loanAmount ;
   constructor(
     @Inject(DIALOG_DATA) public data: GetOfferDetailResponseModel,
     private offersService: AdminOffersService,
     private googleMapsLoader: GoogleMapsLoaderService,
     private dialogService: DialogService,
-    private fileService: FileService,
+    private attachmentUploaderService: AttachmentUploaderService,
     public stepNavigationService: StepNavigationService,
     public offerCommonMethodService: OfferCommonMethodService,
     public dialogRef: DialogRef,
@@ -169,55 +185,55 @@ export class AdminOfferDetailComponent
           d.getFullYear() >= new Date().getFullYear()
         ) {
           this.offerForm.get('step4.PSSignDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 15, {
+            addDynamicDays(d, 15, {
               business: true,
               asString: true,
             })
           );
           const ps = new Date(this.offerForm.get('step4.PSSignDate')?.value);
           this.offerForm.get('step4.ClosingDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(ps, 30, {
+            addDynamicDays(ps, 30, {
               business: true,
               asString: true,
             })
           );
           this.offerForm.get('step6.Mortgage.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(ps, 7, {
+            addDynamicDays(ps, 7, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Mortgage.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(ps, 21, {
+            addDynamicDays(ps, 21, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Inspection.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 7, {
+            addDynamicDays(d, 7, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Inspection.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 13, {
+            addDynamicDays(d, 13, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Pest.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 7, {
+            addDynamicDays(d, 7, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Pest.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 13, {
+            addDynamicDays(d, 13, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Radon.FromDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 7, {
+            addDynamicDays(d, 7, {
               asString: true,
             })
           );
           this.offerForm.get('step6.Radon.ToDate')?.setValue(
-            this.offerCommonMethodService.addDynamicDays(d, 14, {
+            addDynamicDays(d, 14, {
               asString: true,
             })
           );
@@ -280,14 +296,13 @@ export class AdminOfferDetailComponent
       );
 
       autocomplete.addListener('place_changed', () => {
-        debugger;
         const place = autocomplete.getPlace();
         if (!place || !place.formatted_address) {
           return;
         }
 
         const controlName = this.addressControls[index];
-        const address = this.offerCommonMethodService.formatAddress(place);
+        const address = formatAddress(place);
         this.offerForm.get(controlName)?.setValue(address);
       });
     });
@@ -295,22 +310,18 @@ export class AdminOfferDetailComponent
 
   // -------------------- Helpers --------------------
   onDateInput(event: Event, formPath: string): void {
-    this.offerForm
-      .get(formPath)
-      ?.setValue(this.offerCommonMethodService.onDateInput(event, formPath), {
-        emitEvent: false,
-      });
+    this.offerForm.get(formPath)?.setValue(onDateInput(event), {
+      emitEvent: false,
+    });
   }
 
   updatePSSignDate(): void {
     const start = this.offerForm.get('step2.OfferValidityDate')?.value;
     if (start) {
       const startDate = new Date(start);
-      const endDate = this.offerCommonMethodService.addDynamicDays(
-        startDate,
-        30,
-        { asString: true }
-      ) as string;
+      const endDate = addDynamicDays(startDate, 30, {
+        asString: true,
+      }) as string;
       this.offerForm.get('step4.PSSignDate')?.setValue(endDate.split('T')[0]);
     }
   }
@@ -357,7 +368,7 @@ export class AdminOfferDetailComponent
   // -------------------- File Handling --------------------
   removeFile(index: number, type: any): void {
     if (type === this.preApprovalDocument) {
-      this.selectedPreApprovalFiles = this.fileService.removeFile(
+      this.selectedPreApprovalFiles = this.attachmentUploaderService.removeFile(
         index,
         this.selectedPreApprovalFiles ?? []
       );
@@ -366,7 +377,7 @@ export class AdminOfferDetailComponent
         this.selectedPreApprovalFiles ?? []
       );
     } else {
-      this.selectedFiles = this.fileService.removeFile(
+      this.selectedFiles = this.attachmentUploaderService.removeFile(
         index,
         this.selectedFiles ?? []
       );
@@ -377,7 +388,7 @@ export class AdminOfferDetailComponent
   async onFilesSelected(event: Event, type: string): Promise<void> {
     try {
       const fileModels = await Promise.all(
-        await this.fileService.handleFileSelection(event)
+        await this.attachmentUploaderService.handleFileSelection(event)
       );
       if (type === this.preApprovalDocument) {
         this.selectedPreApprovalFiles.push(...fileModels);
@@ -411,23 +422,22 @@ export class AdminOfferDetailComponent
 
     this.isLoading = true;
 
-    const checkFiles$ = this.offerCommonMethodService.uploadNewAttachments(
+    const checkFiles$ = this.attachmentUploaderService.uploadNew(
       this.selectedFiles ?? [],
       DocumentTypeModel.Check
     );
 
-    const preApprovalFiles$ =
-      this.offerCommonMethodService.uploadNewAttachments(
-        this.selectedPreApprovalFiles ?? [],
-        DocumentTypeModel.PreApproval
-      );
+    const preApprovalFiles$ = this.attachmentUploaderService.uploadNew(
+      this.selectedPreApprovalFiles ?? [],
+      DocumentTypeModel.PreApproval
+    );
 
     forkJoin([checkFiles$, preApprovalFiles$]).subscribe(
       ([updatedCheckFiles, updatedPreApprovalIds]) => {
         this.selectedFiles = updatedCheckFiles;
         this.selectedPreApprovalFiles = updatedPreApprovalIds;
 
-        let model = this.offerCommonMethodService.convertToModel(
+        let model = toOfferModel(
           this.offerForm,
           this.selectedPreApprovalFiles ?? [],
           this.selectedFiles ?? []

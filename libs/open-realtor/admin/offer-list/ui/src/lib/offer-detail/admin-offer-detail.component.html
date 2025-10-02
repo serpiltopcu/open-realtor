@@ -22,7 +22,7 @@
             <div class="dash-input-wrapper mb-30">
                 <label for="">Address
                     <app-custom-tooltip
-                        [data]="offerCommonMethodService.findTooltipData('PropertyAddress')"></app-custom-tooltip>
+                        [data]="findTooltipData('PropertyAddress')"></app-custom-tooltip>
                 </label>
                 <input type="text" #autoInput data-control="step1.PropertyAddress" class="address-autocomplete"
                     formControlName="PropertyAddress" placeholder="e.g. 16 River Road, Newton, MA 01778" />
@@ -35,7 +35,7 @@
             <div class="dash-input-wrapper mb-30">
                 <label for="">How will you be using this property?
                     <app-custom-tooltip
-                        [data]="offerCommonMethodService.findTooltipData('PropertyUsingType')"></app-custom-tooltip>
+                        [data]="findTooltipData('PropertyUsingType')"></app-custom-tooltip>
                 </label>
                 <ul class="style-none d-flex flex-wrap filter-input">
                     <li>
@@ -68,7 +68,7 @@
                     <div class="dash-input-wrapper mb-30">
                         <label for="">Purchase Price
                             <app-custom-tooltip
-                                [data]="offerCommonMethodService.findTooltipData('PurchasePrice')"></app-custom-tooltip>
+                                [data]="findTooltipData('PurchasePrice')"></app-custom-tooltip>
                         </label>
                         <input type="text" formControlName="PurchasePrice" appCurrencyFormat placeholder="$" />
                         <div *ngIf="(offerForm.get('step2.PurchasePrice')?.invalid || offerForm.get('step2.PurchasePrice').value === '$') && offerForm.get('step2.PurchasePrice')?.touched "
@@ -81,7 +81,7 @@
                     <div class="dash-input-wrapper mb-30">
                         <label for="">Offer Validity Date
                             <app-custom-tooltip
-                                [data]="offerCommonMethodService.findTooltipData('OfferValidityDate')"></app-custom-tooltip>
+                                [data]="findTooltipData('OfferValidityDate')"></app-custom-tooltip>
                         </label>
                         <div class="row g-2">
                             <div class="col-md-6 col-sm-12">
@@ -121,7 +121,7 @@
             <div class="dash-input-wrapper mb-30">
                 <label for="">Pay Option
                     <app-custom-tooltip
-                        [data]="offerCommonMethodService.findTooltipData('PayOptionType')"></app-custom-tooltip>
+                        [data]="findTooltipData('PayOptionType')"></app-custom-tooltip>
                 </label>
                 <ul class="style-none d-flex flex-wrap filter-input">
                     <li>
@@ -142,7 +142,7 @@
                 <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'Loan'">
                     <label for="">Down Payment %
                         <app-custom-tooltip
-                            [data]="offerCommonMethodService.findTooltipData('DownPayment')"></app-custom-tooltip>
+                            [data]="findTooltipData('DownPayment')"></app-custom-tooltip>
                     </label>
                     <input type="text" formControlName="DownPayment" maxlength="2" placeholder="e.g. 30" />
                     <div *ngIf="offerForm.get('step2.PayOptionType')?.value=== 'Loan' && offerForm.get('step2.DownPayment')?.invalid && offerForm.get('step2.DownPayment')?.touched"
@@ -179,7 +179,7 @@
                     <div class="dash-input-wrapper mb-30">
                         <label for="">Initial Deposit
                             <app-custom-tooltip
-                                [data]="offerCommonMethodService.findTooltipData('InitialDeposit')"></app-custom-tooltip>
+                                [data]="findTooltipData('InitialDeposit')"></app-custom-tooltip>
                         </label>
                         <input type="text" formControlName="InitialDeposit" appCurrencyFormat placeholder="$" />
                         <div *ngIf="(offerForm.get('step3.InitialDeposit')?.invalid || offerForm.get('step3.InitialDeposit').value === '$') && offerForm.get('step3.InitialDeposit')?.touched"
@@ -192,7 +192,7 @@
                     <div class="dash-input-wrapper mb-30">
                         <label for="">Additional deposit upon signed purchase agreement
                             <app-custom-tooltip
-                                [data]="offerCommonMethodService.findTooltipData('AdditionalDeposit')"></app-custom-tooltip>
+                                [data]="findTooltipData('AdditionalDeposit')"></app-custom-tooltip>
                         </label>
                         <input type="text" formControlName="AdditionalDeposit" appCurrencyFormat placeholder="$" />
                         <div *ngIf="(offerForm.get('step3.AdditionalDeposit')?.invalid || offerForm.get('step3.AdditionalDeposit').value === '$') && offerForm.get('step3.AdditionalDeposit')?.touched"
@@ -211,13 +211,13 @@
                     <div class="dash-input-wrapper mb-30">
                         <label for="">P&S Sign Date
                             <app-custom-tooltip
-                                [data]="offerCommonMethodService.findTooltipData('PSSignDate')"></app-custom-tooltip>
+                                [data]="findTooltipData('PSSignDate')"></app-custom-tooltip>
                         </label>
                         <mat-form-field>
                             <input matInput (input)="offerCommonMethodService.onDateInput($event, 'step4.PSSignDate')"
                                 [matDatepicker]="pickerPSSignDate" formControlName="PSSignDate"
                                 (click)="pickerPSSignDate.open()"
-                                [matDatepickerFilter]="offerCommonMethodService.isWeekday" placeholder="Choose a date"
+                                [matDatepickerFilter]="isWeekday" placeholder="Choose a date"
                                 [max]="maxDate">
                             <mat-datepicker-toggle matSuffix [for]="pickerPSSignDate"></mat-datepicker-toggle>
                             <mat-datepicker #pickerPSSignDate></mat-datepicker>
@@ -237,7 +237,7 @@
                     <div class="dash-input-wrapper mb-30">
                         <label for="closing-date">Closing Date
                             <app-custom-tooltip
-                                [data]="offerCommonMethodService.findTooltipData('ClosingDate')"></app-custom-tooltip>
+                                [data]="findTooltipData('ClosingDate')"></app-custom-tooltip>
                         </label>
 
                         <div class="row g-2">
@@ -246,7 +246,7 @@
                                     <input matInput id="closing-date"
                                         (input)="offerCommonMethodService.onDateInput($event, 'step4.ClosingDate')"
                                         [matDatepicker]="pickerClosingDate"
-                                        [matDatepickerFilter]="offerCommonMethodService.isWeekday"
+                                        [matDatepickerFilter]="isWeekday"
                                         (click)="pickerClosingDate.open()" formControlName="ClosingDate"
                                         placeholder="MM/DD/YYYY">
                                     <mat-datepicker-toggle matSuffix [for]="pickerClosingDate"></mat-datepicker-toggle>
@@ -291,7 +291,7 @@
                     <div class="col-md-6 left">
                         <label>Pre-approval
                             <app-custom-tooltip
-                                [data]="offerCommonMethodService.findTooltipData('PreApprovalDocuments')"></app-custom-tooltip>
+                                [data]="findTooltipData('PreApprovalDocuments')"></app-custom-tooltip>
                         </label>
                     </div>
                     <div class="col-md-6 left">
@@ -339,7 +339,7 @@
                     <div class="col-md-6 left">
                         <label>Attached Picture of Check
                             <app-custom-tooltip
-                                [data]="offerCommonMethodService.findTooltipData('CheckDocuments')"></app-custom-tooltip>
+                                [data]="findTooltipData('CheckDocuments')"></app-custom-tooltip>
                         </label>
                     </div>
                     <div class="col-md-6 left">
@@ -386,7 +386,7 @@
                     <label for="">
                         Would you like to add Mortgage Contingency?
                         <app-custom-tooltip
-                            [data]="offerCommonMethodService.findTooltipData('MortgageIsSelect')"></app-custom-tooltip>
+                            [data]="findTooltipData('MortgageIsSelect')"></app-custom-tooltip>
                     </label>
                     <ul class="style-none d-flex flex-wrap filter-input">
                         <li>
@@ -410,14 +410,14 @@
                             <div class="dash-input-wrapper mb-30">
                                 <label for="">Loan Application Date
                                     <app-custom-tooltip
-                                        [data]="offerCommonMethodService.findTooltipData('MortgageFromDate')"></app-custom-tooltip>
+                                        [data]="findTooltipData('MortgageFromDate')"></app-custom-tooltip>
                                 </label>
                                 <mat-form-field>
                                     <input matInput
                                         (input)="offerCommonMethodService.onDateInput($event, 'step6.Mortgage.MortgageFromDate')"
                                         [matDatepicker]="pickerMortgageFromDate" formControlName="FromDate"
                                         (click)="pickerMortgageFromDate.open()" placeholder="Choose a date"
-                                        [matDatepickerFilter]="offerCommonMethodService.isWeekday" [max]="maxDate">
+                                        [matDatepickerFilter]="isWeekday" [max]="maxDate">
                                     <mat-datepicker-toggle matSuffix
                                         [for]="pickerMortgageFromDate"></mat-datepicker-toggle>
                                     <mat-datepicker #pickerMortgageFromDate></mat-datepicker>
@@ -436,7 +436,7 @@
                             <div class="dash-input-wrapper mb-30">
                                 <label for="">Loan Commitment Date
                                     <app-custom-tooltip
-                                        [data]="offerCommonMethodService.findTooltipData('MortgageToDate')"></app-custom-tooltip>
+                                        [data]="findTooltipData('MortgageToDate')"></app-custom-tooltip>
                                 </label>
                                 <mat-form-field>
                                     <input matInput
@@ -444,7 +444,7 @@
                                         [matDatepicker]="pickerMortgageToDate" formControlName="ToDate"
                                         (click)="pickerMortgageToDate.open()" placeholder="Choose a date"
                                         [min]="offerForm.get('step6.Mortgage.FromDate').value" [max]="maxDate"
-                                        [matDatepickerFilter]="offerCommonMethodService.isWeekday">
+                                        [matDatepickerFilter]="isWeekday">
                                     <mat-datepicker-toggle matSuffix
                                         [for]="pickerMortgageToDate"></mat-datepicker-toggle>
                                     <mat-datepicker #pickerMortgageToDate></mat-datepicker>
@@ -466,7 +466,7 @@
                 <div class="dash-input-wrapper mb-30" formGroupName="Inspection">
                     <label for="">Would you like to add Inspection Contingency ?
                         <app-custom-tooltip
-                            [data]="offerCommonMethodService.findTooltipData('InspectionIsSelect')"></app-custom-tooltip>
+                            [data]="findTooltipData('InspectionIsSelect')"></app-custom-tooltip>
                     </label>
                     <ul class="style-none d-flex flex-wrap filter-input">
                         <li>
@@ -490,7 +490,7 @@
                             <div class="dash-input-wrapper mb-30">
                                 <label for="">Inspection Date
                                     <app-custom-tooltip
-                                        [data]="offerCommonMethodService.findTooltipData('InspectionFromDate')"></app-custom-tooltip>
+                                        [data]="findTooltipData('InspectionFromDate')"></app-custom-tooltip>
                                 </label>
                                 <mat-form-field>
                                     <input matInput
@@ -517,7 +517,7 @@
                             <div class="dash-input-wrapper mb-30">
                                 <label for="">Inspection Revoke Date
                                     <app-custom-tooltip
-                                        [data]="offerCommonMethodService.findTooltipData('InspectionToDate')"></app-custom-tooltip>
+                                        [data]="findTooltipData('InspectionToDate')"></app-custom-tooltip>
                                 </label>
                                 <mat-form-field>
                                     <input matInput
@@ -544,7 +544,7 @@
                                 Do want to add a defect allowance? (it is not very common to put
                                 allowance but it can useful for competitive markets)
                                 <app-custom-tooltip
-                                    [data]="offerCommonMethodService.findTooltipData('InspectionIsDefectAllowance')"></app-custom-tooltip>
+                                    [data]="findTooltipData('InspectionIsDefectAllowance')"></app-custom-tooltip>
                             </label>
                             <ul class="style-none d-flex flex-wrap filter-input">
                                 <li>
@@ -572,7 +572,7 @@
                                     <div class="dash-input-wrapper mb-30">
                                         <label for="">Defect Allowance
                                             <app-custom-tooltip
-                                                [data]="offerCommonMethodService.findTooltipData('InspectionDefectAllowance')"></app-custom-tooltip>
+                                                [data]="findTooltipData('InspectionDefectAllowance')"></app-custom-tooltip>
                                         </label>
                                         <input type="text" formControlName="DefectAllowance" appCurrencyFormat
                                             placeholder="$" />
@@ -589,7 +589,7 @@
                 <div class="dash-input-wrapper mb-30" formGroupName="Pest">
                     <label for="">Would you like to add PEST Inspection Contingency ?
                         <app-custom-tooltip
-                            [data]="offerCommonMethodService.findTooltipData('PestIsSelect')"></app-custom-tooltip>
+                            [data]="findTooltipData('PestIsSelect')"></app-custom-tooltip>
                     </label>
                     <ul class="style-none d-flex flex-wrap filter-input">
                         <li>
@@ -612,7 +612,7 @@
                             <div class="dash-input-wrapper mb-30">
                                 <label for="">Pest Inspection Date
                                     <app-custom-tooltip
-                                        [data]="offerCommonMethodService.findTooltipData('PestFromDate')"></app-custom-tooltip>
+                                        [data]="findTooltipData('PestFromDate')"></app-custom-tooltip>
                                 </label>
                                 <mat-form-field>
                                     <input matInput
@@ -637,7 +637,7 @@
                             <div class="dash-input-wrapper mb-30">
                                 <label for="">Pest Inspection Revoke Date
                                     <app-custom-tooltip
-                                        [data]="offerCommonMethodService.findTooltipData('PestToDate')"></app-custom-tooltip>
+                                        [data]="findTooltipData('PestToDate')"></app-custom-tooltip>
                                 </label>
                                 <mat-form-field>
                                     <input matInput
@@ -662,7 +662,7 @@
                 <div class="dash-input-wrapper mb-30" formGroupName="Radon">
                     <label for="">Would you like to add Radon Contingency ?
                         <app-custom-tooltip
-                            [data]="offerCommonMethodService.findTooltipData('RadonIsSelect')"></app-custom-tooltip>
+                            [data]="findTooltipData('RadonIsSelect')"></app-custom-tooltip>
                     </label>
                     <ul class="style-none d-flex flex-wrap filter-input">
                         <li>
@@ -686,7 +686,7 @@
                             <div class="dash-input-wrapper mb-30">
                                 <label for="">Radon Test Date
                                     <app-custom-tooltip
-                                        [data]="offerCommonMethodService.findTooltipData('RadonFromDate')"></app-custom-tooltip>
+                                        [data]="findTooltipData('RadonFromDate')"></app-custom-tooltip>
                                 </label>
                                 <mat-form-field>
                                     <input matInput
@@ -713,7 +713,7 @@
                             <div class="dash-input-wrapper mb-30">
                                 <label for="">Radon Test Revoke Date
                                     <app-custom-tooltip
-                                        [data]="offerCommonMethodService.findTooltipData('RadonToDate')"></app-custom-tooltip>
+                                        [data]="findTooltipData('RadonToDate')"></app-custom-tooltip>
                                 </label>
                                 <mat-form-field>
                                     <input matInput
@@ -740,7 +740,7 @@
                 <div class="dash-input-wrapper mb-30" formGroupName="LeadPaint">
                     <label for="">Would you like to add Lead Paint Contingency ?
                         <app-custom-tooltip
-                            [data]="offerCommonMethodService.findTooltipData('LeadPaintIsSelect')"></app-custom-tooltip>
+                            [data]="findTooltipData('LeadPaintIsSelect')"></app-custom-tooltip>
                     </label>
                     <ul class="style-none d-flex flex-wrap filter-input">
                         <li>
@@ -770,7 +770,7 @@
                 <div class="dash-input-wrapper mb-30" formGroupName="CustomContingency">
                     <label for="">Would you like to add a Custom Contingency ?
                         <app-custom-tooltip
-                            [data]="offerCommonMethodService.findTooltipData('CustomContingencyIsSelect')"></app-custom-tooltip>
+                            [data]="findTooltipData('CustomContingencyIsSelect')"></app-custom-tooltip>
                     </label>
                     <ul class="style-none d-flex flex-wrap filter-input">
                         <li>
@@ -807,7 +807,7 @@
                 <div class="dash-input-wrapper mb-30" formGroupName="EscalationClause">
                     <label for="">Would you like to add Escalation Clause ?
                         <app-custom-tooltip
-                            [data]="offerCommonMethodService.findTooltipData('EscalationClauseIsSelect')"></app-custom-tooltip>
+                            [data]="findTooltipData('EscalationClauseIsSelect')"></app-custom-tooltip>
                     </label>
                     <ul class="style-none d-flex flex-wrap filter-input">
                         <li>
@@ -830,7 +830,7 @@
                         <div class="col-md-6">
                             <div class="dash-input-wrapper mb-30">
                                 <label for="">Maximum Offer Price <app-custom-tooltip
-                                        [data]="offerCommonMethodService.findTooltipData('EscalationClauseMaximumOfferPrice')"></app-custom-tooltip>
+                                        [data]="findTooltipData('EscalationClauseMaximumOfferPrice')"></app-custom-tooltip>
                                 </label>
                                 <input type="text" formControlName="MaximumOfferPrice" appCurrencyFormat
                                     placeholder="$" />
@@ -857,7 +857,7 @@
                         <div class="col-md-6">
                             <div class="dash-input-wrapper mb-30">
                                 <label for="">Increment Amount <app-custom-tooltip
-                                        [data]="offerCommonMethodService.findTooltipData('EscalationClauseIncrementAmount')"></app-custom-tooltip>
+                                        [data]="findTooltipData('EscalationClauseIncrementAmount')"></app-custom-tooltip>
                                 </label>
                                 <input type="text" formControlName="IncrementAmount" appCurrencyFormat
                                     placeholder="$" />
@@ -922,7 +922,7 @@
             <div class="dash-input-wrapper mb-30">
                 <label for="">Address
                     <app-custom-tooltip
-                        [data]="offerCommonMethodService.findTooltipData('Address')"></app-custom-tooltip>
+                        [data]="findTooltipData('Address')"></app-custom-tooltip>
                 </label>
                 <input type="text" #autoInput class="address-autocomplete" formControlName="Address"
                     placeholder="e.g. 16 River Road, Newton, MA 01778" />
@@ -935,7 +935,7 @@
             <div class="dash-input-wrapper mb-30">
                 <label for="">Are you buying this property with someone else(Co-buyer)?
                     <app-custom-tooltip
-                        [data]="offerCommonMethodService.findTooltipData('Co-buyer')"></app-custom-tooltip>
+                        [data]="findTooltipData('Co-buyer')"></app-custom-tooltip>
                 </label>
                 <ul class="style-none d-flex flex-wrap filter-input">
                     <li>
@@ -1028,7 +1028,7 @@
           ">
                     <label for="">Address
                         <app-custom-tooltip
-                            [data]="offerCommonMethodService.findTooltipData('Co-buyerAddress')"></app-custom-tooltip>
+                            [data]="findTooltipData('Co-buyerAddress')"></app-custom-tooltip>
                     </label>
                     <input type="text" #autoInput class="address-autocomplete" formControlName="Address"
                         placeholder="e.g. 16 River Road, Newton, MA 01778" />
