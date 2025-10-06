@@ -154,7 +154,8 @@ export class PdfViewComponent implements OnInit {
   signatureBase64?: string;
   signDate?: string;
   pdfBase64Data?: string;
-
+  private pendingFiles: File[] = [];
+  private totalPages = 0;
   offerPdfPath = 'assets/forms/real-estate-purchase.pdf';
   buyerAggrementPdfPath = 'assets/forms/buyer-aggrement.pdf';
   licenseConsumerPdfPath = 'assets/forms/ma-real-estate-license-consumer.pdf';
@@ -187,13 +188,33 @@ export class PdfViewComponent implements OnInit {
       )}#zoom=page-width`
     );
 
-    const reader = new FileReader();
-    reader.readAsDataURL(blob);
-    reader.onloadend = () => {
-      const ppdfBase64Data = reader.result as string;
-      this.pdfBase64.emit(ppdfBase64Data);
-      this.pdfBase64Data = ppdfBase64Data.split(',')[1];
-    };
+     await this.preparePartsForSubmit(filledPdf);
+  }
+
+  private async preparePartsForSubmit(bytes: Uint8Array | ArrayBuffer) {
+    const src = await PDFDocument.load(bytes);
+    this.totalPages = src.getPageCount();
+
+    if (this.totalPages <= 3) {
+      const file = new File([new Blob([bytes], { type: 'application/pdf' })], this.data.PdfName+'.pdf', { type: 'application/pdf' });
+      this.pendingFiles = [file];
+      return;
+    }
+
+    const idx1 = [0, 1, 2, 3,5];
+    const idx2 = Array.from({ length: this.totalPages - 5 }, (_, i) => i + 5);
+
+    const p1 = await PDFDocument.create();
+    (await p1.copyPages(src, idx1)).forEach(pg => p1.addPage(pg));
+    const p1Bytes = await p1.save({ updateFieldAppearances: false });
+
+    const p2 = await PDFDocument.create();
+    (await p2.copyPages(src, idx2)).forEach(pg => p2.addPage(pg));
+    const p2Bytes = await p2.save({ updateFieldAppearances: false });
+
+    const f1 = new File([new Blob([p1Bytes], { type: 'application/pdf' })], this.data.PdfName+'ma-document.pdf', { type: 'application/pdf' });
+    const f2 = new File([new Blob([p2Bytes], { type: 'application/pdf' })], this.data.PdfName+'.pdf', { type: 'application/pdf' });
+    this.pendingFiles = [f1, f2];
   }
 
   async mergePDFs() {
@@ -971,7 +992,7 @@ export class PdfViewComponent implements OnInit {
         type: 'warning',
       });
     } else {
-      this.dialogRef.close(this.pdfBase64Data);
+      this.dialogRef.close(this.pendingFiles);
     }
   }
 

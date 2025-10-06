@@ -1,19 +1,55 @@
 import { Injectable } from '@angular/core';
-import { catchError, forkJoin, map, of } from 'rxjs';
 import {
   AddDocumentRequestModel,
   DocumentService,
 } from '@open-realtor/documents/data-access';
 import { AttachmentModel } from '@open-realtor/form/data-access';
+import {
+  AddPdfDocumentRequestModel,
+  OffersService,
+  UploadOfferDocumentRequestModel,
+} from '@open-realtor/offers/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
+import { catchError, forkJoin, map, of } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AttachmentUploaderService {
   private allowedExtensions = ['pdf', 'jpg', 'jpeg'];
-  
-  constructor(private documentService: DocumentService,
-    private alertService: AlertService
+
+  constructor(
+    private documentService: DocumentService,
+    private alertService: AlertService,
+   // private offersService: OffersService
   ) {}
+
+  // addPdfDocument(
+  //   offerId: string,
+  //   pdf: string,
+  //   type: string,
+  //   isShowAlert: boolean = true
+  // ) {
+  //   var model = {
+  //     OfferId: offerId,
+  //     File: pdf,
+  //     TypeKey: type,
+  //   } as AddPdfDocumentRequestModel;
+
+  //   this.offersService.addOfferPdfDocument(model).subscribe((res) => {
+  //     if (isShowAlert) {
+  //       if (res.Success) {
+  //         this.alertService.open({
+  //           message: 'Offer updated successfully',
+  //           type: 'success',
+  //           isOpenDialog: true,
+  //         });
+  //       } else {
+  //         this.alertService.open({ message: res.ResultText, type: 'warning' });
+  //       }
+  //     }
+  //   });
+  // }
+
+  
 
   uploadNew(attachments: AttachmentModel[], type: string) {
     const already = attachments.filter((x) => !!x.DocumentId);
@@ -42,7 +78,7 @@ export class AttachmentUploaderService {
     );
   }
 
-    async handleFileSelection(event: Event): Promise<AttachmentModel[]> {
+  async handleFileSelection(event: Event): Promise<AttachmentModel[]> {
     const input = event.target as HTMLInputElement;
     if (!input.files) return [];
 
@@ -59,7 +95,9 @@ export class AttachmentUploaderService {
       }
     }
 
-    return await Promise.all(validFiles.map(file => this.toAttachmentModel(file)));
+    return await Promise.all(
+      validFiles.map((file) => this.toAttachmentModel(file))
+    );
   }
 
   private toAttachmentModel(file: File): Promise<AttachmentModel> {

@@ -13,7 +13,7 @@ export const environment = {
     measurementId: 'G-NL6CY6K0W9',
   },
   facebookConfig: {
-    clientId: '24477297945228692',
+    clientId: '1680301639314308',
     ReturnUri: 'https://www.opentrue.ai/facebook-callback',
   },
   googleApiKey: 'AIzaSyB4U29vdkE6KTBw9xQSmxz9GGIMglW_HME',

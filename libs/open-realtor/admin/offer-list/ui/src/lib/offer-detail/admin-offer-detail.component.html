@@ -102,7 +102,7 @@
                             <div class="col-md-6 col-sm-12">
                                 <div class="time-input-wrapper d-flex gap-2">
                                     <input type="text" placeholder="hh:mm" formControlName="OfferValidityTime"
-                                        class="form-control" mask="Hh:m0" />
+                                        class="form-control" mask="Hh:m0" [dropSpecialCharacters]="false"  />
                                     <select formControlName="OfferValidityAmPm" class="form-select nice-select w-100">
                                         <option value="AM">AM</option>
                                         <option value="PM">PM</option>
@@ -261,7 +261,7 @@
                             <div class="col-md-6 col-sm-12">
                                 <div class="time-input-wrapper d-flex gap-2">
                                     <input type="text" placeholder="hh:mm" formControlName="ClosingTime"
-                                        class="form-control" mask="Hh:m0" />
+                                        class="form-control" mask="Hh:m0"  [dropSpecialCharacters]="false" />
                                     <select formControlName="ClosingAmPm" class="form-select nice-select w-100">
                                         <option value="AM">AM</option>
                                         <option value="PM">PM</option>

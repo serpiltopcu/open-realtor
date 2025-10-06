@@ -158,7 +158,7 @@ export class DashboardMobileOfferListComponent {
       TypeKey: DocumentTypeKeyModel.CoBuyerPdfDocument,
     } as AddPdfDocumentRequestModel;
 
-    this.offersService.addCoBuyerPdfDocument(model).subscribe((res) => {
+    this.offersService.addOfferPdfDocument(model).subscribe((res) => {
       this.isLoading = false;
       if (res.Success) {
         this.alertService.open({

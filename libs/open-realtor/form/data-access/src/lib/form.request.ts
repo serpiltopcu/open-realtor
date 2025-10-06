@@ -32,7 +32,6 @@ export interface OfferDataModel {
   CoBuyer?: CoBuyerModel | null;
   ReferralSource: string;
   ReferralSourceOther: string;
-  PdfAttachment?: string;
   StatusKey?: string;
 }
 
@@ -86,4 +85,10 @@ export interface AddPhoneVerificationRequestModel {
 export interface AddRatingRequestModel {
   Rating: number;
   Comment: string;
+}
+
+export interface UploadOfferDocumentRequestModel {
+    File: File;
+    OfferId: string;
+    TypeKey: string;
 }

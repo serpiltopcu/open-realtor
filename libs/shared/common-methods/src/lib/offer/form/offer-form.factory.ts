@@ -29,7 +29,7 @@ export function createOfferForm(
           '05:00',
           [
             Validators.required,
-            Validators.pattern(/^([0]?[1-9]|1[0-2]):[0-5][0-9]$/),
+                Validators.pattern(/^(0[1-9]|1[0-2]):([0-5][0-9])$/),
           ],
         ],
         BuyerCommissionRate: [
@@ -143,7 +143,8 @@ export function patchOfferForm(
     fb: FormBuilder,
   data: GetOfferDetailResponseModel,
   isDetail = false,
-  userProfile:GetProfileResponse |null
+  userProfile:GetProfileResponse |null,
+    getMinFromPrice: (p: number) => number
 ): FormGroup {
   const offerForm = fb.group(
     {
@@ -158,7 +159,7 @@ export function patchOfferForm(
         OfferValidityAmPm: [getAmPmFromTime(data.OfferValidityTime), Validators.required],
         // Not: BuyerCommissionRate’nin min% validasyonu init’te dinamik hesaplanıyorsa
         // burada standart required bırakabilir veya dinamik olanını tekrar bağlayabilirsin.
-        BuyerCommissionRate: [data.BuyerCommissionRate, [Validators.required]],
+        BuyerCommissionRate: [data.BuyerCommissionRate, [Validators.required,rateRangeValidatorDynamic('PurchasePrice', getMinFromPrice, 3.5),]],
         PayOptionType: [data.PayOptionTypeKey, Validators.required],
         DownPayment: [
           data.DownPayment?.toString(),

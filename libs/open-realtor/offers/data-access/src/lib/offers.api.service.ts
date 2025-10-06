@@ -7,14 +7,16 @@ import {
   AddPdfDocumentRequestModel,
   GetOfferListRequest,
   UpdateOfferRequest,
+  UploadOfferDocumentRequestModel,
 } from './offers.request';
-import { Observable } from 'rxjs';
+import { filter, map, Observable } from 'rxjs';
 import {
   GetOfferDetailResponseModel,
   GetOfferDocumentListResponseModel,
   GetOfferListResponseModel,
   GetPdfDocumentResponseModel,
 } from './offers.response';
+import { HttpEventType, HttpResponse } from '@angular/common/http';
 
 @Injectable({ providedIn: 'root' })
 export class OffersApiService {
@@ -52,15 +54,38 @@ export class OffersApiService {
   }
 
   getDocumentListByOfferId(model: { OfferId: string }) {
-    return this.http.get<CustomHttpResponse<GetOfferDocumentListResponseModel[]>>(
-      '/api/Offer/GetDocumentListByOfferId',
-      model
-    );
+    return this.http.get<
+      CustomHttpResponse<GetOfferDocumentListResponseModel[]>
+    >('/api/Offer/GetDocumentListByOfferId', model);
   }
 
-  addCoBuyerPdfDocument(
+  addOfferPdfDocument(
     model: AddPdfDocumentRequestModel
   ): Observable<CustomHttpResponse> {
-    return this.http.post('/api/Offer/AddCoBuyerPdfDocument', model);
+    return this.http.post('/api/Offer/AddOfferPdfDocument', model);
+  }
+
+  uploadOfferDocument(
+    model: UploadOfferDocumentRequestModel
+  ): Observable<CustomHttpResponse> {
+    const form = new FormData();
+    form.append('OfferId', model.OfferId);
+    form.append('TypeKey', model.TypeKey);
+    form.append('File', model.File, model.File?.name ?? 'upload.pdf');
+
+    return this.http
+      .postWithProggress(
+        '/api/Offer/AddOfferPdfDocumentFromForm',
+        form,
+        undefined,
+        true
+      )
+      .pipe(
+        filter(
+          (e): e is HttpResponse<CustomHttpResponse> =>
+            e.type === HttpEventType.Response
+        ),
+        map((res) => res.body as CustomHttpResponse)
+      );
   }
 }

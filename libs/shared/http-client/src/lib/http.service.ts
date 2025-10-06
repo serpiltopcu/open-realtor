@@ -1,5 +1,12 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams, HttpContext, HttpHeaders } from '@angular/common/http';
+import {
+  HttpClient,
+  HttpParams,
+  HttpContext,
+  HttpHeaders,
+  HttpEvent,
+  HttpRequest,
+} from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { EnvironmentUrlService } from '@open-realtor/shared/environments';
 
@@ -43,6 +50,22 @@ export class HttpService {
       }
     );
   }
+
+postWithProggress<TResponse, TBody>(
+  url: string,
+  data?: TBody,
+  httpContext?: HttpContext,
+  reportProgress = false
+): Observable<HttpEvent<TResponse>> {
+  const fullUrl = this.environmentUrlService.getEnvironmentURL(url);
+
+  return this.httpClient.request<TResponse>('POST', fullUrl, {
+    body: (data ?? {}) as TBody,                  
+    context: httpContext,
+    reportProgress,
+    observe: 'events',                            
+  });
+}
 
   put<T, D>(url: string, data: D, httpContext?: HttpContext): Observable<T> {
     return this.httpClient.put<T>(

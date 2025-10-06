@@ -44,13 +44,13 @@ export class OfferCommonMethodService {
     private authService: AuthService
   ) {}
 
-  initForm(): FormGroup {
-    const getMinFromPrice = (purchase: number) => {
-      const raw = purchase > 0 ? (this.opentrueRate / purchase) * 100 : 0;
-      return Math.ceil(raw * 100) / 100;
-    };
+  getMinFromPrice = (purchase: number) => {
+    const raw = purchase > 0 ? (this.opentrueRate / purchase) * 100 : 0;
+    return Math.ceil(raw * 100) / 100;
+  };
 
-    const form = createOfferForm(this.fb, getMinFromPrice);
+  initForm(): FormGroup {
+    const form = createOfferForm(this.fb, this.getMinFromPrice);
 
     setupDynamicValidations(form);
 
@@ -84,11 +84,37 @@ export class OfferCommonMethodService {
     });
   }
 
+  createAttachmentName(fullName: string, address: string): string {
+    const safe = (s: string) =>
+      (s ?? '')
+        .trim()
+        .replace(/\s+/g, '_') // boşlukları _
+        .replace(/[\\/:*?"<>|]/g, '-'); // Windows yasak karakterleri
+
+    const namePart = safe(fullName);
+    const addrPart = safe((address ?? '').slice(0, 15));
+
+    // UTC yyyyMMdd
+    const now = new Date();
+    const yyyy = now.getUTCFullYear();
+    const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(now.getUTCDate()).padStart(2, '0');
+    const datePart = `${yyyy}${mm}${dd}`;
+
+    return `${namePart}_${addrPart}_${datePart}.pdf`;
+  }
+
   patchOfferForm(
     data: GetOfferDetailResponseModel,
     isDetail = false
   ): FormGroup {
-    const form = patchOfferForm(this.fb, data, isDetail, this.userProfile);
+    const form = patchOfferForm(
+      this.fb,
+      data,
+      isDetail,
+      this.userProfile,
+      this.getMinFromPrice
+    );
     bindOfferValidityDateChanges(form);
     wireAdditionalDepositRecalc(form);
     return form;

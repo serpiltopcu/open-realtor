@@ -7,7 +7,10 @@ import {
 import { Injectable, inject } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { EnvironmentUrlService } from '@open-realtor/shared/environments/src';
-import { DISABLE_AUTHORIZATION, DISABLE_INTERCEPTOR } from '@open-realtor/shared/http-client/src';
+import {
+  DISABLE_AUTHORIZATION,
+  DISABLE_INTERCEPTOR,
+} from '@open-realtor/shared/http-client/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import moment from 'moment';
 import { CookieService } from 'ngx-cookie-service';
@@ -42,20 +45,29 @@ export class TokenInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
     const accessToken = this.cookie.get('access_token');
+    const isFormData = request.body instanceof FormData;
 
     if (accessToken && !request.context.get(DISABLE_AUTHORIZATION)) {
       request = request.clone({
         setHeaders: {
-          Authorization: `Bearer ${this.cookie.get('access_token')}`,
+          Authorization: `Bearer ${accessToken}`,
         },
       });
     }
 
-    request = request.clone({
-      setHeaders: {
-        'Content-Type': 'application/json',
-      },
-    });
+    if (!isFormData) {
+      request = request.clone({
+        setHeaders: {
+          'Content-Type': 'application/json',
+        },
+      });
+    } else {
+      let headers = request.headers;
+      if (headers.has('Content-Type')) {
+        headers = headers.delete('Content-Type');
+      }
+      request = request.clone({ headers });
+    }
 
     if (request.context.get(DISABLE_INTERCEPTOR)) {
       return next.handle(request);
@@ -81,9 +93,8 @@ export class TokenInterceptor implements HttpInterceptor {
           this.completeSession = false;
         } else {
           if (!this.completeSession) {
-            const url = this.environmentUrlService.getEnvironmentURL(
-              '/api/user/logout'
-            );
+            const url =
+              this.environmentUrlService.getEnvironmentURL('/api/user/logout');
             fetch(url, {
               method: 'GET',
               headers: {
@@ -219,7 +230,6 @@ export class TokenInterceptor implements HttpInterceptor {
     });
     this.authService.clear();
 
-    window.location.href =
-      window.location.origin;
+    window.location.href = window.location.origin;
   }
 }

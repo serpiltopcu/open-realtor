@@ -148,7 +148,7 @@
 
               <div class="col-md-6 col-sm-12">
                 <div class="time-input-wrapper d-flex gap-2">
-                  <input type="text" placeholder="hh:mm" formControlName="OfferValidityTime" class="form-control"
+                  <input type="text" placeholder="hh:mm" formControlName="OfferValidityTime" class="form-control"  [dropSpecialCharacters]="false" 
                     mask="Hh:m0" />
                   <select formControlName="OfferValidityAmPm" class="form-select nice-select w-100">
                     <option value="AM">AM</option>
@@ -172,9 +172,7 @@
           <label for="">Buyer Commission Rate %
           </label>
           <div class="time-input-wrapper d-flex gap-2">
-            <input type="text" formControlName="BuyerCommissionRate"
-              (input)="buyerCommissionRateInput($event, offerForm)" maxlength="3"
-              class="form-control" />
+                                           <input appPercentFormat maxlength="3" formControlName="BuyerCommissionRate" placeholder="e.g. 3%" />
           </div>
 
           <small class="text-muted d-block footnote">
@@ -213,10 +211,10 @@
       </div>
       <div class="col-md-6">
         <div class="dash-input-wrapper mb-30" *ngIf="offerForm.get('step2.PayOptionType')?.value === 'Loan'">
-          <label for="">Down Payment
+          <label for="">Down Payment %
             <app-custom-tooltip [data]="findTooltipData('DownPayment')"></app-custom-tooltip>
           </label>
-          <input appPercentFormat formControlName="DownPayment" placeholder="e.g. 30%" />
+          <input appPercentFormat maxlength="2" formControlName="DownPayment" placeholder="e.g. 30%" />
           <div
             *ngIf="offerForm.get('step2.PayOptionType')?.value=== 'Loan' && offerForm.get('step2.DownPayment')?.invalid && offerForm.get('step2.DownPayment')?.touched">
 
@@ -365,7 +363,7 @@
               <div class="col-md-6 col-sm-12">
                 <div class="time-input-wrapper d-flex gap-2">
                   <input type="text" placeholder="hh:mm" formControlName="ClosingTime" class="form-control"
-                    mask="Hh:m0" />
+                    mask="Hh:m0" [dropSpecialCharacters]="false" />
                   <select formControlName="ClosingAmPm" class="form-select nice-select w-100">
                     <option value="AM">AM</option>
                     <option value="PM">PM</option>

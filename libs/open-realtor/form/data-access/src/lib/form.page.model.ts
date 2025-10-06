@@ -8,6 +8,7 @@ export interface TooltipContent {
 
 export interface OfferDataForViewModel extends OfferRequestModel {
   IsFirstOffer: boolean;
+  PdfName:string;
 }
 
 export interface DocumentItem {

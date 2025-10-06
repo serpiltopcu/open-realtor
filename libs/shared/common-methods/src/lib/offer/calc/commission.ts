@@ -2,7 +2,7 @@ import { convertPriceToNumber } from './money';
 
 export function normalizeRateInput(raw: string): string {
   if (raw == null as any) return '';
-  let value = raw.replace(/[^0-9.]/g, '');
+  let value = raw.toString().replace(/[^0-9.]/g, '');
   const firstDotIndex = value.indexOf('.');
   if (firstDotIndex !== -1) {
     value = value.slice(0, firstDotIndex + 1) + value.slice(firstDotIndex + 1).replace(/\./g, '');

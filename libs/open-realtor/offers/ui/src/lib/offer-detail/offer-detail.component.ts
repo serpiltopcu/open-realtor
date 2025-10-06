@@ -39,12 +39,25 @@ import {
   isNumber,
 } from '@shared/common-methods';
 import {
+  DocumentTypeKeyModel,
   GetOfferDetailResponseModel,
   OffersService,
   UpdateOfferRequest,
+  UploadOfferDocumentRequestModel,
 } from '@open-realtor/offers/data-access';
-import { forkJoin } from 'rxjs';
+import {
+  concatMap,
+  EMPTY,
+  finalize,
+  forkJoin,
+  from,
+  Observable,
+  of,
+  switchMap,
+  toArray,
+} from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { CustomHttpResponse } from '@open-realtor/shared/http-client/src';
 declare const google: any;
 
 @Component({
@@ -126,7 +139,7 @@ export class DashboardOfferDetailComponent
   currentStep = 0;
   totalSteps = 9;
   isReviewPdf: boolean = false;
-  pdfAttachment?: string;
+  pdfAttachments?: File[];
   selectedPreApprovalFiles: AttachmentModel[] = [];
   selectedFiles: AttachmentModel[] = [];
   tooltipFields: any[] = [];
@@ -289,7 +302,7 @@ export class DashboardOfferDetailComponent
         this.data.StatusKey
       );
 
-      let isDraft = this.data.StatusKey === 'D';
+    let isDraft = this.data.StatusKey === 'D';
     this.offerForm.get('step6.Inspection.IsView')?.setValue(!isDraft);
     this.offerForm.get('step6.LeadPaint.IsView')?.setValue(!isDraft);
 
@@ -418,7 +431,7 @@ export class DashboardOfferDetailComponent
     this.isReviewPdf = true;
     let dat = toOfferModel(this.offerForm, [], []);
     this.dialogService.openPdfForm(dat, (pdf: any) => {
-      this.pdfAttachment = pdf;
+      this.pdfAttachments = pdf;
       this.submit();
     });
   }
@@ -442,7 +455,7 @@ export class DashboardOfferDetailComponent
       return;
     }
 
-    if (!this.pdfAttachment) {
+    if (!this.pdfAttachments) {
       this.alertService.open({
         message: 'Please, review your pdf!',
         type: 'warning',
@@ -473,8 +486,6 @@ export class DashboardOfferDetailComponent
           this.selectedFiles ?? []
         );
 
-        model.PdfAttachment = this.pdfAttachment;
-
         let requestModel: UpdateOfferRequest = {
           id: this.data.Id,
           ...model,
@@ -482,22 +493,65 @@ export class DashboardOfferDetailComponent
 
         this.offersService
           .updateOffer(requestModel)
-          .pipe(this.loader.save.track())
-          .subscribe((res) => {
-            this.isLoading = false;
-            if (res.Success) {
+          .pipe(
+            this.loader.save.track(),
+            switchMap((res) => {
+              if (!res.Success) {
+                this.alertService.open({
+                  message: res.ResultText,
+                  type: 'warning',
+                });
+                return EMPTY;
+              }
+
+              const attachments = this.pdfAttachments ?? [];
+              if (attachments.length === 0) return of('NO_UPLOAD');
+
+              const types = [DocumentTypeKeyModel.BuyerPdfDocument];
+
+              return this.uploadAttachmentsSequentially$(attachments, types);
+            }),
+            finalize(() => (this.isLoading = false))
+          )
+          .subscribe({
+            next: (_) => {
               this.dialogService.openThankYou({
                 hasCoBuyer: model.Buyer?.WillBuyWithSomeoneElse ?? false,
                 isHideRating: true,
               } as any);
-            } else {
+            },
+            error: (err) =>
               this.alertService.open({
-                message: res.ResultText,
+                message: err?.message ?? 'Error',
                 type: 'warning',
-              });
-            }
+              }),
           });
       }
     );
+  }
+
+  private uploadAttachmentsSequentially$(
+    files: File[],
+    types: string[]
+  ): Observable<CustomHttpResponse[]> {
+    const tasks = files.map((file, i) => ({ file, typeKey: types[i] }));
+
+    return from(tasks).pipe(
+      concatMap((t) => this.addPdfDocumentWithFile(t.file, t.typeKey)), // sıralı
+      toArray() // tüm sonuçları bir dizi olarak döndür
+    );
+  }
+
+  addPdfDocumentWithFile(
+    pdf: File,
+    type: string
+  ): Observable<CustomHttpResponse> {
+    var model = {
+      OfferId: this.data.Id,
+      File: pdf,
+      TypeKey: type,
+    } as UploadOfferDocumentRequestModel;
+
+    return this.offersService.uploadOfferDocument(model);
   }
 }

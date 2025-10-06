@@ -16,3 +16,9 @@ export interface AddPdfDocumentRequestModel {
     OfferId: string;
     TypeKey: string;
 }
+
+export interface UploadOfferDocumentRequestModel {
+    File: File;
+    OfferId: string;
+    TypeKey: string;
+}

@@ -21,6 +21,11 @@ import {
   OfferDataForViewModel,
 } from '@open-realtor/form/data-access';
 import { AuthService } from '@open-realtor/login/data-access';
+import {
+  DocumentTypeKeyModel,
+  UploadOfferDocumentRequestModel,
+} from '@open-realtor/open-realtor/offers/data-access/src';
+import { CustomHttpResponse } from '@open-realtor/shared/http-client/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import {
@@ -42,10 +47,21 @@ import {
   commissionText,
   downPaymentAmount,
   loanAmount,
-  isNumber
+  isNumber,
 } from '@shared/common-methods';
 import moment from 'moment';
-import { firstValueFrom, forkJoin } from 'rxjs';
+import {
+  concatMap,
+  EMPTY,
+  finalize,
+  firstValueFrom,
+  forkJoin,
+  from,
+  Observable,
+  of,
+  switchMap,
+  toArray,
+} from 'rxjs';
 
 declare const google: any;
 
@@ -141,7 +157,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   preApprovalDocument: string = DocumentTypeModel.PreApproval;
   checkDocument: string = DocumentTypeModel.Check;
   isLoading: boolean = false;
-  pdfAttachment?: string;
+  pdfAttachments?: File[];
   isBootstrapping = true;
   hideReferralSource: boolean = false;
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
@@ -150,8 +166,8 @@ export class FormComponent implements OnInit, AfterViewInit {
   readonly buyerCommissionRateInput = buyerCommissionRateInput;
   readonly isWeekday = isWeekday;
   readonly downPaymentAmount = downPaymentAmount;
-  readonly loanAmount =loanAmount ;
-  readonly isNumber=isNumber;
+  readonly loanAmount = loanAmount;
+  readonly isNumber = isNumber;
   constructor(
     private formService: FormService,
     private googleMapsLoader: GoogleMapsLoaderService,
@@ -179,7 +195,6 @@ export class FormComponent implements OnInit, AfterViewInit {
       this.isBootstrapping = false;
     });
   }
-
 
   private checkHasOfferPreparationAsync(): Promise<void> {
     return new Promise((resolve) => {
@@ -314,8 +329,19 @@ export class FormComponent implements OnInit, AfterViewInit {
         []
       ) as OfferDataForViewModel;
       this.viewModel.IsFirstOffer = !this.hideReferralSource;
-      this.dialogService.openPdfForm(this.viewModel, (pdf: any) => {
-        this.pdfAttachment = pdf;
+
+      const buyerInfo = this.offerForm.get('step8');
+
+      this.viewModel.PdfName =
+        this.offerCommonMethodService.createAttachmentName(
+          buyerInfo?.get('FirstName')?.value +
+            ' ' +
+            buyerInfo?.get('LastName')?.value,
+          buyerInfo?.get('Address')?.value
+        );
+
+      this.dialogService.openPdfForm(this.viewModel, (pdf: File[]) => {
+        this.pdfAttachments = pdf;
         this.submit();
       });
     } else {
@@ -382,7 +408,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       );
       return !!res;
     } catch {
-      return false; 
+      return false;
     }
   }
 
@@ -553,25 +579,51 @@ export class FormComponent implements OnInit, AfterViewInit {
               this.selectedPreApprovalFiles ?? [],
               this.selectedFiles ?? []
             );
-            model.PdfAttachment = this.pdfAttachment;
 
             this.formService
               .addForm(model)
-              .pipe(this.loader.save.track())
-              .subscribe((res) => {
-                this.isLoading = false;
-                if (res.Success) {
+              .pipe(
+                this.loader.save.track(),
+                switchMap((res) => {
+                  if (!res.Success) {
+                    this.alertService.open({
+                      message: res.ResultText,
+                      type: 'warning',
+                    });
+                    return EMPTY;
+                  }
+
+                  const attachments = this.pdfAttachments ?? [];
+                  if (attachments.length === 0) return of('NO_UPLOAD');
+
+                  const types =
+                    attachments.length > 1
+                      ? [
+                          DocumentTypeKeyModel.MADocument,
+                          DocumentTypeKeyModel.BuyerPdfDocument,
+                        ]
+                      : [DocumentTypeKeyModel.BuyerPdfDocument];
+
+                  return this.uploadAttachmentsSequentially$(
+                    attachments,
+                    types,
+                    res.Result
+                  );
+                }),
+                finalize(() => (this.isLoading = false))
+              )
+              .subscribe({
+                next: (_) => {
                   this.dialogService.openThankYou({
                     hasCoBuyer: model.Buyer?.WillBuyWithSomeoneElse ?? false,
-                    isHideRating: false,
+                    isHideRating: true,
                   } as any);
-                  this.offerForm.reset();
-                } else {
+                },
+                error: (err) =>
                   this.alertService.open({
-                    message: res.ResultText,
+                    message: err?.message ?? 'Error',
                     type: 'warning',
-                  });
-                }
+                  }),
               });
           }
         );
@@ -628,16 +680,63 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.formService
       .addDraft(model)
       .pipe(this.loader.save.track())
-      .subscribe((res) => {
-        this.isLoading = false;
-        if (res.Success) {
+      .subscribe({
+        next: (res) => {
+          this.isLoading = false;
+          if (res.Success) {
+            this.alertService.open({
+              message: res.ResultText,
+              type: 'success',
+              isOpenDialog: true,
+            });
+          } else
+            this.alertService.open({
+              message: res?.ResultText || 'An error occurred while saving.',
+              type: 'danger',
+              isOpenDialog: true,
+            });
+        },
+        error: (err) => {
+          this.isLoading = false;
           this.alertService.open({
-            message: res.ResultText,
-            type: 'success',
+            message:
+              err?.error?.ResultText || 'An error occurred while saving.',
+            type: 'danger',
             isOpenDialog: true,
           });
-        }
+        },
       });
+  }
+
+  private uploadAttachmentsSequentially$(
+    files: File[],
+    types: string[],
+    offerId: string
+  ): Observable<CustomHttpResponse[]> {
+    const tasks = files.map((file, i) => ({
+      offerId,
+      file,
+      typeKey: types[i],
+    }));
+
+    return from(tasks).pipe(
+      concatMap((t) => this.addPdfDocumentWithFile(offerId, t.file, t.typeKey)),
+      toArray()
+    );
+  }
+
+  addPdfDocumentWithFile(
+    offerId: string,
+    pdf: File,
+    type: string
+  ): Observable<CustomHttpResponse> {
+    var model = {
+      OfferId: offerId,
+      File: pdf,
+      TypeKey: type,
+    } as UploadOfferDocumentRequestModel;
+
+    return this.formService.uploadOfferDocument(model);
   }
 
   getDraft() {

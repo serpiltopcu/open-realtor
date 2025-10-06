@@ -11,7 +11,7 @@ export function toOfferModel(form: any, selectedPreApprovalFiles: any[], selecte
     OfferValidityDate: v.step2.OfferValidityDate ? new Date(v.step2.OfferValidityDate).toISOString() : null,
     OfferValidityTime: `${v.step2.OfferValidityTime} ${v.step2.OfferValidityAmPm}`,
     PayOptionTypeKey: v.step2.PayOptionType,
-    BuyerCommissionRate: v.step2.BuyerCommissionRate,
+    BuyerCommissionRate: v.step2.BuyerCommissionRate.toString(),
     DownPayment: convertPriceToNumber(v.step2.DownPayment),
     InitialDeposit: convertPriceToNumber(v.step3.InitialDeposit),
     AdditionalDeposit: convertPriceToNumber(v.step3.AdditionalDeposit),

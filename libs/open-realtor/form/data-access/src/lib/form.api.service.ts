@@ -1,8 +1,9 @@
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
-import { Observable } from "rxjs";
-import { AddDraftRequestModel, AddPhoneVerificationRequestModel, AddRatingRequestModel, OfferRequestModel } from "./form.request";
+import { filter, map, Observable } from "rxjs";
+import { AddDraftRequestModel, AddPhoneVerificationRequestModel, AddRatingRequestModel, OfferRequestModel, UploadOfferDocumentRequestModel } from "./form.request";
 import { CheckHasOfferPreparationResponse, GetDraftDetailResponseModel } from "./form.response";
+import { HttpEventType, HttpResponse } from "@angular/common/http";
 
 @Injectable({ providedIn: 'root' })
 export class FormApiService {
@@ -60,4 +61,27 @@ export class FormApiService {
       CustomHttpResponse<boolean>>('/api/Offer/CheckFirstOffer', null);
   }
 
+     uploadOfferDocument(
+    model: UploadOfferDocumentRequestModel
+  ): Observable<CustomHttpResponse> {
+    const form = new FormData();
+    form.append('OfferId', model.OfferId);
+    form.append('TypeKey', model.TypeKey);
+    form.append('File', model.File, model.File?.name ?? 'upload.pdf');
+
+    return this.http
+      .postWithProggress(
+        '/api/Offer/AddOfferPdfDocumentFromForm',
+        form,
+        undefined,
+        true
+      )
+      .pipe(
+        filter(
+          (e): e is HttpResponse<CustomHttpResponse> =>
+            e.type === HttpEventType.Response
+        ),
+        map((res) => res.body as CustomHttpResponse)
+      );
+  }
 }

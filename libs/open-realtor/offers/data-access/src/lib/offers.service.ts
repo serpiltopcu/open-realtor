@@ -6,6 +6,7 @@ import {
   AddPdfDocumentRequestModel,
   GetOfferListRequest,
   UpdateOfferRequest,
+  UploadOfferDocumentRequestModel,
 } from './offers.request';
 import {
   GetOfferDetailResponseModel,
@@ -60,11 +61,19 @@ export class OffersService {
       .pipe(takeUntil(this.destroy$));
   }
 
-  addCoBuyerPdfDocument(
+  addOfferPdfDocument(
     model: AddPdfDocumentRequestModel
   ): Observable<CustomHttpResponse> {
     return this.offersApiService
-      .addCoBuyerPdfDocument(model)
+      .addOfferPdfDocument(model)
+      .pipe(takeUntil(this.destroy$));
+  }
+
+  uploadOfferDocument(
+    model: UploadOfferDocumentRequestModel
+  ): Observable<CustomHttpResponse> {
+    return this.offersApiService
+      .uploadOfferDocument(model)
       .pipe(takeUntil(this.destroy$));
   }
 }
