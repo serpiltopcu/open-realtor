@@ -15,9 +15,6 @@
     { "route": "/*", "allowedRoles": ["swa_admin"] }
   ],
   "responseOverrides": {
-    "401": {
-      "rewrite": "/not-authorized",
-      "statusCode": 401
-    }
+    "401": { "rewrite": "/soon.html", "statusCode": 200 }
   }
 }
