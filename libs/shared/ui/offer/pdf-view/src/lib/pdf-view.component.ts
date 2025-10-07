@@ -733,11 +733,12 @@ export class PdfViewComponent implements OnInit {
         new Date(mortgage.ToDate).getFullYear().toString().slice(2),
         { x: 195, y: 578, size: 9, font }
       );
-    } else {
-      page.drawText(this.noData, { x: 150, y: 647, size: 9, font });
-      page.drawText(this.noData, { x: 320, y: 635, size: 9, font });
-      page.drawText(this.noData, { x: 110, y: 578, size: 9, font });
-    }
+     } 
+     //else {
+    //   page.drawText(this.noData, { x: 150, y: 647, size: 9, font });
+    //   page.drawText(this.noData, { x: 320, y: 635, size: 9, font });
+    //   page.drawText(this.noData, { x: 110, y: 578, size: 9, font });
+    // }
 
     //inspection
     const inspection = this.data.ContingencyData?.Inspection;
@@ -789,12 +790,13 @@ export class PdfViewComponent implements OnInit {
             font,
           }
         );
-      else page.drawText(this.noData, { x: 200, y: 505, size: 9, font });
-    } else {
-      page.drawText(this.noData, { x: 380, y: 540, size: 9, font });
-      page.drawText(this.noData, { x: 190, y: 505, size: 9, font });
-      page.drawText(this.noData, { x: 430, y: 495, size: 9, font });
-    }
+   //   else page.drawText(this.noData, { x: 200, y: 505, size: 9, font });
+    } 
+    // else {
+    //   page.drawText(this.noData, { x: 380, y: 540, size: 9, font });
+    //   page.drawText(this.noData, { x: 190, y: 505, size: 9, font });
+    //   page.drawText(this.noData, { x: 430, y: 495, size: 9, font });
+    // }
 
     //radon
     const radon = this.data.ContingencyData?.Radon;
@@ -835,10 +837,11 @@ export class PdfViewComponent implements OnInit {
         size: 9,
         font,
       });
-    } else {
-      page.drawText(this.noData, { x: 350, y: 445, size: 9, font });
-      page.drawText(this.noData, { x: 100, y: 400, size: 9, font });
     }
+    //  else {
+    //   page.drawText(this.noData, { x: 350, y: 445, size: 9, font });
+    //   page.drawText(this.noData, { x: 100, y: 400, size: 9, font });
+    // }
 
     //pest
     const pest = this.data.ContingencyData?.Pest;
@@ -881,10 +884,11 @@ export class PdfViewComponent implements OnInit {
         size: 9,
         font,
       });
-    } else {
-      page.drawText(this.noData, { x: 350, y: 363, size: 9, font });
-      page.drawText(this.noData, { x: 410, y: 328, size: 9, font });
     }
+    //  else {
+    //   page.drawText(this.noData, { x: 350, y: 363, size: 9, font });
+    //   page.drawText(this.noData, { x: 410, y: 328, size: 9, font });
+    // }
 
     //leadPaint
     const leadPaint = this.data.ContingencyData?.LeadPaint;
