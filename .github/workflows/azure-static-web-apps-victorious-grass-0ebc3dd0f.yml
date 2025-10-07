@@ -14,40 +14,50 @@ jobs:
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
     name: Deploy Existing Build
+
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v3
         with:
           submodules: true
           lfs: false
 
-      - name: Copy SWA config into dist
+      - name: Copy staticwebapp.config.json into dist folder
         run: |
           mkdir -p dist/apps/open-realtor
           cp apps/open-realtor/staticwebapp.config.json dist/apps/open-realtor/staticwebapp.config.json
-          
-      - name: Deploy Existing dist Folder
+
+      - name: Verify SWA config presence
+        run: |
+          if [ ! -f "dist/apps/open-realtor/staticwebapp.config.json" ]; then
+            echo "❌ staticwebapp.config.json missing!"
+            exit 1
+          fi
+          echo "✅ staticwebapp.config.json found:"
+          cat dist/apps/open-realtor/staticwebapp.config.json
+
+      - name: Deploy Existing dist Folder to Azure Static Web App
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_VICTORIOUS_GRASS_0EBC3DD0F }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: "upload"
 
-          ###### 📌 Sadece hazır dist klasörünü publish et ######
-          app_location: "dist/apps/open-realtor"  # BU KLASÖRÜ YÜKLE
-          api_location: ""                       # API yok
-          output_location: ""                    # Boş bırakıyoruz çünkü zaten build yok
-          skip_app_build: true                   # ✅ Build aşamasını atla
-          ###### ✅ ######
+          ###### 📦 Yükleme ayarları ######
+          app_location: "dist/apps/open-realtor"  # Angular build çıktısı
+          api_location: ""                        # API yok
+          output_location: ""                     # build zaten yapılmış
+          skip_app_build: true                    # build atlanacak
+          ###### ✅ #######################
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
     runs-on: ubuntu-latest
     name: Close Pull Request Job
+
     steps:
       - name: Close Pull Request
-        id: closepullrequest
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_VICTORIOUS_GRASS_0EBC3DD0F }}
           action: "close"
-
