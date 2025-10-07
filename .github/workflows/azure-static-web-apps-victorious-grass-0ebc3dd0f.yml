@@ -36,6 +36,13 @@ jobs:
           echo "✅ staticwebapp.config.json found:"
           cat dist/apps/open-realtor/staticwebapp.config.json
 
+      - name: Copy SWA config & soon page into dist
+        run: |
+          mkdir -p dist/apps/open-realtor
+          cp apps/open-realtor/staticwebapp.config.json dist/apps/open-realtor/staticwebapp.config.json
+          cp apps/open-realtor/soon.html dist/apps/open-realtor/soon.html
+
+
       - name: Deploy Existing dist Folder to Azure Static Web App
         uses: Azure/static-web-apps-deploy@v1
         with:
