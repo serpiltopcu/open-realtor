@@ -12,7 +12,7 @@
     { "route": "/not-authorized", "allowedRoles": ["anonymous"] },
 
     // 🔒 Artık siteyi görmek için 'swa.admin' rolü şart
-    { "route": "/*", "allowedRoles": ["swa.admin"] }
+    { "route": "/*", "allowedRoles": ["swa_admin"] }
   ],
   "responseOverrides": {
     "401": {
