@@ -157,8 +157,6 @@ export function patchOfferForm(
         OfferValidityDate: [data.OfferValidityDate, Validators.required],
         OfferValidityTime: [getClosingTime(data.OfferValidityTime), Validators.required],
         OfferValidityAmPm: [getAmPmFromTime(data.OfferValidityTime), Validators.required],
-        // Not: BuyerCommissionRate’nin min% validasyonu init’te dinamik hesaplanıyorsa
-        // burada standart required bırakabilir veya dinamik olanını tekrar bağlayabilirsin.
         BuyerCommissionRate: [data.BuyerCommissionRate, [Validators.required,rateRangeValidatorDynamic('PurchasePrice', getMinFromPrice, 3.5),]],
         PayOptionType: [data.PayOptionTypeKey, Validators.required],
         DownPayment: [
@@ -244,10 +242,8 @@ export function patchOfferForm(
     { validators: [maxOfferNotExceedPurchase()] }
   );
 
-  // Dinamik zorunluluklar
   setupDynamicValidations(offerForm, isDetail);
 
-  // Tarihe bağlı alanları zincirle
   bindOfferValidityDateChanges(offerForm);
 
   return offerForm;

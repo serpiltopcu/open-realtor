@@ -1,7 +1,11 @@
 import { FormGroup, Validators } from '@angular/forms';
 import { setDefaultAdditionalDeposit } from './additional-deposit';
 
-export function bindDynamicValidation(parent: FormGroup, trigger: string, requiredFields: string[]) {
+export function bindDynamicValidation(
+  parent: FormGroup,
+  trigger: string,
+  requiredFields: string[]
+) {
   parent.get(trigger)?.valueChanges.subscribe((selected) => {
     requiredFields.forEach((field) => {
       const ctrl = parent.get(field);
@@ -23,23 +27,54 @@ export function setupDynamicValidations(form: FormGroup, isDetail = false) {
     referralOther?.clearValidators();
   } else {
     referralSource?.valueChanges.subscribe((value) => {
-      if (value === 'other') referralOther?.setValidators([Validators.required]);
+      if (value === 'other')
+        referralOther?.setValidators([Validators.required]);
       else referralOther?.clearValidators();
       referralOther?.updateValueAndValidity();
     });
   }
 
   const configs = [
-    { path: 'step6.Inspection', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
-    { path: 'step6.Inspection', trigger: 'IsDefectAllowance', fields: ['DefectAllowance'] },
-    { path: 'step6.Mortgage', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
+    {
+      path: 'step6.Inspection',
+      trigger: 'IsSelect',
+      fields: ['FromDate', 'ToDate'],
+    },
+    {
+      path: 'step6.Inspection',
+      trigger: 'IsDefectAllowance',
+      fields: ['DefectAllowance'],
+    },
+    {
+      path: 'step6.Mortgage',
+      trigger: 'IsSelect',
+      fields: ['FromDate', 'ToDate'],
+    },
     { path: 'step6.Pest', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
-    { path: 'step6.Radon', trigger: 'IsSelect', fields: ['FromDate', 'ToDate'] },
-    { path: 'step7.CustomContingency', trigger: 'IsSelect', fields: ['Address'] },
-    { path: 'step7.EscalationClause', trigger: 'IsSelect', fields: ['MaximumOfferPrice', 'IncrementAmount'] },
+    {
+      path: 'step6.Radon',
+      trigger: 'IsSelect',
+      fields: ['FromDate', 'ToDate'],
+    },
+    {
+      path: 'step7.CustomContingency',
+      trigger: 'IsSelect',
+      fields: ['Address'],
+    },
+    {
+      path: 'step7.EscalationClause',
+      trigger: 'IsSelect',
+      fields: ['MaximumOfferPrice', 'IncrementAmount'],
+    },
   ];
 
-  configs.forEach((cfg) => bindDynamicValidation(form.get(cfg.path) as FormGroup, cfg.trigger, cfg.fields));
+  configs.forEach((cfg) =>
+    bindDynamicValidation(
+      form.get(cfg.path) as FormGroup,
+      cfg.trigger,
+      cfg.fields
+    )
+  );
 
   if (!isDetail) {
     const cc = form.get('step7.CustomContingency') as FormGroup | null;
@@ -67,19 +102,39 @@ export function setupDynamicValidations(form: FormGroup, isDetail = false) {
   const step8 = form.get('step8') as FormGroup;
   const willBuy = step8.get('WillBuyWithSomeoneElse');
   const coBuyer = step8.get('CoBuyer') as FormGroup;
+  const same = coBuyer.get('IsSameAddressWithBuyer')!;
+  const addr = coBuyer.get('Address')!;
+
+  const setAddrBySame = (sameVal: boolean) => {
+    if (sameVal) {
+      addr.clearValidators();
+      addr.disable({ emitEvent: false });
+      addr.updateValueAndValidity({ emitEvent: false });
+    } else {
+      addr.enable({ emitEvent: false });
+      addr.setValidators([Validators.required]);
+      addr.updateValueAndValidity({ emitEvent: false });
+    }
+  };
+
   willBuy?.valueChanges.subscribe((val) => {
-    ['FirstName', 'LastName', 'Email', 'PhoneNumber'].forEach((ctrl) => {
+    [
+      'FirstName',
+      'LastName',
+      'Email',
+      'PhoneNumber',
+      'IsSameAddressWithBuyer',
+    ].forEach((ctrl) => {
       const field = coBuyer.get(ctrl);
-      if (val === true) field?.setValidators([Validators.required]);
-      else field?.clearValidators();
+      if (val === true) {
+        field?.setValidators([Validators.required]);
+        setAddrBySame(!!same.value);
+      } else {
+        field?.clearValidators();
+        setAddrBySame(true);
+      }
       field?.updateValueAndValidity();
     });
-  });
-  coBuyer.get('IsSameAddressWithBuyer')?.valueChanges.subscribe((val) => {
-    const addr = coBuyer.get('Address');
-    if (val) addr?.clearValidators();
-    else addr?.setValidators([Validators.required]);
-    addr?.updateValueAndValidity();
   });
 }
 

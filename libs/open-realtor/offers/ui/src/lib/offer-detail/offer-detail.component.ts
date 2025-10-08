@@ -37,6 +37,8 @@ import {
   downPaymentAmount,
   loanAmount,
   isNumber,
+  setControlError,
+  clearControlError,
 } from '@shared/common-methods';
 import {
   DocumentTypeKeyModel,
@@ -164,6 +166,7 @@ export class DashboardOfferDetailComponent
   readonly downPaymentAmount = downPaymentAmount;
   readonly loanAmount = loanAmount;
   readonly isNumber = isNumber;
+  readonly setControlError = setControlError;
 
   constructor(
     @Inject(DIALOG_DATA) public data: GetOfferDetailResponseModel,
@@ -327,24 +330,58 @@ export class DashboardOfferDetailComponent
   }
 
   autoCompleteAddress(): void {
+    const maBounds = new google.maps.LatLngBounds(
+      new google.maps.LatLng(41.1863, -73.5081),
+      new google.maps.LatLng(42.8868, -69.9284)
+    );
+    const maOrigin = new google.maps.LatLng(42.3601, -71.0589);
+
     this.inputs.forEach((inputRef, index) => {
       const autocomplete = new google.maps.places.Autocomplete(
         inputRef.nativeElement,
         {
           types: ['address'],
           componentRestrictions: { country: 'us' },
+          bounds: maBounds,
+          strictBounds: true,
+          origin: maOrigin,
+          fields: ['formatted_address', 'address_components', 'geometry'],
         }
       );
 
       autocomplete.addListener('place_changed', () => {
         const place = autocomplete.getPlace();
-        if (!place || !place.formatted_address) {
+        if (!place || !place.formatted_address) return;
+
+        const stateShort = (place.address_components || []).find((c: any) =>
+          c.types?.includes('administrative_area_level_1')
+        )?.short_name;
+
+        const controlPath = this.addressControls[index];
+        const ctrl = this.offerForm.get(controlPath);
+
+        if (stateShort !== 'MA') {
+          const errors = { ...(ctrl?.errors || {}) };
+          errors['stateNotMA'] = true;
+          ctrl?.setErrors(errors);
+          ctrl?.markAsTouched();
+          ctrl?.setValue(null);
+          inputRef.nativeElement.value = '';
+          this.alertService.open({
+            message: 'Please select an address in Massachusetts (MA).',
+            type: 'warning',
+          });
           return;
         }
 
-        const controlName = this.addressControls[index];
+        const errors = { ...(ctrl?.errors || {}) };
+        delete errors['stateNotMA'];
+        ctrl?.setErrors(Object.keys(errors).length ? errors : null);
+
         const address = formatAddress(place);
-        this.offerForm.get(controlName)?.setValue(address);
+        ctrl?.setValue(address);
+        ctrl?.markAsDirty();
+        ctrl?.updateValueAndValidity({ emitEvent: false });
       });
     });
   }

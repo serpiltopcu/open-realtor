@@ -25,9 +25,14 @@
                 </label>
                 <input type="text" #autoInput data-control="step1.PropertyAddress" class="address-autocomplete"
                     formControlName="PropertyAddress" placeholder="e.g. 16 River Road, Newton, MA 01778" />
-                <div *ngIf="offerForm.get('step1.PropertyAddress')?.invalid && offerForm.get('step1.PropertyAddress')?.touched"
-                    class="text-danger small">
-                    * Required field
+                <div class="text-danger small"
+                    *ngIf="offerForm.get('step1.PropertyAddress').touched && offerForm.get('step1.PropertyAddress') as c">
+                    <div *ngIf="c.hasError('required')">
+                        This field is required.
+                    </div>
+                    <div *ngIf="c.hasError('stateNotMA')">
+                        Please select an address in Massachusetts (MA).
+                    </div>
                 </div>
             </div>
 
@@ -98,7 +103,7 @@
                             <div class="col-md-6 col-sm-12">
                                 <div class="time-input-wrapper d-flex gap-2">
                                     <input type="text" placeholder="hh:mm" formControlName="OfferValidityTime"
-                                        class="form-control" mask="Hh:m0"  [dropSpecialCharacters]="false" />
+                                        class="form-control" mask="Hh:m0" [dropSpecialCharacters]="false" />
                                     <select formControlName="OfferValidityAmPm" class="form-select nice-select w-100">
                                         <option value="AM">AM</option>
                                         <option value="PM">PM</option>
