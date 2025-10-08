@@ -108,7 +108,6 @@ export function setupDynamicValidations(form: FormGroup, isDetail = false) {
   const setAddrBySame = (sameVal: boolean) => {
     if (sameVal) {
       addr.clearValidators();
-      addr.disable({ emitEvent: false });
       addr.updateValueAndValidity({ emitEvent: false });
     } else {
       addr.enable({ emitEvent: false });
