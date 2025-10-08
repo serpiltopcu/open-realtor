@@ -1,17 +1,20 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/assets/*", "/favicon.ico", "/robots.txt"]
+    "exclude": ["/assets/*", "/favicon.ico", "/robots.txt", "/not-authorized"]
   },
   "routes": [
     { "route": "/assets/*", "allowedRoles": ["anonymous"] },
     { "route": "/favicon.ico", "allowedRoles": ["anonymous"] },
     { "route": "/robots.txt", "allowedRoles": ["anonymous"] },
-    { "route": "/*", "allowedRoles": ["authenticated"] }
+
+    // Yetkisiz kullanıcıya mesaj gösterecek basit bir sayfa
+    { "route": "/not-authorized", "allowedRoles": ["anonymous"] },
+
+    // 🔒 Artık siteyi görmek için 'swa.admin' rolü şart
+    { "route": "/*", "allowedRoles": ["swa_admin"] }
   ],
   "responseOverrides": {
-    "401": {
-      "redirect": "/.auth/login/aad?post_login_redirect_uri=/"
-    }
+    "401": { "rewrite": "/soon.html", "statusCode": 200 }
   }
 }
