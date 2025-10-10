@@ -29,27 +29,27 @@ import { CustomHttpResponse } from '@open-realtor/shared/http-client/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
 import {
+  addDynamicDays,
+  AttachmentUploaderService,
   buyerCommissionRateInput,
+  clearControlError,
+  commissionText,
+  convertPriceToNumber,
   DialogService,
+  downPaymentAmount,
+  findTooltipData,
   findTooltipDatas,
   formatAddress,
   GoogleMapsLoaderService,
+  isNumber,
+  isWeekday,
+  loanAmount,
   OfferCommonMethodService,
   onDateInput,
+  setControlError,
   setDefaultAdditionalDeposit,
   StepNavigationService,
-  isWeekday,
-  addDynamicDays,
   toOfferModel,
-  convertPriceToNumber,
-  AttachmentUploaderService,
-  findTooltipData,
-  commissionText,
-  downPaymentAmount,
-  loanAmount,
-  isNumber,
-  setControlError,
-  clearControlError,
 } from '@shared/common-methods';
 import moment from 'moment';
 import {
@@ -146,7 +146,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   selectedPreApprovalFiles: AttachmentModel[] | null = [];
   selectedFiles: AttachmentModel[] | null = [];
   checkHasPreparation: boolean = false;
-  checkHasPhoneVerification: boolean = false;
+  isPhoneVerification: boolean = false;
   isSavedPreparation: boolean = false;
   currentFormGroup!: FormGroup;
   tooltipFields: any[] = [];
@@ -189,16 +189,19 @@ export class FormComponent implements OnInit, AfterViewInit {
     this.tooltipFields = findTooltipDatas();
   }
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     this.date = moment(new Date());
-    this.offerForm = this.offerCommonMethodService.initForm();
-
     this.isBootstrapping = true;
 
-    this.checkHasOfferPreparationAsync().then(() => {
-      this.currentStep = this.checkHasPreparation ? 1 : 0;
-      this.isBootstrapping = false;
-    });
+    this.offerForm = await this.offerCommonMethodService.initForm();
+
+    this.isPhoneVerification =
+      this.offerCommonMethodService.isPhoneVerification;
+
+    await this.checkHasOfferPreparationAsync();
+    this.currentStep = this.checkHasPreparation ? 1 : 0;
+
+    this.isBootstrapping = false;
   }
 
   private checkHasOfferPreparationAsync(): Promise<void> {
@@ -207,8 +210,10 @@ export class FormComponent implements OnInit, AfterViewInit {
         resolve();
         return;
       }
+      debugger;
       this.checkFirstOffer();
       this.formService.checkHasOfferPreparation().subscribe(async (res) => {
+        debugger;
         if (res.Success) {
           if (res.Result.HasPreparation) {
             const phoneVerified = await this.checkPhoneVerification();
@@ -221,7 +226,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
             this.openDraftDialog(res.Result.Drafts);
           } else {
-            this.addOfferPreparation();
+            //this.addOfferPreparation();
             this.openPhoneVerification();
           }
         }
@@ -399,7 +404,7 @@ export class FormComponent implements OnInit, AfterViewInit {
           return;
         }
 
-        if (!this.checkHasPhoneVerification) {
+        if (!this.isPhoneVerification) {
           this.openPhoneVerification();
           return;
         }
@@ -445,10 +450,10 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   openPhoneVerification() {
-    if (this.checkHasPhoneVerification) return;
+    if (this.isPhoneVerification) return;
 
     this.dialogService.openPhoneVerification(() => {
-      this.checkHasPhoneVerification = true;
+      this.isPhoneVerification = true;
       this.currentStep++;
       this.openDraftDialog();
     });
@@ -549,9 +554,9 @@ export class FormComponent implements OnInit, AfterViewInit {
 
       this.formService.checkPhoneVerification().subscribe((res) => {
         if (res.Success) {
-          this.checkHasPhoneVerification = res.Result;
+          this.isPhoneVerification = res.Result;
 
-          if (!this.checkHasPhoneVerification) {
+          if (!this.isPhoneVerification) {
             this.openPhoneVerification();
             resolve(false);
           } else {
@@ -566,7 +571,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   addOfferPreparation() {
     if (this.isSavedPreparation) return;
-
+    debugger;
     this.formService.addPreparation().subscribe((res) => {
       if (res.Success) {
         this.isSavedPreparation = true;
@@ -576,7 +581,7 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   checkFirstOffer() {
     return this.formService.checkFirstOffer().subscribe((res) => {
-      if (res.Success) {
+      if (res.Success && res.Result) {
         this.hideReferralSource = res.Result;
         this.totalSteps = this.totalSteps - 1;
       }

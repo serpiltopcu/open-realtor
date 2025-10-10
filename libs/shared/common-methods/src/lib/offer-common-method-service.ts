@@ -17,6 +17,7 @@ import {
   createOfferForm,
   patchOfferForm,
 } from './offer/form/offer-form.factory';
+import { firstValueFrom } from 'rxjs';
 
 export enum OfferStatusEnumModel {
   WaitingCoBuyerSignature = 'WCS',
@@ -37,6 +38,7 @@ export const EDITABLE_STATUSES = new Set(['WCS', 'D', 'RC']);
 export class OfferCommonMethodService {
   userProfile: GetProfileResponse | null = null;
   opentrueRate = environment.commission;
+  public isPhoneVerification: boolean = false;
 
   constructor(
     private fb: FormBuilder,
@@ -49,14 +51,14 @@ export class OfferCommonMethodService {
     return Math.ceil(raw * 100) / 100;
   };
 
-  initForm(): FormGroup {
+  async  initForm(): Promise<FormGroup> {
     const form = createOfferForm(this.fb, this.getMinFromPrice);
 
     setupDynamicValidations(form);
 
     bindOfferValidityDateChanges(form);
 
-    this.patchUserProfile(form);
+   await this.patchUserProfile(form);
 
     calculateAdditionalDeposit(form);
     wireAdditionalDepositRecalc(form);
@@ -69,20 +71,24 @@ export class OfferCommonMethodService {
     return form;
   }
 
-  private patchUserProfile(form: FormGroup) {
+  private async patchUserProfile(form: FormGroup): Promise<void> {
     if (!this.authService.isAuthenticated) return;
-    this.authService.getUserProfile().subscribe((res) => {
-      if (!res.Success) return;
-      this.userProfile = res.Result;
-      form.get('step8')?.patchValue({
-        FirstName: this.userProfile?.FirstName,
-        LastName: this.userProfile?.LastName,
-        PhoneNumber: this.userProfile?.PhoneNumber,
-        Address: this.userProfile?.Address,
-        Email: this.userProfile?.Email,
-      });
+
+    const res = await firstValueFrom(this.authService.getUserProfile());
+    if (!res.Success) return;
+
+    this.userProfile = res.Result;
+    this.isPhoneVerification = !!this.userProfile.IsPhoneVerification;
+
+    form.get('step8')?.patchValue({
+      FirstName: this.userProfile.FirstName,
+      LastName: this.userProfile.LastName,
+      PhoneNumber: this.userProfile.PhoneNumber,
+      Address: this.userProfile.Address,
+      Email: this.userProfile.Email,
     });
   }
+
 
   createAttachmentName(fullName: string, address: string): string {
     const safe = (s: string) =>

@@ -21,7 +21,7 @@
 </div>
 
 
-<div class="bg-white card-box p0 border-20" *ngIf="list && list.length>0; else loadingTemplate">
+<div class="bg-white card-box p0 border-20" *ngIf="list; else loadingTemplate">
     <div class="table-toolbar d-flex justify-content-end mt-25 mb-2">
         <div class="d-flex align-items-center gap-2 mt-20 pe-4 d-none d-lg-flex">
             <label class="mb-0 small text-muted">Items per page:</label>
