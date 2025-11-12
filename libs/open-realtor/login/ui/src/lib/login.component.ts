@@ -44,6 +44,7 @@ export class LoginComponent implements AfterViewInit {
   isEyeSlashActiveForPassword = false;
   loader = loadingFor('register', 'login', 'forgot', 'facebook', 'gmail');
   activeTab: 'login' | 'signup' | 'forgot' = 'login';
+  isLoading = false;
 
   constructor(
     private fb: FormBuilder,
@@ -71,6 +72,29 @@ export class LoginComponent implements AfterViewInit {
         console.error(err);
       });
   }
+  private googleCbFired = false;
+  private popupWatchdog?: any;
+
+  googleSignIn() {
+    this.isLoading = true;
+    this.googleCbFired = false;
+
+    const onFocus = () => {
+      setTimeout(() => {
+        if (!this.googleCbFired) this.isLoading = false;
+        window.removeEventListener('focus', onFocus);
+        if (this.popupWatchdog) clearTimeout(this.popupWatchdog);
+      }, 500);
+    };
+    window.addEventListener('focus', onFocus);
+
+    this.popupWatchdog = setTimeout(() => {
+      if (!this.googleCbFired) this.isLoading = false;
+      window.removeEventListener('focus', onFocus);
+    }, 30000);
+
+    this.initializeGoogleSignIn();
+  }
 
   initializeGoogleSignIn() {
     // @ts-ignore
@@ -87,6 +111,7 @@ export class LoginComponent implements AfterViewInit {
           .loginWithProvider(model)
           .pipe(this.loader.gmail.track())
           .subscribe((response) => {
+            this.isLoading = false;
             if (response.Success) {
               this.authService.setCookies(response.Result);
               this.dialogRef.close('success');

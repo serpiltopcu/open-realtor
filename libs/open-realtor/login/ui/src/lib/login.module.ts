@@ -20,6 +20,7 @@ import { DashboardSpinnerModule } from '@open-realtor/shared/ui/dashboard/spinne
     NgxMaskDirective,
     NgxMaskPipe,
     DashboardSpinnerModule,
+    DashboardSpinnerModule
   ],
   providers: [
     AuthService,
