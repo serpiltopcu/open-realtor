@@ -15,6 +15,7 @@ import { PdfCoBuyerViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/
 import { PdfOnlyViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-only-view.component';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Overlay } from '@angular/cdk/overlay';
+import { take } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class DialogService {
@@ -127,18 +128,18 @@ export class DialogService {
     });
   }
 
-  openPhoneVerification(onSuccess: () => void) {
-    const dialogRef = this.dialog.open(PhoneVerificationComponent, {
-      width: '650px',
-      disableClose: true,
-      scrollStrategy: this.overlay.scrollStrategies.noop(),
-    });
+openPhoneVerification(onSuccess: () => void, phone?: string) {
+  const dialogRef = this.dialog.open(PhoneVerificationComponent, {
+    width: '650px',
+    disableClose: true,
+    scrollStrategy: this.overlay.scrollStrategies.noop(),
+    data: { phone } 
+  });
 
-    dialogRef.closed.subscribe((result) => {
-      if (result === 'success') onSuccess();
-    });
-  }
-
+  dialogRef.closed.pipe(take(1)).subscribe((result) => {
+    if (result === 'success') onSuccess();
+  });
+}
   openDocumentSelector(
     type: string,
     onSelect: (files: AttachmentModel[]) => void

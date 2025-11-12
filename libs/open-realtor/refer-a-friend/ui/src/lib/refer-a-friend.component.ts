@@ -23,6 +23,7 @@ export class ReferAFriendComponent implements OnInit, OnDestroy {
 
   loading = false;
   submitted = false;
+  success = false;
   serverMessage: string | null = null;
 
   private destroy$ = new Subject<void>();
@@ -164,6 +165,7 @@ export class ReferAFriendComponent implements OnInit, OnDestroy {
         this.serverMessage = 'Thanks! Invitation sent.';
         this.form.reset();
         this.submitted = false;
+        this.success = true;
       } else {
         this.serverMessage = 'Could not send invitation.';
       }

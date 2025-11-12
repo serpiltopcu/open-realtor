@@ -1,7 +1,6 @@
 <div class="blog-details border-top mt-130 xl-mt-100 pt-100 xl-pt-80 mb-150 xl-mb-100">
     <div class="container">
         <div class="row gx-xl-5">
-            <!-- LEFT: Copy + Illustration -->
             <div class="col-12 col-lg-8">
                 <h1 class="display-5 fw-bold hero-title mb-4">
                     Share the Smarter Way to Buy a Home
@@ -30,13 +29,11 @@
                 </div>
             </div>
 
-            <!-- RIGHT: Refer a Friend Form -->
             <div class="col-12 col-lg-4">
                 <div class="card shadow-sm refer-card">
                     <div class="card-body p-4 p-lg-5">
                         <h2 class="h4 fw-bold mb-4">Refer a friend</h2>
 
-                        <!-- REACTIVE FORM -->
                         <form novalidate [formGroup]="form" (ngSubmit)="submit()">
                             <!-- Your name -->
                             <div class="mb-3">
@@ -117,14 +114,13 @@
                             </div>
 
                             <ng-template #successTpl>
-                                <div class="alert alert-success text-center mb-0 py-2">
+                                <div *ngIf="serverMessage" class="alert text-center mb-0 py-2"
+                                    [class.alert-success]="success" [class.alert-danger]="!success" role="alert"
+                                    aria-live="polite">
                                     {{ serverMessage }}
                                 </div>
                             </ng-template>
-
-
                         </form>
-                        <!-- /REACTIVE FORM -->
                     </div>
                 </div>
             </div>
