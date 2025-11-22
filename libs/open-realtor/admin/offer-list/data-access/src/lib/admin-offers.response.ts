@@ -27,4 +27,5 @@ export interface GetOfferDocumentListResponseModel {
 
 export interface GetOfferDetailResponseModel extends OfferDataModel{
     Id:string;
+    IsFirstOffer:boolean;
 }

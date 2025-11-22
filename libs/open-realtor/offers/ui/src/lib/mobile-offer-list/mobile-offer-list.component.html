@@ -32,10 +32,11 @@
 
                             <li *ngIf="group.List[0].IsCoBuyer">
                                 <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0);"
-                                    (click)="getPdfForCoBuyer(group.List[0].Id)">
+                                    (click)="getPdfForCoBuyer(group.List[0].Id, group.List[0].StatusKey)">
                                     <img src="assets/dashboard-images/icon/icon_20.svg" alt=""
                                         class="lazy-img icon-16" />
-                                    <span>Preview&Sign</span>
+                                    <span *ngIf="group.List[0].StatusKey !='WCS'"> Preview</span>
+                                    <span *ngIf="group.List[0].StatusKey ==='WCS'"> Preview&Sign</span>
                                 </a>
                             </li>
 
@@ -122,10 +123,12 @@
 
                                             <li *ngIf="item.IsCoBuyer">
                                                 <a class="dropdown-item d-flex align-items-center gap-2"
-                                                    href="javascript:void(0);" (click)="getPdfForCoBuyer(item.Id)">
+                                                    href="javascript:void(0);"
+                                                    (click)="getPdfForCoBuyer(item.Id, item.statusKey)">
                                                     <img src="assets/dashboard-images/icon/icon_20.svg" alt=""
                                                         class="lazy-img icon-16">
-                                                    <span>Preview&Sign</span>
+                                                    <span *ngIf="item.StatusKey !='WCS'"> Preview</span>
+                                                    <span *ngIf="item.StatusKey ==='WCS'"> Preview&Sign</span>
                                                 </a>
                                             </li>
 

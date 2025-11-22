@@ -23,6 +23,7 @@ export * from './lib/offer/form/offer-form.factory';
 export * from './lib/offer/form/offer-validators';
 export * from './lib/offer/form/additional-deposit';
 export * from './lib/offer/mapping/offer-mapper';
+export * from './lib/offer/pdf/pdf-helper-service';
 
 
 

@@ -1,3 +1,4 @@
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import {
   AfterViewInit,
   Component,
@@ -11,42 +12,42 @@ import {
   ViewChild,
   ViewChildren,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup } from '@angular/forms';
-import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { loadingFor } from '@ngneat/loadoff';
 import {
   AttachmentModel,
   DocumentTypeModel,
   OfferDataForViewModel,
 } from '@open-realtor/form/data-access';
-import { AlertService } from '@open-realtor/shared/services/alert/src';
 import {
-  DialogService,
-  GoogleMapsLoaderService,
-  OfferCommonMethodService,
-  StepNavigationService,
-  buyerCommissionRateInput,
-  formatAddress,
-  onDateInput,
-  isWeekday,
-  addDynamicDays,
-  toOfferModel,
-  AttachmentUploaderService,
-  findTooltipData,
-  commissionText,
-  downPaymentAmount,
-  loanAmount,
-  isNumber,
-  setControlError,
-  clearControlError,
-} from '@shared/common-methods';
-import {
-  DocumentTypeKeyModel,
+  FileWithType,
   GetOfferDetailResponseModel,
   OffersService,
   UpdateOfferRequest,
-  UploadOfferDocumentRequestModel,
+  UploadOfferDocumentRequestModel
 } from '@open-realtor/offers/data-access';
+import { CustomHttpResponse } from '@open-realtor/shared/http-client/src';
+import { AlertService } from '@open-realtor/shared/services/alert/src';
+import {
+  addDynamicDays,
+  AttachmentUploaderService,
+  buyerCommissionRateInput,
+  commissionText,
+  DialogService,
+  downPaymentAmount,
+  findTooltipData,
+  formatAddress,
+  GoogleMapsLoaderService,
+  isNumber,
+  isWeekday,
+  loanAmount,
+  OfferCommonMethodService,
+  onDateInput,
+  setControlError,
+  StepNavigationService,
+  toOfferModel,
+} from '@shared/common-methods';
 import {
   concatMap,
   EMPTY,
@@ -58,8 +59,6 @@ import {
   switchMap,
   toArray,
 } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CustomHttpResponse } from '@open-realtor/shared/http-client/src';
 declare const google: any;
 
 @Component({
@@ -141,7 +140,7 @@ export class DashboardOfferDetailComponent
   currentStep = 0;
   totalSteps = 9;
   isReviewPdf: boolean = false;
-  pdfAttachments?: File[];
+  pdfAttachments?: FileWithType[];
   selectedPreApprovalFiles: AttachmentModel[] = [];
   selectedFiles: AttachmentModel[] = [];
   tooltipFields: any[] = [];
@@ -167,6 +166,7 @@ export class DashboardOfferDetailComponent
   readonly loanAmount = loanAmount;
   readonly isNumber = isNumber;
   readonly setControlError = setControlError;
+  isFirstOffer?: boolean | null = false;
 
   constructor(
     @Inject(DIALOG_DATA) public data: GetOfferDetailResponseModel,
@@ -292,6 +292,7 @@ export class DashboardOfferDetailComponent
   }
 
   patchOfferForm(): void {
+    this.isFirstOffer = this.data.IsFirstOffer;
     this.offerForm = this.offerCommonMethodService.patchOfferForm(
       this.data,
       true
@@ -331,8 +332,8 @@ export class DashboardOfferDetailComponent
 
   autoCompleteAddress(): void {
     const maBounds = new google.maps.LatLngBounds(
-      new google.maps.LatLng(41.1863, -73.5081),
-      new google.maps.LatLng(42.8868, -69.9284)
+      { lat: 41.23, lng: -73.5 },
+      { lat: 42.88, lng: -69.86 }
     );
     const maOrigin = new google.maps.LatLng(42.3601, -71.0589);
 
@@ -344,7 +345,7 @@ export class DashboardOfferDetailComponent
           componentRestrictions: { country: 'us' },
           bounds: maBounds,
           strictBounds: true,
-          origin: maOrigin,
+          //  origin: maOrigin,
           fields: ['formatted_address', 'address_components', 'geometry'],
         }
       );
@@ -357,10 +358,17 @@ export class DashboardOfferDetailComponent
           c.types?.includes('administrative_area_level_1')
         )?.short_name;
 
-        const controlPath = this.addressControls[index];
+        let controlPath = this.addressControls[index];
+
+        if (this.currentStep === 8 && index === 0) {
+          controlPath = this.addressControls[1];
+        } else if (this.currentStep === 8 && index === 1) {
+          controlPath = this.addressControls[2];
+        }
+
         const ctrl = this.offerForm.get(controlPath);
 
-        if (stateShort !== 'MA') {
+        if (stateShort !== 'MA' && this.currentStep == 1) {
           const errors = { ...(ctrl?.errors || {}) };
           errors['stateNotMA'] = true;
           ctrl?.setErrors(errors);
@@ -376,6 +384,7 @@ export class DashboardOfferDetailComponent
 
         const errors = { ...(ctrl?.errors || {}) };
         delete errors['stateNotMA'];
+
         ctrl?.setErrors(Object.keys(errors).length ? errors : null);
 
         const address = formatAddress(place);
@@ -467,7 +476,10 @@ export class DashboardOfferDetailComponent
 
     this.isReviewPdf = true;
     let dat = toOfferModel(this.offerForm, [], []);
-    this.dialogService.openPdfForm(dat, (pdf: any) => {
+    let data: any = dat;
+    data.IsFirstOffer = this.isFirstOffer;
+    
+    this.dialogService.openPdfForm(data, (pdf: any) => {
       this.pdfAttachments = pdf;
       this.submit();
     });
@@ -544,9 +556,7 @@ export class DashboardOfferDetailComponent
               const attachments = this.pdfAttachments ?? [];
               if (attachments.length === 0) return of('NO_UPLOAD');
 
-              const types = [DocumentTypeKeyModel.BuyerPdfDocument];
-
-              return this.uploadAttachmentsSequentially$(attachments, types);
+              return this.offerCommonMethodService.uploadAttachmentsSequentially$(attachments, this.data.Id);
             }),
             finalize(() => (this.isLoading = false))
           )
@@ -567,28 +577,5 @@ export class DashboardOfferDetailComponent
     );
   }
 
-  private uploadAttachmentsSequentially$(
-    files: File[],
-    types: string[]
-  ): Observable<CustomHttpResponse[]> {
-    const tasks = files.map((file, i) => ({ file, typeKey: types[i] }));
 
-    return from(tasks).pipe(
-      concatMap((t) => this.addPdfDocumentWithFile(t.file, t.typeKey)), // sıralı
-      toArray() // tüm sonuçları bir dizi olarak döndür
-    );
-  }
-
-  addPdfDocumentWithFile(
-    pdf: File,
-    type: string
-  ): Observable<CustomHttpResponse> {
-    var model = {
-      OfferId: this.data.Id,
-      File: pdf,
-      TypeKey: type,
-    } as UploadOfferDocumentRequestModel;
-
-    return this.offersService.uploadOfferDocument(model);
-  }
 }

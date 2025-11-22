@@ -1,20 +1,20 @@
-import { Injectable } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
-import { PdfViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-view.component';
-import { PhoneVerificationComponent } from '@open-realtor/form/ui';
-import { OfferUserDocumentListComponent } from '@open-realtor/shared/ui/offer/document/src/lib/offer-user-document-list.component';
-import {
-  DocumentItem,
-  AttachmentModel,
-  DraftItem,
-} from '@open-realtor/form/data-access';
-import { ThankYouFormComponent } from '@open-realtor/open-realtor/form/ui/src/lib/thank-you-form/thank-you-form.component';
-import { SignatureComponent } from '@open-realtor/shared/ui/offer/signature/src/lib/signature.component';
-import { DraftListComponent } from '@open-realtor/open-realtor/form/ui/src/lib/draft-list/draft-list.component';
-import { PdfCoBuyerViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-cobuyer-view.component';
-import { PdfOnlyViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-only-view.component';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Overlay } from '@angular/cdk/overlay';
+import { Injectable } from '@angular/core';
+import {
+  AttachmentModel,
+  DocumentItem,
+  DraftItem,
+} from '@open-realtor/form/data-access';
+import { PhoneVerificationComponent } from '@open-realtor/form/ui';
+import { DraftListComponent } from '@open-realtor/open-realtor/form/ui/src/lib/draft-list/draft-list.component';
+import { ThankYouFormComponent } from '@open-realtor/open-realtor/form/ui/src/lib/thank-you-form/thank-you-form.component';
+import { OfferUserDocumentListComponent } from '@open-realtor/shared/ui/offer/document/src/lib/offer-user-document-list.component';
+import { PdfCoBuyerViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-cobuyer-view.component';
+import { PdfOnlyViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-only-view.component';
+import { PdfViewComponent } from '@open-realtor/shared/ui/offer/pdf-view/src/lib/pdf-view.component';
+import { SignatureComponent } from '@open-realtor/shared/ui/offer/signature/src/lib/signature.component';
 import { take } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })

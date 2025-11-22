@@ -1,19 +1,13 @@
 import { Dialog } from '@angular/cdk/dialog';
-import {
-  Component,
-  HostListener,
-  OnDestroy,
-  OnInit
-} from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
-  AddPdfDocumentRequestModel,
-  DocumentTypeKeyModel,
+  FileWithType,
   GetOfferDetailResponseModel,
   GetOfferListRequest,
   GetOfferListResponseModel,
   GetPdfDocumentResponseModel,
-  OffersService,
+  OffersService
 } from '@open-realtor/offers/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert';
 import { ConfirmService } from '@open-realtor/shared/services/confirm';
@@ -23,7 +17,7 @@ import {
   OfferCommonMethodService,
   OfferStatusEnumModel,
 } from '@shared/common-methods';
-import { filter, Subject, Subscription, takeUntil } from 'rxjs';
+import { filter, of, Subject, Subscription, takeUntil } from 'rxjs';
 import { DashboardOfferDetailComponent } from './offer-detail/offer-detail.component';
 import { OfferDocumentListComponent } from './offer-document-list/offer-document-list.component';
 
@@ -53,6 +47,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
   sortDirection: { [key: string]: 'asc' | 'desc' } = {};
   draftStatusKey: string = OfferStatusEnumModel.Draft;
   destroy$ = new Subject<void>();
+  pdfAttachments?: FileWithType[];
 
   constructor(
     private confirmService: ConfirmService,
@@ -89,7 +84,7 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     const isPdf = this.router.url.includes('/offers/pdf/');
     const isDetail = this.router.url.includes('/offers/detail/');
     if (isPdf) {
-      this.getPdfForCoBuyer(offerId);
+      this.getPdfForCoBuyer(offerId, '');
     } else if (isDetail) {
       this.getDetail(offerId);
     }
@@ -123,19 +118,19 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
     });
   }
 
-  getPdfForCoBuyer(id: string) {
+  getPdfForCoBuyer(id: string, statusKey:string) {
     this.isLoading = true;
     this.offersService
       .getPdfDocumentByOfferId({ OfferId: id })
       .subscribe((res) => {
         if (res.Success) {
           let pdfResponse = res.Result as GetPdfDocumentResponseModel;
-          this.dialogService.openCoBuyerPdfForm(
-            pdfResponse.File,
-            (pdf: any) => {
-              this.submitForCoBuyer(id, pdf);
-            }
-          );
+          
+          pdfResponse.IsEditable = (statusKey === OfferStatusEnumModel.WaitingCoBuyerSignature);
+          this.dialogService.openCoBuyerPdfForm(pdfResponse, (pdf: any) => {
+            this.pdfAttachments = pdf;
+            this.submitForCoBuyer(id);
+          });
         } else {
           this.alertService.open({
             message: res.ResultText,
@@ -165,26 +160,30 @@ export class DashboardOffersComponent implements OnInit, OnDestroy {
       });
   }
 
-  submitForCoBuyer(id: string, pdf: string) {
+  submitForCoBuyer(id: string) {
     this.isLoading = true;
-    var model = {
-      OfferId: id,
-      File: pdf,
-      TypeKey: DocumentTypeKeyModel.CoBuyerPdfDocument,
-    } as AddPdfDocumentRequestModel;
+    const attachments = this.pdfAttachments ?? [];
+    if (attachments.length === 0) return of('NO_UPLOAD');
 
-    this.offersService.addOfferPdfDocument(model).subscribe((res) => {
-      this.isLoading = false;
-      if (res.Success) {
-        this.alertService.open({
-          message: 'Offer updated successfully',
-          type: 'success',
-          isOpenDialog: true,
-        });
-      } else {
-        this.alertService.open({ message: res.ResultText, type: 'warning' });
-      }
-    });
+    return this.offerCommonMethodService.uploadAttachmentsSequentially$(
+      attachments,
+      id
+    ).subscribe({
+      next: (results) => {
+         this.isLoading = false;
+          this.alertService.open({
+            message: 'Thank you for your submission. We have received your documents and will start processing them immediately.',
+            type: 'success',
+            isOpenDialog: true
+          });
+    },
+    error: (err) => {
+        this.isLoading = false;
+         this.alertService.open({
+            message: 'We apologize, but an unexpected error has occurred. Please contact our support team for assistance.',
+            type: 'warning',
+          });
+  }});
   }
 
   getDocumentList(id: string) {

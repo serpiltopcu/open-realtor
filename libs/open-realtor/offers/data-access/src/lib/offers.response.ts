@@ -21,10 +21,15 @@ export interface GetOfferDetailResponseModel extends OfferDataModel{
     Id:string;
     IsEditable?:boolean | null;
     IsAdmin?:boolean | null;
+    IsFirstOffer?:boolean | null;
 }
 
 export interface GetPdfDocumentResponseModel{
     File:string;
+    MAFile:string;
+    IsFirstOffer:boolean;
+    PdfName:string;
+    IsEditable?:boolean | null;
 }
 
 export interface GetOfferDocumentListResponseModel {

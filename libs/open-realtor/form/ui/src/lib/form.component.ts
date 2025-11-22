@@ -210,10 +210,8 @@ export class FormComponent implements OnInit, AfterViewInit {
         resolve();
         return;
       }
-      debugger;
       this.checkFirstOffer();
       this.formService.checkHasOfferPreparation().subscribe(async (res) => {
-        debugger;
         if (res.Success) {
           if (res.Result.HasPreparation) {
             const phoneVerified = await this.checkPhoneVerification();
@@ -270,8 +268,8 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   autoCompleteAddress(): void {
     const maBounds = new google.maps.LatLngBounds(
-      new google.maps.LatLng(41.1863, -73.5081),
-      new google.maps.LatLng(42.8868, -69.9284)
+      { lat: 41.23, lng: -73.5 },
+      { lat: 42.88, lng: -69.86 }
     );
     const maOrigin = new google.maps.LatLng(42.3601, -71.0589);
 
@@ -283,7 +281,7 @@ export class FormComponent implements OnInit, AfterViewInit {
           componentRestrictions: { country: 'us' },
           bounds: maBounds,
           strictBounds: true,
-          origin: maOrigin,
+          //  origin: maOrigin,
           fields: ['formatted_address', 'address_components', 'geometry'],
         }
       );
@@ -296,10 +294,17 @@ export class FormComponent implements OnInit, AfterViewInit {
           c.types?.includes('administrative_area_level_1')
         )?.short_name;
 
-        const controlPath = this.addressControls[index];
+        let controlPath = this.addressControls[index];
+
+        if (this.currentStep === 8 && index === 0) {
+          controlPath = this.addressControls[1];
+        } else if (this.currentStep === 8 && index === 1) {
+          controlPath = this.addressControls[2];
+        }
+
         const ctrl = this.offerForm.get(controlPath);
 
-        if (stateShort !== 'MA') {
+        if (stateShort !== 'MA' && this.currentStep == 1) {
           const errors = { ...(ctrl?.errors || {}) };
           errors['stateNotMA'] = true;
           ctrl?.setErrors(errors);
@@ -315,8 +320,9 @@ export class FormComponent implements OnInit, AfterViewInit {
 
         const errors = { ...(ctrl?.errors || {}) };
         delete errors['stateNotMA'];
-        ctrl?.setErrors(Object.keys(errors).length ? errors : null);
 
+        ctrl?.setErrors(Object.keys(errors).length ? errors : null);
+    
         const address = formatAddress(place);
         ctrl?.setValue(address);
         ctrl?.markAsDirty();
@@ -571,7 +577,6 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   addOfferPreparation() {
     if (this.isSavedPreparation) return;
-    debugger;
     this.formService.addPreparation().subscribe((res) => {
       if (res.Success) {
         this.isSavedPreparation = true;

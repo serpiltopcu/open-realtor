@@ -11,7 +11,7 @@
     <div class="table-responsive pt-25 pb-25 pe-4 ps-4  table-wrapper">
         <table class="table property-list-table d-none d-lg-table-block">
             <thead>
-                <tr  class="sticky-top">
+                <tr class="sticky-top">
                     <th scope="col" (click)="sortData('PropertyAddress')">Property
                         <span *ngIf="sortDirection['PropertyAddress'] === 'asc'">▲</span>
                         <span *ngIf="sortDirection['PropertyAddress'] != 'asc'">▼</span>
@@ -114,10 +114,12 @@
                                         <li
                                             *ngIf="item.IsCoBuyer && offerCommonMethodService.canEditStatus(item.StatusKey)">
                                             <a class="dropdown-item" href="javascript:void(0);"
-                                                (click)="getPdfForCoBuyer(item.Id)"><img
+                                                (click)="getPdfForCoBuyer(item.Id, item.StatusKey )"><img
                                                     src="assets/dashboard-images/icon/icon_20.svg" alt=""
                                                     class="lazy-img">
-                                                Preview&Sign</a>
+                                                <span *ngIf="item.StatusKey !='WCS'"> Preview</span>
+                                                <span *ngIf="item.StatusKey ==='WCS'"> Preview&Sign</span>
+                                            </a>
                                         </li>
                                         <li *ngIf="!item.IsCoBuyer && item.StatusKey === draftStatusKey"><a
                                                 class="dropdown-item" href="javascript:void(0);"
@@ -136,7 +138,7 @@
                             <div class="ps-lg-4 d-lg-flex align-items-center position-relative">
                                 <div class="text-center">
                                     <button type="button" class="property-name tran3s color-dark fw-500"
-                                        (click)="property.List[0].IsCoBuyer ? getPdfForCoBuyer(property.List[0].Id) : getDetail(property.List[0].Id)">
+                                        (click)="property.List[0].IsCoBuyer ? getPdfForCoBuyer(property.List[0].Id, property.List[0].StatusKey) : getDetail(property.List[0].Id)">
                                         {{ property.PropertyAddress }}
                                     </button>
 
@@ -148,7 +150,7 @@
                                 <div class="text-center">
 
                                     <button type="button" class="property-name tran3s color-dark fw-500"
-                                        (click)="property.List[0].IsCoBuyer ? getPdfForCoBuyer(property.List[0].Id) : getDetail(property.List[0].Id)">
+                                        (click)="property.List[0].IsCoBuyer ? getPdfForCoBuyer(property.List[0].Id, property.List[0].StatusKey) : getDetail(property.List[0].Id)">
                                         ${{ property.List[0].PurchasePrice | number:'1.0-0'}}
                                     </button>
 
@@ -160,7 +162,7 @@
                                 class=" text-center d-contents">
                                 {{ property.List[0].OfferValidityDate }}
                             </button>
-                            <button *ngIf="property.List[0].IsCoBuyer" (click)="getPdfForCoBuyer(property.List[0].Id)"
+                            <button *ngIf="property.List[0].IsCoBuyer" (click)="getPdfForCoBuyer(property.List[0].Id, property.List[0].StatusKey)"
                                 class="text-center d-contents">
                                 {{ property.List[0].OfferValidityDate }} </button>
                         </td>
@@ -202,9 +204,10 @@
                                     <li
                                         *ngIf="property.List[0].IsCoBuyer && offerCommonMethodService.canEditStatus(property.List[0].StatusKey)">
                                         <a class="dropdown-item" href="javascript:void(0);"
-                                            (click)="getPdfForCoBuyer(property.List[0].Id)"><img
+                                            (click)="getPdfForCoBuyer(property.List[0].Id, property.List[0].StatusKey)"><img
                                                 src="assets/dashboard-images/icon/icon_20.svg" alt="" class="lazy-img">
-                                            Preview&Sign</a>
+                                            <span *ngIf="property.List[0].StatusKey !='WCS'"> Preview</span>
+                                            <span *ngIf="property.List[0].StatusKey ==='WCS'"> Preview&Sign</span></a>
                                     </li>
                                     <li
                                         *ngIf="!property.List[0].IsCoBuyer && property.List[0].StatusKey === draftStatusKey">

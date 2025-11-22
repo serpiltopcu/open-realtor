@@ -31,11 +31,12 @@ declare const google: any;
   selector: 'app-mobile-offer-list',
   templateUrl: './mobile-offer-list.component.html',
   styles: [
-    ` .accordion-body .border-bottom:last-of-type {
-                                            border-bottom: 0 !important;
-                                            margin-bottom: 0 !important;
-                                            padding-bottom: 0 !important;
-                                        }
+    `
+      .accordion-body .border-bottom:last-of-type {
+        border-bottom: 0 !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+      }
       .stretched-link::after {
         position: relative !important;
       }
@@ -127,19 +128,18 @@ export class DashboardMobileOfferListComponent {
     });
   }
 
-  getPdfForCoBuyer(id: string) {
+  getPdfForCoBuyer(id: string, statusKey: string) {
     this.isLoading = true;
     this.offersService
       .getPdfDocumentByOfferId({ OfferId: id })
       .subscribe((res) => {
         if (res.Success) {
           let pdfResponse = res.Result as GetPdfDocumentResponseModel;
-          this.dialogService.openCoBuyerPdfForm(
-            pdfResponse.File,
-            (pdf: any) => {
-              this.submitForCoBuyer(id, pdf);
-            }
-          );
+          pdfResponse.IsEditable =
+            statusKey === OfferStatusEnumModel.WaitingCoBuyerSignature;
+          this.dialogService.openCoBuyerPdfForm(pdfResponse, (pdf: any) => {
+            this.submitForCoBuyer(id, pdf);
+          });
         } else {
           this.alertService.open({
             message: res.ResultText,

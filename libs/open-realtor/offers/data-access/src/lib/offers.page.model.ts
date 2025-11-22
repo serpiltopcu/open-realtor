@@ -3,3 +3,9 @@ export enum DocumentTypeKeyModel{
     BuyerPdfDocument = "BuPdf",
     MADocument = "MADocument"
 }
+
+
+export type FileWithType = {
+  Type: string;
+  FileData: File; 
+};

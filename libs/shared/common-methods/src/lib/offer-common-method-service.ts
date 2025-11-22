@@ -5,7 +5,12 @@ import {
   AuthService,
   GetProfileResponse,
 } from '@open-realtor/login/data-access';
-import { GetOfferDetailResponseModel } from '@open-realtor/offers/data-access';
+import {
+  FileWithType,
+  GetOfferDetailResponseModel,
+  OffersService,
+  UploadOfferDocumentRequestModel,
+} from '@open-realtor/offers/data-access';
 import { environment } from '@open-realtor/shared/environments';
 import { bindOfferValidityDateChanges } from './offer/dates/date-helpers';
 import { calculateAdditionalDeposit } from './offer/form/additional-deposit';
@@ -17,7 +22,8 @@ import {
   createOfferForm,
   patchOfferForm,
 } from './offer/form/offer-form.factory';
-import { firstValueFrom } from 'rxjs';
+import { concatMap, firstValueFrom, from, Observable, toArray } from 'rxjs';
+import { CustomHttpResponse } from '@open-realtor/shared/http-client/src';
 
 export enum OfferStatusEnumModel {
   WaitingCoBuyerSignature = 'WCS',
@@ -43,7 +49,8 @@ export class OfferCommonMethodService {
   constructor(
     private fb: FormBuilder,
     private documentService: DocumentService,
-    private authService: AuthService
+    private authService: AuthService,
+    private offersService: OffersService
   ) {}
 
   getMinFromPrice = (purchase: number) => {
@@ -51,14 +58,14 @@ export class OfferCommonMethodService {
     return Math.ceil(raw * 100) / 100;
   };
 
-  async  initForm(): Promise<FormGroup> {
+  async initForm(): Promise<FormGroup> {
     const form = createOfferForm(this.fb, this.getMinFromPrice);
 
     setupDynamicValidations(form);
 
     bindOfferValidityDateChanges(form);
 
-   await this.patchUserProfile(form);
+    await this.patchUserProfile(form);
 
     calculateAdditionalDeposit(form);
     wireAdditionalDepositRecalc(form);
@@ -88,7 +95,6 @@ export class OfferCommonMethodService {
       Email: this.userProfile.Email,
     });
   }
-
 
   createAttachmentName(fullName: string, address: string): string {
     const safe = (s: string) =>
@@ -129,5 +135,35 @@ export class OfferCommonMethodService {
   canEditStatus(statusKey?: string): boolean {
     const EDITABLE_STATUSES = new Set(['WCS', 'D', 'RC']);
     return !!statusKey && EDITABLE_STATUSES.has(statusKey.toUpperCase());
+  }
+
+  uploadAttachmentsSequentially$(
+    files: FileWithType[],
+    id: string
+  ): Observable<CustomHttpResponse[]> {
+    return from(files).pipe(
+      concatMap((fileWithType) =>
+        this.addPdfDocumentWithFile(
+          fileWithType.FileData,
+          fileWithType.Type,
+          id
+        )
+      ),
+      toArray()
+    );
+  }
+
+  addPdfDocumentWithFile(
+    pdf: File,
+    type: string,
+    id: string
+  ): Observable<CustomHttpResponse> {
+    var model = {
+      OfferId: id,
+      File: pdf,
+      TypeKey: type,
+    } as UploadOfferDocumentRequestModel;
+
+    return this.offersService.uploadOfferDocument(model);
   }
 }

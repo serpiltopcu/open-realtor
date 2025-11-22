@@ -101,10 +101,16 @@ export function setupDynamicValidations(form: FormGroup, isDetail = false) {
 
   const step8 = form.get('step8') as FormGroup;
   const willBuy = step8.get('WillBuyWithSomeoneElse');
-  const coBuyer = step8.get('CoBuyer') as FormGroup;
-  const same = coBuyer.get('IsSameAddressWithBuyer')!;
-  const addr = coBuyer.get('Address')!;
-
+  const coBuyerGroup = step8.get('CoBuyer') as FormGroup;
+  const same = coBuyerGroup.get('IsSameAddressWithBuyer')!;
+  const addr = coBuyerGroup.get('Address')!;
+  const formControlsCoBuyerToValidate = [
+    'FirstName',
+    'LastName',
+    'Email',
+    'PhoneNumber',
+    'IsSameAddressWithBuyer',
+  ];
   const setAddrBySame = (sameVal: boolean) => {
     if (sameVal) {
       addr.clearValidators();
@@ -117,23 +123,27 @@ export function setupDynamicValidations(form: FormGroup, isDetail = false) {
   };
 
   willBuy?.valueChanges.subscribe((val) => {
-    [
-      'FirstName',
-      'LastName',
-      'Email',
-      'PhoneNumber',
-      'IsSameAddressWithBuyer',
-    ].forEach((ctrl) => {
-      const field = coBuyer.get(ctrl);
-      if (val === true) {
-        field?.setValidators([Validators.required]);
-        setAddrBySame(!!same.value);
-      } else {
-        field?.clearValidators();
-        setAddrBySame(true);
-      }
-      field?.updateValueAndValidity();
-    });
+    if (val === true) {
+      formControlsCoBuyerToValidate.forEach((ctrlName) => {
+        const field = coBuyerGroup.get(ctrlName);
+
+        if (field) {
+          field.setValidators([Validators.required]);
+          if (ctrlName === 'IsSameAddressWithBuyer') {
+            const sameAddressCtrl = coBuyerGroup.get(
+              'IsSameAddressWithBuyer'
+            )?.value;
+            setAddrBySame(val && sameAddressCtrl == 'true');
+          }
+        }
+      });
+    } else {
+      coBuyerGroup.reset();
+    }
+  });
+
+  same?.valueChanges.subscribe((val) => {
+    setAddrBySame(val);
   });
 }
 

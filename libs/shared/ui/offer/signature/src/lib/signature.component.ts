@@ -1,8 +1,8 @@
+import { DialogRef } from '@angular/cdk/dialog';
 import {
   AfterViewInit, Component, ElementRef, EventEmitter,
   HostListener, Output, ViewChild
 } from '@angular/core';
-import { DialogRef } from '@angular/cdk/dialog';
 
 @Component({
   selector: 'app-signature',
@@ -18,6 +18,7 @@ import { DialogRef } from '@angular/cdk/dialog';
         width: 100%;
         aspect-ratio: 4 / 1;
         aspect-ratio: 300 / 114;
+        background-color: white;
       }
       .canvas-container canvas {
         position: absolute;
