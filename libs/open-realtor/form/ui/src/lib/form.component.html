@@ -1091,10 +1091,12 @@
             <div class="dash-input-wrapper mb-30">
               <label for="">Email (Co-buyer)</label>
               <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
-              <div
-                *ngIf="offerForm.get('step8.WillBuyWithSomeoneElse')?.value === true && offerForm.get('step8.CoBuyer.Email')?.invalid && offerForm.get('step8.CoBuyer.Email')?.touched"
-                class="text-danger small">
-                * Required field
+              <div class="text-danger small"
+                *ngIf="offerForm.get('step8.CoBuyer.Email')?.invalid && offerForm.get('step8.CoBuyer.Email')?.touched">
+                <small class="error-text" *ngIf="offerForm.get('step8.CoBuyer.Email')?.errors?.['required']">* Required
+                  field.</small>
+                <small class="error-text" *ngIf="offerForm.get('step8.CoBuyer.Email')?.errors?.['emailsDoNotMatch']">The
+                  Co-Buyer's email address cannot be the same as the Main Buyer's email address.</small>
               </div>
             </div>
           </div>

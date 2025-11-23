@@ -6,7 +6,7 @@ import {
 import { GetOfferDetailResponseModel } from '@open-realtor/open-realtor/offers/data-access/src';
 import { bindOfferValidityDateChanges, getAmPmFromTime, getClosingTime } from '../dates/date-helpers';
 import { GetProfileResponse } from '@open-realtor/open-realtor/login/data-access/src';
-import { setupDynamicValidations } from './offer-dynamic-validation';
+import { emailsMustBeDifferent, setupDynamicValidations } from './offer-dynamic-validation';
 
 export function createOfferForm(
   fb: FormBuilder,
@@ -134,7 +134,7 @@ export function createOfferForm(
         ReferralSourceOther: [''],
       }),
     },
-    { validators: [maxOfferNotExceedPurchase()] }
+    { validators: [maxOfferNotExceedPurchase(), emailsMustBeDifferent] }
   );
   return form;
 }
@@ -239,7 +239,7 @@ export function patchOfferForm(
         ReferralSourceOther: [null],
       }),
     },
-    { validators: [maxOfferNotExceedPurchase()] }
+    { validators: [maxOfferNotExceedPurchase(), emailsMustBeDifferent]  }
   );
 
   setupDynamicValidations(offerForm, isDetail);

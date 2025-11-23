@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { loadingFor } from '@ngneat/loadoff';
 import { LoginService } from '@open-realtor/login/data-access';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-forgot-password',
@@ -23,6 +24,7 @@ export class ForgotPasswordComponent {
   isLoading = false;
   isSubmitting = false;
   message: string | null = null;
+
   constructor(
     private fb: FormBuilder,
     private dialogRef: DialogRef,
@@ -30,7 +32,7 @@ export class ForgotPasswordComponent {
     public loginService: LoginService
   ) {
     this.forgotForm = this.fb.group({
-      type: ['email'], // default email
+      type: ['email'],
       email: [null, [Validators.required, Validators.email]],
       phoneNumber: [null, [Validators.pattern(/^\d{10,15}$/)]],
     });
@@ -77,24 +79,37 @@ export class ForgotPasswordComponent {
 
     payload.type = this.forgotForm.value.type;
 
-    this.loginService.sendPasswordReset(payload).subscribe((res) => {
-      if (res.Success) {
-        this.isLoading = false;
-        this.isSubmitting = true;
-        
-        if (this.forgotForm.value.type === 'email') {
-          this.message =
-            'A verification code has been sent to your email address. Check your inbox (and spam folder) to proceed.';
-        } else {
-          this.message = 'Password reset link sent to your phone number.';
-        }
+    this.loginService
+      .sendPasswordReset(payload)
+      .pipe(take(1))
+      .subscribe({
+        next: (res) => {
+          this.isLoading = false;
+          if (res.Success) {
+            this.isSubmitting = true; 
 
-      } else {
-        this.alertService.open({
-          message: res.ResultText,
-          type: 'danger',
-        });
-      }
-    });
+            if (this.forgotForm.value.type === 'email') {
+              this.message =
+                'A verification code has been sent to your email address. Check your inbox (and spam folder) to proceed.';
+            } else {
+              this.message = 'Password reset link sent to your phone number.';
+            }
+          } else {
+            this.alertService.open({
+              message: res.ResultText,
+              type: 'danger',
+            });
+          }
+        },
+        error: (err) => {
+          this.isLoading = false; 
+          console.error('Password Reset API Error:', err);
+          this.alertService.open({
+            message:
+              'An unexpected error occurred while processing your request. Please try again later.',
+            type: 'danger',
+          });
+        },
+      });
   }
 }

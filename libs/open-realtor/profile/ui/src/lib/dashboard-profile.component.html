@@ -3,94 +3,116 @@
 <h2 class="main-title d-block d-lg-none">Profile</h2>
 
 <!-- Alerts -->
+
 <div *ngIf="!IsPhoneVerification && showPhoneAlert" class="alert alert-warning alert-dismissible fade show" role="alert">
-  Please verify your phone number to create an offer!
-  <button type="button" class="btn-close" aria-label="Close" (click)="closeAlert('phone')"></button>
+Please verify your phone number to create an offer!
+<button type="button" class="btn-close" aria-label="Close" (click)="closeAlert('phone')"></button>
 </div>
 
 <div *ngIf="!IsMailVerification && showMailAlert" class="alert alert-warning alert-dismissible fade show" role="alert">
-  Please verify your email to ensure uninterrupted access to Opentrue.
-  <button type="button" class="btn-close" aria-label="Close" (click)="closeAlert('mail')"></button>
+Please verify your email to ensure uninterrupted access to Opentrue.
+<button type="button" class="btn-close" aria-label="Close" (click)="closeAlert('mail')"></button>
 </div>
 
 <!-- Form -->
+
 <div class="bg-white card-box border-20">
-  <form [formGroup]="form">
-    <div class="row">
-      <!-- Name -->
-      <div class="col-sm-6">
-        <div class="dash-input-wrapper mb-30">
-          <label for="name">Name*</label>
-          <input type="text" formControlName="Name" placeholder="Johny" name="name" />
-        </div>
-      </div>
+<form [formGroup]="form">
+<div class="row">
+<!-- Name -->
+<div class="col-sm-6">
+<div class="dash-input-wrapper mb-30">
+<label for="name">Name*</label>
+<input type="text" formControlName="Name" placeholder="Johny" name="name" />
+</div>
+</div>
 
-      <!-- LastName -->
-      <div class="col-sm-6">
-        <div class="dash-input-wrapper mb-30">
-          <label for="lastName">LastName*</label>
-          <input type="text" formControlName="LastName" placeholder="Star" name="lastName" />
-        </div>
-      </div>
+  <!-- LastName -->
+  <div class="col-sm-6">
+    <div class="dash-input-wrapper mb-30">
+      <label for="lastName">LastName*</label>
+      <input type="text" formControlName="LastName" placeholder="Star" name="lastName" />
+    </div>
+  </div>
 
-      <!-- Email + Verification -->
-      <div class="col-sm-6">
-        <div class="dash-input-wrapper mb-30 position-relative">
-          <label>Email
-            <i *ngIf="IsMailVerification" class="fa fa-check-circle fa-green"></i>
-          </label>
-          <div class="input-group">
-            <input type="email" formControlName="Email" placeholder="companyinc@mail.com" [attr.disabled]="IsMailVerification ? '' : null" name="email" class="form-control" />
-            <button class="btn color-blue"  type="button" (click)="sendEmailVerification()" *ngIf="!IsMailVerification">
-             <u> Send Verification</u>
-            </button>
-          </div>
-          <div *ngIf="form.get('Email')?.touched && form.get('Email')?.invalid">
-            <small class="error-text" *ngIf="form.get('Email')?.errors?.['required']">Email is required.</small>
-            <small class="error-text" *ngIf="form.get('Email')?.errors?.['email']">Invalid email format.</small>
-          </div>
-        </div>
+  <!-- Email + Verification -->
+  <div class="col-sm-6">
+    <div class="dash-input-wrapper mb-30 position-relative">
+      <label>Email
+        <i *ngIf="IsMailVerification" class="fa fa-check-circle fa-green"></i>
+      </label>
+      <div class="input-group">
+        <!-- DÜZELTME: [attr.disabled] kaldırıldı. Kontrolün durumu TS'den yönetiliyor. -->
+        <input type="email" formControlName="Email" placeholder="companyinc@mail.com" name="email" class="form-control" />
+        
+        <!-- Email Verification Button: Loadoff ile yönetiliyor -->
+        <button 
+          class="btn color-blue" 
+          type="button" 
+          (click)="sendEmailVerification()" 
+          *ngIf="!IsMailVerification"
+          [disabled]="loader.sendConfirmEmail.inProgress$ | async"
+        >
+          <ng-container *ngIf="!(loader.sendConfirmEmail.inProgress$ | async); else emailLoadingTpl">
+            <u> Send Verification</u>
+          </ng-container>
+          <ng-template #emailLoadingTpl>
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Sending...
+          </ng-template>
+        </button>
+        
       </div>
-
-      <!-- Phone + Verification -->
-      <div class="col-sm-6">
-        <div class="dash-input-wrapper mb-30 position-relative">
-          <label>Phone Number
-            <i *ngIf="IsPhoneVerification" class="fa fa-check-circle fa-green"></i>
-          </label>
-          <div class="input-group">
-            <input type="text" formControlName="PhoneNumber" mask="(000) 000-0000" [disabled]="IsPhoneVerification"
-              placeholder="e.g. (000) 000-0000" name="phoneNumber" class="form-control" />
-            <button class="btn color-blue" type="button" (click)="sendPhoneVerification()" *ngIf="!IsPhoneVerification">
-              <u> Send Verification</u>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Address -->
-      <div class="col-sm-12">
-        <div class="dash-input-wrapper mb-30">
-          <label>Address</label>
-          <input type="text" formControlName="Address" name="address" />
-        </div>
+      <div *ngIf="form.get('Email')?.touched && form.get('Email')?.invalid">
+        <small class="error-text" *ngIf="form.get('Email')?.errors?.['required']">Email is required.</small>
+        <small class="error-text" *ngIf="form.get('Email')?.errors?.['email']">Invalid email format.</small>
       </div>
     </div>
+  </div>
 
-    <!-- Save Button -->
-    <div class="button-group d-inline-flex align-items-center mt-30">
-      <button (click)="update()" class="dash-btn-two tran3s me-3" [disabled]="loader.update.inProgress$ | async">
-        <ng-container *ngIf="!(loader.update.inProgress$ | async); else loadingTpl">
-          Save
-        </ng-container>
-        <ng-template #loadingTpl>
-          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-          Loading...
-        </ng-template>
-      </button>
+  <!-- Phone + Verification -->
+  <div class="col-sm-6">
+    <div class="dash-input-wrapper mb-30 position-relative">
+      <label>Phone Number
+        <i *ngIf="IsPhoneVerification" class="fa fa-check-circle fa-green"></i>
+      </label>
+      <div class="input-group">
+        <!-- DÜZELTME: [disabled] kaldırıldı. Kontrolün durumu TS'den yönetiliyor. -->
+        <input type="text" formControlName="PhoneNumber" mask="(000) 000-0000"
+          placeholder="e.g. (000) 000-0000" name="phoneNumber" class="form-control" />
+        <!-- Phone Verification Button: Diyalog açıldığı için loading göstermeye gerek yok (içinde yönetilir) -->
+        <button class="btn color-blue" type="button" (click)="sendPhoneVerification()" *ngIf="!IsPhoneVerification">
+          <u> Send Verification</u>
+        </button>
+      </div>
     </div>
-  </form>
+  </div>
+
+  <!-- Address -->
+  <div class="col-sm-12">
+    <div class="dash-input-wrapper mb-30">
+      <label>Address</label>
+      <input type="text" formControlName="Address" name="address" />
+    </div>
+  </div>
+</div>
+
+<!-- Save Button -->
+<div class="button-group d-inline-flex align-items-center mt-30">
+  <button (click)="update()" class="dash-btn-two tran3s me-3" [disabled]="loader.update.inProgress$ | async">
+    <ng-container *ngIf="!(loader.update.inProgress$ | async); else loadingTpl">
+      Save
+    </ng-container>
+    <ng-template #loadingTpl>
+      <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+      Loading...
+    </ng-template>
+  </button>
+</div>
+
+
+</form>
 </div>
 
 <app-update-password></app-update-password>
-<app-spinner *ngIf="isLoading"></app-spinner>
+<app-spinner *ngIf="loader.getProfile.inProgress$ | async"></app-spinner>

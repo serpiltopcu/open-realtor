@@ -1,12 +1,13 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { DialogRef } from '@angular/cdk/dialog';
+import { AfterViewInit, Component } from '@angular/core';
 import {
-  FormBuilder,
-  Validators,
   AbstractControl,
+  FormBuilder,
   FormGroup,
+  ValidationErrors,
+  Validators,
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DialogRef } from '@angular/cdk/dialog';
 import { loadingFor } from '@ngneat/loadoff';
 import {
   AuthService,
@@ -21,7 +22,7 @@ import {
   FacebookClientLoaderService,
   GoogleClientLoaderService,
 } from '@shared/common-methods';
-import { jwtDecode } from 'jwt-decode';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -36,8 +37,8 @@ import { jwtDecode } from 'jwt-decode';
   ],
 })
 export class LoginComponent implements AfterViewInit {
-  loginForm!: any;
-  registerForm!: any;
+  loginForm!: FormGroup;
+  registerForm!: FormGroup;
 
   isEyeSlashActiveForConfirm = false;
   isEyeSlashActiveForLoginPassword = false;
@@ -45,7 +46,8 @@ export class LoginComponent implements AfterViewInit {
   loader = loadingFor('register', 'login', 'forgot', 'facebook', 'gmail');
   activeTab: 'login' | 'signup' | 'forgot' = 'login';
   isLoading = false;
-
+  popupWatchdog: any;
+  private readonly WATCHDOG_TIMEOUT = 10000;
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
@@ -69,65 +71,113 @@ export class LoginComponent implements AfterViewInit {
         this.initializeGoogleSignIn();
       })
       .catch((err) => {
-        console.error(err);
+        console.error('Google Client Load Error:', err);
       });
   }
-  private googleCbFired = false;
-  private popupWatchdog?: any;
 
   googleSignIn() {
     this.isLoading = true;
-    this.googleCbFired = false;
-
-    const onFocus = () => {
-      setTimeout(() => {
-        if (!this.googleCbFired) this.isLoading = false;
-        window.removeEventListener('focus', onFocus);
-        if (this.popupWatchdog) clearTimeout(this.popupWatchdog);
-      }, 500);
-    };
-    window.addEventListener('focus', onFocus);
-
     this.popupWatchdog = setTimeout(() => {
-      if (!this.googleCbFired) this.isLoading = false;
-      window.removeEventListener('focus', onFocus);
-    }, 30000);
+      if (this.isLoading) {
+        console.warn(
+          'Google pop-up zaman aşımına uğradı veya kullanıcı tarafından kapatıldı. Yükleme durumu sıfırlanıyor.'
+        );
+        this.isLoading = false;
+      }
+    }, this.WATCHDOG_TIMEOUT);
 
-    this.initializeGoogleSignIn();
+    const googleButton = document.getElementById('google-button');
+    if (googleButton) {
+      googleButton.click();
+    }
   }
 
   initializeGoogleSignIn() {
-    // @ts-ignore
-    google.accounts.id.initialize({
-      client_id: this.loginService.clientId,
-      callback: (response: any) => {
-        const decoded: any = jwtDecode(response.credential);
-        let model: LoginWithProviderRequest = {
-          Code: response.credential,
-          Type: ProviderTypeKeyModel.Gmail,
-        };
+    try {
+      // @ts-ignore
+      google.accounts.id.initialize({
+        client_id: this.loginService.clientId,
 
-        this.loginService
-          .loginWithProvider(model)
-          .pipe(this.loader.gmail.track())
-          .subscribe((response) => {
-            this.isLoading = false;
-            if (response.Success) {
-              this.authService.setCookies(response.Result);
-              this.dialogRef.close('success');
-            } else {
-              this.alertService.open({
-                message: response.ResultText,
-                type: 'danger',
-              });
-            }
-          });
-      },
-    });
-    // @ts-ignore
-    google.accounts.id.renderButton(document.getElementById('google-button'), {
-      size: 'large',
-    });
+        callback: (response: any) => {
+          if (this.popupWatchdog) {
+            clearTimeout(this.popupWatchdog);
+            this.popupWatchdog = null;
+          }
+
+          let model: LoginWithProviderRequest = {
+            Code: response.credential,
+            Type: ProviderTypeKeyModel.Gmail,
+          };
+
+          this.loginService
+            .loginWithProvider(model)
+            .pipe(
+              this.loader.gmail.track(),
+              finalize(() => {
+                this.isLoading = false;
+              })
+            )
+            .subscribe({
+              next: (apiResponse) => {
+                if (apiResponse.Success) {
+                  this.authService.setCookies(apiResponse.Result);
+                  this.dialogRef.close('success');
+                } else {
+                  this.alertService.open({
+                    message: apiResponse.ResultText,
+                    type: 'danger',
+                  });
+                }
+              },
+              error: (err) => {
+                this.alertService.open({
+                  message: 'A server error occurred during login.',
+                  type: 'danger',
+                });
+              },
+            });
+        },
+      });
+
+      // @ts-ignore
+      google.accounts.id.renderButton(
+        document.getElementById('google-button'),
+        {
+          size: 'large',
+        }
+      );
+    } catch (error) {
+      console.error('Google Initialization/Render Error:', error);
+      if (this.popupWatchdog) {
+        clearTimeout(this.popupWatchdog);
+        this.popupWatchdog = null;
+      }
+      this.isLoading = false;
+    }
+  }
+
+  static passwordMatchValidator(
+    form: AbstractControl
+  ): ValidationErrors | null {
+    const password = form.get('password');
+    const confirmPassword = form.get('confirmPassword');
+
+    if (!password || !confirmPassword) {
+      return null;
+    }
+
+    if (password.value !== confirmPassword.value) {
+      confirmPassword.setErrors({ ...confirmPassword.errors, mismatch: true });
+    } else {
+      if (confirmPassword.hasError('mismatch')) {
+        const errors = { ...confirmPassword.errors };
+        delete errors['mismatch'];
+        confirmPassword.setErrors(
+          Object.keys(errors).length > 0 ? errors : null
+        );
+      }
+    }
+    return null;
   }
 
   registerFormInit() {
@@ -140,14 +190,14 @@ export class LoginComponent implements AfterViewInit {
           null,
           [
             Validators.required,
-            Validators.minLength(8),
+            Validators.minLength(6),
             Validators.pattern(/^(?=.*[A-Z])(?=.*\d).+$/),
           ],
         ],
         confirmPassword: [null, Validators.required],
         rememberRegister: [true, Validators.required],
       },
-      { validator: this.passwordMatchValidator }
+      { validator: LoginComponent.passwordMatchValidator }
     );
   }
 
@@ -162,7 +212,8 @@ export class LoginComponent implements AfterViewInit {
   get passwordWarnings(): string[] {
     const v: string = this.registerForm.get('password')?.value || '';
     const list: string[] = [];
-    if (!v) return list; // don't warn when empty
+    if (!v) return list;
+
     if (v.length < 6)
       list.push('Consider 6+ characters for stronger security.');
     if (!/[A-Z]/.test(v)) list.push('Add at least one uppercase letter.');
@@ -197,16 +248,8 @@ export class LoginComponent implements AfterViewInit {
     this.activeTab = 'forgot';
   }
 
-  passwordMatchValidator(form: AbstractControl): null {
-    const password = form.get('password')?.value;
-    const confirmPassword = form.get('confirmPassword')?.value;
-    if (password !== confirmPassword) {
-      form.get('confirmPassword')?.setErrors({ mismatch: true });
-    }
-    return null;
-  }
-
-  get cp() {
+  // cp getter'ı artık FormBuilder'dan sonra kullanılabilir.
+  get cp(): AbstractControl | null {
     return this.registerForm.get('confirmPassword');
   }
 
@@ -254,7 +297,8 @@ export class LoginComponent implements AfterViewInit {
     }
 
     if (!this.registerForm.value.rememberRegister) {
-      this.registerForm.controls['registerForm'].markAsTouched();
+      this.registerForm.controls['rememberRegister'].markAsTouched();
+      return;
     }
 
     const user: RegisterRequest = {
@@ -263,10 +307,6 @@ export class LoginComponent implements AfterViewInit {
       password: this.registerForm.value.password,
     };
 
-    if (user.password?.length < 6) {
-      this.registerForm.get('confirmPassword')?.setErrors({ minlength: true });
-      return;
-    }
     this.loginService
       .register(user)
       .pipe(this.loader.register.track())
@@ -283,10 +323,16 @@ export class LoginComponent implements AfterViewInit {
       });
   }
 
-  markFormFieldsInvalid(form: any): void {
+  markFormFieldsInvalid(form: FormGroup): void {
     Object.keys(form.controls).forEach((field) => {
       const control = form.get(field);
-      if (control && control.invalid) {
+      // AbstractControl'ün bir FormGroup/FormArray olmadığından emin ol
+      if (
+        control &&
+        control.invalid &&
+        control instanceof AbstractControl &&
+        !(control instanceof FormGroup)
+      ) {
         control.markAsTouched();
         control.setErrors({ ...control.errors, invalid: true });
       }

@@ -1,10 +1,10 @@
-import AOS from 'aos';
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Dialog } from '@angular/cdk/dialog';
-import { SavingCalculatorComponent } from './saving-calculator/saving-calculator.component';
-import { MortgagePaymentCalculatorComponent } from './mortgage-payment-calculator/mortgage-payment-calculator.component';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import AOS from 'aos';
 import { AffordabilityCalculatorComponent } from './affordability-calculator/affordability-calculator.component';
+import { MortgagePaymentCalculatorComponent } from './mortgage-payment-calculator/mortgage-payment-calculator.component';
+import { SavingCalculatorComponent } from './saving-calculator/saving-calculator.component';
 @Component({
     selector: 'app-calculator',
     templateUrl: './calculator.component.html',
@@ -16,8 +16,6 @@ import { AffordabilityCalculatorComponent } from './affordability-calculator/aff
   justify-content: space-between;
 } `]
 })
-
-
 
 export class CalculatorComponent {
  

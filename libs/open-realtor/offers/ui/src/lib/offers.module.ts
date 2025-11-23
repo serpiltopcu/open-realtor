@@ -28,6 +28,7 @@ import { DashboardSpinnerModule } from '@open-realtor/shared/ui/dashboard/spinne
 import { DashboardMobileOfferListComponent } from './mobile-offer-list/mobile-offer-list.component';
 import { OfferStatusBadgeModule } from '@open-realtor/shared/ui/offer/offer-status-badge';
 import { OfferDocumentListComponent } from './offer-document-list/offer-document-list.component';
+import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
 
 const routes: Routes = [
   {
@@ -62,6 +63,8 @@ const routes: Routes = [
     MatSortModule,
     DashboardSpinnerModule,
     OfferStatusBadgeModule,
+    NgxMaskDirective,
+    NgxMaskPipe,
   ],
   providers: [OffersService, OfferCommonMethodService],
   exports: [DashboardMobileOfferListComponent, DashboardOfferDetailComponent],
@@ -69,7 +72,7 @@ const routes: Routes = [
     DashboardOffersComponent,
     DashboardOfferDetailComponent,
     DashboardMobileOfferListComponent,
-    OfferDocumentListComponent
+    OfferDocumentListComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

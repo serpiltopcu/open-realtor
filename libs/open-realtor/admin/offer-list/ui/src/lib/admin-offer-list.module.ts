@@ -26,6 +26,7 @@ import { AdminOfferDetailComponent } from './offer-detail/admin-offer-detail.com
 import { AdminOfferDocumentListComponent } from './offer-document-list/admin-offer-document-list.component';
 import { SendOfferMailComponent } from './send-offer-mail/send-offer-mail.component';
 import { UpdateOfferStatusComponent } from './update-status/update-offer-status.component';
+import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
 const routes: Routes = [
   {
     path: '',
@@ -56,7 +57,9 @@ const routes: Routes = [
     MatInputModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    MatIconModule
+    MatIconModule,
+    NgxMaskDirective,
+    NgxMaskPipe,
   ],
   providers: [AdminOffersService],
   declarations: [
@@ -64,7 +67,7 @@ const routes: Routes = [
     UpdateOfferStatusComponent,
     AdminOfferDocumentListComponent,
     SendOfferMailComponent,
-    AdminOfferDetailComponent
+    AdminOfferDetailComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

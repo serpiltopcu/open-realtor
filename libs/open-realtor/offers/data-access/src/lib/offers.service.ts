@@ -15,7 +15,7 @@ import {
   GetPdfDocumentResponseModel,
 } from './offers.response';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class OffersService {
   destroy$: Subject<boolean> = new Subject<boolean>();
 

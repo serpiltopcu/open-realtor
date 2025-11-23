@@ -61,7 +61,7 @@ export class FormApiService {
       CustomHttpResponse<boolean>>('/api/Offer/CheckFirstOffer', null);
   }
 
-     uploadOfferDocument(
+  uploadOfferDocument(
     model: UploadOfferDocumentRequestModel
   ): Observable<CustomHttpResponse> {
     const form = new FormData();

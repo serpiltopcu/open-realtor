@@ -11,18 +11,25 @@
                 <div *ngIf="documents.length === 0">
                     <p>No documents found.</p>
                 </div>
+                <!-- Document List -->
                 <div class="list-group">
                     <label *ngFor="let doc of documents"
                         class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                         <input class="form-check-input me-1" type="checkbox" [value]="doc" [(ngModel)]="doc.Selected" />
-                        <span>{{ doc.FileName }}</span>
-                        <small class="text-muted">{{ doc.Date | date:'short' }}</small>
+                        <span class="text-truncate me-2">{{ doc.FileName }}</span>
+                        <small class="text-muted flex-shrink-0">{{ doc.Date | date:'short' }}</small>
                     </label>
                 </div>
             </div>
 
             <ng-template #loadingTemplate>
-                <app-loader class="m-5"></app-loader>
+                <div class="modal-body">
+                    <div class="list-group">
+                        <div class="list-group-item list-group-item-action">
+                            <app-loader class="content-loader-sm"></app-loader>
+                        </div>
+                    </div>
+                </div>
             </ng-template>
 
             <div class="modal-footer">

@@ -322,7 +322,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         delete errors['stateNotMA'];
 
         ctrl?.setErrors(Object.keys(errors).length ? errors : null);
-    
+
         const address = formatAddress(place);
         ctrl?.setValue(address);
         ctrl?.markAsDirty();
