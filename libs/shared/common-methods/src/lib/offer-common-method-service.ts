@@ -94,6 +94,9 @@ export class OfferCommonMethodService {
       Address: this.userProfile.Address,
       Email: this.userProfile.Email,
     });
+
+    form.get('step8:PhoneNumber')?.disable();
+    form.get('step8:Email')?.disable();
   }
 
   createAttachmentName(fullName: string, address: string): string {

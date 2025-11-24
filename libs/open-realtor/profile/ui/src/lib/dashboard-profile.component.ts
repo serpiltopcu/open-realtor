@@ -50,7 +50,6 @@ export class DashboardProfileComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    // Profil yenileme olayına abone ol
     this.refreshSubscription = this.refreshService.refresh$.subscribe(() => {
       this.getProfile();
     });
@@ -60,7 +59,6 @@ export class DashboardProfileComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    // Aboneliği temizle
     this.refreshSubscription.unsubscribe();
   }
 
@@ -68,21 +66,15 @@ export class DashboardProfileComponent implements OnInit, OnDestroy {
     this.form = this.fb.group({
       Name: ['', [Validators.required, Validators.maxLength(50)]],
       LastName: ['', [Validators.required, Validators.maxLength(50)]],
-      // Mail ve Telefonun başlangıçta 'disabled' olmaması için sadece değer atıyoruz.
       Email: ['', [Validators.required, Validators.email]], 
       PhoneNumber: [
-        '', // Başlangıçta boş string, disabled özelliği getProfile'da yönetilecek
+        '', 
         [Validators.required,Validators.pattern(/^\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{4}$/) ],
       ],
       Address: ['', [Validators.maxLength(100)]],
     });
   }
 
-  /**
-   * API'den kullanıcı profilini getirir ve formu günceller.
-   * UYARI ÇÖZÜMÜ: IsMailVerification ve IsPhoneVerification durumuna göre
-   * form kontrolünün kendisini enable/disable ediyoruz.
-   */
   getProfile(): void {
     this.profileService
       .getUserProfile()
@@ -98,14 +90,12 @@ export class DashboardProfileComponent implements OnInit, OnDestroy {
             const emailControl = this.form.get('Email');
             const phoneControl = this.form.get('PhoneNumber');
 
-            // HATA ÇÖZÜMÜ: Form kontrolünü doğrudan disable etme
             if (this.IsMailVerification) {
               emailControl?.disable();
             } else {
               emailControl?.enable();
             }
 
-            // HATA ÇÖZÜMÜ: Form kontrolünü doğrudan disable etme
             if (this.IsPhoneVerification) {
               phoneControl?.disable();
             } else {

@@ -1,4 +1,10 @@
-import { AbstractControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormGroup,
+  ValidationErrors,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
 import { debounceTime } from 'rxjs';
 import { setDefaultAdditionalDeposit } from './additional-deposit';
 const PHONE_NUMBER_PATTERN = /^\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{4}$/;
@@ -78,6 +84,7 @@ export function setupDynamicValidations(form: FormGroup, isDetail = false) {
     )
   );
 
+
   if (!isDetail) {
     const cc = form.get('step7.CustomContingency') as FormGroup | null;
     const isSelect = cc?.get('IsSelect');
@@ -101,50 +108,52 @@ export function setupDynamicValidations(form: FormGroup, isDetail = false) {
     down?.updateValueAndValidity();
   });
 
-   const step8 = form.get('step8') as FormGroup;
-    const willBuy = step8.get('WillBuyWithSomeoneElse');
-    const coBuyerGroup = step8.get('CoBuyer') as FormGroup;
-    const same = coBuyerGroup.get('IsSameAddressWithBuyer');
-    const addr = coBuyerGroup.get('Address');
+  const step8 = form.get('step8') as FormGroup;
+  const willBuy = step8.get('WillBuyWithSomeoneElse');
+  const coBuyerGroup = step8.get('CoBuyer') as FormGroup;
+  const same = coBuyerGroup.get('IsSameAddressWithBuyer');
+  const addr = coBuyerGroup.get('Address');
 
-    const formControlsCoBuyerToValidate = [
-      'FirstName',
-      'LastName',
-      'Email',
-      'PhoneNumber',
-      'IsSameAddressWithBuyer',
-      'Address'
-    ];
+  
+  step8.get('PhoneNumber')?.disable();
+  step8.get('Email')?.disable();
 
-   const setAddrBySame = (sameVal: boolean) => {
-      if (sameVal === false) { 
-        addr?.enable({ emitEvent: false });
-        addr?.setValidators([Validators.required]);
-        addr?.updateValueAndValidity({ emitEvent: false });
-      } else {
-        addr?.clearValidators();
-        addr?.updateValueAndValidity({ emitEvent: false });
-      }
-    };
+  const formControlsCoBuyerToValidate = [
+    'FirstName',
+    'LastName',
+    'Email',
+    'PhoneNumber',
+    'IsSameAddressWithBuyer',
+    'Address',
+  ];
 
-    // 1. Co-Buyer Durumu Değiştiğinde (Yes/No)
-    willBuy?.valueChanges.pipe(debounceTime(10)).subscribe((val: boolean | null) => {
-      // Değerin boolean olup olmadığını kontrol et
+  const setAddrBySame = (sameVal: boolean) => {
+    if (sameVal === false) {
+      addr?.enable({ emitEvent: false });
+      addr?.setValidators([Validators.required]);
+      addr?.updateValueAndValidity({ emitEvent: false });
+    } else {
+      addr?.clearValidators();
+      addr?.updateValueAndValidity({ emitEvent: false });
+    }
+  };
+
+  willBuy?.valueChanges
+    .pipe(debounceTime(10))
+    .subscribe((val: boolean | null) => {
       if (val === true) {
-
         formControlsCoBuyerToValidate.forEach((ctrlName) => {
           const field = coBuyerGroup.get(ctrlName);
 
           if (field) {
             let validators = [Validators.required];
 
-            // Telefon Numarası için Regex ekleniyor
             if (ctrlName === 'PhoneNumber') {
               validators.push(Validators.pattern(PHONE_NUMBER_PATTERN));
-            } 
-            // Email için email validasyonu
+            }
+
             if (ctrlName === 'Email') {
-               validators.push(Validators.email);
+              validators.push(Validators.email);
             }
 
             field.setValidators(validators);
@@ -152,61 +161,73 @@ export function setupDynamicValidations(form: FormGroup, isDetail = false) {
           }
         });
 
-        // Adres durumunu kontrol et (DÜZELTME: boolean karşılaştırması)
         setAddrBySame(same?.value === true);
-
       } else {
-        coBuyerGroup.reset({ value: { IsSameAddressWithBuyer: true } , emitEvent: false }); 
+        coBuyerGroup.reset({
+          value: { IsSameAddressWithBuyer: true },
+          emitEvent: false,
+        });
 
-        // CoBuyer olmadığı durumda Address'i ve diğer alanları tekrar temizle (sadece reset değil)
         formControlsCoBuyerToValidate.forEach((ctrlName) => {
           coBuyerGroup.get(ctrlName)?.clearValidators();
-          coBuyerGroup.get(ctrlName)?.updateValueAndValidity({ emitEvent: false });
+          coBuyerGroup
+            .get(ctrlName)
+            ?.updateValueAndValidity({ emitEvent: false });
         });
       }
     });
 
-    same?.valueChanges.pipe(debounceTime(10)).subscribe((val: boolean) => {
-      if (willBuy?.value === true) { 
-        setAddrBySame(val);
-      }
-    });
+  same?.valueChanges.pipe(debounceTime(10)).subscribe((val: boolean) => {
+    if (willBuy?.value === true) {
+      setAddrBySame(val);
+    }
+  });
 
-    const buyerEmail = step8.get('Email');
-    const coBuyerEmail = coBuyerGroup.get('Email');
+  const buyerEmail = step8.get('Email');
+  const coBuyerEmail = coBuyerGroup.get('Email');
 
-     buyerEmail?.valueChanges.pipe(debounceTime(10)).subscribe(() => {
-        step8.updateValueAndValidity();
-    });
-    
-    coBuyerEmail?.valueChanges.pipe(debounceTime(10)).subscribe(() => {
-        step8.updateValueAndValidity();
-    });
+  buyerEmail?.valueChanges.pipe(debounceTime(10)).subscribe(() => {
+    step8.updateValueAndValidity();
+  });
+
+  coBuyerEmail?.valueChanges.pipe(debounceTime(10)).subscribe(() => {
+    step8.updateValueAndValidity();
+  });
 }
 
-export const emailsMustBeDifferent: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+export const emailsMustBeDifferent: ValidatorFn = (
+  control: AbstractControl
+): ValidationErrors | null => {
   const buyerEmailControl = control.get('step8.Email');
   const coBuyerEmailControl = control.get('step8.CoBuyer.Email');
 
-  // Kontrollerden herhangi biri mevcut değilse veya CoBuyer alanı devre dışıysa
-  if (!buyerEmailControl || !coBuyerEmailControl || coBuyerEmailControl.disabled) {
-    return null; // Validasyonu atla
+  if (
+    !buyerEmailControl ||
+    !coBuyerEmailControl ||
+    coBuyerEmailControl.disabled
+  ) {
+    return null;
   }
 
   const buyerEmail = buyerEmailControl.value as string;
   const coBuyerEmail = coBuyerEmailControl.value as string;
 
-  // Her iki e-posta da girilmişse ve aynıysa hata döndür
-  if (buyerEmail && coBuyerEmail && buyerEmail.toLowerCase() === coBuyerEmail.toLowerCase()) {
-    // Co-Buyer e-posta alanında hata mesajını göstermek için
-    coBuyerEmailControl.setErrors({ ...coBuyerEmailControl.errors, emailsDoNotMatch: true }); 
+  if (
+    buyerEmail &&
+    coBuyerEmail &&
+    buyerEmail.toLowerCase() === coBuyerEmail.toLowerCase()
+  ) {
+    coBuyerEmailControl.setErrors({
+      ...coBuyerEmailControl.errors,
+      emailsDoNotMatch: true,
+    });
     return { emailsDoNotMatch: true };
   } else {
-    // E-postalar farklıysa veya birisi eksikse, hatayı temizle
-    // Eğer başka bir hata varsa (örneğin 'required'), onu koru
-    if (coBuyerEmailControl.errors && coBuyerEmailControl.errors['emailsDoNotMatch']) {
+    if (
+      coBuyerEmailControl.errors &&
+      coBuyerEmailControl.errors['emailsDoNotMatch']
+    ) {
       delete coBuyerEmailControl.errors['emailsDoNotMatch'];
-      // Başka hata yoksa null yap
       if (Object.keys(coBuyerEmailControl.errors).length === 0) {
         coBuyerEmailControl.setErrors(null);
       }

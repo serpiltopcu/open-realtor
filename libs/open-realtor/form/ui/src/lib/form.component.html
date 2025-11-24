@@ -1011,7 +1011,7 @@
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
             <label for="">Email</label>
-            <input type="email" formControlName="Email" placeholder="e.g. mail@mail.com" />
+            <input type="email" formControlName="Email" disabled placeholder="e.g. mail@mail.com" />
             <div *ngIf="offerForm.get('step8.Email')?.invalid && offerForm.get('step8.Email')?.touched"
               class="text-danger small">
               * Required field
@@ -1021,7 +1021,7 @@
         <div class="col-md-6">
           <div class="dash-input-wrapper mb-30">
             <label for="">Phone Number</label>
-            <input type="tel" formControlName="PhoneNumber" mask="(000) 000-0000" placeholder="e.g. (000) 000-0000" />
+            <input type="tel" formControlName="PhoneNumber" disabled mask="(000) 000-0000" placeholder="e.g. (000) 000-0000" />
             <div *ngIf="offerForm.get('step8.PhoneNumber')?.invalid && offerForm.get('step8.PhoneNumber')?.touched"
               class="text-danger small">
               * Required field

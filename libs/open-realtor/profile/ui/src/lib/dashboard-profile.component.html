@@ -77,10 +77,8 @@ Please verify your email to ensure uninterrupted access to Opentrue.
         <i *ngIf="IsPhoneVerification" class="fa fa-check-circle fa-green"></i>
       </label>
       <div class="input-group">
-        <!-- DÜZELTME: [disabled] kaldırıldı. Kontrolün durumu TS'den yönetiliyor. -->
         <input type="text" formControlName="PhoneNumber" mask="(000) 000-0000"
           placeholder="e.g. (000) 000-0000" name="phoneNumber" class="form-control" />
-        <!-- Phone Verification Button: Diyalog açıldığı için loading göstermeye gerek yok (içinde yönetilir) -->
         <button class="btn color-blue" type="button" (click)="sendPhoneVerification()" *ngIf="!IsPhoneVerification">
           <u> Send Verification</u>
         </button>
