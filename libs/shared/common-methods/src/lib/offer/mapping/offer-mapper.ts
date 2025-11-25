@@ -3,7 +3,7 @@ import { OfferRequestModel } from '@open-realtor/open-realtor/form/data-access/s
 import { convertPriceToNumber } from '../calc/money';
 
 export function toOfferModel(form: any, selectedPreApprovalFiles: any[], selectedFiles: any[]): OfferRequestModel {
-  const v = form.value;
+  const v = form.getRawValue();
   return {
     PropertyUsingTypeKey: v.step1.PropertyUsingType,
     PropertyAddress: v.step1.PropertyAddress,

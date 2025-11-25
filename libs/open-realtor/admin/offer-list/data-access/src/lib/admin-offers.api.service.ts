@@ -41,7 +41,7 @@ export class AdminOffersApiService {
   updateStatus(
     model: UpdateOfferStatusRequest
   ): Observable<CustomHttpResponse> {
-    return this.http.post('/api/Admin/UpdateOFferStatus', model);
+    return this.http.post('/api/Admin/UpdateOfferStatus', model);
   }
 
   sendOfferEmail(model: SendOfferMailRequest): Observable<CustomHttpResponse> {

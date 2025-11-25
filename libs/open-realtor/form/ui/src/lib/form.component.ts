@@ -22,8 +22,8 @@ import {
 } from '@open-realtor/form/data-access';
 import { AuthService } from '@open-realtor/login/data-access';
 import {
-  DocumentTypeKeyModel,
-  UploadOfferDocumentRequestModel,
+  FileWithType,
+  UploadOfferDocumentRequestModel
 } from '@open-realtor/open-realtor/offers/data-access/src';
 import { CustomHttpResponse } from '@open-realtor/shared/http-client/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
@@ -53,6 +53,7 @@ import {
 } from '@shared/common-methods';
 import moment from 'moment';
 import {
+  catchError,
   concatMap,
   EMPTY,
   finalize,
@@ -159,9 +160,9 @@ export class FormComponent implements OnInit, AfterViewInit {
   preApprovalDocument: string = DocumentTypeModel.PreApproval;
   checkDocument: string = DocumentTypeModel.Check;
   isLoading: boolean = false;
-  pdfAttachments?: File[];
+  pdfAttachments?: FileWithType[];
   isBootstrapping = true;
-  hideReferralSource: boolean = false;
+  showReferralSource: boolean = false;
   @ViewChildren('autoInput') inputs!: QueryList<ElementRef<HTMLInputElement>>;
   readonly findTooltipData = findTooltipData;
   readonly commissionText = commissionText;
@@ -371,7 +372,7 @@ export class FormComponent implements OnInit, AfterViewInit {
         [],
         []
       ) as OfferDataForViewModel;
-      this.viewModel.IsFirstOffer = !this.hideReferralSource;
+      this.viewModel.IsFirstOffer = this.showReferralSource;
 
       const buyerInfo = this.offerForm.get('step8');
 
@@ -383,7 +384,7 @@ export class FormComponent implements OnInit, AfterViewInit {
           buyerInfo?.get('Address')?.value
         );
 
-      this.dialogService.openPdfForm(this.viewModel, (pdf: File[]) => {
+      this.dialogService.openPdfForm(this.viewModel, (pdf: FileWithType[]) => {
         this.pdfAttachments = pdf;
         this.submit();
       });
@@ -586,93 +587,106 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   checkFirstOffer() {
     return this.formService.checkFirstOffer().subscribe((res) => {
-      if (res.Success && res.Result) {
-        this.hideReferralSource = res.Result;
+      if (res.Success) {
+        this.showReferralSource = res.Result;
         this.totalSteps = this.totalSteps - 1;
       }
     });
   }
 
-  submit() {
-    this.isLoading = true;
+ submit() {
+    // 1. Durum: Loading Başlangıcı
+    this.isLoading = true; 
 
     this.currentFormGroup = this.stepNavigationService.getStepGroup(
       this.offerForm,
       this.currentStep
     )!;
-    if (this.currentFormGroup.valid) {
-      {
-        const checkFiles$ = this.attachmentUploaderService.uploadNew(
-          this.selectedFiles ?? [],
-          DocumentTypeModel.Check
-        );
 
-        const preApprovalFiles$ = this.attachmentUploaderService.uploadNew(
-          this.selectedPreApprovalFiles ?? [],
-          DocumentTypeModel.PreApproval
-        );
-
-        forkJoin([checkFiles$, preApprovalFiles$]).subscribe(
-          ([updatedCheckFiles, updatedPreApprovalIds]) => {
-            this.selectedFiles = updatedCheckFiles;
-            this.selectedPreApprovalFiles = updatedPreApprovalIds;
-            let model = toOfferModel(
-              this.offerForm,
-              this.selectedPreApprovalFiles ?? [],
-              this.selectedFiles ?? []
-            );
-
-            this.formService
-              .addForm(model)
-              .pipe(
-                this.loader.save.track(),
-                switchMap((res) => {
-                  if (!res.Success) {
-                    this.alertService.open({
-                      message: res.ResultText,
-                      type: 'warning',
-                    });
-                    return EMPTY;
-                  }
-
-                  const attachments = this.pdfAttachments ?? [];
-                  if (attachments.length === 0) return of('NO_UPLOAD');
-
-                  const types =
-                    attachments.length > 1
-                      ? [
-                          DocumentTypeKeyModel.MADocument,
-                          DocumentTypeKeyModel.BuyerPdfDocument,
-                        ]
-                      : [DocumentTypeKeyModel.BuyerPdfDocument];
-
-                  return this.uploadAttachmentsSequentially$(
-                    attachments,
-                    types,
-                    res.Result
-                  );
-                }),
-                finalize(() => (this.isLoading = false))
-              )
-              .subscribe({
-                next: (_) => {
-                  this.dialogService.openThankYou({
-                    hasCoBuyer: model.Buyer?.WillBuyWithSomeoneElse ?? false,
-                    isHideRating: true,
-                  } as any);
-                },
-                error: (err) =>
-                  this.alertService.open({
-                    message: err?.message ?? 'Error',
-                    type: 'warning',
-                  }),
-              });
-          }
-        );
-      }
+    if (!this.currentFormGroup.valid) {
+        this.isLoading = false; // Geçersizse loading'i kapat
+        return; // Geçersiz formu gönderme
     }
-  }
 
+    // Dosya yükleme Observable'larını tanımla
+    const checkFiles$ = this.attachmentUploaderService.uploadNew(
+      this.selectedFiles ?? [],
+      DocumentTypeModel.Check
+    );
+
+    const preApprovalFiles$ = this.attachmentUploaderService.uploadNew(
+      this.selectedPreApprovalFiles ?? [],
+      DocumentTypeModel.PreApproval
+    );
+
+    // 2. Akış: forkJoin ile Check ve PreApproval dosyalarını yükle
+    forkJoin([checkFiles$, preApprovalFiles$])
+      .pipe(
+        // Yüklemeler tamamlandıktan sonra ana forma geç
+        switchMap(([updatedCheckFiles, updatedPreApprovalIds]) => {
+          this.selectedFiles = updatedCheckFiles;
+          this.selectedPreApprovalFiles = updatedPreApprovalIds;
+          
+          let model = toOfferModel(
+            this.offerForm,
+            this.selectedPreApprovalFiles ?? [],
+            this.selectedFiles ?? []
+          );
+
+          // 3. Akış: Formu API'ye kaydet
+          return this.formService.addForm(model)
+            .pipe(
+              this.loader.save.track(), // Yükleme takibi
+              switchMap((res) => {
+                if (!res.Success) {
+                  this.alertService.open({
+                    message: res.ResultText,
+                    type: 'warning',
+                  });
+                  return EMPTY; // Hata varsa akışı sonlandır
+                }
+
+                // 4. Akış: PDF Eklerini Sıralı Yükle
+                const attachments = this.pdfAttachments ?? [];
+                if (attachments.length === 0) return of('NO_UPLOAD');
+
+                return this.uploadAttachmentsSequentially$(
+                  attachments,
+                  res.Result // OfferId olarak kullanılıyor varsayıyorum
+                );
+              }),
+              // catchError ekleyerek tüm iç hataları yakala
+              catchError(err => {
+                // PDF yüklemede veya Form kaydında bir hata olursa buraya düşer
+                this.alertService.open({
+                  message: err?.message ?? 'Bir hata oluştu.',
+                  type: 'warning',
+                });
+                return EMPTY; // Akışı sonlandır
+              })
+            );
+        }),
+        // 5. Temizlik: Hata olsa da olmasa da loading'i kapat
+        finalize(() => (this.isLoading = false))
+      )
+      .subscribe({
+        next: (_) => {
+          // Başarılı tamamlama
+          this.dialogService.openThankYou({
+            hasCoBuyer: this.offerForm.value.Buyer?.WillBuyWithSomeoneElse ?? false,
+            isHideRating: true,
+          } as any);
+        },
+        // Harici hatalar (forkJoin'de veya en dış akışta oluşanlar)
+        error: (err) => {
+            // Eğer `catchError` akışı sonlandırmadıysa, buraya düşer
+            this.alertService.open({
+                message: err?.message ?? 'Yükleme sırasında beklenmedik bir hata oluştu.',
+                type: 'warning',
+            });
+        }
+      });
+  }
   saveDraft() {
     this.isLoading = true;
     this.currentFormGroup = this.stepNavigationService.getStepGroup(
@@ -751,26 +765,25 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   private uploadAttachmentsSequentially$(
-    files: File[],
-    types: string[],
+    files: FileWithType[],
     offerId: string
   ): Observable<CustomHttpResponse[]> {
-    const tasks = files.map((file, i) => ({
-      offerId,
-      file,
-      typeKey: types[i],
-    }));
-
-    return from(tasks).pipe(
-      concatMap((t) => this.addPdfDocumentWithFile(offerId, t.file, t.typeKey)),
+      return from(files).pipe(
+      concatMap((fileWithType) =>
+        this.addPdfDocumentWithFile(
+          fileWithType.FileData,
+          fileWithType.Type,
+          offerId
+        )
+      ),
       toArray()
     );
   }
 
   addPdfDocumentWithFile(
-    offerId: string,
     pdf: File,
-    type: string
+    type: string,
+    offerId: string,
   ): Observable<CustomHttpResponse> {
     var model = {
       OfferId: offerId,

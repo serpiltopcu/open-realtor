@@ -1,9 +1,9 @@
+import { HttpEventType, HttpResponse } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { CustomHttpResponse, HttpService } from "@open-realtor/shared/http-client";
 import { filter, map, Observable } from "rxjs";
 import { AddDraftRequestModel, AddPhoneVerificationRequestModel, AddRatingRequestModel, OfferRequestModel, UploadOfferDocumentRequestModel } from "./form.request";
 import { CheckHasOfferPreparationResponse, GetDraftDetailResponseModel } from "./form.response";
-import { HttpEventType, HttpResponse } from "@angular/common/http";
 
 @Injectable({ providedIn: 'root' })
 export class FormApiService {
