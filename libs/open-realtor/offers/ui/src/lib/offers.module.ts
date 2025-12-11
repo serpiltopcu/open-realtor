@@ -58,7 +58,6 @@ const routes: Routes = [
     DashboardLoaderModule,
     RouterModule.forChild(routes),
     SignatureModule,
-    OfferPdfViewModule,
     MatTableModule,
     MatSortModule,
     DashboardSpinnerModule,

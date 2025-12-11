@@ -1,18 +1,30 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { formatCurrency } from '@angular/common';
-import { Component, EventEmitter, Inject, OnInit, Output } from '@angular/core';
+import { formatCurrency, Location } from '@angular/common';
+import {
+  Component,
+  EventEmitter,
+  Inject,
+  OnInit,
+  Optional,
+  Output,
+} from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
 import { OfferDataForViewModel } from '@open-realtor/form/data-access';
-import { DocumentTypeKeyModel, FileWithType } from '@open-realtor/open-realtor/offers/data-access/src';
+import {
+  DocumentTypeKeyModel,
+  FileWithType,
+  OffersService,
+} from '@open-realtor/open-realtor/offers/data-access/src';
 import { AlertService } from '@open-realtor/shared/services/alert/src';
 import fontkit from '@pdf-lib/fontkit';
-import { DialogService, PdfHelperService } from '@shared/common-methods';
+import {
+  DialogService,
+  OfferCommonMethodService,
+  PdfHelperService,
+} from '@shared/common-methods';
 import { PDFDocument, PDFFont, PDFPage, rgb } from 'pdf-lib';
-// --- Type Shims (Paketler yüklenene kadar derleme hatası almamak için) ---
-// npm install pdf-lib @pdf-lib/fontkit yapıldığında bunları kaldırabilirsiniz.
-// import fontkit from '@pdf-lib/fontkit';
-// import { PDFDocument, PDFFont, PDFPage, rgb } from 'pdf-lib';
-// ---------------------------------------------------------------------
+import { of } from 'rxjs';
 
 @Component({
   selector: 'app-pdf-view',
@@ -24,6 +36,7 @@ import { PDFDocument, PDFFont, PDFPage, rgb } from 'pdf-lib';
           class="container-fluid d-flex align-items-center justify-content-between gap-2"
         >
           <button
+            *ngIf="!isMobileDevice"
             class="btn btn-light btn-sm d-flex align-items-center gap-2"
             (click)="close()"
           >
@@ -80,9 +93,8 @@ import { PDFDocument, PDFFont, PDFPage, rgb } from 'pdf-lib';
           </div>
         </ng-template>
 
-        <!-- Mobile Floating Actions -->
         <div
-          class="position-absolute bottom-0 start-50 translate-middle-x mb-4 d-flex gap-2 shadow rounded-pill p-2 bg-white border d-md-none"
+          class="position-absolute bottom-0 start-50 translate-middle-x mb-4 d-flex gap-2 shadow rounded-pill p-2 bg-white border"
         >
           <button
             class="btn btn-dark rounded-pill btn-sm px-3"
@@ -100,6 +112,7 @@ import { PDFDocument, PDFFont, PDFPage, rgb } from 'pdf-lib';
         </div>
       </div>
     </div>
+    <app-spinner *ngIf="isLoading"></app-spinner>
   `,
   styles: [
     `
@@ -117,6 +130,7 @@ import { PDFDocument, PDFFont, PDFPage, rgb } from 'pdf-lib';
 export class PdfViewComponent implements OnInit {
   @Output() pdfBase64 = new EventEmitter<string>();
 
+  isLoading: boolean = false;
   pdfUrl?: SafeResourceUrl;
   blobUrl!: string;
   signatureBase64?: string;
@@ -130,15 +144,27 @@ export class PdfViewComponent implements OnInit {
   // Colors (loaded dynamically to avoid runtime crash if shimmed)
   private colorBlue: any;
   private colorBlack: any;
+  offerId!: string | null;
+  isMobileDevice: boolean = false;
 
   constructor(
-    @Inject(DIALOG_DATA) public data: OfferDataForViewModel,
     private alertService: AlertService,
     private sanitizer: DomSanitizer,
+    private route: ActivatedRoute,
+    private offersService: OffersService,
+    private dialogService: DialogService,
+    private location: Location,
+    private offerCommonMethodService: OfferCommonMethodService,
     public pdfHelperService: PdfHelperService,
-    public dialogService: DialogService,
-    public dialogRef: DialogRef
-  ) {}
+    @Optional() @Inject(DIALOG_DATA) public data?: OfferDataForViewModel ,
+    @Optional() public dialogRef?: DialogRef | null
+  ) {
+    this.isMobileDevice = this.isMobile();
+    if (this.isMobileDevice)
+      this.route.paramMap.subscribe((params) => {
+        this.offerId = params.get('offerId');
+      });
+  }
 
   async ngOnInit() {
     // Initialize colors safely
@@ -146,7 +172,35 @@ export class PdfViewComponent implements OnInit {
       this.colorBlue = rgb(0, 0, 1);
       this.colorBlack = rgb(0, 0, 0);
     }
-    await this.initPdf();
+    if (this.isMobileDevice && this.offerId) {
+      this.offersService.getDetail({ Id: this.offerId }).subscribe((res) => {
+        if (!res) {
+          this.alertService.open({
+            message:
+              'Offer data not found. Use PdfDataService.setPdfData() before routing.',
+            type: 'warning',
+          });
+        }
+
+        this.data = {
+          ...res.Result,
+          PdfName: (res.Result as any).PdfName ?? '',
+        } as OfferDataForViewModel;
+
+        this.initPdf()
+          .then(() => {
+            console.log('PDF başarıyla başlatıldı.');
+          })
+          .catch((error) => {
+            console.error('PDF başlatılırken hata:', error);
+          });
+      });
+    } else if (this.data != null && !Array.isArray(this.data)) {
+      console.log(this.data);
+      this.initPdf();
+    } else {
+      window.location.href = window.location.origin;
+    }
   }
 
   async initPdf() {
@@ -178,6 +232,11 @@ export class PdfViewComponent implements OnInit {
         type: 'error',
       });
     }
+  }
+
+  private isMobile(): boolean {
+    // Basit ama pratik: userAgent kontrolü. Gerekirse native app içi özel kontrol ekle.
+    return /Mobi|Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
   }
 
   private async loadFonts(pdfDoc: any) {
@@ -563,7 +622,11 @@ export class PdfViewComponent implements OnInit {
   // --- File Splitting Logic ---
 
   close() {
-    this.dialogRef.close('');
+    if (!this.isMobileDevice) {
+      this.dialogRef.close('');
+    } else {
+      this.location.back();
+    }
   }
 
   submit() {
@@ -574,7 +637,17 @@ export class PdfViewComponent implements OnInit {
       });
       return;
     }
-    this.dialogRef.close(this.pendingFiles);
+    if (!this.isMobileDevice) {
+      this.dialogRef.close(this.pendingFiles);
+      return;
+    }
+
+    try {
+      this.updatePdfForMobile();
+    } catch (err) {
+      this.alertService.open({ message: 'Submit failed', type: 'error' });
+      console.error(err);
+    }
   }
 
   openSignature() {
@@ -584,5 +657,27 @@ export class PdfViewComponent implements OnInit {
       this.signDate = this.pdfHelperService.getDatetime();
       await this.initPdf();
     });
+  }
+
+  updatePdfForMobile() {debugger
+    this.isLoading = true;
+    const attachments = this.pendingFiles;
+    if (attachments.length === 0) return of('NO_UPLOAD');
+
+    return this.offerCommonMethodService
+      .uploadAttachmentsSequentially$(attachments, this.offerId!)
+      .subscribe({
+        next: (_) => {    this.isLoading = false;
+          this.dialogService.openThankYou({
+            hasCoBuyer: this.data.Buyer?.WillBuyWithSomeoneElse ?? false,
+            isHideRating: true,
+          } as any);
+        },
+        error: (err) =>{ this.isLoading = false;
+          this.alertService.open({
+            message: err?.message ?? 'Error',
+            type: 'warning',
+          })}
+      });
   }
 }
