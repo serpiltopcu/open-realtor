@@ -58,7 +58,6 @@ const routes: Routes = [
     RouterModule.forChild(routes),
     SignatureModule,
     OfferUserDocumentListModule,
-    OfferPdfViewModule,
     PhoneVerificationModule,
     DashboardSpinnerModule
   ],
